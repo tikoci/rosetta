@@ -272,20 +272,23 @@ jobs:
           # Generic table floors (#92/#139): MikroTik keeps moving inline property-reference
           # sections into /docs/cli-reference/ (September 2026: 718 tables / 7,109 data rows /
           # 3,357 linked property rows; October 2026, after 26 more pages — DNS, NTP, user,
-          # services, packet-sniffer, cloud, … — lost their tables: 661 / 6,764 / 2,745).
+          # services, packet-sniffer, cloud, … — lost their tables: 661 / 6,764 / 2,745;
+          # November 2026, after User Manager, HotSpot, certificates, PPP AAA, dot1x, RADIUS,
+          # queues, connection tracking, containers, VXLAN, MACVLAN, MACsec, … were rewritten
+          # to link the CLI Reference instead: 554 / 5,659 / 1,763).
           # These floors retain roughly 9-11% headroom while proving the prose parser,
           # normalized storage, and property provenance all reached the artifact. CLI-Reference
           # has separate floors and exact discovery/link integrity gates below.
-          if [ "${PAGE_TABLES:-0}" -lt 600 ]; then
-            echo "::error::DB has only ${PAGE_TABLES} page_tables rows — expected ≥600."
+          if [ "${PAGE_TABLES:-0}" -lt 500 ]; then
+            echo "::error::DB has only ${PAGE_TABLES} page_tables rows — expected ≥500."
             fail=1
           fi
-          if [ "${PAGE_TABLE_DATA_ROWS:-0}" -lt 6100 ]; then
-            echo "::error::DB has only ${PAGE_TABLE_DATA_ROWS} generic table data rows — expected ≥6100."
+          if [ "${PAGE_TABLE_DATA_ROWS:-0}" -lt 5100 ]; then
+            echo "::error::DB has only ${PAGE_TABLE_DATA_ROWS} generic table data rows — expected ≥5100."
             fail=1
           fi
-          if [ "${TABLE_PROPERTIES:-0}" -lt 2450 ]; then
-            echo "::error::DB has only ${TABLE_PROPERTIES} properties linked to source table rows — expected ≥2450."
+          if [ "${TABLE_PROPERTIES:-0}" -lt 1600 ]; then
+            echo "::error::DB has only ${TABLE_PROPERTIES} properties linked to source table rows — expected ≥1600."
             fail=1
           fi
           # Hardware overlay floors (B-0017/B-0018, PR #41 / issue #38): the tables
@@ -329,8 +332,15 @@ jobs:
             echo "::error::DB has only ${CALLOUTS} callouts — expected ≥600. Did extract-docusaurus parse admonitions?"
             fail=1
           fi
-          if [ "${CHANGELOGS:-0}" -lt 4000 ]; then
+          # Changelog coverage follows the command-version set: a full build (extract-all-versions
+          # stamps command_versions_expected) fetches every version, ~6,600 entries in 0.12.0. A
+          # single-version local-build rehearsal fetches ~12 (1,451 entries on 2026-11-28), so it
+          # gets an "it ran" floor instead of failing every default rehearsal.
+          if [ -n "$EXPECTED_VERSIONS" ] && [ "${CHANGELOGS:-0}" -lt 4000 ]; then
             echo "::error::DB has only ${CHANGELOGS} changelog entries — expected ≥4000. Did extract-changelogs run, or did download.mikrotik.com fail?"
+            fail=1
+          elif [ -z "$EXPECTED_VERSIONS" ] && [ "${CHANGELOGS:-0}" -lt 1000 ]; then
+            echo "::error::DB has only ${CHANGELOGS} changelog entries — expected ≥1000 for a single-version build. Did extract-changelogs run?"
             fail=1
           fi
           if [ "${VIDEOS:-0}" -lt 600 ]; then
