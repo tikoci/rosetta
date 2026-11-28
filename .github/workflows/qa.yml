@@ -298,11 +298,11 @@ jobs:
           # ~160 properties) would still pass them. These pin pages that kept their tables
           # through the November 2026 rewrite. If MikroTik later moves one of them into the
           # CLI Reference too, confirm that on the live page and update the check.
-          BRIDGE_PROPS=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM properties r JOIN pages p ON p.id = r.page_id WHERE p.url LIKE '%/docs/bridging-and-switching/'" 2>/dev/null || echo 0)
+          BRIDGE_PROPS=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM properties r JOIN pages p ON p.id = r.page_id WHERE p.url LIKE '%/docs/bridging-and-switching/' AND r.source_table_row_id IS NOT NULL" 2>/dev/null || echo 0)
           UM_TABLES=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM page_tables t JOIN pages p ON p.id = t.page_id WHERE p.url LIKE '%/docs/authentication-authorization-accounting/user-manager'" 2>/dev/null || echo 0)
           echo "✓ spot checks: bridging-and-switching ${BRIDGE_PROPS} properties, user-manager ${UM_TABLES} tables"
           if [ "${BRIDGE_PROPS:-0}" -lt 100 ]; then
-            echo "::error::bridging-and-switching has only ${BRIDGE_PROPS} table properties — expected ≥100 (158 on 2026-11-28). Did its property tables stop parsing?"
+            echo "::error::bridging-and-switching has only ${BRIDGE_PROPS} table-linked properties — expected ≥100 (158 on 2026-11-28). Did its property tables stop parsing?"
             fail=1
           fi
           if [ "${UM_TABLES:-0}" -lt 3 ]; then
@@ -311,7 +311,7 @@ jobs:
           fi
           # Properties that left the prose pages in November 2026 must still answer from the
           # default CLI-Reference tree, with a description (routeros_lookup_property's fallback).
-          MIGRATED_FIELDS=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM cliref_fields f JOIN cliref_entries e ON e.id = f.entry_id JOIN cliref_pages p ON p.id = e.page_id JOIN cliref_trees t ON t.manual_version = p.manual_version WHERE t.is_default = 1 AND length(trim(f.description_markdown)) > 20 AND ((e.source_path = 'user-manager/user' AND f.name = 'shared-users') OR (e.source_path = 'ip/hotspot/user/profile' AND f.name = 'rate-limit') OR (e.source_path = 'queue/simple' AND f.name = 'max-limit'))" 2>/dev/null || echo 0)
+          MIGRATED_FIELDS=$(sqlite3 ros-help.db "SELECT COUNT(DISTINCT e.source_path || ' ' || f.name) FROM cliref_fields f JOIN cliref_entries e ON e.id = f.entry_id JOIN cliref_pages p ON p.id = e.page_id JOIN cliref_trees t ON t.manual_version = p.manual_version WHERE t.is_default = 1 AND length(trim(f.description_markdown)) > 20 AND ((e.source_path = 'user-manager/user' AND f.name = 'shared-users') OR (e.source_path = 'ip/hotspot/user/profile' AND f.name = 'rate-limit') OR (e.source_path = 'queue/simple' AND f.name = 'max-limit'))" 2>/dev/null || echo 0)
           echo "✓ spot checks: ${MIGRATED_FIELDS}/3 migrated properties answer from the default CLI-Reference tree"
           if [ "${MIGRATED_FIELDS:-0}" -lt 3 ]; then
             echo "::error::Only ${MIGRATED_FIELDS}/3 of user-manager/user shared-users, ip/hotspot/user/profile rate-limit, queue/simple max-limit have a described default-tree CLI-Reference field. Their prose property tables are gone, so this is their only answer."

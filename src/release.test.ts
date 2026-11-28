@@ -1379,6 +1379,10 @@ describe("qa.yml", () => {
     expect(qa).toMatch(/BRIDGE_PROPS.*-lt 100/);
     expect(qa).toMatch(/UM_TABLES.*-lt 3/);
     expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 3/);
+    // Bridging counts table-linked rows only (bullet-list properties would mask a table loss),
+    // and each requested CLI-Reference field counts once however often the parser stored it.
+    expect(qa).toMatch(/BRIDGE_PROPS=.*bridging-and-switching\/' AND r\.source_table_row_id IS NOT NULL/);
+    expect(qa).toMatch(/MIGRATED_FIELDS=.*COUNT\(DISTINCT e\.source_path \|\| ' ' \|\| f\.name\)/);
     for (const field of ["'user-manager/user' AND f.name = 'shared-users'", "'ip/hotspot/user/profile' AND f.name = 'rate-limit'", "'queue/simple' AND f.name = 'max-limit'"]) {
       expect(qa).toContain(field);
     }
