@@ -22,15 +22,17 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.12.1] — 2026-11-28
+
 ### Changed
 
 - **Product matrix refreshed to the 2026-11-28 snapshot.** `devices` and the hardware overlay now read `matrix/2026-11-28/matrix.csv` (155 products). It adds LtAP LTE12 ax (`LtAP-5HaxT2HaxD&EG120K-EA`), and corrects RDS2216-2XG-4S+4XS-2XQ's CPU frequency to 2400 MHz (previously 2000 MHz). The hardware and product-page assessments were re-scraped the same day. FTC21-ups, KNOT Gateway HL9 and KNOT Gateway LR8 now have their own `/hardware` pages, so `routeros_device_lookup` links them instead of reporting them as www-only, and their curated exceptions are gone. Closes the scheduled device-map drift (#252).
+- **YouTube transcript cache refreshed to the 2026-11-28 snapshot.** 749 videos (3 new): the LtAP LTE12 ax launch video and the RouterOS 7.24 and 7.25 changelog walkthroughs. All 746 earlier entries are unchanged.
 - **MikroTik's new `/hardware` Quick Guides stay out of the device catalog.** The manual added about 120 "Quick Guide - …" pages, one per product that already has a `/hardware` page. They are documents about devices, not devices, so `hardware_catalog` and `device_aliases` skip that category. Otherwise each guide would show up as a second, unlinked device that competes for the real device's model codes.
 
 ### Fixed
 
 - The hardware assessment no longer counts the manual's new tag index pages (`/hardware/tags`, `/hardware/tags/lora` and so on) as hardware pages. They failed to cache, which left every live run partial so its cache was never pruned.
-
 - The README `/app` install steps now cover the storage-disk prerequisite (`/app/setup` or `/app/settings`, with sizing guidance): without a selected disk `/app/add` succeeds but the app sits idle with no error. The steps also note that the inline YAML's inner quotes must stay backslash-escaped. Phase 1 of #245.
 - Release OCI images are smoke-tested with a real MCP session on both architectures before any version or floating tag moves. Each release runs `scripts/smoke-oci.ts` (initialize → tools/list → provenance match → search → chained get_page → command_tree → device_lookup) against the pushed image on native amd64 and arm64 Docker, asserting each leg pulled its own architecture; `:latest` / `:next` promote only after both legs pass. Previously only the amd64 image ran, and any non-404 HTTP response passed (#246).
 
@@ -974,7 +976,8 @@ Initial public release.
   dev / package at `~/.rosetta/`).
 - Bun tests for the query planner + schema health.
 
-[Unreleased]: https://github.com/tikoci/rosetta/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/tikoci/rosetta/compare/v0.12.1...HEAD
+[0.12.1]: https://github.com/tikoci/rosetta/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/tikoci/rosetta/compare/v0.11.3...v0.12.0
 [0.11.3]: https://github.com/tikoci/rosetta/compare/v0.11.2...v0.11.3
 [0.11.2]: https://github.com/tikoci/rosetta/compare/v0.11.1...v0.11.2
