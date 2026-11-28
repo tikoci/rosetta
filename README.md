@@ -19,7 +19,7 @@ Instead of vector embeddings, rosetta uses **SQLite [FTS5](https://www.sqlite.or
 | Hardware products | 155 current matrix devices — specs, pricing, block diagrams |
 | Hardware overlay | 258 devices (matrix + legacy/EOL + accessories), resolved via ~1,280 curated alias mappings for cross-source device lookup |
 | Performance benchmarks | 3,162 tests across 143 devices (ethernet + IPSec) |
-| YouTube transcripts | 746 videos, ~2,479 transcript segments |
+| YouTube transcripts | 749 videos, ~2,504 transcript segments |
 | Callout blocks | 880 warnings, notes, and tips |
 
 Counts are from the 0.11.3-next.114 release DB; `routeros_stats` reports the live numbers for the DB you're running.
