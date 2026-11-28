@@ -312,8 +312,8 @@ jobs:
           # ~160 properties) would still pass them. These pin pages that kept their tables
           # through the November 2026 rewrite. If MikroTik later moves one of them into the
           # CLI Reference too, confirm that on the live page and update the check.
-          BRIDGE_PROPS=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM properties r JOIN pages p ON p.id = r.page_id WHERE p.url LIKE '%/docs/bridging-and-switching/' AND r.source_table_row_id IS NOT NULL" 2>/dev/null || echo 0)
-          UM_TABLES=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM page_tables t JOIN pages p ON p.id = t.page_id WHERE p.url LIKE '%/docs/authentication-authorization-accounting/user-manager'" 2>/dev/null || echo 0)
+          BRIDGE_PROPS=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM properties r JOIN pages p ON p.id = r.page_id WHERE (p.url LIKE '%/docs/bridging-and-switching' OR p.url LIKE '%/docs/bridging-and-switching/') AND r.source_table_row_id IS NOT NULL" 2>/dev/null || echo 0)
+          UM_TABLES=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM page_tables t JOIN pages p ON p.id = t.page_id WHERE p.url LIKE '%/docs/authentication-authorization-accounting/user-manager' OR p.url LIKE '%/docs/authentication-authorization-accounting/user-manager/'" 2>/dev/null || echo 0)
           echo "✓ spot checks: bridging-and-switching ${BRIDGE_PROPS} properties, user-manager ${UM_TABLES} tables"
           if [ "${BRIDGE_PROPS:-0}" -lt 100 ]; then
             echo "::error::bridging-and-switching has only ${BRIDGE_PROPS} table-linked properties — expected ≥100 (158 on 2026-11-28). Did its property tables stop parsing?"

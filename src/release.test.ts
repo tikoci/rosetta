@@ -540,6 +540,9 @@ describe("release.yml", () => {
   test("a latest-channel release requires full_versions=true", () => {
     const src = readText(".github/workflows/release.yml");
     expect(src).toContain("name: Require a full-version build for latest-channel release");
+    // A latest republish rebuilds and re-uploads the DB, so the guard has no republish exemption.
+    const guard = src.slice(src.indexOf("name: Require a full-version build for latest-channel release"));
+    expect(guard.slice(0, guard.indexOf("run: |"))).not.toContain("republish_assets");
     // qa learns what the artifact owes, and a full build never skips the link step.
     expect(src).toMatch(/db_source: artifact[\s\S]*?full_versions: \$\{\{ inputs\.full_versions \}\}/);
     const link = src.slice(src.indexOf("name: Link CLI-Reference to inspect"));
@@ -1385,7 +1388,8 @@ describe("qa.yml", () => {
     expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 3/);
     // Bridging counts table-linked rows only (bullet-list properties would mask a table loss),
     // and each requested CLI-Reference field counts once however often the parser stored it.
-    expect(qa).toMatch(/BRIDGE_PROPS=.*bridging-and-switching\/' AND r\.source_table_row_id IS NOT NULL/);
+    expect(qa).toMatch(/BRIDGE_PROPS=.*LIKE '%\/docs\/bridging-and-switching' OR p\.url LIKE '%\/docs\/bridging-and-switching\/'\) AND r\.source_table_row_id IS NOT NULL/);
+    expect(qa).toMatch(/UM_TABLES=.*user-manager' OR p\.url LIKE '%\/docs\/authentication-authorization-accounting\/user-manager\/'/);
     expect(qa).toMatch(/MIGRATED_FIELDS=.*COUNT\(DISTINCT e\.source_path \|\| ' ' \|\| f\.name\)/);
     for (const field of ["'user-manager/user' AND f.name = 'shared-users'", "'ip/hotspot/user/profile' AND f.name = 'rate-limit'", "'queue/simple' AND f.name = 'max-limit'"]) {
       expect(qa).toContain(field);

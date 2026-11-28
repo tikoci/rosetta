@@ -247,8 +247,9 @@ jobs:
       # extract-all-versions, which leaves command_versions_expected unset and link-cliref
       # skipped, so qa.yml's full-build floors and V-cliref-link-drift would not apply.
       # Single-version builds stay available for the next channel and qa.yml rehearsals.
+      # No republish_assets exemption: a republish rebuilds the DB and re-uploads it as the
+      # latest release's asset, so it owes the same full-version build.
       - name: Require a full-version build for latest-channel release
-        if: inputs.republish_assets != true
         run: |
           set -euo pipefail
           if [ "${{ steps.channel.outputs.channel }}" = "latest" ] && [ "${{ inputs.full_versions }}" != "true" ]; then
