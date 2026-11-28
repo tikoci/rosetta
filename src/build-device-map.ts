@@ -267,7 +267,7 @@ const unmatchedRows = hwPages
     const www = wwwStatusBySlug.get(p.slug);
     return [
       p.slug,
-      classifyHardwareKind(p.slug, p.category, p.isSeries),
+      classifyHardwareKind(p.slug, p.category, p.isSeries, p.title),
       p.category ?? "",
       www?.wwwCode ?? "",
       www ? String(www.wwwSpecs) : "",

@@ -537,6 +537,12 @@ describe("release.yml", () => {
     );
   });
 
+  test("a latest-channel release requires full_versions=true", () => {
+    const src = readText(".github/workflows/release.yml");
+    expect(src).toContain("name: Require a full-version build for latest-channel release");
+    expect(src).toMatch(/channel\.outputs\.channel \}\}" = "latest" \] && \[ "\$\{\{ inputs\.full_versions \}\}" != "true" \]/);
+  });
+
   test("has required inputs", () => {
     const src = readText(".github/workflows/release.yml");
     expect(src).not.toContain("html_url:");
@@ -1354,8 +1360,8 @@ describe("qa.yml", () => {
       /BLOCK_DIAGRAMS.*-lt 80/,
       /SECTIONS.*-lt 2500/,
       /CALLOUTS.*-lt 600/,
-      /EXPECTED_VERSIONS.*CHANGELOGS.*-lt 4000/,
-      /-z "\$EXPECTED_VERSIONS".*CHANGELOGS.*-lt 1000/,
+      /CHANGELOGS.*-lt 4000/,
+      /CHANGELOGS.*-lt 1000/,
       /VIDEOS.*-lt 600/,
       /DUDE_PAGES.*-lt 50/,
       /SKILLS.*-lt 10/,
@@ -1366,6 +1372,25 @@ describe("qa.yml", () => {
     ]) {
       expect(qa).toMatch(re);
     }
+  });
+
+  test("pins page-level spot checks the corpus-wide table floors are too loose to catch", () => {
+    const qa = readText(".github/workflows/qa.yml");
+    expect(qa).toMatch(/BRIDGE_PROPS.*-lt 100/);
+    expect(qa).toMatch(/UM_TABLES.*-lt 3/);
+    expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 3/);
+    for (const field of ["'user-manager/user' AND f.name = 'shared-users'", "'ip/hotspot/user/profile' AND f.name = 'rate-limit'", "'queue/simple' AND f.name = 'max-limit'"]) {
+      expect(qa).toContain(field);
+    }
+  });
+
+  test("only a single-version local-build rehearsal gets the lower changelog floor", () => {
+    const qa = readText(".github/workflows/qa.yml");
+    // The release artifact (db_source=artifact) must always meet the 4,000 floor, even if a
+    // build skipped extract-all-versions and left command_versions_expected unset.
+    expect(qa).toMatch(/if \[ "\$DB_SOURCE" = "local-build" \] && \[ -z "\$EXPECTED_VERSIONS" \]; then\n\s+if \[ "\$\{CHANGELOGS:-0\}" -lt 1000 \]/);
+    const step = qa.slice(qa.indexOf("name: Validate DB has expected content (db-content)"));
+    expect(step.slice(0, step.indexOf("run: |"))).toContain("DB_SOURCE: ${{ inputs.db_source }}");
   });
 
   test("gates version coverage against the count extract-all-versions stamped (#178)", () => {

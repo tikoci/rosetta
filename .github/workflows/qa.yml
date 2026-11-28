@@ -222,6 +222,8 @@ jobs:
       # fail on any floor a pre-built published DB predates.
       - name: Validate DB has expected content (db-content)
         if: inputs.test_scope == 'db-content' || (inputs.test_scope == 'all' && (inputs.db_source == 'local-build' || inputs.db_source == 'artifact'))
+        env:
+          DB_SOURCE: ${{ inputs.db_source }}
         run: |
           set -euo pipefail
           PAGES=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM pages")
@@ -291,6 +293,30 @@ jobs:
             echo "::error::DB has only ${TABLE_PROPERTIES} properties linked to source table rows — expected ≥1600."
             fail=1
           fi
+          # Page-level spot checks (0.12.1 review): the corpus-wide table floors keep ~10%
+          # headroom, so losing every table on one large page (Bridging alone is ~20 tables /
+          # ~160 properties) would still pass them. These pin pages that kept their tables
+          # through the November 2026 rewrite. If MikroTik later moves one of them into the
+          # CLI Reference too, confirm that on the live page and update the check.
+          BRIDGE_PROPS=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM properties r JOIN pages p ON p.id = r.page_id WHERE p.url LIKE '%/docs/bridging-and-switching/'" 2>/dev/null || echo 0)
+          UM_TABLES=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM page_tables t JOIN pages p ON p.id = t.page_id WHERE p.url LIKE '%/docs/authentication-authorization-accounting/user-manager'" 2>/dev/null || echo 0)
+          echo "✓ spot checks: bridging-and-switching ${BRIDGE_PROPS} properties, user-manager ${UM_TABLES} tables"
+          if [ "${BRIDGE_PROPS:-0}" -lt 100 ]; then
+            echo "::error::bridging-and-switching has only ${BRIDGE_PROPS} table properties — expected ≥100 (158 on 2026-11-28). Did its property tables stop parsing?"
+            fail=1
+          fi
+          if [ "${UM_TABLES:-0}" -lt 3 ]; then
+            echo "::error::user-manager has only ${UM_TABLES} generic tables — expected ≥3 (7 on 2026-11-28). Did its State/Meaning-style tables stop parsing?"
+            fail=1
+          fi
+          # Properties that left the prose pages in November 2026 must still answer from the
+          # default CLI-Reference tree, with a description (routeros_lookup_property's fallback).
+          MIGRATED_FIELDS=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM cliref_fields f JOIN cliref_entries e ON e.id = f.entry_id JOIN cliref_pages p ON p.id = e.page_id JOIN cliref_trees t ON t.manual_version = p.manual_version WHERE t.is_default = 1 AND length(trim(f.description_markdown)) > 20 AND ((e.source_path = 'user-manager/user' AND f.name = 'shared-users') OR (e.source_path = 'ip/hotspot/user/profile' AND f.name = 'rate-limit') OR (e.source_path = 'queue/simple' AND f.name = 'max-limit'))" 2>/dev/null || echo 0)
+          echo "✓ spot checks: ${MIGRATED_FIELDS}/3 migrated properties answer from the default CLI-Reference tree"
+          if [ "${MIGRATED_FIELDS:-0}" -lt 3 ]; then
+            echo "::error::Only ${MIGRATED_FIELDS}/3 of user-manager/user shared-users, ip/hotspot/user/profile rate-limit, queue/simple max-limit have a described default-tree CLI-Reference field. Their prose property tables are gone, so this is their only answer."
+            fail=1
+          fi
           # Hardware overlay floors (B-0017/B-0018, PR #41 / issue #38): the tables
           # exist at db.ts init, so a pipeline that skipped extract-hardware-catalog
           # would ship them empty. Floors sit well below the observed size (~255 / ~772)
@@ -333,14 +359,16 @@ jobs:
             fail=1
           fi
           # Changelog coverage follows the command-version set: a full build (extract-all-versions
-          # stamps command_versions_expected) fetches every version, ~6,600 entries in 0.12.0. A
-          # single-version local-build rehearsal fetches ~12 (1,451 entries on 2026-11-28), so it
-          # gets an "it ran" floor instead of failing every default rehearsal.
-          if [ -n "$EXPECTED_VERSIONS" ] && [ "${CHANGELOGS:-0}" -lt 4000 ]; then
+          # stamps command_versions_expected) fetches every version, 7,649 entries on 2026-11-28.
+          # Only a single-version local-build REHEARSAL (full_versions=false, ~12 versions, 1,451
+          # entries) gets the lower "it ran" floor; a release artifact always needs 4,000.
+          if [ "$DB_SOURCE" = "local-build" ] && [ -z "$EXPECTED_VERSIONS" ]; then
+            if [ "${CHANGELOGS:-0}" -lt 1000 ]; then
+              echo "::error::DB has only ${CHANGELOGS} changelog entries — expected ≥1000 for a single-version local-build rehearsal. Did extract-changelogs run?"
+              fail=1
+            fi
+          elif [ "${CHANGELOGS:-0}" -lt 4000 ]; then
             echo "::error::DB has only ${CHANGELOGS} changelog entries — expected ≥4000. Did extract-changelogs run, or did download.mikrotik.com fail?"
-            fail=1
-          elif [ -z "$EXPECTED_VERSIONS" ] && [ "${CHANGELOGS:-0}" -lt 1000 ]; then
-            echo "::error::DB has only ${CHANGELOGS} changelog entries — expected ≥1000 for a single-version build. Did extract-changelogs run?"
             fail=1
           fi
           if [ "${VIDEOS:-0}" -lt 600 ]; then

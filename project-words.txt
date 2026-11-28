@@ -137,6 +137,7 @@ eoip
 eoipv
 eperm
 esac
+esi
 esim
 essid
 etherboot
@@ -246,6 +247,7 @@ mbim
 mbps
 mcp
 mdlint
+meshpoint
 mfc
 mib
 mikro

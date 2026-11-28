@@ -242,6 +242,21 @@ jobs:
           fi
           echo "✓ CHANGELOG.md has a [$PKG_VERSION] heading"
 
+      # A latest release ships the whole corpus: every RouterOS version's command tree,
+      # changelogs and the CLI-Reference crosswalk. full_versions=false skips
+      # extract-all-versions, which leaves command_versions_expected unset and link-cliref
+      # skipped, so qa.yml's full-build floors and V-cliref-link-drift would not apply.
+      # Single-version builds stay available for the next channel and qa.yml rehearsals.
+      - name: Require a full-version build for latest-channel release
+        if: inputs.republish_assets != true
+        run: |
+          set -euo pipefail
+          if [ "${{ steps.channel.outputs.channel }}" = "latest" ] && [ "${{ inputs.full_versions }}" != "true" ]; then
+            echo "::error::A latest-channel release needs full_versions=true (every RouterOS version, changelogs and the CLI-Reference crosswalk). Re-dispatch with full_versions enabled."
+            exit 1
+          fi
+          echo "✓ full_versions=${{ inputs.full_versions }} for channel ${{ steps.channel.outputs.channel }}"
+
       # inputs.version's equality check below only applies cleanly to
       # latest-channel runs. For prerelease runs, package.json's version was
       # already rewritten above to include $GITHUB_RUN_NUMBER — a value that

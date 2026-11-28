@@ -30,6 +30,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { resolve } from "node:path";
 import { parseHTML } from "linkedom";
 import { pruneCache } from "./cache-prune.ts";
+import { isDocumentOnlyPage } from "./hardware-kind.ts";
 import { MATRIX_CSV_RELATIVE_PATH } from "./paths.ts";
 import { loadSitemapUrls } from "./rosetta-id.ts";
 
@@ -486,26 +487,6 @@ export function computeSharedSubCodes(matrixRows: MatrixRow[]): Set<string> {
 
 type MatchCause = "matched-by-code" | "matched-by-table" | "matched-by-slug" | "no-product-link" | "unmatched";
 
-/**
- * /hardware sidebar categories that hold documents about devices, not devices. MikroTik added
- * "Quick Guides" in Nov 2026: one quick-start page per product that already has its own
- * /hardware page.
- */
-export const DOC_ONLY_HARDWARE_CATEGORIES: ReadonlySet<string> = new Set(["Quick Guides"]);
-
-/** Titles of a document filed under a device category ("TG-LR82 / TG-LR92 User Manual"). */
-const DOC_TITLE_RE = /\b(?:user manual|setup guide|quick guide)\b/i;
-
-/**
- * Whether a /hardware page documents devices rather than being one. Such a page never claims a
- * matrix row here (so it cannot suppress a device page's table claim) and never becomes a
- * hardware_catalog row (extract-hardware-catalog), because its model codes would compete with
- * the real devices' aliases.
- */
-export function isDocumentOnlyPage(page: { category: string | null; title: string }): boolean {
-  return (page.category !== null && DOC_ONLY_HARDWARE_CATEGORIES.has(page.category)) || DOC_TITLE_RE.test(page.title);
-}
-
 export interface Classification {
   slug: string;
   cause: MatchCause;
@@ -658,6 +639,53 @@ export function isHardwarePageSlug(slug: string): boolean {
   return slug !== "" && slug !== "tags" && !slug.includes("/");
 }
 
+/**
+ * Settle claims that depend on other pages, in place (classifications[i] belongs to pages[i]):
+ *
+ * 1. A document page (isDocumentOnlyPage: Quick Guides, user manuals) names the devices it
+ *    covers; it must not claim, or out-claim, any of them, so all its claims are dropped first.
+ * 2. Cross-page table suppression: a regulatory-table Model column enumerates every device a
+ *    declaration COVERS, not the page's own subject, so `chateau-lte6-us`'s table lists LTE7,
+ *    LTE12, … and would bind them all to that one page. A page's table-only claim on a row is
+ *    dropped when some *other* page claims that row more strongly (by code or own slug).
+ *    Confirmed via the human review flagging "Chateau LTE7 WRONG … falls back to lte6-us".
+ *
+ * Step 1 runs first so a guide's code link can never suppress a device page's table claim.
+ */
+export function resolveCrossPageClaims(
+  pages: ReadonlyArray<{ category: string | null; title: string }>,
+  classifications: Classification[],
+): void {
+  classifications.forEach((c, i) => {
+    const page = pages[i];
+    if (!page || !isDocumentOnlyPage(page)) return;
+    c.matchedMatrixNames = [];
+    c.tableOnlyNames = [];
+    c.linkOnlyNames = [];
+    c.ownNames = [];
+    if (c.cause !== "no-product-link") c.cause = "unmatched";
+  });
+
+  const stronglyClaimed = new Set<string>();
+  for (const c of classifications) {
+    for (const name of c.matchedMatrixNames) {
+      if (!c.tableOnlyNames.includes(name)) stronglyClaimed.add(name);
+    }
+  }
+  for (const c of classifications) {
+    if (c.tableOnlyNames.length === 0) continue;
+    c.matchedMatrixNames = c.matchedMatrixNames.filter(
+      (name) => !(c.tableOnlyNames.includes(name) && stronglyClaimed.has(name)),
+    );
+    // Suppression can empty a page whose only claim was table-only; its "matched-by-table"
+    // cause is then stale (a matched-by-table with zero names). Downgrade to unmatched so the
+    // cause always reflects the surviving matches (PR #37 review, assess-hardware.ts:567).
+    if (c.matchedMatrixNames.length === 0 && c.cause === "matched-by-table") {
+      c.cause = "unmatched";
+    }
+  }
+}
+
 // ── Main ──
 
 async function main() {
@@ -725,42 +753,8 @@ async function main() {
   console.log(`Matrix rows loaded: ${matrixRows.length} (from ${MATRIX_CSV})`);
 
   const sharedSubCodes = computeSharedSubCodes(matrixRows);
-  const classifications = pages.map((p) => {
-    const c = classify(p, matrixRows, sharedSubCodes);
-    if (isDocumentOnlyPage(p)) {
-      // A document names the devices it covers; it must not claim (or out-claim) any of them.
-      c.matchedMatrixNames = [];
-      c.tableOnlyNames = [];
-      c.linkOnlyNames = [];
-      c.ownNames = [];
-      if (c.cause !== "no-product-link") c.cause = "unmatched";
-    }
-    return c;
-  });
-
-  // Cross-page table-suppression: a regulatory-table Model column enumerates every device a
-  // declaration COVERS, not the page's own subject — so `chateau-lte6-us`'s table lists LTE7,
-  // LTE12, … and would bind them all to that one page. Drop a page's table-only claim on any
-  // row that some *other* page claims more strongly (by code or own slug). Confirmed via the
-  // human review flagging "Chateau LTE7 WRONG … falls back to lte6-us".
-  const stronglyClaimed = new Set<string>();
-  for (const c of classifications) {
-    for (const name of c.matchedMatrixNames) {
-      if (!c.tableOnlyNames.includes(name)) stronglyClaimed.add(name);
-    }
-  }
-  for (const c of classifications) {
-    if (c.tableOnlyNames.length === 0) continue;
-    c.matchedMatrixNames = c.matchedMatrixNames.filter(
-      (name) => !(c.tableOnlyNames.includes(name) && stronglyClaimed.has(name)),
-    );
-    // Suppression can empty a page whose only claim was table-only; its "matched-by-table"
-    // cause is then stale (a matched-by-table with zero names). Downgrade to unmatched so the
-    // cause always reflects the surviving matches (PR #37 review, assess-hardware.ts:567).
-    if (c.matchedMatrixNames.length === 0 && c.cause === "matched-by-table") {
-      c.cause = "unmatched";
-    }
-  }
+  const classifications = pages.map((p) => classify(p, matrixRows, sharedSubCodes));
+  resolveCrossPageClaims(pages, classifications);
 
   suppressLinkOnlyClaims(classifications);
 
