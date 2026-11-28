@@ -194,6 +194,14 @@ describe("link drift baseline (buildBaselineTsv / auditAliasSegments)", () => {
     );
   }
 
+  test("refuses an empty command tree instead of re-linking everything as manual-only", () => {
+    // Full-versions builds always run link-cliref (release.yml, qa.yml link drift), so this
+    // refusal is what fails a build whose schema_nodes came out empty (0.12.1 review).
+    seedSingleton();
+    db.run("DELETE FROM schema_nodes"); // cliref rows present, command tree empty
+    expect(() => linkEntries()).toThrow(/schema_nodes has no dir\/cmd nodes/);
+  });
+
   test("baseline lists alias + manual-only rows with a counts header pinning exact/entries", () => {
     seedSingleton();
     expect(linkEntries()).toEqual({ exact: 2, alias: 1, manual: 1 });

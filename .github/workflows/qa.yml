@@ -224,6 +224,7 @@ jobs:
         if: inputs.test_scope == 'db-content' || (inputs.test_scope == 'all' && (inputs.db_source == 'local-build' || inputs.db_source == 'artifact'))
         env:
           DB_SOURCE: ${{ inputs.db_source }}
+          FULL_VERSIONS: ${{ inputs.full_versions }}
         run: |
           set -euo pipefail
           PAGES=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM pages")
@@ -255,6 +256,19 @@ jobs:
           EXPECTED_VERSIONS=$(sqlite3 ros-help.db "SELECT value FROM db_meta WHERE key = 'command_versions_expected'" 2>/dev/null || echo "")
           echo "✓ DB: $PAGES pages ($SECTIONS sections, $CALLOUTS callouts), $COMMANDS commands, $DEVICES devices ($BLOCK_DIAGRAMS block diagrams), $TEST_RESULTS test_results, $CHANGELOGS changelogs, $VIDEOS videos, $DUDE_PAGES dude_pages, $SKILLS skills, $PROPERTIES properties ($TABLE_PROPERTIES table-linked), $PAGE_TABLES page_tables ($PAGE_TABLE_DATA_ROWS data rows), $HARDWARE_CATALOG hardware_catalog, $DEVICE_ALIASES device_aliases, $CLIREF_ENTRIES cliref_entries ($CLIREF_FIELDS fields, $CLIREF_FLAGS flags, $CLIREF_LINKS links)"
           fail=0
+          # A full-versions build (every release, per release.yml's latest guard) must carry the
+          # command tree and the version stamp; without them the coverage gate and the
+          # crosswalk check below would have nothing to check.
+          if [ "$FULL_VERSIONS" = "true" ] && [ "$DB_SOURCE" != "published" ]; then
+            if [ -z "$EXPECTED_VERSIONS" ]; then
+              echo "::error::full_versions build has no command_versions_expected in db_meta — did extract-all-versions run?"
+              fail=1
+            fi
+            if [ "${SCHEMA_CMD_NODES:-0}" -lt 1 ]; then
+              echo "::error::full_versions build has an empty command tree (schema_nodes dir/cmd = ${SCHEMA_CMD_NODES:-0}) — the crosswalk and per-version answers would be missing."
+              fail=1
+            fi
+          fi
           if [ "${PAGES:-0}" -lt 200 ]; then
             echo "::error::DB has only ${PAGES} pages — expected ≥200 (Docusaurus /docs export is ~365)."
             fail=1
@@ -431,11 +445,14 @@ jobs:
       # release build (which populated the links) — rehearsable here against the artifact.
       - name: CLI-Reference link drift (db-content)
         if: inputs.test_scope == 'db-content' || (inputs.test_scope == 'all' && (inputs.db_source == 'local-build' || inputs.db_source == 'artifact'))
+        env:
+          FULL_VERSIONS: ${{ inputs.full_versions }}
         run: |
           set -euo pipefail
           # The crosswalk only exists on the full-versions path (see the floor step). Skip
-          # the byte-compare for a single-version local-build that built no schema_nodes.
-          if [ "$(sqlite3 ros-help.db "SELECT COUNT(*) FROM schema_nodes WHERE type IN ('dir','cmd')")" -gt 0 ]; then
+          # the byte-compare only for a single-version build that built no schema_nodes; a
+          # full-versions build always runs it, and link-cliref fails on an empty tree.
+          if [ "$FULL_VERSIONS" = "true" ] || [ "$(sqlite3 ros-help.db "SELECT COUNT(*) FROM schema_nodes WHERE type IN ('dir','cmd')")" -gt 0 ]; then
             make link-cliref-check
           else
             echo "schema_nodes has no command tree (single-version build) — skipping V-cliref-link-drift."

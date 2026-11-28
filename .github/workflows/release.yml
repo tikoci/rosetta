@@ -450,10 +450,15 @@ jobs:
       # extract-commands, which fills the legacy `commands` table, not schema_nodes). Gate
       # on the actual node count so the link runs only when a crosswalk can form, matching
       # `make extract` (no link-cliref) vs `make extract-full` (link-cliref).
+      # A full-versions build must ALWAYS link: an empty schema_nodes there means the command
+      # tree failed to load (e.g. a legacy-inspect fallback filled only `commands`), and
+      # link-cliref refuses an empty tree loudly instead of the build skipping quietly.
       - name: Link CLI-Reference to inspect
+        env:
+          FULL_VERSIONS: ${{ inputs.full_versions }}
         run: |
           set -euo pipefail
-          if [ "$(sqlite3 ros-help.db "SELECT COUNT(*) FROM schema_nodes WHERE type IN ('dir','cmd')")" -gt 0 ]; then
+          if [ "$FULL_VERSIONS" = "true" ] || [ "$(sqlite3 ros-help.db "SELECT COUNT(*) FROM schema_nodes WHERE type IN ('dir','cmd')")" -gt 0 ]; then
             bun run src/link-cliref.ts
           else
             echo "schema_nodes has no command tree (single-version build) — skipping link-cliref."
@@ -656,6 +661,9 @@ jobs:
       test_scope: all
       db_source: artifact
       artifact_name: ros-help-db
+      # Tells qa which gates the artifact owes: a full-versions build must carry a command
+      # tree, command_versions_expected, and a crosswalk that link-drift checks (no skip).
+      full_versions: ${{ inputs.full_versions }}
 
   publish:
     needs: [build, qa]

@@ -540,6 +540,10 @@ describe("release.yml", () => {
   test("a latest-channel release requires full_versions=true", () => {
     const src = readText(".github/workflows/release.yml");
     expect(src).toContain("name: Require a full-version build for latest-channel release");
+    // qa learns what the artifact owes, and a full build never skips the link step.
+    expect(src).toMatch(/db_source: artifact[\s\S]*?full_versions: \$\{\{ inputs\.full_versions \}\}/);
+    const link = src.slice(src.indexOf("name: Link CLI-Reference to inspect"));
+    expect(link.slice(0, link.indexOf("\n      - "))).toContain('if [ "$FULL_VERSIONS" = "true" ] ||');
     expect(src).toMatch(/channel\.outputs\.channel \}\}" = "latest" \] && \[ "\$\{\{ inputs\.full_versions \}\}" != "true" \]/);
   });
 
@@ -1386,6 +1390,16 @@ describe("qa.yml", () => {
     for (const field of ["'user-manager/user' AND f.name = 'shared-users'", "'ip/hotspot/user/profile' AND f.name = 'rate-limit'", "'queue/simple' AND f.name = 'max-limit'"]) {
       expect(qa).toContain(field);
     }
+  });
+
+  test("a full-versions build must carry its command tree; link drift never skips it", () => {
+    const qa = readText(".github/workflows/qa.yml");
+    expect(qa).toMatch(/if \[ "\$FULL_VERSIONS" = "true" \] && \[ "\$DB_SOURCE" != "published" \]; then\n\s+if \[ -z "\$EXPECTED_VERSIONS" \]/);
+    expect(qa).toMatch(/SCHEMA_CMD_NODES:-0\}" -lt 1 \]/);
+    const drift = qa.slice(qa.indexOf("name: CLI-Reference link drift (db-content)"));
+    const step = drift.slice(0, drift.indexOf("\n      - "));
+    expect(step).toContain("FULL_VERSIONS: ${{ inputs.full_versions }}");
+    expect(step).toContain('if [ "$FULL_VERSIONS" = "true" ] ||');
   });
 
   test("only a single-version local-build rehearsal gets the lower changelog floor", () => {
