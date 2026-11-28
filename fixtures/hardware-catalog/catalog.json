@@ -1746,16 +1746,6 @@
       "sourceWwwCode": "tg_bt5_out"
     },
     {
-      "rosettaDeviceId": "hw-tg-lr-setup-guide",
-      "deviceProductName": null,
-      "name": "TG-LR82 / TG-LR92 User Manual",
-      "category": "IoT products",
-      "discontinued": null,
-      "specsJson": "{\"_hardware_title\":\"TG-LR82 / TG-LR92 User Manual\",\"_fcc_id\":[\"TV7-TGLR92\"]}",
-      "sourceHardwareSlug": "tg-lr-setup-guide",
-      "sourceWwwCode": null
-    },
-    {
       "rosettaDeviceId": "hw-tg-lr82",
       "deviceProductName": null,
       "name": "TG-LR82",
@@ -8693,11 +8683,6 @@
       "source": "hardware-slug"
     },
     {
-      "alias": "tg-lr-setup-guide",
-      "rosettaDeviceId": "hw-tg-lr-setup-guide",
-      "source": "hardware-slug"
-    },
-    {
       "alias": "tg-lr82",
       "rosettaDeviceId": "hw-tg-lr82",
       "source": "hardware-slug"
@@ -8725,11 +8710,6 @@
     {
       "alias": "tglr92",
       "rosettaDeviceId": "hw-tg-lr92",
-      "source": "collapsed"
-    },
-    {
-      "alias": "tglrsetupguide",
-      "rosettaDeviceId": "hw-tg-lr-setup-guide",
       "source": "collapsed"
     },
     {
@@ -10291,20 +10271,6 @@
       "keptSource": "hardware-slug",
       "dropped": "sxtsq-lite5",
       "droppedSource": "hardware-slug"
-    },
-    {
-      "alias": "tg-lr82",
-      "kept": "hw-tg-lr82",
-      "keptSource": "hardware-slug",
-      "dropped": "hw-tg-lr-setup-guide",
-      "droppedSource": "hardware-table"
-    },
-    {
-      "alias": "tg-lr92",
-      "kept": "hw-tg-lr92",
-      "keptSource": "hardware-slug",
-      "dropped": "hw-tg-lr-setup-guide",
-      "droppedSource": "hardware-table"
     },
     {
       "alias": "wap lte kit",

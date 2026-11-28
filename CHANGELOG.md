@@ -28,7 +28,7 @@ uses [Semantic Versioning](https://semver.org/).
 
 - **Product matrix refreshed to the 2026-11-28 snapshot.** `devices` and the hardware overlay now read `matrix/2026-11-28/matrix.csv` (155 products). It adds LtAP LTE12 ax (`LtAP-5HaxT2HaxD&EG120K-EA`), and corrects RDS2216-2XG-4S+4XS-2XQ's CPU frequency to 2400 MHz (previously 2000 MHz). The hardware and product-page assessments were re-scraped the same day. FTC21-ups, KNOT Gateway HL9 and KNOT Gateway LR8 now have their own `/hardware` pages, so `routeros_device_lookup` links them instead of reporting them as www-only, and their curated exceptions are gone. Closes the scheduled device-map drift (#252).
 - **YouTube transcript cache refreshed to the 2026-11-28 snapshot.** 749 videos (3 new): the LtAP LTE12 ax launch video and the RouterOS 7.24 and 7.25 changelog walkthroughs. All 746 earlier entries are unchanged.
-- **MikroTik's new `/hardware` Quick Guides stay out of the device catalog.** The manual added about 120 "Quick Guide - …" pages, one per product that already has a `/hardware` page. They are documents about devices, not devices, so `hardware_catalog` and `device_aliases` skip that category. Otherwise each guide would show up as a second, unlinked device that competes for the real device's model codes.
+- **MikroTik's new `/hardware` Quick Guides stay out of the device catalog.** The manual added about 120 "Quick Guide - …" pages, one per product that already has a `/hardware` page, plus a TG-LR82 / TG-LR92 user manual. They are documents about devices, not devices, so they claim no matrix row and `hardware_catalog` and `device_aliases` skip them. Otherwise each would show up as a second, unlinked device that competes for the real device's model codes.
 
 ### Fixed
 

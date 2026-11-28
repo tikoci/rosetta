@@ -54,7 +54,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { canon, loadMatrixRows, type MatrixRow, normCode, slugify } from "./assess-hardware.ts";
+import { canon, isDocumentOnlyPage, loadMatrixRows, type MatrixRow, normCode, slugify } from "./assess-hardware.ts";
 import { db, initDb, setDbMeta } from "./db.ts";
 import { exceptionWwwCodeForDevice } from "./device-exceptions.ts";
 import { curatedWwwCodeForSlug, curatedWwwRows } from "./hardware-www-map.ts";
@@ -507,14 +507,6 @@ function addWwwAliases(stage: AliasSink, www: WwwProduct | null, rosettaDeviceId
 
 // ── Core build (pure — no DB, no filesystem) ──
 
-/**
- * /hardware sidebar categories that hold documents about devices, not devices. MikroTik added
- * "Quick Guides" in Nov 2026: one quick-start page per product that already has its own
- * /hardware page. As catalog rows they would be pseudo-devices ("Quick Guide - cAP ax") whose
- * model codes compete with the real device's aliases, so they never enter the catalog.
- */
-export const DOC_ONLY_HARDWARE_CATEGORIES: ReadonlySet<string> = new Set(["Quick Guides"]);
-
 export function buildCatalog(
   matrixRows: MatrixRow[],
   devicesByName: Map<string, number>,
@@ -523,8 +515,11 @@ export function buildCatalog(
   curatedRows: Array<{ slug: string; code: string }> = [],
 ): BuildResult {
   const sortedMatrix = [...matrixRows].sort((a, b) => a.name.localeCompare(b.name));
+  // Document pages (Quick Guides, user manuals) would become pseudo-device rows ("Quick Guide -
+  // cAP ax") whose model codes compete with the real devices' aliases. assess-hardware already
+  // strips their claims; this keeps them out of the catalog too.
   const sortedPages = hwPages
-    .filter((p) => p.category === null || !DOC_ONLY_HARDWARE_CATEGORIES.has(p.category))
+    .filter((p) => !isDocumentOnlyPage(p))
     .sort((a, b) => a.slug.localeCompare(b.slug));
   const wwwByKey = buildWwwIndex(wwwProducts);
   const matrixRowByName = new Map(sortedMatrix.map((r) => [r.name, r]));

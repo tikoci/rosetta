@@ -15,6 +15,7 @@ import {
   classify,
   computeSharedSubCodes,
   isBogusProductToken,
+  isDocumentOnlyPage,
   isHardwarePageSlug,
   type MatrixRow,
   type PageInfo,
@@ -250,5 +251,17 @@ describe("sitemap scope: hardware page slugs", () => {
     expect(isHardwarePageSlug("tags")).toBe(false);
     expect(isHardwarePageSlug("tags/lora")).toBe(false);
     expect(isHardwarePageSlug("")).toBe(false);
+  });
+});
+
+describe("document-only /hardware pages", () => {
+  test("Quick Guides category and manual/guide titles are documents", () => {
+    expect(isDocumentOnlyPage({ category: "Quick Guides", title: "Quick Guide - cAP ax" })).toBe(true);
+    expect(isDocumentOnlyPage({ category: "Quick Guides", title: "Safety and regulatory information - Chateau" })).toBe(true);
+    expect(isDocumentOnlyPage({ category: "IoT products", title: "TG-LR82 / TG-LR92 User Manual" })).toBe(true);
+  });
+  test("device pages are not", () => {
+    expect(isDocumentOnlyPage({ category: "IoT products", title: "TG-LR82" })).toBe(false);
+    expect(isDocumentOnlyPage({ category: null, title: "LtAP LTE12 ax" })).toBe(false);
   });
 });
