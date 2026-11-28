@@ -486,6 +486,26 @@ export function computeSharedSubCodes(matrixRows: MatrixRow[]): Set<string> {
 
 type MatchCause = "matched-by-code" | "matched-by-table" | "matched-by-slug" | "no-product-link" | "unmatched";
 
+/**
+ * /hardware sidebar categories that hold documents about devices, not devices. MikroTik added
+ * "Quick Guides" in Nov 2026: one quick-start page per product that already has its own
+ * /hardware page.
+ */
+export const DOC_ONLY_HARDWARE_CATEGORIES: ReadonlySet<string> = new Set(["Quick Guides"]);
+
+/** Titles of a document filed under a device category ("TG-LR82 / TG-LR92 User Manual"). */
+const DOC_TITLE_RE = /\b(?:user manual|setup guide|quick guide)\b/i;
+
+/**
+ * Whether a /hardware page documents devices rather than being one. Such a page never claims a
+ * matrix row here (so it cannot suppress a device page's table claim) and never becomes a
+ * hardware_catalog row (extract-hardware-catalog), because its model codes would compete with
+ * the real devices' aliases.
+ */
+export function isDocumentOnlyPage(page: { category: string | null; title: string }): boolean {
+  return (page.category !== null && DOC_ONLY_HARDWARE_CATEGORIES.has(page.category)) || DOC_TITLE_RE.test(page.title);
+}
+
 export interface Classification {
   slug: string;
   cause: MatchCause;
@@ -629,6 +649,15 @@ export function suppressLinkOnlyClaims(classifications: Classification[]): void 
   }
 }
 
+/**
+ * Whether a /hardware/<slug> sitemap route is a hardware page worth assessing. Device pages are
+ * flat. The bare index route (""), the Docusaurus tag index (/hardware/tags) and nested routes
+ * such as /hardware/tags/lora (tag listings, in the sitemap since Nov 2026) are indexes.
+ */
+export function isHardwarePageSlug(slug: string): boolean {
+  return slug !== "" && slug !== "tags" && !slug.includes("/");
+}
+
 // ── Main ──
 
 async function main() {
@@ -637,7 +666,8 @@ async function main() {
   let slugToUrl: Map<string, string>;
   if (FROM_CACHE) {
     if (!existsSync(DEFAULT_CACHE_DIR)) throw new Error(`Cache dir missing: ${DEFAULT_CACHE_DIR}`);
-    const files = readdirSync(DEFAULT_CACHE_DIR).filter((f) => f.endsWith(".html"));
+    const files = readdirSync(DEFAULT_CACHE_DIR)
+      .filter((f) => f.endsWith(".html") && isHardwarePageSlug(f.slice(0, -".html".length)));
     slugToUrl = new Map(files.map((f) => {
       const slug = f.slice(0, -".html".length);
       return [slug, `${BASE}/hardware/${slug}`];
@@ -649,7 +679,7 @@ async function main() {
       const path = new URL(u).pathname.replace(/^\/+|\/+$/g, "");
       if (!path.startsWith("hardware/")) continue;
       const slug = path.slice("hardware/".length);
-      if (!slug) continue; // bare /hardware/ index route
+      if (!isHardwarePageSlug(slug)) continue;
       slugToUrl.set(slug, u);
     }
   }
@@ -657,6 +687,9 @@ async function main() {
   let slugs = [...slugToUrl.keys()].sort();
   if (LIMIT) slugs = slugs.slice(0, LIMIT);
   console.log(`Pages in scope: ${slugs.length}`);
+  // Fail before anything is written: an empty scope would replace the committed assessment
+  // with zero pages (e.g. a sitemap or cache holding only index routes).
+  if (slugs.length === 0) throw new Error("No /hardware pages in scope; leaving the existing assessment unchanged");
 
   mkdirSync(DEFAULT_CACHE_DIR, { recursive: true });
 
@@ -692,7 +725,18 @@ async function main() {
   console.log(`Matrix rows loaded: ${matrixRows.length} (from ${MATRIX_CSV})`);
 
   const sharedSubCodes = computeSharedSubCodes(matrixRows);
-  const classifications = pages.map((p) => classify(p, matrixRows, sharedSubCodes));
+  const classifications = pages.map((p) => {
+    const c = classify(p, matrixRows, sharedSubCodes);
+    if (isDocumentOnlyPage(p)) {
+      // A document names the devices it covers; it must not claim (or out-claim) any of them.
+      c.matchedMatrixNames = [];
+      c.tableOnlyNames = [];
+      c.linkOnlyNames = [];
+      c.ownNames = [];
+      if (c.cause !== "no-product-link") c.cause = "unmatched";
+    }
+    return c;
+  });
 
   // Cross-page table-suppression: a regulatory-table Model column enumerates every device a
   // declaration COVERS, not the page's own subject — so `chateau-lte6-us`'s table lists LTE7,

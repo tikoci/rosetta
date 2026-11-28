@@ -1,58 +1,88 @@
 {
-  "pageCount": 246,
-  "seriesPageCount": 30,
-  "medianWordCount": 1685,
-  "matrixRowCount": 154,
-  "matchedByCode": 55,
+  "pageCount": 375,
+  "seriesPageCount": 49,
+  "medianWordCount": 2399,
+  "matrixRowCount": 155,
+  "matchedByCode": 56,
   "matchedByTable": 1,
-  "matchedBySlug": 85,
-  "unmatched": 93,
-  "noProductLink": 12,
+  "matchedBySlug": 89,
+  "unmatched": 131,
+  "noProductLink": 98,
   "seriesWithMultipleMatches": 5,
   "matrixRowsWithNoHardwarePage": [
     "Chateau LTE12 (2025)",
-    "FTC21-ups",
     "KNOT Embedded LTE4 Global",
-    "KNOT Gateway HL9",
-    "KNOT Gateway LR8",
     "LtAP LTE7 kit",
     "R11e-LTE7",
     "ROSE Data server (RDS)"
   ],
   "headingFrequency": {
     "250": 1,
-    "Safety Warnings": 223,
-    "Operating system support": 222,
-    "Powering": 210,
-    "Extension slots and ports": 192,
-    "Mounting": 183,
-    "Configuration": 180,
-    "Quickstart": 162,
-    "Accessories": 151,
+    "Federal Communication Commission Interference Statement": 229,
+    "Safety Warnings": 227,
+    "Operating system support": 226,
+    "UKCA marking": 224,
+    "Powering": 214,
+    "Innovation, Science and Economic Development Canada": 212,
+    "CE Declaration of Conformity": 208,
+    "Mounting": 187,
+    "Extension slots and ports": 186,
+    "Configuration": 182,
+    "Quickstart": 168,
+    "Accessories": 157,
     "Eurasian Conformity Mark": 136,
     "Norma Oficial Mexicana": 135,
-    "CE Declaration of Conformity": 133,
-    "Federal Communication Commission Interference Statement": 122,
-    "Innovation, Science and Economic Development Canada": 118,
-    "Reset button": 115,
-    "UKCA marking": 108,
-    "Specifications": 106,
-    "Buttons and jumpers": 96,
+    "Reset button": 126,
+    "Specifications": 125,
+    "EN - English - Quick Guide": 122,
+    "ES - Español. Guía rápida": 121,
+    "BG - Български. Бързо ръководство": 119,
+    "CS - Česko. Rychlý průvodce": 119,
+    "DA - Dansk. Hurtig guide": 119,
+    "EL - Ελληνικά. Γρήγορος οδηγός": 119,
+    "FR - Français. Guide rapide": 119,
+    "HR - Hrvatski. Brzi vodič": 119,
+    "HU - Magyar. Gyors útmutató": 119,
+    "NO - Norsk. Hurtiginnføring": 119,
+    "MT - Malti. Gwida Quick": 119,
+    "NL - Nederlands. Snelgids": 119,
+    "PT - Português. Guia rápido": 119,
+    "RO - Română. Ghid rapid": 119,
+    "SK - Slovenský. Stručný návod": 119,
+    "SL - Slovenščina. Hitri vodnik": 119,
+    "SV - Svenska. Snabb guide": 119,
+    "PRC - 中文. 快速指南": 119,
+    "ET - Eestlane. Kiirjuhend": 118,
+    "FI - Suomalainen. Pikaopas": 118,
+    "IT - Italiano. Guida veloce": 118,
+    "IS - Íslensku. Fljótur leiðarvísir": 118,
+    "PL - Polskie. Szybka porada": 118,
+    "RU - Русский. Краткое пособие. Евразийский экономический союз информация": 118,
+    "DE - Deutsche. Kurzanleitung": 117,
+    "LV - Latviešu. Īsa rokasgrāmata": 117,
+    "UA - Українська. Короткий посібник": 110,
+    "Buttons and jumpers": 90,
     "The National Commission for the State Regulation of Communications and Informatization by Ukraine": 85,
-    "MikroTik mobile app": 65,
-    "Setup": 33,
+    "MikroTik mobile app": 66,
+    "LT - Lietuvių. Trumpas vadovas": 64,
+    "LT - Lietuvis. Trumpas vadovas": 55,
+    "WLAN": 42,
+    "ID - Bahasa Indonesia. Panduan Cepat": 42,
+    "Setup": 32,
     "Notice": 29,
     "Mode button": 29,
     "Grounding": 29,
-    "UKCA Marking": 26,
+    "UKCA Marking": 27,
+    "Safety notice": 24,
+    "ID - Bahasa Indonesia. Panduan cepat": 22,
     "LED indicators": 21,
     "Power output": 20,
     "Bottom Lid": 20,
-    "Safety notice": 20,
     "SIM slot usage": 19,
-    "First use": 16,
+    "First use": 15,
     "Antenna usage": 15,
-    "Front status LED behavior": 12,
+    "Innovation, Science, and Economic Development Canada": 15,
+    "Front status LED behavior": 13,
     "Connecting": 12,
     "Sync button": 12,
     "Front LED status": 12,
@@ -60,16 +90,20 @@
     "Booting process": 10,
     "Overview": 10,
     "Assembly": 10,
-    "Included parts": 8,
+    "HI - हिंदी. त्वरित मार्गदर्शिका": 9,
+    "ID - Indonesian. Panduan Cepat": 9,
     "Assembly and mounting": 8,
     "GPIO pinout": 8,
-    "Buttons": 7,
+    "UA - Yкраїнська. Короткий посібник": 8,
+    "Included parts": 7,
     "LED": 6,
     "miniPCIe slot usage": 6,
     "MiniPCIe slot usage": 6,
+    "WiGig": 6,
     "Installing the module in your device": 6,
     "eSIM settings": 5,
-    "Included Parts": 5,
+    "LEDs": 5,
+    "Buttons": 5,
     "LED status": 5,
     "Modbus": 5,
     "Bluetooth antenna": 5,
@@ -81,13 +115,14 @@
     "HTTP fetch with script scenario": 5,
     "Connecting to the antenna": 5,
     "Configuration for RouterOS": 5,
-    "LEDs": 4,
+    "Included Parts": 4,
     "Removing back cover to access PCB": 4,
-    "Innovation, Science, and Economic Development Canada": 4,
+    "Cellular modem configuration": 4,
     "Rackmount": 4,
     "Assembly and Mounting": 4,
     "Case assembly": 4,
     "Opening the case cover": 4,
+    "GPS": 4,
     "Opening cover": 4,
     "Pinout": 4,
     "Information": 3,
@@ -96,10 +131,10 @@
     "Safety Notice": 3,
     "LTE Antenna usage": 3,
     "Configuration and operating system support": 3,
-    "GPS": 3,
     "miniPCIe slot": 3,
     "Notes": 3,
     "Opening latch": 3,
+    "WLAN / WCDMA / LTE / 5G": 3,
     "Removing front cover to access PCB": 2,
     "Supported 2xCA combinations": 2,
     "Supported 2×CA (UL) LTE bands (Intra-band contiguous only)": 2,
@@ -108,9 +143,7 @@
     "First steps:": 2,
     "Operation Environment": 2,
     "Base plate mounting instruction": 2,
-    "Expansion slots and ports": 2,
     "Antenna Connections": 2,
-    "Cellular modem configuration": 2,
     "GNSS configuration": 2,
     "Key features": 2,
     "Connecting to a PoE Adapter": 2,
@@ -120,10 +153,18 @@
     "GPS usage": 2,
     "Removing upper cover": 2,
     "Opening bottom cover": 2,
+    "ID - Bahasa Indonesia - Panduan Cepat": 2,
+    "Información México": 2,
+    "WLAN/WCDMA/LTE": 2,
+    "LV - Latviešu. Īsā rokasgrāmata": 2,
+    "WLAN / 2G / 3G / LTE": 2,
+    "WLAN / WCDMA / LTE": 2,
+    "WLAN / Bluetooth / LTE": 2,
     "Block diagram": 2,
     "Software-related links": 2,
     "Tag modes": 2,
     "Initial steps": 2,
+    "Documentation": 2,
     "ATL LTE18 kit (ATLGM&EG18-EA)": 1,
     "ATL 5G R16 (ATLGM&RG520F-EU)": 1,
     "Audience (RBD25G-5HPacQD2HPnD)": 1,
@@ -167,11 +208,24 @@
     "Mounting and bottom lid": 1,
     "GPS and CAT-M": 1,
     "Default configuration": 1,
+    "CRS106-1C-5S": 1,
+    "CRS112-8G-4S-IN": 1,
+    "CRS112-8P-4S-IN": 1,
     "PoE output": 1,
-    "Connecting to a POE Adapter": 1,
+    "CRS304-4XG-IN": 1,
+    "CRS305-1G-4S+IN": 1,
+    "CRS309-1G-8S+IN": 1,
+    "CRS310-1G-5S-4S+IN": 1,
+    "CRS310-8G+2S+IN": 1,
+    "CRS312-4C+8XG-RM": 1,
     "Combo interface": 1,
+    "CRS317-1G-16S+RM": 1,
     "SwOS Reset and Reinstall": 1,
+    "CRS320-8P-8B-4S+RM": 1,
     "Use case schemes": 1,
+    "CRS326-24G-2S+IN": 1,
+    "CRS326-24G-2S+RM": 1,
+    "CRS326-24S+2Q+RM": 1,
     "Combo ports": 1,
     "PoE-Out": 1,
     "Cube 60G ac (CubeG-5ac60ad)": 1,
@@ -180,6 +234,8 @@
     "DISC Lite5 ac (RBDiscG-5acD)": 1,
     "DynaDish 5 (RBDynaDishG-5HacD)": 1,
     "DynaDish 6 (RBDynaDishG-6HnD)": 1,
+    "FTC21-ups": 1,
+    "Reset button and backup firmware": 1,
     "Reset and Reinstall": 1,
     "The Reset button": 1,
     "hAP (RB951Ui-2nD)": 1,
@@ -215,6 +271,7 @@
     "Mounting instruction": 1,
     "UK compliance notice": 1,
     "Quick start": 1,
+    "Expansion slots and ports": 1,
     "Hardware specifications": 1,
     "Upgrade example": 1,
     "B38 configuration example": 1,
@@ -225,6 +282,10 @@
     "Full dual-carrier configuration": 1,
     "L009UiGS-2HaxD-IN (L009UiGS-2HaxD-IN)": 1,
     "L009UiGS-RM": 1,
+    "L11UG-5HaxD": 1,
+    "KNOT Gateway HL9 (L14G-2ax-BT5-HL9&EG800Q)": 1,
+    "KNOT Gateway LR8 (L14G-2ax-BT5-LR8&EG800K)": 1,
+    "L23UGSR-5HaxD2HaxD": 1,
     "LAMP 5G R16 (LAMPGM&RG520F-EU)": 1,
     "LDF 2 (RBLDF-2nD)": 1,
     "LDF 5 ac (RBLDFG-5acD)": 1,
@@ -249,6 +310,7 @@
     "LR usage": 1,
     "USB usage": 1,
     "Automotive connector usage": 1,
+    "LtAP LTE12 ax (LtAP-5HaxT2HaxD&EG120K-EA)": 1,
     "LtAP mini (RB912R-2nD-LTm)": 1,
     "mANTBox 52 15s (RBD22UGS-5HPacD2HnD-15S)": 1,
     "mANTBox ax 15s (L22UGS-5HaxD2HaxD-15S)": 1,
@@ -279,6 +341,22 @@
     "QRT 5 (RB911G-5HPnD-QRT)": 1,
     "QRT 5 ac (RB911G-5HPacD-QRT)": 1,
     "Country List": 1,
+    "WCDMA/LTE": 1,
+    "PRC - 中文. 快速指南": 1,
+    "DE - Deutsch. Kurzanleitung": 1,
+    "ET - Eesti. Kiirjuhend": 1,
+    "FI - Suomi. Pikaopas": 1,
+    "IS - Íslenska. Fljótur leiðarvísir": 1,
+    "PL - Polski. Szybka porada": 1,
+    "GSM / WCDMA / LTE": 1,
+    "UKCA": 1,
+    "WLAN/BlueTooth/LR/LTE": 1,
+    "WCDMA / LTE": 1,
+    "WLAN/WCDMA/LTE/LR (SRD)": 1,
+    "Note": 1,
+    "ID - BAHASA INDONESIA - Panduan Cepat": 1,
+    "ID- Bahasa Indonesia - Panduan Cepat": 1,
+    "(EN) Technical Specifications / (DE) Technische Spezifikationen / (FR) Spécifications techniques / (IT) Specifiche tecniche / (ES) Especificaciones técnicas / (RU) Технические характеристики": 1,
     "LE-LAN device restriction": 1,
     "Important Notice to OEM integrators": 1,
     "RB2011iL-IN": 1,
@@ -291,19 +369,50 @@
     "RB3011UiAS-RM": 1,
     "RB4011iGS+5HacQ2HnD-IN (RB4011iGS+5HacQ2HnD-IN)": 1,
     "RB4011iGS+RM": 1,
+    "RB450Gx4": 1,
     "RB5009UG+S+IN": 1,
     "RB5009UPr+S+IN": 1,
     "RB5009UPr+S+OUT": 1,
+    "RB922UAGS-5HPacD": 1,
     "Model: RB951G-2HnD": 1,
     "Model: RB951Ui-2HnDr2": 1,
     "First steps": 1,
+    "RBM11G": 1,
     "MiniPCIe slot": 1,
+    "RBM33G": 1,
     "USB jumper": 1,
     "Boot configuration jumpers": 1,
     "MiniPCIe, SIM slot usage": 1,
-    "Product specifications": 1,
-    "First Use - RouterOS set up before connecting disks": 1,
-    "Install Disks": 1,
+    "ROSE Data Server (RDS2216-2XG-4S+4XS-2XQ)": 1,
+    "Install disks": 1,
+    "EN - English - Safety and Regulatory information": 1,
+    "BG - Български. Информация за безопасност и нормативна уредба": 1,
+    "CS - Česko. Bezpečnostní a regulační informace": 1,
+    "DA - Dansk. Sikkerhed og lovgivningsmæssige oplysninger": 1,
+    "DE - Deutsche. Sicherheits- und aufsichtsrechtliche Informationen": 1,
+    "EL - Ελληνικά. Πληροφορίες ασφάλειας και κανονισμών": 1,
+    "ES - Español. Información de seguridad y reglamentaria": 1,
+    "ET - Eestlane. Ohutus- ja regulatiivne teave": 1,
+    "FI - Suomalainen. Turvallisuus- ja määräystiedot": 1,
+    "FR - Français. Informations sur la sécurité et la réglementation": 1,
+    "HR - Hrvatski. Informacije o sigurnosti i propisima": 1,
+    "HU - Magyar. Biztonsági és szabályozási információk": 1,
+    "IT - Italiano. Informazioni sulla sicurezza e sulle normative": 1,
+    "IS - Íslensku. Öryggis- og reglugerðarupplýsingar": 1,
+    "NO - Norsk. Informasjon om sikkerhet og forskrifter": 1,
+    "LT - Lietuvių. Saugos ir reguliavimo informacija": 1,
+    "LV - Latviešu. Drošības un reglamentējošā informācija": 1,
+    "MT - Malti. Informazzjoni dwar is-sigurtà u r-regolamentazzjoni": 1,
+    "NL - Nederlands. Informatie over veiligheid en regelgeving": 1,
+    "PL - Polskie. Informacje dotyczące bezpieczeństwa i przepisów": 1,
+    "PT - Português. Informações de segurança e regulamentação": 1,
+    "RO - Română. Informații privind siguranța și reglementările": 1,
+    "SK - Slovenský. Bezpečnostné a regulačné informácie": 1,
+    "SL - Slovenščina. Informacije o varnosti in predpisih": 1,
+    "SV - Svenska. Säkerhets- och föreskrifter": 1,
+    "PRC - 中文. 安全和法规信息": 1,
+    "RU - Русский. Евразийский экономический союз. Информация о безопасности и нормативно-правовая база": 1,
+    "UA - Українська. Інформація про безпеку та нормативні вимоги": 1,
     "SEXTANT G (RBSEXTANTG-5HPnD)": 1,
     "SXT 2 (RBSXTG-2HnD)": 1,
     "SXT 6 (RBSXTG-6HPnD)": 1,
@@ -315,6 +424,9 @@
     "SXTsq 5 High Power (RBSXTsq5HPnD)": 1,
     "Indoor slim rectangular shape - TG-BT5-IN": 1,
     "Outdoor Water Proof IP69k - TG-BT5-OUT": 1,
+    "Quickstart Guide": 1,
+    "Functionality": 1,
+    "Related Documents": 1,
     "Installing": 1,
     "Configuration and connecting": 1,
     "Included items": 1,
@@ -627,6 +739,12 @@
       ]
     },
     {
+      "slug": "ftc21-ups",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
       "slug": "gperx4",
       "ips": [
         "192.168.88.2"
@@ -737,6 +855,228 @@
       ]
     },
     {
+      "slug": "quick-guide-atl-lte18-kit",
+      "ips": [
+        "192.168.188.1"
+      ]
+    },
+    {
+      "slug": "quick-guide-ccr2004-16g-2s-plus",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-ccr2004-16g-2s-plus-pc",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-ccr2004-1g-12s-plus-2xs",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-ccr2116-12g-4s-plus",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-ccr2216-1g-12xs-2xq",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs106-1c-5s",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs112-8p-4s-in",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs305-1g-4s-plus-out",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs310-1g-5s-4s-plus-in",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs310-8g-plus-2s-plus-in",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs312-4c-plus-8xg-rm",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs320-8p-8b-4s-plus-rm",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs326-24s-plus-2q-plus-rm",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs504-4xq-in",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs504-4xq-out",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs510-8xs-2xq-in",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-crs518-16xs-2xq-rm",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-css610-1gi-7r-2s-plus-out",
+      "ips": [
+        "192.168.88.3",
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-css610-8g-2s-plus-in",
+      "ips": [
+        "192.168.88.3",
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-css610-8p-2s-plus-in",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-css610-8p-2s-plus-out",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-cube-60g-series",
+      "ips": [
+        "192.168.88.2",
+        "192.168.88.3"
+      ]
+    },
+    {
+      "slug": "quick-guide-cube-60pro-series",
+      "ips": [
+        "192.168.88.2",
+        "192.168.88.3"
+      ]
+    },
+    {
+      "slug": "quick-guide-ftc21",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-ftc21-ups",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-g1-b",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-g1-css106-series",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-g1-m-series",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
+      "slug": "quick-guide-g16-a-lhgr-kit-series",
+      "ips": [
+        "192.168.188.1"
+      ]
+    },
+    {
+      "slug": "quick-guide-g16-b-sxtr-kit-series",
+      "ips": [
+        "192.168.188.1"
+      ]
+    },
+    {
+      "slug": "quick-guide-g8-c-lhg-60g-series",
+      "ips": [
+        "192.168.88.2",
+        "192.168.88.3"
+      ]
+    },
+    {
+      "slug": "quick-guide-lhgg-lte6-kit",
+      "ips": [
+        "192.168.188.1"
+      ]
+    },
+    {
+      "slug": "quick-guide-lhggm-and-eg18-ea",
+      "ips": [
+        "192.168.188.1"
+      ]
+    },
+    {
+      "slug": "quick-guide-nray-series",
+      "ips": [
+        "192.168.88.2",
+        "192.168.88.3"
+      ]
+    },
+    {
+      "slug": "quick-guide-sxt-lte6-kit-us",
+      "ips": [
+        "192.168.188.1"
+      ]
+    },
+    {
       "slug": "rb1100-series",
       "ips": [
         "192.168.88.0"
@@ -826,6 +1166,105 @@
       "inferredMatrixNames": []
     },
     {
+      "slug": "quick-guide-5ghz-routerboard-ax-series",
+      "inferredMatrixNames": [
+        "L11UG-5HaxD"
+      ]
+    },
+    {
+      "slug": "quick-guide-audience-series",
+      "inferredMatrixNames": []
+    },
+    {
+      "slug": "quick-guide-cube-60g-series",
+      "inferredMatrixNames": []
+    },
+    {
+      "slug": "quick-guide-cube-60pro-series",
+      "inferredMatrixNames": [
+        "Cube 60Pro ac",
+        "Wireless Wire Cube Pro"
+      ]
+    },
+    {
+      "slug": "quick-guide-g1-crs-series",
+      "inferredMatrixNames": [
+        "CRS305-1G-4S+IN",
+        "CRS309-1G-8S+IN",
+        "CRS326-24G-2S+RM"
+      ]
+    },
+    {
+      "slug": "quick-guide-g1-css106-series",
+      "inferredMatrixNames": [
+        "RB260GS",
+        "RB260GSP"
+      ]
+    },
+    {
+      "slug": "quick-guide-g1-m-series",
+      "inferredMatrixNames": [
+        "RBM33G"
+      ]
+    },
+    {
+      "slug": "quick-guide-g16-a-lhgr-kit-series",
+      "inferredMatrixNames": []
+    },
+    {
+      "slug": "quick-guide-g16-b-sxtr-kit-series",
+      "inferredMatrixNames": [
+        "SXT LTE7 kit"
+      ]
+    },
+    {
+      "slug": "quick-guide-g20-5ghz-routerboard-series",
+      "inferredMatrixNames": [
+        "RB911G-5HPnD",
+        "RB912UAG-5HPnD",
+        "RB922UAGS-5HPacD"
+      ]
+    },
+    {
+      "slug": "quick-guide-g8-b-wap-60g-series",
+      "inferredMatrixNames": []
+    },
+    {
+      "slug": "quick-guide-g8-c-lhg-60g-series",
+      "inferredMatrixNames": []
+    },
+    {
+      "slug": "quick-guide-ltap-series",
+      "inferredMatrixNames": []
+    },
+    {
+      "slug": "quick-guide-mantbox-5-series",
+      "inferredMatrixNames": []
+    },
+    {
+      "slug": "quick-guide-netmetal-5-series",
+      "inferredMatrixNames": [
+        "NetMetal 5",
+        "RB922UAGS-5HPacD"
+      ]
+    },
+    {
+      "slug": "quick-guide-nray-series",
+      "inferredMatrixNames": []
+    },
+    {
+      "slug": "quick-guide-pwr-line-ap-series",
+      "inferredMatrixNames": []
+    },
+    {
+      "slug": "quick-guide-wap-ac-series",
+      "inferredMatrixNames": []
+    },
+    {
+      "slug": "quick-guide-wap-r-ac-series",
+      "inferredMatrixNames": []
+    },
+    {
       "slug": "r11e-series",
       "inferredMatrixNames": []
     },
@@ -842,12 +1281,14 @@
   ],
   "lifecycleKeywordPages": [
     "ccr2116-12g-4s-plus",
+    "ftc21-ups",
     "g1040a-60wn",
     "lhg-kit-series",
     "lhgg-lte6-kit",
     "lhgg-lte7-kit",
     "ltap-mini-kit-series",
     "netfiber-9",
+    "quick-guide-ftc21-ups",
     "r11e-lr9",
     "rbftc11",
     "wap-ac",
@@ -859,6 +1300,135 @@
     "wap-series"
   ],
   "categories": [
+    {
+      "name": "Quick Guides",
+      "memberCount": 123,
+      "members": [
+        "quick-guide-5ghz-routerboard-ax-series",
+        "quick-guide-atl-lte18-kit",
+        "quick-guide-audience-series",
+        "quick-guide-cap-ax",
+        "quick-guide-cap-xl-ac",
+        "quick-guide-ccr2004-16g-2s-plus",
+        "quick-guide-ccr2004-16g-2s-plus-pc",
+        "quick-guide-ccr2004-1g-12s-plus-2xs",
+        "quick-guide-ccr2004-1g-2xs-pcie",
+        "quick-guide-ccr2116-12g-4s-plus",
+        "quick-guide-ccr2216-1g-12xs-2xq",
+        "quick-guide-chateau-5g",
+        "quick-guide-chateau-5g-ax",
+        "quick-guide-chateau-5g-r16",
+        "quick-guide-chateau-lte18-ax",
+        "quick-guide-chateau-lte6-ax",
+        "quick-guide-chateau-lte6-us-us-version",
+        "quick-guide-crs106-1c-5s",
+        "quick-guide-crs112-8p-4s-in",
+        "quick-guide-crs305-1g-4s-plus-out",
+        "quick-guide-crs310-1g-5s-4s-plus-in",
+        "quick-guide-crs310-8g-plus-2s-plus-in",
+        "quick-guide-crs312-4c-plus-8xg-rm",
+        "quick-guide-crs318-16p-2s-plus-out",
+        "quick-guide-crs320-8p-8b-4s-plus-rm",
+        "quick-guide-crs326-24s-plus-2q-plus-rm",
+        "quick-guide-crs354-48g-4s-plus-2q-plus",
+        "quick-guide-crs504-4xq-in",
+        "quick-guide-crs504-4xq-out",
+        "quick-guide-crs510-8xs-2xq-in",
+        "quick-guide-crs518-16xs-2xq-rm",
+        "quick-guide-css610-1gi-7r-2s-plus-out",
+        "quick-guide-css610-8g-2s-plus-in",
+        "quick-guide-css610-8p-2s-plus-in",
+        "quick-guide-css610-8p-2s-plus-out",
+        "quick-guide-cube-60g-series",
+        "quick-guide-cube-60pro-series",
+        "quick-guide-ftc11xg",
+        "quick-guide-ftc21",
+        "quick-guide-ftc21-ups",
+        "quick-guide-g1-b",
+        "quick-guide-g1-c",
+        "quick-guide-g1-crs-series",
+        "quick-guide-g1-css106-series",
+        "quick-guide-g1-d",
+        "quick-guide-g1-m-series",
+        "quick-guide-g10a",
+        "quick-guide-g10b",
+        "quick-guide-g11",
+        "quick-guide-g12-a",
+        "quick-guide-g12-b",
+        "quick-guide-g14-a-hap-ac-lte6",
+        "quick-guide-g14-b-chateau-lte12",
+        "quick-guide-g15",
+        "quick-guide-g16-a-lhgr-kit-series",
+        "quick-guide-g16-b-sxtr-kit-series",
+        "quick-guide-g17-a-wap-lr8-kit",
+        "quick-guide-g17-b-wap-lr9-kit",
+        "quick-guide-g19-b-lr-mini-pcie-card",
+        "quick-guide-g19-c-5ghz-mini-pcie-card",
+        "quick-guide-g19-d-2-4-ghz-mini-pcie",
+        "quick-guide-g19-lte-mini-pcie-card",
+        "quick-guide-g2",
+        "quick-guide-g20-5ghz-routerboard-series",
+        "quick-guide-g3",
+        "quick-guide-g4",
+        "quick-guide-g5",
+        "quick-guide-g6",
+        "quick-guide-g7-basebox-2",
+        "quick-guide-g8-a-cube-lite60",
+        "quick-guide-g8-b-wap-60g-series",
+        "quick-guide-g8-c-lhg-60g-series",
+        "quick-guide-g9-a",
+        "quick-guide-g9-b",
+        "quick-guide-gpen21",
+        "quick-guide-groovea-52",
+        "quick-guide-hap-ac",
+        "quick-guide-hap-ac-3",
+        "quick-guide-hap-ax",
+        "quick-guide-hap-ax-3",
+        "quick-guide-hap-ax-lite",
+        "quick-guide-hap-ax-lite-lte6",
+        "quick-guide-hex",
+        "quick-guide-knot-lr8-kit",
+        "quick-guide-knot-lr9-kit",
+        "quick-guide-knot-r5",
+        "quick-guide-l009uigs-2haxd-in",
+        "quick-guide-l009uigs-rm",
+        "quick-guide-l23ugsr-5haxd2haxd",
+        "quick-guide-ldf-lte6-kit",
+        "quick-guide-lhgg-lte6-kit",
+        "quick-guide-lhggm-and-eg18-ea",
+        "quick-guide-ltap-lr8-lte-kit",
+        "quick-guide-ltap-lr8-lte6-kit",
+        "quick-guide-ltap-lr9-lte-kit",
+        "quick-guide-ltap-series",
+        "quick-guide-mantbox-2-12s",
+        "quick-guide-mantbox-5-series",
+        "quick-guide-mantbox-52-15s",
+        "quick-guide-netbox-5",
+        "quick-guide-netfiber-9",
+        "quick-guide-netmetal-5-series",
+        "quick-guide-netmetal-ac",
+        "quick-guide-nray-series",
+        "quick-guide-pwr-line-ap-series",
+        "quick-guide-r11e-lr2",
+        "quick-guide-r11el-ec200a-eu",
+        "quick-guide-r11el-fg621-ea",
+        "quick-guide-rb4011igs-plus-5hacq2hnd-in",
+        "quick-guide-rb5009ug-plus-s-plus-in",
+        "quick-guide-rb5009upr-plus-s-plus-in",
+        "quick-guide-rb5009upr-plus-s-plus-out",
+        "quick-guide-rb912uag-2hpnd",
+        "quick-guide-rb960pgs-pb-powerbox-pro",
+        "quick-guide-rbftc11",
+        "quick-guide-rbmapl-2nd",
+        "quick-guide-sxt-lte6-kit-us",
+        "quick-guide-tg-bt5-in",
+        "quick-guide-tg-bt5-out",
+        "quick-guide-wap-ac-series",
+        "quick-guide-wap-lr2-kit",
+        "quick-guide-wap-r-ac-series",
+        "safety-regulatory-information-chateau"
+      ]
+    },
     {
       "name": "Switches",
       "memberCount": 43,
@@ -910,7 +1480,7 @@
     },
     {
       "name": "LTE products",
-      "memberCount": 39,
+      "memberCount": 40,
       "members": [
         "atlgm-and-eg18-ea",
         "atlgm-and-rg520f-eu",
@@ -938,6 +1508,7 @@
         "lhgg-lte7-kit",
         "ltap",
         "ltap-kit-series",
+        "ltap-lte12-ax",
         "ltap-mini",
         "ltap-mini-kit-series",
         "r11e-series",
@@ -1076,7 +1647,7 @@
     },
     {
       "name": "IoT products",
-      "memberCount": 25,
+      "memberCount": 28,
       "members": [
         "cme22-2n-bg77",
         "iaqm-thc2pv-w-and-iaqm-thc2pv-g",
@@ -1087,6 +1658,8 @@
         "knot-lr8g-kit",
         "knot-lr9-kit",
         "knot-lr9g-kit",
+        "l14g-2ax-bt5-hl9-and-eg800q",
+        "l14g-2ax-bt5-lr8-and-eg800k",
         "ltap-lr8-lte-kit",
         "ltap-lr8-lte6-kit",
         "ltap-lr8g-lte6-kit",
@@ -1097,6 +1670,7 @@
         "r11e-lr9g",
         "tg-bt5-in",
         "tg-bt5-out",
+        "tg-lr-setup-guide",
         "tg-lr82",
         "tg-lr92",
         "wap-lr2-kit",
@@ -1107,11 +1681,12 @@
     },
     {
       "name": "Accessories",
-      "memberCount": 14,
+      "memberCount": 15,
       "members": [
         "apa-1",
         "ftc11xg",
         "ftc21",
+        "ftc21-ups",
         "g1040a-60wn",
         "gesp-plus-poe-in",
         "gpen11",
@@ -1178,7 +1753,9 @@
       ]
     }
   ],
-  "uncategorizedPages": [],
+  "uncategorizedPages": [
+    "rb924i-2nd-bt5-and-bg77"
+  ],
   "pages": [
     {
       "slug": "apa-1",
@@ -1205,7 +1782,7 @@
       "slug": "atlgm-and-eg18-ea",
       "title": "ATLGM&EG18-EA",
       "url": "https://manual.mikrotik.com/hardware/atlgm-and-eg18-ea",
-      "wordCount": 2321,
+      "wordCount": 2316,
       "tableCount": 3,
       "isSeries": false,
       "productLinks": [
@@ -1238,7 +1815,7 @@
       "slug": "atlgm-and-rg520f-eu",
       "title": "ATLGM&RG520F-EU",
       "url": "https://manual.mikrotik.com/hardware/atlgm-and-rg520f-eu",
-      "wordCount": 1648,
+      "wordCount": 1643,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -1513,7 +2090,7 @@
       "slug": "cap-lte12-ax",
       "title": "cAP LTE12 ax",
       "url": "https://manual.mikrotik.com/hardware/cap-lte12-ax",
-      "wordCount": 1438,
+      "wordCount": 1433,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -1855,7 +2432,7 @@
       "slug": "ccr2004-1g-2xs-pcie",
       "title": "CCR2004-1G-2XS-PCIe",
       "url": "https://manual.mikrotik.com/hardware/ccr2004-1g-2xs-pcie",
-      "wordCount": 1280,
+      "wordCount": 1278,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -1971,7 +2548,7 @@
       "slug": "chateau-5g-ax",
       "title": "Chateau 5G ax",
       "url": "https://manual.mikrotik.com/hardware/chateau-5g-ax",
-      "wordCount": 3268,
+      "wordCount": 3263,
       "tableCount": 3,
       "isSeries": false,
       "productLinks": [
@@ -1992,7 +2569,7 @@
       "slug": "chateau-5g-r16",
       "title": "Chateau 5G R16",
       "url": "https://manual.mikrotik.com/hardware/chateau-5g-r16",
-      "wordCount": 1657,
+      "wordCount": 1652,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -2076,7 +2653,7 @@
       "slug": "chateau-lte18-ax",
       "title": "Chateau LTE18 ax",
       "url": "https://manual.mikrotik.com/hardware/chateau-lte18-ax",
-      "wordCount": 1728,
+      "wordCount": 1723,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -2133,7 +2710,7 @@
       "slug": "chateau-lte6-ax",
       "title": "Chateau LTE6 ax",
       "url": "https://manual.mikrotik.com/hardware/chateau-lte6-ax",
-      "wordCount": 1606,
+      "wordCount": 1601,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -2336,8 +2913,8 @@
       "slug": "crs106-1c-5s",
       "title": "CRS106-1C-5S",
       "url": "https://manual.mikrotik.com/hardware/crs106-1c-5s",
-      "wordCount": 1194,
-      "tableCount": 0,
+      "wordCount": 1258,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "CRS106-1C-5S"
@@ -2361,8 +2938,8 @@
       "slug": "crs112-8g-4s-in",
       "title": "CRS112-8G-4S-IN",
       "url": "https://manual.mikrotik.com/hardware/crs112-8g-4s-in",
-      "wordCount": 1649,
-      "tableCount": 0,
+      "wordCount": 1682,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "CRS112-8G-4S-IN"
@@ -2384,7 +2961,7 @@
       "slug": "crs112-8p-4s-in",
       "title": "CRS112-8P-4S-IN",
       "url": "https://manual.mikrotik.com/hardware/crs112-8p-4s-in",
-      "wordCount": 1334,
+      "wordCount": 1339,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -2434,8 +3011,8 @@
       "slug": "crs304-4xg-in",
       "title": "CRS304-4XG-IN",
       "url": "https://manual.mikrotik.com/hardware/crs304-4xg-in",
-      "wordCount": 981,
-      "tableCount": 0,
+      "wordCount": 1050,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "crs304_4xg_in"
@@ -2465,8 +3042,8 @@
       "slug": "crs305-1g-4s-plus-in",
       "title": "CRS305-1G-4S+IN",
       "url": "https://manual.mikrotik.com/hardware/crs305-1g-4s-plus-in",
-      "wordCount": 1126,
-      "tableCount": 0,
+      "wordCount": 1202,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "crs305_1g_4s_in"
@@ -2496,7 +3073,7 @@
       "slug": "crs309-1g-8s-plus-in",
       "title": "CRS309-1G-8S+IN",
       "url": "https://manual.mikrotik.com/hardware/crs309-1g-8s-plus-in",
-      "wordCount": 1222,
+      "wordCount": 1224,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -2527,7 +3104,7 @@
       "slug": "crs310-1g-5s-4s-plus-in",
       "title": "CRS310-1G-5S-4S+IN",
       "url": "https://manual.mikrotik.com/hardware/crs310-1g-5s-4s-plus-in",
-      "wordCount": 1058,
+      "wordCount": 1064,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -2558,7 +3135,7 @@
       "slug": "crs310-8g-plus-2s-plus-in",
       "title": "CRS310-8G+2S+IN",
       "url": "https://manual.mikrotik.com/hardware/crs310-8g-plus-2s-plus-in",
-      "wordCount": 1114,
+      "wordCount": 1118,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -2589,7 +3166,7 @@
       "slug": "crs312-4c-plus-8xg-rm",
       "title": "CRS312-4C+8XG-RM",
       "url": "https://manual.mikrotik.com/hardware/crs312-4c-plus-8xg-rm",
-      "wordCount": 1230,
+      "wordCount": 1234,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -2620,7 +3197,7 @@
       "slug": "crs317-1g-16s-plus-rm",
       "title": "CRS317-1G-16S+RM",
       "url": "https://manual.mikrotik.com/hardware/crs317-1g-16s-plus-rm",
-      "wordCount": 1220,
+      "wordCount": 1225,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -2651,8 +3228,8 @@
       "slug": "crs320-8p-8b-4s-plus-rm",
       "title": "CRS320-8P-8B-4S+RM",
       "url": "https://manual.mikrotik.com/hardware/crs320-8p-8b-4s-plus-rm",
-      "wordCount": 1656,
-      "tableCount": 0,
+      "wordCount": 1766,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "crs320_8p_8b_4s_rm"
@@ -2690,7 +3267,7 @@
       "slug": "crs326-24g-2s-plus-in",
       "title": "CRS326-24G-2S+IN",
       "url": "https://manual.mikrotik.com/hardware/crs326-24g-2s-plus-in",
-      "wordCount": 999,
+      "wordCount": 1002,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -2717,7 +3294,7 @@
       "slug": "crs326-24g-2s-plus-rm",
       "title": "CRS326-24G-2S+RM",
       "url": "https://manual.mikrotik.com/hardware/crs326-24g-2s-plus-rm",
-      "wordCount": 1137,
+      "wordCount": 1141,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -2748,7 +3325,7 @@
       "slug": "crs326-24s-plus-2q-plus-rm",
       "title": "CRS326-24S+2Q+RM",
       "url": "https://manual.mikrotik.com/hardware/crs326-24s-plus-2q-plus-rm",
-      "wordCount": 1090,
+      "wordCount": 1076,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -3591,6 +4168,37 @@
       "mentionedCodes": [],
       "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "ftc21-ups",
+      "title": "FTC21-ups",
+      "url": "https://manual.mikrotik.com/hardware/ftc21-ups",
+      "wordCount": 1069,
+      "tableCount": 1,
+      "isSeries": false,
+      "productLinks": [
+        "ftc21_ups"
+      ],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Accessories",
+      "cause": "matched-by-code",
+      "matchedMatrixNames": [
+        "FTC21-ups"
+      ],
+      "ownMatrixNames": [
+        "FTC21-ups"
+      ],
+      "mentionedCodes": [
+        "FTC21-ups"
+      ],
+      "inferredMatrixNames": [
+        "FTC21-ups"
+      ],
+      "mentionsLifecycleKeyword": true
     },
     {
       "slug": "g1040a-60wn",
@@ -4785,8 +5393,8 @@
       "slug": "l11ug-5haxd",
       "title": "L11UG-5HaxD",
       "url": "https://manual.mikrotik.com/hardware/l11ug-5haxd",
-      "wordCount": 1202,
-      "tableCount": 0,
+      "wordCount": 1269,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "l11ug_5haxd"
@@ -4811,11 +5419,71 @@
       "mentionsLifecycleKeyword": false
     },
     {
+      "slug": "l14g-2ax-bt5-hl9-and-eg800q",
+      "title": "L14G-2ax-BT5-HL9&EG800Q (KNOT Gateway HL9)",
+      "url": "https://manual.mikrotik.com/hardware/l14g-2ax-bt5-hl9-and-eg800q",
+      "wordCount": 1176,
+      "tableCount": 1,
+      "isSeries": false,
+      "productLinks": [
+        "knot_gateway_hl"
+      ],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "IoT products",
+      "cause": "matched-by-slug",
+      "matchedMatrixNames": [
+        "KNOT Gateway HL9"
+      ],
+      "ownMatrixNames": [
+        "KNOT Gateway HL9"
+      ],
+      "mentionedCodes": [
+        "L14G-2ax-BT5-HL9",
+        "EG800Q"
+      ],
+      "inferredMatrixNames": [
+        "KNOT Gateway HL9"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "l14g-2ax-bt5-lr8-and-eg800k",
+      "title": "L14G-2ax-BT5-LR8&EG800K (KNOT Gateway LR8)",
+      "url": "https://manual.mikrotik.com/hardware/l14g-2ax-bt5-lr8-and-eg800k",
+      "wordCount": 1177,
+      "tableCount": 1,
+      "isSeries": false,
+      "productLinks": [
+        "knot_gateway_lr8"
+      ],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "IoT products",
+      "cause": "matched-by-slug",
+      "matchedMatrixNames": [
+        "KNOT Gateway LR8"
+      ],
+      "ownMatrixNames": [
+        "KNOT Gateway LR8"
+      ],
+      "mentionedCodes": [
+        "L14G-2ax-BT5-LR8",
+        "EG800K"
+      ],
+      "inferredMatrixNames": [
+        "KNOT Gateway LR8"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
       "slug": "l23ugsr-5haxd2haxd",
       "title": "L23UGSR-5HaxD2HaxD",
       "url": "https://manual.mikrotik.com/hardware/l23ugsr-5haxd2haxd",
-      "wordCount": 1251,
-      "tableCount": 0,
+      "wordCount": 1332,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "l23ugsr_5haxd2haxd"
@@ -5463,7 +6131,7 @@
       "slug": "ltap-kit-series",
       "title": "LtAP kit-series",
       "url": "https://manual.mikrotik.com/hardware/ltap-kit-series",
-      "wordCount": 2534,
+      "wordCount": 2529,
       "tableCount": 0,
       "isSeries": true,
       "productLinks": [],
@@ -5504,7 +6172,7 @@
       "slug": "ltap-lr8-lte6-kit",
       "title": "LtAP LR8 LTE6 kit",
       "url": "https://manual.mikrotik.com/hardware/ltap-lr8-lte6-kit",
-      "wordCount": 1463,
+      "wordCount": 1458,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -5529,7 +6197,7 @@
       "slug": "ltap-lr8g-lte6-kit",
       "title": "LtAP LR8G LTE6 kit",
       "url": "https://manual.mikrotik.com/hardware/ltap-lr8g-lte6-kit",
-      "wordCount": 1509,
+      "wordCount": 1504,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -5549,6 +6217,36 @@
       "inferredMatrixNames": [
         "wAP LR8G kit",
         "LtAP LTE7 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "ltap-lte12-ax",
+      "title": "LtAP LTE12 ax",
+      "url": "https://manual.mikrotik.com/hardware/ltap-lte12-ax",
+      "wordCount": 1932,
+      "tableCount": 1,
+      "isSeries": false,
+      "productLinks": [
+        "ltap_lte12"
+      ],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "LTE products",
+      "cause": "matched-by-slug",
+      "matchedMatrixNames": [
+        "LtAP LTE12 ax"
+      ],
+      "ownMatrixNames": [
+        "LtAP LTE12 ax"
+      ],
+      "mentionedCodes": [
+        "EG120K-EA",
+        "LtAP-5HaxT2HaxD"
+      ],
+      "inferredMatrixNames": [
+        "LtAP LTE12 ax"
       ],
       "mentionsLifecycleKeyword": false
     },
@@ -5596,7 +6294,7 @@
       "slug": "ltap-mini-kit-series",
       "title": "LtAP mini kit-series",
       "url": "https://manual.mikrotik.com/hardware/ltap-mini-kit-series",
-      "wordCount": 3194,
+      "wordCount": 3189,
       "tableCount": 4,
       "isSeries": true,
       "productLinks": [
@@ -6043,8 +6741,8 @@
       "slug": "netmetal-ax",
       "title": "NetMetal ax",
       "url": "https://manual.mikrotik.com/hardware/netmetal-ax",
-      "wordCount": 2087,
-      "tableCount": 0,
+      "wordCount": 2172,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "netmetal_ax"
@@ -6477,6 +7175,3273 @@
       "regulatoryIds": [],
       "nonDefaultIps": [],
       "category": "Wireless systems",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-5ghz-routerboard-ax-series",
+      "title": "Quick Guide - 5GHz RouterBOARD ax series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-5ghz-routerboard-ax-series",
+      "wordCount": 24864,
+      "tableCount": 38,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [
+        "L11UG-5HaxD-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "L11UG-5HaxD-US",
+          "type": "FCC ID",
+          "id": "TV7L11AX5"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "L11UG-5HaxD"
+      ],
+      "inferredMatrixNames": [
+        "L11UG-5HaxD"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-atl-lte18-kit",
+      "title": "Quick Guide - ATL LTE18 kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-atl-lte18-kit",
+      "wordCount": 19640,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.188.1"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "ATLGM",
+        "EG18-EA"
+      ],
+      "inferredMatrixNames": [
+        "ATL LTE18 kit",
+        "LHG LTE18 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-audience-series",
+      "title": "Quick Guide - Audience series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-audience-series",
+      "wordCount": 20264,
+      "tableCount": 34,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBD25G-5HPacQD2HPnD-US",
+        "RBD25GR-5HPacQD2HPnD-US&R11e-LTE6"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBD25G-5HPacQD2HPnD-US",
+          "type": "FCC ID",
+          "id": "TV7D25-5HPQ2HP"
+        },
+        {
+          "model": "RBD25GR-5HPacQD2HPnD-US&R11e-LTE6",
+          "type": "FCC ID",
+          "id": "TV7D25-5HPQ2HP"
+        },
+        {
+          "model": "RBD25G-5HPacQD2HPnD-US",
+          "type": "IC",
+          "id": "7442A-D255HPQ2HP"
+        },
+        {
+          "model": "RBD25GR-5HPacQD2HPnD-US&R11e-LTE6",
+          "type": "IC",
+          "id": "7442A-D255HPQ2HP"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-cap-ax",
+      "title": "Quick Guide - cAP ax",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-cap-ax",
+      "wordCount": 20581,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "cAPGi-5HaxD2HaxD-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "cAPGi-5HaxD2HaxD-US",
+          "type": "FCC ID",
+          "id": "TV7CPG52X"
+        },
+        {
+          "model": "cAPGi-5HaxD2HaxD-US",
+          "type": "IC",
+          "id": "7442A-CAPAX"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "cAPGi-5HaxD2HaxD"
+      ],
+      "inferredMatrixNames": [
+        "cAP LTE12 ax"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-cap-xl-ac",
+      "title": "Quick Guide - cAP XL ac",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-cap-xl-ac",
+      "wordCount": 20394,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBcAPGi-5acD2nD-XL-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBcAPGi-5acD2nD-XL-US",
+          "type": "FCC ID",
+          "id": "TV7CPGI52XL"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBcAPGi-5acD2nD"
+      ],
+      "inferredMatrixNames": [
+        "cAP ac"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ccr2004-16g-2s-plus",
+      "title": "Quick Guide - CCR2004-16G-2S+",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ccr2004-16g-2s-plus",
+      "wordCount": 16121,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ccr2004-16g-2s-plus-pc",
+      "title": "Quick Guide - CCR2004-16G-2S+PC",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ccr2004-16g-2s-plus-pc",
+      "wordCount": 15055,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CCR2004-16G-2S+PC"
+      ],
+      "inferredMatrixNames": [
+        "CCR2004-16G-2S+PC"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ccr2004-1g-12s-plus-2xs",
+      "title": "Quick Guide - CCR2004-1G-12S+2XS",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ccr2004-1g-12s-plus-2xs",
+      "wordCount": 17150,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CCR2004-1G-12S+2XS"
+      ],
+      "inferredMatrixNames": [
+        "CCR2004-1G-12S+2XS"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ccr2004-1g-2xs-pcie",
+      "title": "Quick Guide - CCR2004-1G-2XS-PCIe",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ccr2004-1g-2xs-pcie",
+      "wordCount": 14052,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CCR2004-1G-2XS-PCIe"
+      ],
+      "inferredMatrixNames": [
+        "CCR2004-1G-2XS-PCIe"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ccr2116-12g-4s-plus",
+      "title": "Quick Guide - CCR2116-12G-4S+",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ccr2116-12g-4s-plus",
+      "wordCount": 16223,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CCR2116-12G-4S+"
+      ],
+      "inferredMatrixNames": [
+        "CCR2116-12G-4S+"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ccr2216-1g-12xs-2xq",
+      "title": "Quick Guide - CCR2216-1G-12XS-2XQ",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ccr2216-1g-12xs-2xq",
+      "wordCount": 16541,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CCR2216-1G-12XS-2XQ"
+      ],
+      "inferredMatrixNames": [
+        "CCR2216-1G-12XS-2XQ"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-chateau-5g",
+      "title": "Quick Guide - Chateau 5G",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-chateau-5g",
+      "wordCount": 19322,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "D53G-5HacD2HnD-TC"
+      ],
+      "inferredMatrixNames": [
+        "Chateau LTE12 (2025)"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-chateau-5g-ax",
+      "title": "Quick Guide - Chateau 5G ax",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-chateau-5g-ax",
+      "wordCount": 19828,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-chateau-5g-r16",
+      "title": "Quick Guide - Chateau 5G R16",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-chateau-5g-r16",
+      "wordCount": 19970,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RG520F-EU",
+        "D53G-5HacD2HnD-TC"
+      ],
+      "inferredMatrixNames": [
+        "LAMP 5G R16",
+        "Chateau LTE12 (2025)"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-chateau-lte18-ax",
+      "title": "Quick Guide - Chateau LTE18 ax",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-chateau-lte18-ax",
+      "wordCount": 19025,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "EG18-EA",
+        "S53UG+5HaxD2HaxD-TC"
+      ],
+      "inferredMatrixNames": [
+        "LHG LTE18 kit",
+        "Chateau LTE18 ax"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-chateau-lte6-ax",
+      "title": "Quick Guide - Chateau LTE6 ax",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-ax",
+      "wordCount": 19873,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "S53UG+5HaxD2HaxD-TC"
+      ],
+      "inferredMatrixNames": [
+        "Chateau LTE18 ax"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-chateau-lte6-us-us-version",
+      "title": "Quick Guide - Chateau LTE6-US (US version)",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-us-us-version",
+      "wordCount": 1001,
+      "tableCount": 3,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "D53G-5HacD2HnD-TC-US&EG06-A"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "D53G-5HacD2HnD-TC-US&EG06-A",
+          "type": "FCC ID",
+          "id": "TV7D53G-5ACD2ND"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "D53G-5HacD2HnD-TC",
+        "EG06-A"
+      ],
+      "inferredMatrixNames": [
+        "Chateau LTE12 (2025)",
+        "Chateau LTE6-US"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs106-1c-5s",
+      "title": "Quick Guide - CRS106-1C-5S",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs106-1c-5s",
+      "wordCount": 16131,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS106-1C-5S"
+      ],
+      "inferredMatrixNames": [
+        "CRS106-1C-5S"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs112-8p-4s-in",
+      "title": "Quick Guide - CRS112-8P-4S-IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs112-8p-4s-in",
+      "wordCount": 14808,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS112-8P-4S-IN"
+      ],
+      "inferredMatrixNames": [
+        "CRS112-8P-4S-IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs305-1g-4s-plus-out",
+      "title": "Quick Guide - CRS305-1G-4S+OUT",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs305-1g-4s-plus-out",
+      "wordCount": 15916,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs310-1g-5s-4s-plus-in",
+      "title": "Quick Guide - CRS310-1G-5S-4S+IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs310-1g-5s-4s-plus-in",
+      "wordCount": 15764,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS310-1G-5S-4S+IN"
+      ],
+      "inferredMatrixNames": [
+        "CRS310-1G-5S-4S+IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs310-8g-plus-2s-plus-in",
+      "title": "Quick Guide - CRS310-8G+2S+IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs310-8g-plus-2s-plus-in",
+      "wordCount": 15020,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS310-8G+2S+IN"
+      ],
+      "inferredMatrixNames": [
+        "CRS310-8G+2S+IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs312-4c-plus-8xg-rm",
+      "title": "Quick Guide - CRS312-4C+8XG-RM",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs312-4c-plus-8xg-rm",
+      "wordCount": 15110,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS312-4C+8XG-RM"
+      ],
+      "inferredMatrixNames": [
+        "CRS312-4C+8XG-RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs318-16p-2s-plus-out",
+      "title": "Quick Guide - CRS318-16P-2S+OUT, CRS318-1Fi-15Fr-2S-OUT",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs318-16p-2s-plus-out",
+      "wordCount": 15426,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS318-1Fi-15Fr-2S-OUT",
+        "CRS318-16P-2S+OUT"
+      ],
+      "inferredMatrixNames": [
+        "netPower 15FR",
+        "netPower 16P"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs320-8p-8b-4s-plus-rm",
+      "title": "Quick Guide - CRS320-8P-8B-4S+RM",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs320-8p-8b-4s-plus-rm",
+      "wordCount": 16069,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS320-8P-8B-4S+RM"
+      ],
+      "inferredMatrixNames": [
+        "CRS320-8P-8B-4S+RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs326-24s-plus-2q-plus-rm",
+      "title": "Quick Guide - CRS326-24S+2Q+RM",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs326-24s-plus-2q-plus-rm",
+      "wordCount": 15789,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS326-24S+2Q+RM"
+      ],
+      "inferredMatrixNames": [
+        "CRS326-24S+2Q+RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs354-48g-4s-plus-2q-plus",
+      "title": "Quick Guide - CRS354-48G-4S+2Q+RM",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs354-48g-4s-plus-2q-plus",
+      "wordCount": 16137,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS354-48G-4S+2Q+RM"
+      ],
+      "inferredMatrixNames": [
+        "CRS354-48G-4S+2Q+RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs504-4xq-in",
+      "title": "Quick Guide - CRS504-4XQ-IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs504-4xq-in",
+      "wordCount": 16904,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS504-4XQ-IN"
+      ],
+      "inferredMatrixNames": [
+        "CRS504-4XQ-IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs504-4xq-out",
+      "title": "Quick Guide - CRS504-4XQ-OUT",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs504-4xq-out",
+      "wordCount": 16049,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS504-4XQ-OUT"
+      ],
+      "inferredMatrixNames": [
+        "CRS504-4XQ-OUT"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs510-8xs-2xq-in",
+      "title": "Quick Guide - CRS510-8XS-2XQ-IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs510-8xs-2xq-in",
+      "wordCount": 16624,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS510-8XS-2XQ-IN"
+      ],
+      "inferredMatrixNames": [
+        "CRS510-8XS-2XQ-IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-crs518-16xs-2xq-rm",
+      "title": "Quick Guide - CRS518-16XS-2XQ-RM",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-crs518-16xs-2xq-rm",
+      "wordCount": 14544,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS518-16XS-2XQ-RM"
+      ],
+      "inferredMatrixNames": [
+        "CRS518-16XS-2XQ-RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-css610-1gi-7r-2s-plus-out",
+      "title": "Quick Guide - CSS610-1Gi-7R-2S+OUT",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-css610-1gi-7r-2s-plus-out",
+      "wordCount": 13560,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.3",
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CSS610-1Gi-7R-2S+OUT"
+      ],
+      "inferredMatrixNames": [
+        "netPower Lite 7R"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-css610-8g-2s-plus-in",
+      "title": "Quick Guide - CSS610-8G-2S+IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-css610-8g-2s-plus-in",
+      "wordCount": 12840,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.3",
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CSS610-8G-2S+IN"
+      ],
+      "inferredMatrixNames": [
+        "CSS610-8G-2S+IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-css610-8p-2s-plus-in",
+      "title": "Quick Guide - CSS610-8P-2S+IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-css610-8p-2s-plus-in",
+      "wordCount": 13197,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CSS610-8P-2S+IN"
+      ],
+      "inferredMatrixNames": [
+        "CSS610-8P-2S+IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-css610-8p-2s-plus-out",
+      "title": "Quick Guide - CSS610-8P-2S+OUT",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-css610-8p-2s-plus-out",
+      "wordCount": 15309,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CSS610-8P-2S+OUT"
+      ],
+      "inferredMatrixNames": [
+        "netPower Lite 8P"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-cube-60g-series",
+      "title": "Quick Guide - Cube 60G series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-cube-60g-series",
+      "wordCount": 18258,
+      "tableCount": 32,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2",
+        "192.168.88.3"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-cube-60pro-series",
+      "title": "Quick Guide - Cube 60Pro Series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-cube-60pro-series",
+      "wordCount": 18549,
+      "tableCount": 33,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2",
+        "192.168.88.3"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CubeG-5ac60ay",
+        "CubeG-5ac60aypair"
+      ],
+      "inferredMatrixNames": [
+        "Cube 60Pro ac",
+        "Wireless Wire Cube Pro"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ftc11xg",
+      "title": "Quick Guide - FTC11XG",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ftc11xg",
+      "wordCount": 13001,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "FTC11XG"
+      ],
+      "inferredMatrixNames": [
+        "FTC11XG"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ftc21",
+      "title": "Quick Guide - FTC21",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ftc21",
+      "wordCount": 14789,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ftc21-ups",
+      "title": "Quick Guide - FTC21-ups",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ftc21-ups",
+      "wordCount": 16739,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "FTC21-ups"
+      ],
+      "inferredMatrixNames": [
+        "FTC21-ups"
+      ],
+      "mentionsLifecycleKeyword": true
+    },
+    {
+      "slug": "quick-guide-g1-b",
+      "title": "Quick Guide G1-b",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g1-b",
+      "wordCount": 15806,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS317-1G-16S+RM",
+        "CRS328-4C-20S-4S+RM",
+        "CRS328-24P-4S+RM",
+        "CRS354-48P-4S+2Q+RM"
+      ],
+      "inferredMatrixNames": [
+        "CRS317-1G-16S+RM",
+        "CRS328-4C-20S-4S+RM",
+        "CRS328-24P-4S+RM",
+        "CRS354-48P-4S+2Q+RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g1-c",
+      "title": "Quick Guide G1-c",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g1-c",
+      "wordCount": 15225,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB750UPr2"
+      ],
+      "inferredMatrixNames": [
+        "hEX PoE lite"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g1-crs-series",
+      "title": "Quick Guide G1 CRS series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g1-crs-series",
+      "wordCount": 14434,
+      "tableCount": 30,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS305-1G-4S+IN",
+        "CRS309-1G-8S+IN",
+        "CRS326-24G-2S+RM"
+      ],
+      "inferredMatrixNames": [
+        "CRS305-1G-4S+IN",
+        "CRS309-1G-8S+IN",
+        "CRS326-24G-2S+RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g1-css106-series",
+      "title": "Quick Guide - G1 CSS106 series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g1-css106-series",
+      "wordCount": 12338,
+      "tableCount": 30,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CSS106-5G-1S",
+        "CSS106-1G-4P-1S"
+      ],
+      "inferredMatrixNames": [
+        "RB260GS",
+        "RB260GSP"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g1-d",
+      "title": "Quick Guide G1-d",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g1-d",
+      "wordCount": 16593,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB750Gr3",
+        "RB750r2",
+        "RB960PGS",
+        "RB760iGS",
+        "RB450Gx4",
+        "RB4011iGS+RM"
+      ],
+      "inferredMatrixNames": [
+        "hEX",
+        "hEX lite",
+        "hEX PoE",
+        "hEX S",
+        "RB450Gx4",
+        "RB4011iGS+RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g1-m-series",
+      "title": "Quick Guide - G1 M series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g1-m-series",
+      "wordCount": 14088,
+      "tableCount": 30,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBM33G"
+      ],
+      "inferredMatrixNames": [
+        "RBM33G"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g10a",
+      "title": "Quick Guide G10a",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g10a",
+      "wordCount": 20244,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB911G-5HPnD-QRT",
+        "RB911G-5HPnD"
+      ],
+      "inferredMatrixNames": [
+        "QRT 5",
+        "RB911G-5HPnD"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g10b",
+      "title": "Quick Guide G10b",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g10b",
+      "wordCount": 20185,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBOmniTikPG-5HacD"
+      ],
+      "inferredMatrixNames": [
+        "OmniTIK 5 PoE ac"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g11",
+      "title": "Quick Guide G11",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g11",
+      "wordCount": 19297,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g12-a",
+      "title": "Quick Guide G12-a",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g12-a",
+      "wordCount": 20276,
+      "tableCount": 36,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBcAP2nD",
+        "RBcAPL-2nD",
+        "RB951Ui-2nD",
+        "RBmAP2nD",
+        "RB951Ui-2HnD"
+      ],
+      "inferredMatrixNames": [
+        "cAP",
+        "cAP lite",
+        "hAP",
+        "mAP",
+        "RB951Ui-2HnD"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g12-b",
+      "title": "Quick Guide G12-b",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g12-b",
+      "wordCount": 19784,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB941-2nD",
+        "RB941-2nD-TC"
+      ],
+      "inferredMatrixNames": [
+        "hAP lite",
+        "hAP lite TC"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g14-a-hap-ac-lte6",
+      "title": "Quick Guide G14-a-hap-ac-lte6",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g14-a-hap-ac-lte6",
+      "wordCount": 17013,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBD53GR-5HacD2HnD-US&R11e-LTE6"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBD53GR-5HacD2HnD-US&R11e-LTE6",
+          "type": "FCC ID",
+          "id": "TV7RBD53-5ACD2ND"
+        },
+        {
+          "model": "RBD53GR-5HacD2HnD-US&R11e-LTE6",
+          "type": "IC",
+          "id": "7442A-D53AC"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g14-b-chateau-lte12",
+      "title": "Quick Guide G14-b - Chateau LTE12",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g14-b-chateau-lte12",
+      "wordCount": 19535,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "EG12-EA"
+      ],
+      "inferredMatrixNames": [
+        "cAP LTE12 ax"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g15",
+      "title": "Quick Guide G15",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g15",
+      "wordCount": 22481,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB912R-2nD-LTm",
+        "RBwAPR-2nD"
+      ],
+      "inferredMatrixNames": [
+        "LtAP mini LTE kit",
+        "wAP R"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g16-a-lhgr-kit-series",
+      "title": "Quick Guide G16-a - LHGR kit series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g16-a-lhgr-kit-series",
+      "wordCount": 19528,
+      "tableCount": 33,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBLHGR&R11e-LTE-US",
+        "RBLHGR&R11e-4G",
+        "RBLHGR&R11e-LTE6"
+      ],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.188.1"
+      ],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g16-b-sxtr-kit-series",
+      "title": "Quick Guide G16-b - SXTR kit series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g16-b-sxtr-kit-series",
+      "wordCount": 20590,
+      "tableCount": 32,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBSXTR&R11e-LTE-US",
+        "RBSXTR&R11e-4G",
+        "RBSXTR&R11e-LTE6"
+      ],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.188.1"
+      ],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "SXTR"
+      ],
+      "inferredMatrixNames": [
+        "SXT LTE7 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g17-a-wap-lr8-kit",
+      "title": "Quick Guide G17-a - wAP LR8 kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g17-a-wap-lr8-kit",
+      "wordCount": 21737,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBwAPR-2nD"
+      ],
+      "inferredMatrixNames": [
+        "wAP R"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g17-b-wap-lr9-kit",
+      "title": "Quick Guide G17-b - wAP LR9 kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g17-b-wap-lr9-kit",
+      "wordCount": 2307,
+      "tableCount": 5,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBwAPR-2nD&R11e-LR9"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBwAPR-2nD&R11e-LR9",
+          "type": "FCC ID",
+          "id": "TV7WAPR2ND"
+        },
+        {
+          "model": "RBwAPR-2nD&R11e-LR9",
+          "type": "IC",
+          "id": "7442A-WAPR2ND"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBwAPR-2nD"
+      ],
+      "inferredMatrixNames": [
+        "wAP R"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g19-b-lr-mini-pcie-card",
+      "title": "Quick Guide G19-b - LR mini PCIe card series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g19-b-lr-mini-pcie-card",
+      "wordCount": 13482,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "R11e-LR9"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "R11e-LR9",
+          "type": "FCC ID",
+          "id": "TV7LR9"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g19-c-5ghz-mini-pcie-card",
+      "title": "Quick Guide G19-c - 5GHz mini PCIe card series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g19-c-5ghz-mini-pcie-card",
+      "wordCount": 16558,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "R11e-5HnD",
+        "R11e-5HacD",
+        "R11e-5HacT"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "R11e-5HnD",
+          "type": "FCC ID",
+          "id": "TV7R11E5HM"
+        },
+        {
+          "model": "R11e-5HacD",
+          "type": "FCC ID",
+          "id": "TV7R11E5HAM"
+        },
+        {
+          "model": "R11e-5HacT",
+          "type": "FCC ID",
+          "id": "TV7R11E5HACT"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g19-d-2-4-ghz-mini-pcie",
+      "title": "Quick Guide G19-d - 2.4 GHz mini PCIe card series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g19-d-2-4-ghz-mini-pcie",
+      "wordCount": 15050,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g19-lte-mini-pcie-card",
+      "title": "Quick Guide G19-a - LTE mini PCIe card series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g19-lte-mini-pcie-card",
+      "wordCount": 14831,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "R11e-LTE-US",
+        "R11e-4G",
+        "R11e-LTE6"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "R11e-LTE-US",
+          "type": "FCC ID",
+          "id": "TV7R11ELTE"
+        },
+        {
+          "model": "R11e-4G",
+          "type": "FCC ID",
+          "id": "TV7R11E4G"
+        },
+        {
+          "model": "R11e-LTE6",
+          "type": "FCC ID",
+          "id": "TV7R11ELTE6"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g2",
+      "title": "Quick Guide G2",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g2",
+      "wordCount": 17224,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "SXTR"
+      ],
+      "inferredMatrixNames": [
+        "SXT LTE7 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g20-5ghz-routerboard-series",
+      "title": "Quick Guide G20 - 5GHz RouterBOARD series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g20-5ghz-routerboard-series",
+      "wordCount": 25970,
+      "tableCount": 33,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB911G-5HPnD",
+        "RB912UAG-5HPnD",
+        "RB922UAGS-5HPacD"
+      ],
+      "inferredMatrixNames": [
+        "RB911G-5HPnD",
+        "RB912UAG-5HPnD",
+        "RB922UAGS-5HPacD"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g3",
+      "title": "Quick Guide G3",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g3",
+      "wordCount": 21414,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBLDF-5nD",
+        "RBLHG-5nD",
+        "RBLHG-5HPnD-XL",
+        "SXTsq",
+        "RBSXTsq5nD"
+      ],
+      "inferredMatrixNames": [
+        "LDF 5",
+        "LHG 5",
+        "LHG XL HP5",
+        "SXTsq Embedded LTE4 Global",
+        "SXTsq Lite5"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g4",
+      "title": "Quick Guide G4",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g4",
+      "wordCount": 19993,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "SXTsq",
+        "RBSXTsq2nD"
+      ],
+      "inferredMatrixNames": [
+        "SXTsq Embedded LTE4 Global",
+        "SXTsq Lite2"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g5",
+      "title": "Quick Guide G5",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g5",
+      "wordCount": 21695,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBGrooveGA-52HPacn",
+        "RBMetalG-52SHPacn"
+      ],
+      "inferredMatrixNames": [
+        "GrooveA 52 ac",
+        "Metal 52 ac"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g6",
+      "title": "Quick Guide G6",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g6",
+      "wordCount": 21033,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB912UAG-5HPnD-OUT",
+        "RB922UAGS-5HPacD-NM",
+        "RB912UAG-5HPnD",
+        "RB922UAGS-5HPacD"
+      ],
+      "inferredMatrixNames": [
+        "BaseBox 5",
+        "NetMetal 5",
+        "RB912UAG-5HPnD",
+        "RB922UAGS-5HPacD"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g7-basebox-2",
+      "title": "Quick Guide G7 - BaseBox 2",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g7-basebox-2",
+      "wordCount": 19494,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB912UAG-2HPnD"
+      ],
+      "inferredMatrixNames": [
+        "RB912UAG-2HPnD"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g8-a-cube-lite60",
+      "title": "Quick Guide G8-a - Cube Lite60",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g8-a-cube-lite60",
+      "wordCount": 18436,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g8-b-wap-60g-series",
+      "title": "Quick Guide G8-b - wAP 60G series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g8-b-wap-60g-series",
+      "wordCount": 19043,
+      "tableCount": 34,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBwAPG-60adkit",
+        "RBwAPG-60ad",
+        "RBwAPG-60ad-A",
+        "RBwAPG-60ad-SA"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBwAPG-60adkit",
+          "type": "FCC ID",
+          "id": "TV7WAPG60AD"
+        },
+        {
+          "model": "RBwAPG-60ad",
+          "type": "FCC ID",
+          "id": "TV7WAPG60AD"
+        },
+        {
+          "model": "RBwAPG-60ad-A",
+          "type": "FCC ID",
+          "id": "TV7WAPG60AD"
+        },
+        {
+          "model": "RBwAPG-60ad-SA",
+          "type": "FCC ID",
+          "id": "TV7WAPG60ADM"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g8-c-lhg-60g-series",
+      "title": "Quick Guide G8-c - LHG 60G series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g8-c-lhg-60g-series",
+      "wordCount": 20012,
+      "tableCount": 32,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2",
+        "192.168.88.3"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g9-a",
+      "title": "Quick Guide G9-a",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g9-a",
+      "wordCount": 18643,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-g9-b",
+      "title": "Quick Guide G9-b",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-g9-b",
+      "wordCount": 19448,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBcAPGi-5acD2nD",
+        "RB952Ui-5ac2nD",
+        "RB952Ui-5ac2nD-TC"
+      ],
+      "inferredMatrixNames": [
+        "cAP ac",
+        "hAP ac lite",
+        "hAP ac lite TC"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-gpen21",
+      "title": "Quick Guide - GPEN21",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-gpen21",
+      "wordCount": 12449,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "GPEN21"
+      ],
+      "inferredMatrixNames": [
+        "GPEN21"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-groovea-52",
+      "title": "Quick Guide GrooveA 52",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-groovea-52",
+      "wordCount": 20949,
+      "tableCount": 35,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBGrooveA-52HPn-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBGrooveA-52HPn-US",
+          "type": "FCC ID",
+          "id": "TV7GRV-A52HPN"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-hap-ac",
+      "title": "Quick Guide - hAP ac",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ac",
+      "wordCount": 21073,
+      "tableCount": 35,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RB962UiGS-5HacT2HnT-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RB962UiGS-5HacT2HnT-US",
+          "type": "FCC ID",
+          "id": "TV7RB962-5ACT2NT"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB962UiGS-5HacT2HnT"
+      ],
+      "inferredMatrixNames": [
+        "hAP ac"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-hap-ac-3",
+      "title": "Quick Guide - hAP ac³",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ac-3",
+      "wordCount": 20558,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBD53iG-5HacD2HnD-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBD53iG-5HacD2HnD-US",
+          "type": "FCC ID",
+          "id": "TV7D53I-5ACD2ND"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBD53iG-5HacD2HnD"
+      ],
+      "inferredMatrixNames": [
+        "hAP ac3"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-hap-ax",
+      "title": "Quick Guide - hAP ax²",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ax",
+      "wordCount": 19702,
+      "tableCount": 35,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "C52iG-5HaxD2HaxD-TC-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "C52iG-5HaxD2HaxD-TC-US",
+          "type": "FCC ID",
+          "id": "TV7C52-5AXD2AXD"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "C52iG-5HaxD2HaxD-TC"
+      ],
+      "inferredMatrixNames": [
+        "hAP ax2"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-hap-ax-3",
+      "title": "Quick Guide - hAP ax³",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ax-3",
+      "wordCount": 19671,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "C53UiG+5HPaxD2HPaxD-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "C53UiG+5HPaxD2HPaxD-US",
+          "type": "FCC ID",
+          "id": "TV7C53-5AXD2AXD"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "C53UiG+5HPaxD2HPaxD"
+      ],
+      "inferredMatrixNames": [
+        "hAP ax3"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-hap-ax-lite",
+      "title": "Quick Guide - hAP ax lite",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite",
+      "wordCount": 18828,
+      "tableCount": 35,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "L41G-2axD"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "L41G-2axD",
+          "type": "FCC ID",
+          "id": "TV7L41GXD"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "L41G-2axD"
+      ],
+      "inferredMatrixNames": [
+        "hAP ax lite"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-hap-ax-lite-lte6",
+      "title": "Quick Guide - hAP ax lite LTE6",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite-lte6",
+      "wordCount": 12871,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "L41G-2axD"
+      ],
+      "inferredMatrixNames": [
+        "hAP ax lite"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-hex",
+      "title": "Quick Guide - hEX",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-hex",
+      "wordCount": 16083,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "E50UG"
+      ],
+      "inferredMatrixNames": [
+        "hEX refresh"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-knot-lr8-kit",
+      "title": "Quick Guide - KNOT LR8 kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-knot-lr8-kit",
+      "wordCount": 18338,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB924iR-2nD-BT5"
+      ],
+      "inferredMatrixNames": [
+        "KNOT LR9G kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-knot-lr9-kit",
+      "title": "Quick Guide - KNOT LR9 kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-knot-lr9-kit",
+      "wordCount": 16157,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RB924iR-2nD-BT5&BG77&R11e-LR9"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RB924iR-2nD-BT5&BG77&R11e-LR9",
+          "type": "FCC ID",
+          "id": "TV7924BT5LR9"
+        },
+        {
+          "model": "RB924iR-2nD-BT5&BG77&R11e-LR9",
+          "type": "IC",
+          "id": "7442A-924BT5LR9"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB924iR-2nD-BT5"
+      ],
+      "inferredMatrixNames": [
+        "KNOT LR9G kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-knot-r5",
+      "title": "Quick Guide - KNOT (r5)",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-knot-r5",
+      "wordCount": 19351,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RB924i-2nD-BT5&BG77",
+        "RB924i-2nD-BT5&BG77-CA RB924i-2nD-BT5&BG77"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RB924i-2nD-BT5&BG77",
+          "type": "FCC ID",
+          "id": "TV7924BT5BG77 TV7924BT5LR9"
+        },
+        {
+          "model": "RB924i-2nD-BT5&BG77-CA RB924i-2nD-BT5&BG77",
+          "type": "IC",
+          "id": "7442A-924BT5BG77 7442A-924BT5LR9"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB924i-2nD-BT5"
+      ],
+      "inferredMatrixNames": [
+        "KNOT"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-l009uigs-2haxd-in",
+      "title": "Quick Guide - L009UiGS-2HaxD-IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-l009uigs-2haxd-in",
+      "wordCount": 20594,
+      "tableCount": 35,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "L009UiGS-2HaxD-IN"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "L009UiGS-2HaxD-IN",
+          "type": "FCC ID",
+          "id": "TV7L0092AXIN"
+        },
+        {
+          "model": "L009UiGS-2HaxD-IN",
+          "type": "IC",
+          "id": "7442A-L0092AXIN"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "L009UiGS-2HaxD-IN"
+      ],
+      "inferredMatrixNames": [
+        "L009UiGS-2HaxD-IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-l009uigs-rm",
+      "title": "Quick Guide - L009UiGS-RM",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-l009uigs-rm",
+      "wordCount": 16018,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "L009UiGS-RM"
+      ],
+      "inferredMatrixNames": [
+        "L009UiGS-RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-l23ugsr-5haxd2haxd",
+      "title": "Quick Guide - L23UGSR-5HaxD2HaxD",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-l23ugsr-5haxd2haxd",
+      "wordCount": 25895,
+      "tableCount": 38,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "L23UGSR-5HaxD2HaxD-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "L23UGSR-5HaxD2HaxD-US",
+          "type": "FCC ID",
+          "id": "TV7L23AX5"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "L23UGSR-5HaxD2HaxD"
+      ],
+      "inferredMatrixNames": [
+        "L23UGSR-5HaxD2HaxD"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ldf-lte6-kit",
+      "title": "Quick Guide - LDF LTE6 kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ldf-lte6-kit",
+      "wordCount": 19511,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBLDFR&R11e-LTE6"
+      ],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-lhgg-lte6-kit",
+      "title": "Quick Guide - LHGG LTE6 kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-lhgg-lte6-kit",
+      "wordCount": 19219,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBLHGGR&R11e-LTE6"
+      ],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.188.1"
+      ],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-lhggm-and-eg18-ea",
+      "title": "Quick Guide - LHGGM&EG18-EA",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-lhggm-and-eg18-ea",
+      "wordCount": 20028,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.188.1"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "EG18-EA",
+        "LHGGM"
+      ],
+      "inferredMatrixNames": [
+        "LHG LTE18 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ltap-lr8-lte-kit",
+      "title": "Quick Guide - LtAP LR8 LTE kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte-kit",
+      "wordCount": 17061,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ltap-lr8-lte6-kit",
+      "title": "Quick Guide - LtAP LR8 LTE6 kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte6-kit",
+      "wordCount": 20497,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "LtAP-2HnD"
+      ],
+      "inferredMatrixNames": [
+        "LtAP LTE7 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ltap-lr9-lte-kit",
+      "title": "Quick Guide - LtAP LR9 LTE kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ltap-lr9-lte-kit",
+      "wordCount": 2985,
+      "tableCount": 6,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBLtAP-2HnD&R11e-LTE&LR9"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBLtAP-2HnD&R11e-LTE&LR9",
+          "type": "FCC ID",
+          "id": "TV7LTAP2HND"
+        },
+        {
+          "model": "RBLtAP-2HnD&R11e-LTE&LR9",
+          "type": "IC",
+          "id": "7442A-LTAP2HND"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-ltap-series",
+      "title": "Quick Guide - LtAP series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-ltap-series",
+      "wordCount": 18723,
+      "tableCount": 34,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBLtAP-2HnD",
+        "RBLtAP-2HnD&R11e-4G",
+        "RBLtAP-2HnD&R11e-LTE6"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBLtAP-2HnD",
+          "type": "FCC ID",
+          "id": "TV7LTAP2HND"
+        },
+        {
+          "model": "RBLtAP-2HnD&R11e-4G",
+          "type": "FCC ID",
+          "id": "TV7LTAP2HND"
+        },
+        {
+          "model": "RBLtAP-2HnD&R11e-LTE6",
+          "type": "FCC ID",
+          "id": "TV7LTAP2HND"
+        },
+        {
+          "model": "RBLtAP-2HnD",
+          "type": "IC",
+          "id": "7442A-LTAP2HND"
+        },
+        {
+          "model": "RBLtAP-2HnD&R11e-4G",
+          "type": "IC",
+          "id": "7442A-LTAP2HND"
+        },
+        {
+          "model": "RBLtAP-2HnD&R11e-LTE6",
+          "type": "IC",
+          "id": "7442A-LTAP2HND"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-mantbox-2-12s",
+      "title": "Quick Guide - mANTBox 2 12s",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-mantbox-2-12s",
+      "wordCount": 20047,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-mantbox-5-series",
+      "title": "Quick Guide - mANTBox 5 Series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-mantbox-5-series",
+      "wordCount": 20399,
+      "tableCount": 31,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-mantbox-52-15s",
+      "title": "Quick Guide - mANTBox 52 15s",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-mantbox-52-15s",
+      "wordCount": 18539,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-netbox-5",
+      "title": "Quick Guide - NetBox 5",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-netbox-5",
+      "wordCount": 18694,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-netfiber-9",
+      "title": "Quick Guide - netFiber 9",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-netfiber-9",
+      "wordCount": 12289,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS310-1G-5S-4S+OUT"
+      ],
+      "inferredMatrixNames": [
+        "netFiber 9"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-netmetal-5-series",
+      "title": "Quick Guide - NetMetal 5 series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-netmetal-5-series",
+      "wordCount": 23389,
+      "tableCount": 34,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB922UAGS-5HPacD-NM",
+        "RB922UAGS-5HPacD"
+      ],
+      "inferredMatrixNames": [
+        "NetMetal 5",
+        "RB922UAGS-5HPacD"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-netmetal-ac",
+      "title": "Quick Guide - NetMetal ac²",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-netmetal-ac",
+      "wordCount": 18624,
+      "tableCount": 35,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBD23UGS-5HPacD2HnD-NM-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBD23UGS-5HPacD2HnD-NM-US",
+          "type": "FCC ID",
+          "id": "TV7D2352AC"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-nray-series",
+      "title": "Quick Guide - nRAY series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-nray-series",
+      "wordCount": 18951,
+      "tableCount": 33,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.88.2",
+        "192.168.88.3"
+      ],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-pwr-line-ap-series",
+      "title": "Quick Guide - PWR-LINE AP series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-pwr-line-ap-series",
+      "wordCount": 16372,
+      "tableCount": 32,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-r11e-lr2",
+      "title": "Quick Guide - R11e-LR2",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-r11e-lr2",
+      "wordCount": 12892,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "R11e-LR2"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "R11e-LR2",
+          "type": "FCC ID",
+          "id": "TV7LR2"
+        },
+        {
+          "model": "R11e-LR2",
+          "type": "IC",
+          "id": "7442A-LR2"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "R11e-LR2"
+      ],
+      "inferredMatrixNames": [
+        "wAP LR2 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-r11el-ec200a-eu",
+      "title": "Quick Guide - R11eL-EC200A-EU",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-r11el-ec200a-eu",
+      "wordCount": 13377,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-r11el-fg621-ea",
+      "title": "Quick Guide - R11eL-FG621-EA",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-r11el-fg621-ea",
+      "wordCount": 13498,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-rb4011igs-plus-5hacq2hnd-in",
+      "title": "Quick Guide - RB4011iGS+5HacQ2HnD-IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-rb4011igs-plus-5hacq2hnd-in",
+      "wordCount": 18876,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RB4011iGS+5HacQ2HnD-IN-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RB4011iGS+5HacQ2HnD-IN-US",
+          "type": "FCC ID",
+          "id": "TV74011GS-5HQ2HD"
+        },
+        {
+          "model": "RB4011iGS+5HacQ2HnD-IN-US",
+          "type": "IC",
+          "id": "7442A-4011G5Q2"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB4011iGS+5HacQ2HnD-IN"
+      ],
+      "inferredMatrixNames": [
+        "RB4011iGS+5HacQ2HnD-IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-rb5009ug-plus-s-plus-in",
+      "title": "Quick Guide - RB5009UG+S+IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-rb5009ug-plus-s-plus-in",
+      "wordCount": 15949,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB5009UG+S+IN"
+      ],
+      "inferredMatrixNames": [
+        "RB5009UG+S+IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-rb5009upr-plus-s-plus-in",
+      "title": "Quick Guide - RB5009UPr+S+IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-rb5009upr-plus-s-plus-in",
+      "wordCount": 16375,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB5009UPr+S+IN"
+      ],
+      "inferredMatrixNames": [
+        "RB5009UPr+S+IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-rb5009upr-plus-s-plus-out",
+      "title": "Quick Guide - RB5009UPr+S+OUT",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-rb5009upr-plus-s-plus-out",
+      "wordCount": 18535,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB5009UPr+S+OUT"
+      ],
+      "inferredMatrixNames": [
+        "RB5009UPr+S+OUT"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-rb912uag-2hpnd",
+      "title": "Quick Guide - RB912UAG-2HPnD",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-rb912uag-2hpnd",
+      "wordCount": 22835,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB912UAG-2HPnD"
+      ],
+      "inferredMatrixNames": [
+        "RB912UAG-2HPnD"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-rb960pgs-pb-powerbox-pro",
+      "title": "Quick Guide - RB960PGS-PB (PowerBox Pro)",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-rb960pgs-pb-powerbox-pro",
+      "wordCount": 17334,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RB960PGS",
+        "RB960PGS-PB"
+      ],
+      "inferredMatrixNames": [
+        "hEX PoE",
+        "PowerBox Pro"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-rbftc11",
+      "title": "Quick Guide - RBFTC11",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-rbftc11",
+      "wordCount": 11053,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-rbmapl-2nd",
+      "title": "Quick Guide RBmAPL-2nD",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-rbmapl-2nd",
+      "wordCount": 20066,
+      "tableCount": 35,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBmAPL-2nD-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBmAPL-2nD-US",
+          "type": "FCC ID",
+          "id": "TV7MAPL2ND"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBmAPL-2nD"
+      ],
+      "inferredMatrixNames": [
+        "mAP lite"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-sxt-lte6-kit-us",
+      "title": "Quick Guide - SXT LTE6 kit-US",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-sxt-lte6-kit-us",
+      "wordCount": 17114,
+      "tableCount": 29,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "SXTR&EP06-A"
+      ],
+      "regulatoryIds": [],
+      "nonDefaultIps": [
+        "192.168.188.1"
+      ],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "SXTR"
+      ],
+      "inferredMatrixNames": [
+        "SXT LTE7 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-tg-bt5-in",
+      "title": "Quick Guide - TG-BT5-IN",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-in",
+      "wordCount": 11832,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "TG-BT5-IN"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "TG-BT5-IN",
+          "type": "FCC ID",
+          "id": "TV7-TB5I"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-tg-bt5-out",
+      "title": "Quick Guide - TG-BT5-OUT",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-out",
+      "wordCount": 12940,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "TG-BT5-OUT"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "TG-BT5-OUT",
+          "type": "FCC ID",
+          "id": "TV7-TB5O"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-wap-ac-series",
+      "title": "Quick Guide - wAP ac series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-wap-ac-series",
+      "wordCount": 17963,
+      "tableCount": 34,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBwAPG-5HacD2HnD-US",
+        "RBwAPG-5HacD2HnD-BE-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBwAPG-5HacD2HnD-US",
+          "type": "FCC ID",
+          "id": "TV7WAPGR5AC2D"
+        },
+        {
+          "model": "RBwAPG-5HacD2HnD-BE-US",
+          "type": "FCC ID",
+          "id": "TV7WAPGR5AC2D"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-wap-lr2-kit",
+      "title": "Quick Guide - wAP LR2 kit",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-wap-lr2-kit",
+      "wordCount": 17012,
+      "tableCount": 34,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBwAPR-2nD&R11e-LR2"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBwAPR-2nD&R11e-LR2",
+          "type": "FCC ID",
+          "id": "TV7WAPR2ND"
+        },
+        {
+          "model": "RBwAPR-2nD&R11e-LR2",
+          "type": "IC",
+          "id": "7442A-WAPR2ND"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "RBwAPR-2nD",
+        "R11e-LR2"
+      ],
+      "inferredMatrixNames": [
+        "wAP R",
+        "wAP LR2 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "quick-guide-wap-r-ac-series",
+      "title": "Quick Guide - wAP R ac series",
+      "url": "https://manual.mikrotik.com/hardware/quick-guide-wap-r-ac-series",
+      "wordCount": 19047,
+      "tableCount": 34,
+      "isSeries": true,
+      "productLinks": [],
+      "tableModelCodes": [
+        "RBwAPGR-5HacD2HnD-US",
+        "RBwAPGR-5HacD2HnD-US&R11e-LTE-US",
+        "RBwAPGR-5HacD2HnD-US&R11e-4G",
+        "RBwAPGR-5HacD2HnD-US&R11e-LTE6"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "RBwAPGR-5HacD2HnD-US",
+          "type": "FCC ID",
+          "id": "TV7WAPGR5AC2D"
+        },
+        {
+          "model": "RBwAPGR-5HacD2HnD-US&R11e-LTE-US",
+          "type": "FCC ID",
+          "id": "TV7WAPGR5AC2D"
+        },
+        {
+          "model": "RBwAPGR-5HacD2HnD-US&R11e-4G",
+          "type": "FCC ID",
+          "id": "TV7WAPGR5AC2D"
+        },
+        {
+          "model": "RBwAPGR-5HacD2HnD-US&R11e-LTE6",
+          "type": "FCC ID",
+          "id": "TV7WAPGR5AC2D"
+        },
+        {
+          "model": "RBwAPGR-5HacD2HnD-US",
+          "type": "IC",
+          "id": "7442A-WAPGR5AC2D"
+        },
+        {
+          "model": "RBwAPGR-5HacD2HnD-US&R11e-LTE-US",
+          "type": "IC",
+          "id": "7442A-WAPGR5AC2D"
+        },
+        {
+          "model": "RBwAPGR-5HacD2HnD-US&R11e-4G",
+          "type": "IC",
+          "id": "7442A-WAPGR5AC2D"
+        },
+        {
+          "model": "RBwAPGR-5HacD2HnD-US&R11e-LTE6",
+          "type": "IC",
+          "id": "7442A-WAPGR5AC2D"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
       "cause": "unmatched",
       "matchedMatrixNames": [],
       "ownMatrixNames": [],
@@ -6943,8 +10908,8 @@
       "slug": "rb450gx4",
       "title": "RB450Gx4",
       "url": "https://manual.mikrotik.com/hardware/rb450gx4",
-      "wordCount": 1494,
-      "tableCount": 0,
+      "wordCount": 1578,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "rb450gx4"
@@ -7055,10 +11020,15 @@
       "slug": "rb911-series",
       "title": "RB911-series",
       "url": "https://manual.mikrotik.com/hardware/rb911-series",
-      "wordCount": 2420,
+      "wordCount": 2421,
       "tableCount": 2,
       "isSeries": true,
       "productLinks": [
+        "RB911-5HacD",
+        "RB911-5Hn",
+        "RB911-5HnD",
+        "RB911G-2HPnD",
+        "RB911G-5HPacD",
         "RB911G-5HPnD"
       ],
       "tableModelCodes": [],
@@ -7078,7 +11048,7 @@
       "slug": "rb912uag-series",
       "title": "RB912UAG-series",
       "url": "https://manual.mikrotik.com/hardware/rb912uag-series",
-      "wordCount": 2138,
+      "wordCount": 2146,
       "tableCount": 3,
       "isSeries": true,
       "productLinks": [
@@ -7117,8 +11087,8 @@
       "slug": "rb922uags-5hpacd",
       "title": "RB922UAGS-5HPacD",
       "url": "https://manual.mikrotik.com/hardware/rb922uags-5hpacd",
-      "wordCount": 1999,
-      "tableCount": 2,
+      "wordCount": 2106,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RB922UAGS-5HPacD"
@@ -7133,6 +11103,29 @@
       ],
       "ownMatrixNames": [
         "RB922UAGS-5HPacD"
+      ],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "rb924i-2nd-bt5-and-bg77",
+      "title": "rb924i-2nd-bt5-and-bg77",
+      "url": "https://manual.mikrotik.com/hardware/rb924i-2nd-bt5-and-bg77",
+      "wordCount": 8,
+      "tableCount": 0,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": null,
+      "cause": "matched-by-slug",
+      "matchedMatrixNames": [
+        "KNOT"
+      ],
+      "ownMatrixNames": [
+        "KNOT"
       ],
       "mentionedCodes": [],
       "inferredMatrixNames": [],
@@ -7200,8 +11193,8 @@
       "slug": "rbm11g",
       "title": "RBM11G",
       "url": "https://manual.mikrotik.com/hardware/rbm11g",
-      "wordCount": 1682,
-      "tableCount": 0,
+      "wordCount": 1775,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "m11g"
@@ -7221,8 +11214,8 @@
       "slug": "rbm33g",
       "title": "RBM33G",
       "url": "https://manual.mikrotik.com/hardware/rbm33g",
-      "wordCount": 2211,
-      "tableCount": 0,
+      "wordCount": 2281,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "rbm33g"
@@ -7246,8 +11239,8 @@
       "slug": "rose-data-server",
       "title": "ROSE Data Server",
       "url": "https://manual.mikrotik.com/hardware/rose-data-server",
-      "wordCount": 1139,
-      "tableCount": 0,
+      "wordCount": 1504,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "rds2216"
@@ -7288,6 +11281,29 @@
       "ownMatrixNames": [],
       "mentionedCodes": [],
       "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-chateau",
+      "title": "Safety and regulatory information - Chateau LTE6",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-chateau",
+      "wordCount": 13538,
+      "tableCount": 31,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "D53G-5HacD2HnD-TC"
+      ],
+      "inferredMatrixNames": [
+        "Chateau LTE12 (2025)"
+      ],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -7357,7 +11373,7 @@
       "slug": "sxt-kit-series",
       "title": "SXT kit-series",
       "url": "https://manual.mikrotik.com/hardware/sxt-kit-series",
-      "wordCount": 2712,
+      "wordCount": 2707,
       "tableCount": 3,
       "isSeries": true,
       "productLinks": [],
@@ -7653,10 +11669,32 @@
       "mentionsLifecycleKeyword": false
     },
     {
+      "slug": "tg-lr-setup-guide",
+      "title": "TG-LR82 / TG-LR92 User Manual",
+      "url": "https://manual.mikrotik.com/hardware/tg-lr-setup-guide",
+      "wordCount": 7813,
+      "tableCount": 56,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "TG-LR82",
+        "TG-LR92"
+      ],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "IoT products",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
+      "mentionsLifecycleKeyword": false
+    },
+    {
       "slug": "tg-lr82",
       "title": "TG-LR82",
       "url": "https://manual.mikrotik.com/hardware/tg-lr82",
-      "wordCount": 692,
+      "wordCount": 698,
       "tableCount": 2,
       "isSeries": false,
       "productLinks": [
@@ -7677,7 +11715,7 @@
       "slug": "tg-lr92",
       "title": "TG-LR92",
       "url": "https://manual.mikrotik.com/hardware/tg-lr92",
-      "wordCount": 753,
+      "wordCount": 754,
       "tableCount": 3,
       "isSeries": false,
       "productLinks": [
@@ -7813,7 +11851,7 @@
       "slug": "wap-ac-kit-series",
       "title": "wAP ac kit-series",
       "url": "https://manual.mikrotik.com/hardware/wap-ac-kit-series",
-      "wordCount": 3747,
+      "wordCount": 3742,
       "tableCount": 4,
       "isSeries": true,
       "productLinks": [
@@ -7869,7 +11907,7 @@
       "slug": "wap-ax",
       "title": "wAP ax",
       "url": "https://manual.mikrotik.com/hardware/wap-ax",
-      "wordCount": 1818,
+      "wordCount": 1813,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -8005,7 +12043,7 @@
       "slug": "wap-lr8g-kit",
       "title": "wAP LR8G kit",
       "url": "https://manual.mikrotik.com/hardware/wap-lr8g-kit",
-      "wordCount": 2233,
+      "wordCount": 2228,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -8078,7 +12116,7 @@
       "slug": "wap-lr9g-kit",
       "title": "wAP LR9G kit",
       "url": "https://manual.mikrotik.com/hardware/wap-lr9g-kit",
-      "wordCount": 2233,
+      "wordCount": 2228,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -8110,7 +12148,7 @@
       "slug": "wap-lte-kit-2024",
       "title": "wAP LTE kit (2024)",
       "url": "https://manual.mikrotik.com/hardware/wap-lte-kit-2024",
-      "wordCount": 1667,
+      "wordCount": 1662,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -8137,7 +12175,7 @@
       "slug": "wap-r",
       "title": "wAP R",
       "url": "https://manual.mikrotik.com/hardware/wap-r",
-      "wordCount": 1711,
+      "wordCount": 1706,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [

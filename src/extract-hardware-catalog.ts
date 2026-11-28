@@ -54,7 +54,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { canon, loadMatrixRows, type MatrixRow, normCode, slugify } from "./assess-hardware.ts";
+import { canon, isDocumentOnlyPage, loadMatrixRows, type MatrixRow, normCode, slugify } from "./assess-hardware.ts";
 import { db, initDb, setDbMeta } from "./db.ts";
 import { exceptionWwwCodeForDevice } from "./device-exceptions.ts";
 import { curatedWwwCodeForSlug, curatedWwwRows } from "./hardware-www-map.ts";
@@ -515,7 +515,12 @@ export function buildCatalog(
   curatedRows: Array<{ slug: string; code: string }> = [],
 ): BuildResult {
   const sortedMatrix = [...matrixRows].sort((a, b) => a.name.localeCompare(b.name));
-  const sortedPages = [...hwPages].sort((a, b) => a.slug.localeCompare(b.slug));
+  // Document pages (Quick Guides, user manuals) would become pseudo-device rows ("Quick Guide -
+  // cAP ax") whose model codes compete with the real devices' aliases. assess-hardware already
+  // strips their claims; this keeps them out of the catalog too.
+  const sortedPages = hwPages
+    .filter((p) => !isDocumentOnlyPage(p))
+    .sort((a, b) => a.slug.localeCompare(b.slug));
   const wwwByKey = buildWwwIndex(wwwProducts);
   const matrixRowByName = new Map(sortedMatrix.map((r) => [r.name, r]));
   const pageBySlug = new Map(sortedPages.map((p) => [p.slug, p]));

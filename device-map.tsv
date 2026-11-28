@@ -56,7 +56,7 @@ CSS610-8P-2S+IN	CSS610-8P-2S+IN	Switches	auto	https://manual.mikrotik.com/hardwa
 Cube 60Pro ac	CubeG-5ac60ay	60 GHz products	auto	https://manual.mikrotik.com/hardware/wireless-wire-cube-pro-cube-60pro-ac	https://mikrotik.com/product/cube_60pro_ac		
 FiberBox Plus	CRS305-1G-4S+OUTr2	Switches	auto	https://manual.mikrotik.com/hardware/fiberbox-plus	https://mikrotik.com/product/fiberboxplus		
 FTC11XG	FTC11XG	Accessories	auto	https://manual.mikrotik.com/hardware/ftc11xg	https://mikrotik.com/product/ftc11xg		
-FTC21-ups	FTC21-ups		no-hardware-page		https://mikrotik.com/product/ftc21_ups	no-hardware-page	www product ftc21_ups exists (was never a fetch candidate); the /hardware/ftc21 page is the non-ups variant, so there is no /hardware page for the -ups SKU.
+FTC21-ups	FTC21-ups	Accessories	auto	https://manual.mikrotik.com/hardware/ftc21-ups	https://mikrotik.com/product/ftc21_ups		
 GPEN21	GPEN21	Accessories	auto	https://manual.mikrotik.com/hardware/gpen21	https://mikrotik.com/product/gpen21		
 GPERx6	CSS606-1G-2Gi-3S+OUT	Switches	auto	https://manual.mikrotik.com/hardware/gperx6	https://mikrotik.com/product/gperx6		
 GrooveA 52	RBGrooveA-52HPnr2	Wireless systems	auto	https://manual.mikrotik.com/hardware/groove-series	https://mikrotik.com/product/RBGrooveA-52HPnr2		
@@ -85,8 +85,8 @@ hEX S (2025)	E60iUGS	Ethernet routers	auto	https://manual.mikrotik.com/hardware/
 KNOT	RB924i-2nD-BT5&BG77r2	IoT products	auto	https://manual.mikrotik.com/hardware/knot	https://mikrotik.com/product/knot		
 KNOT Embedded LTE4	EC25-EU&KNe	IoT products	auto	https://manual.mikrotik.com/hardware/knot-embedded-lte4-ec25-eu-and-kne	https://mikrotik.com/product/knot_embedded_lte4		
 KNOT Embedded LTE4 Global	EG25-G&KNe		curated-alias	https://manual.mikrotik.com/hardware/knot-embedded-lte4-global-eg25-g-and-kne	https://mikrotik.com/product/knot_emb_lte4_global		Same shared www product as KNOT Embedded LTE4.
-KNOT Gateway HL9	L14G-2ax-BT5-HL9&EG800Q		no-hardware-page		https://mikrotik.com/product/knot_gateway_hl	no-hardware-page	New in the 2026-10-03 matrix. No /hardware page yet; the www code drops the trailing '9' (knot_gateway_hl, page names HL9/EG800Q), so no rule can reach it. Verified 2026-10-03.
-KNOT Gateway LR8	L14G-2ax-BT5-LR8&EG800K		no-hardware-page		https://mikrotik.com/product/knot_gateway_lr8	no-hardware-page	New in the 2026-10-03 matrix. No /hardware page yet; www product knot_gateway_lr8 exists (verified 2026-10-03).
+KNOT Gateway HL9	L14G-2ax-BT5-HL9&EG800Q	IoT products	auto	https://manual.mikrotik.com/hardware/l14g-2ax-bt5-hl9-and-eg800q	https://mikrotik.com/product/knot_gateway_hl		
+KNOT Gateway LR8	L14G-2ax-BT5-LR8&EG800K	IoT products	auto	https://manual.mikrotik.com/hardware/l14g-2ax-bt5-lr8-and-eg800k	https://mikrotik.com/product/knot_gateway_lr8		
 KNOT LR8G kit	RB924iR-2nD-BT5&BG770A&R11e-LR8G	IoT products	auto	https://manual.mikrotik.com/hardware/knot-lr8g-kit	https://mikrotik.com/product/knot_lr8g_kit		
 KNOT LR9G kit	RB924iR-2nD-BT5&BG770A&R11e-LR9G	IoT products	auto	https://manual.mikrotik.com/hardware/knot-lr9g-kit	https://mikrotik.com/product/knot_lr9g_kit		
 L009UiGS-2HaxD-IN	L009UiGS-2HaxD-IN	Indoor wireless	auto	https://manual.mikrotik.com/hardware/l009uigs-2haxd-in	https://mikrotik.com/product/l009uigs_2haxd_in		
@@ -102,6 +102,7 @@ LHG LTE18 kit	LHGGM&EG18-EA	LTE products	auto	https://manual.mikrotik.com/hardwa
 LHG XL 5 ax	LHG-5axD-XL	Wireless systems	auto	https://manual.mikrotik.com/hardware/lhg-xl-5-ax	https://mikrotik.com/product/lhg_5_ax_xl		
 LHG XL HP5	RBLHG-5HPnD-XL	Wireless systems	auto	https://manual.mikrotik.com/hardware/lhg-xl-hp5	https://mikrotik.com/product/RBLHG-5HPnD-XL		
 LtAP LTE7 kit	LtAP-2HnD&R11e-LTE7r2		no-hardware-page		https://mikrotik.com/product/ltap_lte7_kit	no-hardware-page	www product ltap_lte7_kit exists (maintainer-confirmed 2026-07-11); LTE7-kit family absent from /hardware. The base /hardware/ltap page exists; the LTE7 kit SKU does not.
+LtAP LTE12 ax	LtAP-5HaxT2HaxD&EG120K-EA	LTE products	auto	https://manual.mikrotik.com/hardware/ltap-lte12-ax	https://mikrotik.com/product/ltap_lte12		
 LtAP mini	RB912R-2nD-LTm	LTE products	auto	https://manual.mikrotik.com/hardware/ltap-mini	https://mikrotik.com/product/ltap_mini		
 LtAP mini LTE kit	RB912R-2nD-LTm&EC200A-EUr3	LTE products	auto	https://manual.mikrotik.com/hardware/ltap-mini-kit-series	https://mikrotik.com/product/ltap_mini_lte_kit_2024		
 mANTBox 2 12s	RB911G-2HPnD-12Sr2	Wireless systems	auto	https://manual.mikrotik.com/hardware/mantbox-series	https://mikrotik.com/product/mantbox_2_12s		

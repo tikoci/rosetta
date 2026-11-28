@@ -1,8 +1,8 @@
 {
   "generatedFrom": {
-    "matrixRows": 154,
-    "hardwarePages": 246,
-    "wwwProducts": 316
+    "matrixRows": 155,
+    "hardwarePages": 375,
+    "wwwProducts": 322
   },
   "rows": [
     {
@@ -81,7 +81,7 @@
       "name": "cAP LTE12 ax",
       "category": "LTE products",
       "discontinued": 0,
-      "specsJson": "{\"Product code\":\"cAPGi-5HaxD2HaxD&EG12-EA\",\"Suggested price\":\"$229.00\",\"Architecture\":\"ARM 64bit\",\"CPU\":\"IPQ-6010\",\"CPU core count\":\"4\",\"CPU nominal frequency\":\"auto (864 - 1800) MHz\",\"CPU Threads count\":\"4\",\"Switch chip model\":\"IPQ-6010\",\"RouterOS license\":\"4\",\"Operating System\":\"RouterOS v7\",\"Size of RAM\":\"1 GB\",\"Storage size\":\"128 MB\",\"Storage type\":\"NAND\",\"MTBF\":\"Approximately 200'000 hours at 25C\",\"Tested ambient temperature\":\"-40°C to 50°C\",\"Number of DC inputs\":\"2 (DC jack, PoE-IN)\",\"DC jack input Voltage\":\"18-57 V\",\"Max power consumption\":\"34 W\",\"Max power consumption without attachments\":\"13 W\",\"PoE in\":\"802.3af/at\",\"Cooling type\":\"Passive\",\"PoE in input Voltage\":\"18-57 V\",\"PoE-out ports\":\"Ether2\",\"PoE out\":\"Passive PoE up to 57V\",\"Low voltage PoE-Out current limit\":\"0.6 A\",\"High voltage PoE-Out current limit\":\"0.4 A\",\"Max total out (A)\":\"0.6 A\",\"Total output current\":\"0.6\",\"Total output power\":\"22.8\",\"3G Category\":\"R8 (42.2Mbps Downlink, 11.2Mbps Uplink)\",\"3G bands\":\"1 (2100MHz) 3 (1800MHz) 5 (850MHz) 8 (900MHz)\",\"LTE Category\":\"12 (600Mbps Downlink, 150Mbps Uplink)\",\"MIMO DL\":\"4x4\",\"MIMO UL\":\"1x1\",\"LTE FDD bands\":\"1 (2100MHz) 3 (1800MHz) 5 (850MHz) 7 (2600MHz) 8 (900 MHz) 20 (800MHz) 28 (700MHz)\",\"LTE TDD bands\":\"38 (2600MHz) 40 (2300MHz) 41 (2500MHz)\",\"TAC\":\"86056104\",\"Wireless 2.4 GHz Max data rate\":\"574 Mbit/s\",\"Wireless 2.4 GHz Number of chains\":\"2\",\"Wireless 2.4 GHz standards\":\"802.11b/g/n/ax\",\"Antenna gain dBi for 2.4 GHz\":\"6\",\"Wireless 2.4 GHz chip model\":\"QCN-5022\",\"Wireless 2.4 GHz generation\":\"Wi-Fi 6\",\"Wireless 5 GHz Max data rate\":\"1200 Mbit/s\",\"Wireless 5 GHz Number of chains\":\"2\",\"Wireless 5 GHz standards\":\"802.11a/n/ac/ax\",\"Antenna gain dBi for 5 GHz\":\"5.5\",\"Wireless 5 GHz chip model\":\"QCN-5022\",\"Wireless 5 GHz generation\":\"Wi-Fi 6\",\"10/100/1000 Ethernet ports\":\"2\",\"Number of 1G Ethernet ports with PoE-out\":\"1\",\"Number of SIM slots\":\"1 Modem (Micro SIM)\",\"CPU temperature monitor\":\"Yes\",\"Mode button\":\"Yes\",\"Certification\":\"CE, EAC, ROHS\",\"IP\":\"20\",\"_www_title\":\"cAP LTE12 ax\",\"_www_tagline\":\"A powerful ceiling access point that offers true Wi-Fi 6 mobility for your pop-up business - now with a CAT12 LTE modem!\",\"_hardware_title\":\"cAP LTE12 ax\"}",
+      "specsJson": "{\"Product code\":\"cAPGi-5HaxD2HaxD&EG12-EA\",\"Suggested price\":\"$229.00\",\"Architecture\":\"ARM 64bit\",\"CPU\":\"IPQ-6010\",\"CPU core count\":\"4\",\"CPU nominal frequency\":\"auto (864 - 1800) MHz\",\"CPU Threads count\":\"4\",\"Switch chip model\":\"IPQ-6010\",\"RouterOS license\":\"4\",\"Operating System\":\"RouterOS v7\",\"Size of RAM\":\"1 GB\",\"Storage size\":\"128 MB\",\"Storage type\":\"NAND\",\"MTBF\":\"Approximately 200'000 hours at 25C\",\"Tested ambient temperature\":\"-40°C to 50°C\",\"Number of DC inputs\":\"2 (DC jack, PoE-IN)\",\"DC jack input Voltage\":\"18-57 V\",\"Max power consumption\":\"34 W\",\"Max power consumption without attachments\":\"13 W\",\"PoE in\":\"802.3af/at\",\"Cooling type\":\"Passive\",\"PoE in input Voltage\":\"18-57 V\",\"PoE-out ports\":\"Ether2\",\"PoE out\":\"Passive PoE up to 57V\",\"Low voltage PoE-Out current limit\":\"0.6 A\",\"High voltage PoE-Out current limit\":\"0.4 A\",\"Max total out (A)\":\"0.6 A\",\"Total output current\":\"0.6\",\"Total output power\":\"22.8\",\"3G Category\":\"R8 (42.2Mbps Downlink, 11.2Mbps Uplink)\",\"3G bands\":\"1 (2100MHz) 3 (1800MHz) 5 (850MHz) 8 (900MHz)\",\"LTE Category\":\"12 (600Mbps Downlink, 150Mbps Uplink)\",\"MIMO DL\":\"4x4\",\"MIMO UL\":\"1x1\",\"LTE FDD bands\":\"1 (2100MHz) 3 (1800MHz) 5 (850MHz) 7 (2600MHz) 8 (900 MHz) 20 (800MHz) 28 (700MHz)\",\"LTE TDD bands\":\"38 (2600MHz) 40 (2300MHz) 41 (2500MHz)\",\"TAC\":\"86056104\",\"Wireless 2.4 GHz Max data rate\":\"574 Mbit/s\",\"Wireless 2.4 GHz Number of chains\":\"2\",\"Wireless 2.4 GHz standards\":\"802.11b/g/n/ax\",\"Antenna gain dBi for 2.4 GHz\":\"6\",\"Wireless 2.4 GHz chip model\":\"QCN-5022\",\"Wireless 2.4 GHz generation\":\"Wi-Fi 6\",\"Wireless 5 GHz Max data rate\":\"1200 Mbit/s\",\"Wireless 5 GHz Number of chains\":\"2\",\"Wireless 5 GHz standards\":\"802.11a/n/ac/ax\",\"Antenna gain dBi for 5 GHz\":\"5.5\",\"Wireless 5 GHz chip model\":\"QCN-5052\",\"Wireless 5 GHz generation\":\"Wi-Fi 6\",\"10/100/1000 Ethernet ports\":\"2\",\"Number of 1G Ethernet ports with PoE-out\":\"1\",\"Number of SIM slots\":\"1 Modem (Micro SIM)\",\"CPU temperature monitor\":\"Yes\",\"Mode button\":\"Yes\",\"Certification\":\"CE, EAC, ROHS\",\"IP\":\"20\",\"_www_title\":\"cAP LTE12 ax\",\"_www_tagline\":\"A powerful ceiling access point that offers true Wi-Fi 6 mobility for your pop-up business - now with a CAT12 LTE modem!\",\"_hardware_title\":\"cAP LTE12 ax\"}",
       "sourceHardwareSlug": "cap-lte12-ax",
       "sourceWwwCode": "cap_lte12_ax"
     },
@@ -589,10 +589,10 @@
       "rosettaDeviceId": "ftc21-ups",
       "deviceProductName": "FTC21-ups",
       "name": "FTC21-ups",
-      "category": null,
+      "category": "Accessories",
       "discontinued": 0,
-      "specsJson": "{\"Product code\":\"FTC21-ups\",\"Suggested price\":\"$99.00\",\"Switch chip model\":\"88E6341\",\"Tested ambient temperature\":\"-40°C to 70°C\",\"MTBF\":\"Approximately 100'000 hours at 25C\",\"Number of DC inputs\":\"2 (DC jack, PoE-IN)\",\"DC jack input Voltage\":\"24-57 V\",\"Max power consumption\":\"28 W\",\"Max power consumption without attachments\":\"3 W\",\"PoE in\":\"802.3af/at\",\"Cooling type\":\"Passive\",\"PoE in input Voltage\":\"48-57 V\",\"PoE-out ports\":\"Ether2\",\"PoE out\":\"Passive PoE up to 57V\",\"Low voltage PoE-Out current limit\":\"0.625 A\",\"High voltage PoE-Out current limit\":\"0.315 A\",\"Max total out (A)\":\"0.625 A\",\"Total output current\":\"0.625\",\"Total output power\":\"15\",\"10/100/1000 Ethernet ports\":\"2\",\"Number of 1G Ethernet ports with PoE-out\":\"1\",\"SFP ports\":\"1 (2.5G supported)\",\"PCB temperature monitor\":\"Yes\",\"Certification\":\"CE, EAC, ROHS\",\"IP\":\"67\",\"_www_title\":\"FTC21-ups\",\"_www_tagline\":\"A weatherproof Fiber-to-Copper converter with 2.5G SFP and 2x Gigabit Ethernet ports, including PoE-out on Ether2. Its integrated battery keeps links stable during short power interruptions, preventing unnecessary renegotiations and device reboots.\"}",
-      "sourceHardwareSlug": null,
+      "specsJson": "{\"Product code\":\"FTC21-ups\",\"Suggested price\":\"$99.00\",\"Switch chip model\":\"88E6341\",\"Temperature range\":\"-40°C to 70°C\",\"MTBF\":\"Approximately 100'000 hours at 25C\",\"Tested ambient temperature\":\"-40°C to 70°C\",\"Number of DC inputs\":\"2 (DC jack, PoE-IN)\",\"DC jack input Voltage\":\"24-57 V\",\"Max power consumption\":\"28 W\",\"Max power consumption without attachments\":\"3 W\",\"PoE in\":\"802.3af/at\",\"Cooling type\":\"Passive\",\"PoE in input Voltage\":\"48-57 V\",\"PoE-out ports\":\"Ether2\",\"PoE out\":\"Passive PoE up to 57V\",\"Low voltage PoE-Out current limit\":\"0.625 A\",\"High voltage PoE-Out current limit\":\"0.315 A\",\"Max total out (A)\":\"0.625 A\",\"Total output current\":\"0.625\",\"Total output power\":\"15\",\"10/100/1000 Ethernet ports\":\"2\",\"Number of 1G Ethernet ports with PoE-out\":\"1\",\"SFP ports\":\"1 (2.5G supported)\",\"PCB temperature monitor\":\"Yes\",\"Certification\":\"CE, EAC, ROHS\",\"IP\":\"67\",\"_www_title\":\"FTC21-ups\",\"_www_tagline\":\"A weatherproof Fiber-to-Copper converter with 2.5G SFP and 2x Gigabit Ethernet ports, including PoE-out on Ether2. Its integrated battery keeps links stable during short power interruptions, preventing unnecessary renegotiations and device reboots.\",\"_hardware_title\":\"FTC21-ups\"}",
+      "sourceHardwareSlug": "ftc21-ups",
       "sourceWwwCode": "ftc21_ups"
     },
     {
@@ -1681,7 +1681,7 @@
       "name": "S-3553LC20D",
       "category": "Interfaces",
       "discontinued": 0,
-      "specsJson": "{\"Product code\":\"S-3553LC20D\",\"Suggested price\":\"$79.00\",\"Connector\":\"Single LC UPC\",\"Data Rate\":\"1.25G\",\"Distance\":\"20km\",\"Format\":\"SFP\",\"Mode\":\"SM\",\"Tested ambient temperature\":\"-40 to +70C\",\"Wavelength\":\"1310nm / 1550nm\",\"_www_title\":\"S-3553LC20D\",\"_www_tagline\":\"Two SFP module kit / \\r\\nSimplex LC connector / \\r\\n1310nm/ \\r\\n1550nm / \\r\\nSingle-mode / \\r\\n1G / \\r\\n20km\",\"_hardware_title\":\"S-3553LC20D\"}",
+      "specsJson": "{\"Product code\":\"S-3553LC20D\",\"Suggested price\":\"$79.00\",\"_www_title\":\"S-3553LC20D\",\"_www_tagline\":\"Two SFP module kit / \\r\\nSimplex LC connector / \\r\\n1310nm/ \\r\\n1550nm / \\r\\nSingle-mode / \\r\\n1G / \\r\\n20km\",\"_hardware_title\":\"S-3553LC20D\"}",
       "sourceHardwareSlug": "s-3553lc20d",
       "sourceWwwCode": "S-3553LC20D"
     },
@@ -1919,20 +1919,20 @@
       "rosettaDeviceId": "knot-gateway-hl9",
       "deviceProductName": "KNOT Gateway HL9",
       "name": "KNOT Gateway HL9",
-      "category": null,
+      "category": "IoT products",
       "discontinued": 0,
-      "specsJson": "{\"Product code\":\"L14G-2ax-BT5-HL9&EG800Q\",\"Suggested price\":\"$139.00\",\"Architecture\":\"ARM 64bit\",\"CPU\":\"IPQ-5010\",\"CPU core count\":\"2\",\"CPU nominal frequency\":\"800 MHz\",\"CPU Threads count\":\"2\",\"RouterOS license\":\"4\",\"Operating System\":\"RouterOS v7\",\"Size of RAM\":\"256 MB\",\"Storage size\":\"128 MB\",\"Storage type\":\"NAND\",\"MTBF\":\"Approximately 200'000 hours at 25C\",\"Tested ambient temperature\":\"-40°C to 50°C\",\"Number of DC inputs\":\"2 (PoE-IN, 2-pin terminal)\",\"2-pin terminal input Voltage\":\"12-57 V\",\"Max power consumption\":\"7 W\",\"PoE in\":\"802.3af/at\",\"Cooling type\":\"Passive\",\"PoE in input Voltage\":\"18-57 V\",\"LTE Category\":\"CAT 1 bis (DL: 10 Mbps; UL: 5 Mbps)\",\"MIMO DL\":\"1x1\",\"MIMO UL\":\"1x1\",\"LTE FDD bands\":\"2 (1900 MHz) 4 (1700 MHz) 5 (850 MHz) 12 (700 MHz) 13 (700 MHz) 66 (1700 MHz)\",\"TAC\":\"01688100\",\"Wireless 2.4 GHz Max data rate\":\"287 Mbit/s\",\"Wireless 2.4 GHz Number of chains\":\"1\",\"Wireless 2.4 GHz standards\":\"802.11b/g/n/ax\",\"Antenna gain dBi for 2.4 GHz\":\"3.9\",\"Wireless 2.4 GHz chip model\":\"IPQ-5010\",\"Wireless 2.4 GHz generation\":\"Wi-Fi 6\",\"10/100/1000 Ethernet ports\":\"1\",\"Number of SIM slots\":\"1 Modem (Nano SIM)\",\"CPU temperature monitor\":\"Yes\",\"Bluetooth version\":\"5.1\",\"Bluetooth RF connector type\":\"uUFL\",\"eSIM\":\"Yes\",\"Certification\":\"FCC, IC, EAC\",\"IP\":\"66\",\"_www_title\":\"KNOT Gateway HL9\",\"_www_tagline\":\"A rugged IP66 IoT gateway combining BLE 5.1, 915 MHz Wi-Fi HaLow, Wi-Fi, Gigabit Ethernet, LTE Cat 1 bis, and GNSS. Need LoRa® instead? The KNOT Gateway is also available in an 868 MHz LoRa version.\"}",
-      "sourceHardwareSlug": null,
+      "specsJson": "{\"Product code\":\"L14G-2ax-BT5-HL9&EG800Q\",\"Suggested price\":\"$139.00\",\"Architecture\":\"ARM 64bit\",\"CPU\":\"IPQ-5010\",\"CPU core count\":\"2\",\"CPU nominal frequency\":\"800 MHz\",\"CPU Threads count\":\"2\",\"RouterOS license\":\"4\",\"Operating System\":\"RouterOS v7\",\"Size of RAM\":\"256 MB\",\"Storage size\":\"128 MB\",\"Storage type\":\"NAND\",\"MTBF\":\"Approximately 200'000 hours at 25C\",\"Tested ambient temperature\":\"-40°C to 50°C\",\"Number of DC inputs\":\"2 (PoE-IN, 2-pin terminal)\",\"2-pin terminal input Voltage\":\"12-57 V\",\"Max power consumption\":\"7 W\",\"PoE in\":\"802.3af/at\",\"Cooling type\":\"Passive\",\"PoE in input Voltage\":\"18-57 V\",\"LTE Category\":\"CAT 1 bis (DL: 10 Mbps; UL: 5 Mbps)\",\"MIMO DL\":\"1x1\",\"MIMO UL\":\"1x1\",\"LTE FDD bands\":\"2 (1900 MHz) 4 (1700 MHz) 5 (850 MHz) 12 (700 MHz) 13 (700 MHz) 66 (1700 MHz)\",\"TAC\":\"01688100\",\"Wireless 2.4 GHz Max data rate\":\"287 Mbit/s\",\"Wireless 2.4 GHz Number of chains\":\"1\",\"Wireless 2.4 GHz standards\":\"802.11b/g/n/ax\",\"Antenna gain dBi for 2.4 GHz\":\"3.9\",\"Wireless 2.4 GHz chip model\":\"IPQ-5010\",\"Wireless 2.4 GHz generation\":\"Wi-Fi 6\",\"10/100/1000 Ethernet ports\":\"1\",\"Number of SIM slots\":\"1 Modem (Nano SIM)\",\"CPU temperature monitor\":\"Yes\",\"Bluetooth version\":\"5.1\",\"Bluetooth RF connector type\":\"uUFL\",\"eSIM\":\"Yes\",\"Certification\":\"FCC, IC, EAC\",\"IP\":\"66\",\"_www_title\":\"KNOT Gateway HL9\",\"_www_tagline\":\"A rugged IP66 IoT gateway combining BLE 5.1, 915 MHz Wi-Fi HaLow, Wi-Fi, Gigabit Ethernet, LTE Cat 1 bis, and GNSS. Need LoRa® instead? The KNOT Gateway is also available in an 868 MHz LoRa version.\",\"_hardware_title\":\"L14G-2ax-BT5-HL9&EG800Q (KNOT Gateway HL9)\"}",
+      "sourceHardwareSlug": "l14g-2ax-bt5-hl9-and-eg800q",
       "sourceWwwCode": "knot_gateway_hl"
     },
     {
       "rosettaDeviceId": "knot-gateway-lr8",
       "deviceProductName": "KNOT Gateway LR8",
       "name": "KNOT Gateway LR8",
-      "category": null,
+      "category": "IoT products",
       "discontinued": 0,
-      "specsJson": "{\"Product code\":\"L14G-2ax-BT5-LR8&EG800K\",\"Suggested price\":\"$139.00\",\"Architecture\":\"ARM 64bit\",\"CPU\":\"IPQ-5010\",\"CPU core count\":\"2\",\"CPU nominal frequency\":\"800 MHz\",\"CPU Threads count\":\"2\",\"RouterOS license\":\"4\",\"Operating System\":\"RouterOS v7\",\"Size of RAM\":\"256 MB\",\"Storage size\":\"128 MB\",\"Storage type\":\"NAND\",\"MTBF\":\"Approximately 200'000 hours at 25C\",\"Tested ambient temperature\":\"-40°C to 50°C\",\"Number of DC inputs\":\"2 (PoE-IN, 2-pin terminal)\",\"2-pin terminal input Voltage\":\"12-57 V\",\"Max power consumption\":\"9 W\",\"PoE in\":\"802.3af/at\",\"Cooling type\":\"Passive\",\"PoE in input Voltage\":\"18-57 V\",\"LTE Category\":\"CAT 1 bis (DL: 10Mbps; UL: 5Mbps)\",\"MIMO DL\":\"1x1\",\"MIMO UL\":\"1x1\",\"LTE FDD bands\":\"1 (2100MHz) 3 (1800MHz) 5 (850MHz) 7 (2600MHz) 8 (900 MHz) 20 (800MHz) 28 (700MHz)\",\"TAC\":\"86684606\",\"Wireless 2.4 GHz Max data rate\":\"287 Mbit/s\",\"Wireless 2.4 GHz Number of chains\":\"1\",\"Wireless 2.4 GHz standards\":\"802.11b/g/n/ax\",\"Antenna gain dBi for 2.4 GHz\":\"3.9\",\"Wireless 2.4 GHz chip model\":\"IPQ-5010\",\"Wireless 2.4 GHz generation\":\"Wi-Fi 6\",\"10/100/1000 Ethernet ports\":\"1\",\"Number of SIM slots\":\"1 Modem (Nano SIM)\",\"CPU temperature monitor\":\"Yes\",\"Bluetooth version\":\"5.1\",\"Bluetooth RF connector type\":\"uUFL\",\"eSIM\":\"Yes\",\"Certification\":\"CE, EAC, ROHS\",\"IP\":\"66\",\"_www_title\":\"KNOT Gateway LR8\",\"_www_tagline\":\"A rugged IP66 IoT gateway combining BLE 5.1, 868 MHz LoRa®, Wi-Fi, Gigabit Ethernet, LTE Cat 1 bis, and GNSS. Need Wi-Fi HaLow instead? The KNOT Gateway is also available in a 915 MHz HaLow version.\"}",
-      "sourceHardwareSlug": null,
+      "specsJson": "{\"Product code\":\"L14G-2ax-BT5-LR8&EG800K\",\"Suggested price\":\"$139.00\",\"Architecture\":\"ARM 64bit\",\"CPU\":\"IPQ-5010\",\"CPU core count\":\"2\",\"CPU nominal frequency\":\"800 MHz\",\"CPU Threads count\":\"2\",\"RouterOS license\":\"4\",\"Operating System\":\"RouterOS v7\",\"Size of RAM\":\"256 MB\",\"Storage size\":\"128 MB\",\"Storage type\":\"NAND\",\"MTBF\":\"Approximately 200'000 hours at 25C\",\"Tested ambient temperature\":\"-40°C to 50°C\",\"Number of DC inputs\":\"2 (PoE-IN, 2-pin terminal)\",\"2-pin terminal input Voltage\":\"12-57 V\",\"Max power consumption\":\"9 W\",\"PoE in\":\"802.3af/at\",\"Cooling type\":\"Passive\",\"PoE in input Voltage\":\"18-57 V\",\"LTE Category\":\"CAT 1 bis (DL: 10Mbps; UL: 5Mbps)\",\"MIMO DL\":\"1x1\",\"MIMO UL\":\"1x1\",\"LTE FDD bands\":\"1 (2100MHz) 3 (1800MHz) 5 (850MHz) 7 (2600MHz) 8 (900 MHz) 20 (800MHz) 28 (700MHz)\",\"TAC\":\"86684606\",\"Wireless 2.4 GHz Max data rate\":\"287 Mbit/s\",\"Wireless 2.4 GHz Number of chains\":\"1\",\"Wireless 2.4 GHz standards\":\"802.11b/g/n/ax\",\"Antenna gain dBi for 2.4 GHz\":\"3.9\",\"Wireless 2.4 GHz chip model\":\"IPQ-5010\",\"Wireless 2.4 GHz generation\":\"Wi-Fi 6\",\"10/100/1000 Ethernet ports\":\"1\",\"Number of SIM slots\":\"1 Modem (Nano SIM)\",\"CPU temperature monitor\":\"Yes\",\"Bluetooth version\":\"5.1\",\"Bluetooth RF connector type\":\"uUFL\",\"eSIM\":\"Yes\",\"Certification\":\"CE, EAC, ROHS\",\"IP\":\"66\",\"_www_title\":\"KNOT Gateway LR8\",\"_www_tagline\":\"A rugged IP66 IoT gateway combining BLE 5.1, 868 MHz LoRa®, Wi-Fi, Gigabit Ethernet, LTE Cat 1 bis, and GNSS. Need Wi-Fi HaLow instead? The KNOT Gateway is also available in a 915 MHz HaLow version.\",\"_hardware_title\":\"L14G-2ax-BT5-LR8&EG800K (KNOT Gateway LR8)\"}",
+      "sourceHardwareSlug": "l14g-2ax-bt5-lr8-and-eg800k",
       "sourceWwwCode": "knot_gateway_lr8"
     },
     {
@@ -2074,6 +2074,16 @@
       "specsJson": "{\"Product code\":\"LHGGR&R11e-LTE7\",\"Suggested price\":\"$169.00\",\"Architecture\":\"ARM 64bit\",\"CPU\":\"88F3720\",\"CPU core count\":\"2\",\"CPU nominal frequency\":\"800 MHz\",\"CPU Threads count\":\"2\",\"RouterOS license\":\"3\",\"Operating System\":\"RouterOS v7\",\"Size of RAM\":\"256 MB\",\"Storage size\":\"16 MB\",\"Storage type\":\"FLASH\",\"MTBF\":\"Approximately 200'000 hours at 25C\",\"Tested ambient temperature\":\"-40°C to 70°C\",\"Number of DC inputs\":\"1 (PoE-IN)\",\"Max power consumption\":\"8 W\",\"Max power consumption without attachments\":\"8 W\",\"PoE in\":\"802.3af/at\",\"Cooling type\":\"Passive\",\"PoE in input Voltage\":\"12-57 V\",\"3G Category\":\"R8 (DL: 42.2 Mbps; UL: 5.76 Mbps)\",\"3G bands\":\"1 (2100 MHz) 3 (1800 MHz) 5 (850 MHz) 8 (900 MHz)\",\"LTE Category\":\"7 (DL: 300 Mbps; UL: 100 Mbps)\",\"MIMO DL\":\"2x2\",\"MIMO UL\":\"1x1\",\"LTE FDD bands\":\"1 (2100 MHz) 3 (1800 MHz) 5 (850 MHz) 7 (2600 MHz) 8 (900 MHz) 20 (800 MHz) 28 (700 MHz)\",\"LTE TDD bands\":\"38 (2600 MHz) 40 (2300 MHz) 41 (2500 MHz)\",\"TAC\":\"35312597\",\"10/100/1000 Ethernet ports\":\"1\",\"Number of SIM slots\":\"1 Modem (Micro SIM)\",\"MiniPCI-e slots\":\"1\",\"Mode button\":\"Yes\",\"Certification\":\"CE, EAC, ROHS\",\"IP\":\"54\",\"_www_title\":\"LHGG LTE7 kit\",\"_www_tagline\":\"The new LHGG LTE7 kit upgrades the popular LTE6 model with a CAT7 modem and doubled upload speed, while keeping the proven 17 dBi long-range antenna and rugged grid design – now at a significantly better price.\",\"_hardware_title\":\"LHGG LTE7 kit\",\"_non_default_ips\":[\"192.168.188.1\"]}",
       "sourceHardwareSlug": "lhgg-lte7-kit",
       "sourceWwwCode": "lhgg_lte7"
+    },
+    {
+      "rosettaDeviceId": "ltap-lte12-ax",
+      "deviceProductName": "LtAP LTE12 ax",
+      "name": "LtAP LTE12 ax",
+      "category": "LTE products",
+      "discontinued": 0,
+      "specsJson": "{\"Product code\":\"LtAP-5HaxT2HaxD&EG120K-EA\",\"Suggested price\":\"$329.00\",\"Architecture\":\"ARM 32bit\",\"CPU\":\"EN7562CT\",\"CPU core count\":\"2\",\"CPU nominal frequency\":\"950 MHz\",\"CPU Threads count\":\"2\",\"Switch chip model\":\"EN7562CT\",\"RouterOS license\":\"4\",\"Operating System\":\"RouterOS v7\",\"Size of RAM\":\"512 MB\",\"Storage size\":\"128 MB\",\"Storage type\":\"NAND\",\"MTBF\":\"Approximately 200'000 hours at 25C\",\"Tested ambient temperature\":\"-40°C to 70°C\",\"Number of DC inputs\":\"3 (DC jack, PoE-IN, 2-pin terminal)\",\"DC jack input Voltage\":\"12-57 V\",\"2-pin terminal input Voltage\":\"12-57 V\",\"Max power consumption\":\"21 W\",\"Max power consumption without attachments\":\"15 W\",\"PoE in\":\"802.3af/at\",\"Cooling type\":\"Passive\",\"PoE in input Voltage\":\"18-57 V\",\"3G Category\":\"R8 (DL: 42.2 Mbps; UL: 5.76 Mbps)\",\"3G bands\":\"1 (2100 MHz) 3 (1800 MHz) 5 (850 MHz) 8 (900 MHz)\",\"LTE Category\":\"12 (DL: 600 Mbps; UL: 150 Mbps)\",\"MIMO DL\":\"4x4\",\"MIMO UL\":\"1x1\",\"LTE FDD bands\":\"1 (2100 MHz) 3 (1800 MHz) 5 (850 MHz) 7 (2600 MHz) 8 (900 MHz) 20 (800 MHz) 28 (700 MHz) 32 (1500 MHz)\",\"LTE TDD bands\":\"38 (2600 MHz) 40 (2300 MHz) 41 (2500 MHz) 42 (3500 MHz) 43 (3700 MHz)\",\"TAC\":\"86056104\",\"Wireless 2.4 GHz Max data rate\":\"574 Mbit/s\",\"Wireless 2.4 GHz Number of chains\":\"2\",\"Wireless 2.4 GHz standards\":\"802.11b/g/n/ax\",\"Antenna gain dBi for 2.4 GHz\":\"6\",\"Wireless 2.4 GHz chip model\":\"MT7916AN\",\"Wireless 2.4 GHz generation\":\"Wi-Fi 6\",\"Wireless 5 GHz Max data rate\":\"1800 Mbit/s\",\"Wireless 5 GHz Number of chains\":\"3\",\"Wireless 5 GHz standards\":\"802.11a/n/ac/ax\",\"Antenna gain dBi for 5 GHz\":\"7.5\",\"Wireless 5 GHz chip model\":\"MT7976AN\",\"Wireless 5 GHz generation\":\"Wi-Fi 6\",\"10/100/1000 Ethernet ports\":\"3\",\"Number of SIM slots\":\"2 Modem (Nano SIM)\",\"MiniPCI-e slots\":\"1\",\"Serial console port\":\"RJ45\",\"Number of USB ports\":\"1\",\"USB Power Reset\":\"Yes\",\"USB slot type\":\"USB type A\",\"Max USB current (A)\":\"1\",\"CPU temperature monitor\":\"Yes\",\"PCB temperature monitor\":\"Yes\",\"Voltage Monitor\":\"Yes\",\"eSIM\":\"Yes\",\"Certification\":\"CE, E-MARK, EAC, ROHS\",\"IP\":\"66\",\"_www_title\":\"LtAP LTE12 ax\",\"_www_tagline\":\"Rugged connectivity for life on the move!\\r\\nThe legendary LtAP is back, now with LTE Category 12 (up to 600 Mbps), dual-band Wi-Fi 6, eSIM support, and built-in GPS! With three Gigabit Ethernet ports, flexible powering options, RouterOS v7, and a rugged IP66-rated enclosure built to withstand temperatures from -40°C to +70°C, it's ready for anything.  E-mark certified.\",\"_hardware_title\":\"LtAP LTE12 ax\"}",
+      "sourceHardwareSlug": "ltap-lte12-ax",
+      "sourceWwwCode": "ltap_lte12"
     },
     {
       "rosettaDeviceId": "ltap-lte7-kit",
@@ -2441,7 +2451,7 @@
       "name": "ROSE Data server (RDS)",
       "category": "Ethernet routers",
       "discontinued": 0,
-      "specsJson": "{\"Product code\":\"RDS2216-2XG-4S+4XS-2XQ\",\"Suggested price\":\"$1,950.00\",\"Architecture\":\"ARM 64bit\",\"CPU\":\"AL73400\",\"CPU core count\":\"16\",\"CPU nominal frequency\":\"2000 MHz\",\"CPU Threads count\":\"16\",\"Switch chip model\":\"98DX4310\",\"Dimensions\":\"476 x 443 x 44 mm\",\"RouterOS license\":\"6\",\"Operating System\":\"RouterOS v7 (Special ROSE edition)\",\"Size of RAM\":\"32 GB\",\"Storage size\":\"128 MB\",\"Storage type\":\"NAND\",\"MTBF\":\"Approximately 200'000 hours at 25C\",\"Tested ambient temperature\":\"-20°C to 50°C\",\"Number of AC inputs\":\"2\",\"AC input range\":\"100-240\",\"Frequency (Hz)\":\"50-60\",\"Max power consumption\":\"286 W\",\"Max power consumption without attachments\":\"105 W\",\"Cooling type\":\"10 fans\",\"10/100/1000 Ethernet ports\":\"1\",\"Number of 1G/2.5G/5G/10G Ethernet ports\":\"2\",\"SFP+ ports\":\"4\",\"Number of 25G SFP28 ports\":\"4\",\"Number of 100G QSFP28 ports\":\"2\",\"Serial console port\":\"RJ45\",\"Number of USB ports\":\"2\",\"USB Power Reset\":\"Yes\",\"USB slot type\":\"USB 3.0 type A\",\"Max USB current (A)\":\"1\",\"Number of M.2 slots\":\"2\",\"CPU temperature monitor\":\"Yes\",\"PCB temperature monitor\":\"Yes\",\"Voltage Monitor\":\"Yes\",\"Mode button\":\"Yes\",\"Certification\":\"CE, EAC, ROHS\",\"IP\":\"20\",\"_www_title\":\"ROSE Data server (RDS)\",\"_www_tagline\":\"RDS is a high-performance, all-in-one storage, 100G networking, and container\\r\\nplatform designed for enterprise environments.  Featuring 20 U.2 NVMe storage slots and a special RouterOS Edition for Storage & Compute (ROSE).\",\"_hardware_title\":\"ROSE Data Server\"}",
+      "specsJson": "{\"Product code\":\"RDS2216-2XG-4S+4XS-2XQ\",\"Suggested price\":\"$1,950.00\",\"Architecture\":\"ARM 64bit\",\"CPU\":\"AL73400\",\"CPU core count\":\"16\",\"CPU nominal frequency\":\"2400 MHz\",\"CPU Threads count\":\"16\",\"Switch chip model\":\"98DX4310\",\"Dimensions\":\"476 x 443 x 44 mm\",\"RouterOS license\":\"6\",\"Operating System\":\"RouterOS v7 (Special ROSE edition)\",\"Size of RAM\":\"32 GB\",\"Storage size\":\"128 MB\",\"Storage type\":\"NAND\",\"MTBF\":\"Approximately 200'000 hours at 25C\",\"Tested ambient temperature\":\"-20°C to 50°C\",\"Number of AC inputs\":\"2\",\"AC input range\":\"100-240\",\"Frequency (Hz)\":\"50-60\",\"Max power consumption\":\"286 W\",\"Max power consumption without attachments\":\"105 W\",\"Cooling type\":\"10 fans\",\"10/100/1000 Ethernet ports\":\"1\",\"Number of 1G/2.5G/5G/10G Ethernet ports\":\"2\",\"SFP+ ports\":\"4\",\"Number of 25G SFP28 ports\":\"4\",\"Number of 100G QSFP28 ports\":\"2\",\"Serial console port\":\"RJ45\",\"Number of USB ports\":\"2\",\"USB Power Reset\":\"Yes\",\"USB slot type\":\"USB 3.0 type A\",\"Max USB current (A)\":\"1\",\"Number of M.2 slots\":\"2\",\"CPU temperature monitor\":\"Yes\",\"PCB temperature monitor\":\"Yes\",\"Voltage Monitor\":\"Yes\",\"Mode button\":\"Yes\",\"Certification\":\"CE, EAC, ROHS\",\"IP\":\"20\",\"_www_title\":\"ROSE Data server (RDS)\",\"_www_tagline\":\"RDS is a high-performance, all-in-one storage, 100G networking, and container\\r\\nplatform designed for enterprise environments.  Featuring 20 U.2 NVMe storage slots and a special RouterOS Edition for Storage & Compute (ROSE).\",\"_hardware_title\":\"ROSE Data Server\"}",
       "sourceHardwareSlug": "rose-data-server",
       "sourceWwwCode": "rds2216"
     },
@@ -4710,7 +4720,7 @@
     {
       "alias": "ftc21_ups",
       "rosettaDeviceId": "ftc21-ups",
-      "source": "www-code"
+      "source": "hardware-link"
     },
     {
       "alias": "ftc21-ups",
@@ -5320,12 +5330,12 @@
     {
       "alias": "knot_gateway_hl",
       "rosettaDeviceId": "knot-gateway-hl9",
-      "source": "www-code"
+      "source": "hardware-link"
     },
     {
       "alias": "knot_gateway_lr8",
       "rosettaDeviceId": "knot-gateway-lr8",
-      "source": "www-code"
+      "source": "hardware-link"
     },
     {
       "alias": "knot_lr8",
@@ -5498,6 +5508,11 @@
       "source": "matrix.csv"
     },
     {
+      "alias": "l14g-2ax-bt5-hl9-and-eg800q",
+      "rosettaDeviceId": "knot-gateway-hl9",
+      "source": "hardware-slug"
+    },
+    {
       "alias": "l14g-2ax-bt5-hl9&eg800q",
       "rosettaDeviceId": "knot-gateway-hl9",
       "source": "www-declared-code"
@@ -5506,6 +5521,11 @@
       "alias": "l14g-2ax-bt5-lr8",
       "rosettaDeviceId": "knot-gateway-lr8",
       "source": "matrix.csv"
+    },
+    {
+      "alias": "l14g-2ax-bt5-lr8-and-eg800k",
+      "rosettaDeviceId": "knot-gateway-lr8",
+      "source": "hardware-slug"
     },
     {
       "alias": "l14g-2ax-bt5-lr8&eg800k",
@@ -6008,6 +6028,11 @@
       "source": "hardware-slug"
     },
     {
+      "alias": "ltap lte12 ax",
+      "rosettaDeviceId": "ltap-lte12-ax",
+      "source": "matrix.csv"
+    },
+    {
       "alias": "ltap lte7 kit",
       "rosettaDeviceId": "ltap-lte7-kit",
       "source": "matrix.csv"
@@ -6031,6 +6056,11 @@
       "alias": "ltap_lr8g_lte6_kit",
       "rosettaDeviceId": "hw-ltap-lr8g-lte6-kit",
       "source": "www-code"
+    },
+    {
+      "alias": "ltap_lte12",
+      "rosettaDeviceId": "ltap-lte12-ax",
+      "source": "hardware-link"
     },
     {
       "alias": "ltap_lte7_kit",
@@ -6073,6 +6103,16 @@
       "source": "www-compare-id"
     },
     {
+      "alias": "ltap-5haxt2haxd",
+      "rosettaDeviceId": "ltap-lte12-ax",
+      "source": "matrix.csv"
+    },
+    {
+      "alias": "ltap-5haxt2haxd&eg120k-ea",
+      "rosettaDeviceId": "ltap-lte12-ax",
+      "source": "www-declared-code"
+    },
+    {
       "alias": "ltap-kit-series",
       "rosettaDeviceId": "hw-ltap-kit-series",
       "source": "hardware-slug"
@@ -6090,6 +6130,11 @@
     {
       "alias": "ltap-lr8g-lte6-kit",
       "rosettaDeviceId": "hw-ltap-lr8g-lte6-kit",
+      "source": "hardware-slug"
+    },
+    {
+      "alias": "ltap-lte12-ax",
+      "rosettaDeviceId": "ltap-lte12-ax",
       "source": "hardware-slug"
     },
     {
@@ -6128,6 +6173,16 @@
       "source": "collapsed"
     },
     {
+      "alias": "ltap5haxt2haxd",
+      "rosettaDeviceId": "ltap-lte12-ax",
+      "source": "collapsed"
+    },
+    {
+      "alias": "ltap5haxt2haxdandeg120kea",
+      "rosettaDeviceId": "ltap-lte12-ax",
+      "source": "collapsed"
+    },
+    {
       "alias": "ltapkitseries",
       "rosettaDeviceId": "hw-ltap-kit-series",
       "source": "collapsed"
@@ -6145,6 +6200,16 @@
     {
       "alias": "ltaplr8ltekit",
       "rosettaDeviceId": "hw-ltap-lr8-lte-kit",
+      "source": "collapsed"
+    },
+    {
+      "alias": "ltaplte12",
+      "rosettaDeviceId": "ltap-lte12-ax",
+      "source": "collapsed"
+    },
+    {
+      "alias": "ltaplte12ax",
+      "rosettaDeviceId": "ltap-lte12-ax",
       "source": "collapsed"
     },
     {
@@ -7251,6 +7316,11 @@
       "alias": "rb924i-2nd-bt5",
       "rosettaDeviceId": "knot",
       "source": "matrix.csv"
+    },
+    {
+      "alias": "rb924i-2nd-bt5-and-bg77",
+      "rosettaDeviceId": "knot",
+      "source": "hardware-slug"
     },
     {
       "alias": "rb924i-2nd-bt5&bg77",
@@ -9331,6 +9401,31 @@
     },
     {
       "kind": "www-product",
+      "id": "RB911-5HacD",
+      "reason": "referenced by a /hardware page or matrix row but not selected as spec source (identity disagreed, or lost an allowlisted multi-attach)"
+    },
+    {
+      "kind": "www-product",
+      "id": "RB911-5Hn",
+      "reason": "referenced by a /hardware page or matrix row but not selected as spec source (identity disagreed, or lost an allowlisted multi-attach)"
+    },
+    {
+      "kind": "www-product",
+      "id": "RB911-5HnD",
+      "reason": "referenced by a /hardware page or matrix row but not selected as spec source (identity disagreed, or lost an allowlisted multi-attach)"
+    },
+    {
+      "kind": "www-product",
+      "id": "RB911G-2HPnD",
+      "reason": "referenced by a /hardware page or matrix row but not selected as spec source (identity disagreed, or lost an allowlisted multi-attach)"
+    },
+    {
+      "kind": "www-product",
+      "id": "RB911G-5HPacD",
+      "reason": "referenced by a /hardware page or matrix row but not selected as spec source (identity disagreed, or lost an allowlisted multi-attach)"
+    },
+    {
+      "kind": "www-product",
       "id": "RB912UAG-2HPnD-OUT",
       "reason": "referenced by a /hardware page or matrix row but not selected as spec source (identity disagreed, or lost an allowlisted multi-attach)"
     },
@@ -9622,6 +9717,20 @@
       "kept": "cap-lte12-ax",
       "keptSource": "matrix.csv",
       "dropped": "hw-chateau-lte12",
+      "droppedSource": "www-declared-code"
+    },
+    {
+      "alias": "eg120k-ea",
+      "kept": "chateau-lte12-2025",
+      "keptSource": "matrix.csv",
+      "dropped": "ltap-lte12-ax",
+      "droppedSource": "matrix.csv"
+    },
+    {
+      "alias": "eg120k-ea",
+      "kept": "chateau-lte12-2025",
+      "keptSource": "matrix.csv",
+      "dropped": "ltap-lte12-ax",
       "droppedSource": "www-declared-code"
     },
     {
