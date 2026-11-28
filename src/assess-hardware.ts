@@ -629,6 +629,15 @@ export function suppressLinkOnlyClaims(classifications: Classification[]): void 
   }
 }
 
+/**
+ * Whether a /hardware/<slug> sitemap route is a hardware page worth assessing. Device pages are
+ * flat. The bare index route (""), the Docusaurus tag index (/hardware/tags) and nested routes
+ * such as /hardware/tags/lora (tag listings, in the sitemap since Nov 2026) are indexes.
+ */
+export function isHardwarePageSlug(slug: string): boolean {
+  return slug !== "" && slug !== "tags" && !slug.includes("/");
+}
+
 // ── Main ──
 
 async function main() {
@@ -637,7 +646,8 @@ async function main() {
   let slugToUrl: Map<string, string>;
   if (FROM_CACHE) {
     if (!existsSync(DEFAULT_CACHE_DIR)) throw new Error(`Cache dir missing: ${DEFAULT_CACHE_DIR}`);
-    const files = readdirSync(DEFAULT_CACHE_DIR).filter((f) => f.endsWith(".html"));
+    const files = readdirSync(DEFAULT_CACHE_DIR)
+      .filter((f) => f.endsWith(".html") && isHardwarePageSlug(f.slice(0, -".html".length)));
     slugToUrl = new Map(files.map((f) => {
       const slug = f.slice(0, -".html".length);
       return [slug, `${BASE}/hardware/${slug}`];
@@ -649,7 +659,7 @@ async function main() {
       const path = new URL(u).pathname.replace(/^\/+|\/+$/g, "");
       if (!path.startsWith("hardware/")) continue;
       const slug = path.slice("hardware/".length);
-      if (!slug) continue; // bare /hardware/ index route
+      if (!isHardwarePageSlug(slug)) continue;
       slugToUrl.set(slug, u);
     }
   }

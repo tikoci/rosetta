@@ -42,11 +42,6 @@ hardware_slug = "rose-data-server"
 www_code = "rds2216"
 note = "Marketing name; matrix code RDS2216-2XG-4S+4XS-2XQ, www product rds2216."
 
-["FTC21-ups"]
-class = "no-hardware-page"
-www_code = "ftc21_ups"
-note = "www product ftc21_ups exists (was never a fetch candidate); the /hardware/ftc21 page is the non-ups variant, so there is no /hardware page for the -ups SKU."
-
 ["R11e-LTE7"]
 class = "accessory"
 www_code = "r11e_lte7"
@@ -61,13 +56,3 @@ note = "www product chateau_lte12_2025 exists (maintainer-confirmed 2026-07-11);
 class = "no-hardware-page"
 www_code = "ltap_lte7_kit"
 note = "www product ltap_lte7_kit exists (maintainer-confirmed 2026-07-11); LTE7-kit family absent from /hardware. The base /hardware/ltap page exists; the LTE7 kit SKU does not."
-
-["KNOT Gateway HL9"]
-class = "no-hardware-page"
-www_code = "knot_gateway_hl"
-note = "New in the 2026-10-03 matrix. No /hardware page yet; the www code drops the trailing '9' (knot_gateway_hl, page names HL9/EG800Q), so no rule can reach it. Verified 2026-10-03."
-
-["KNOT Gateway LR8"]
-class = "no-hardware-page"
-www_code = "knot_gateway_lr8"
-note = "New in the 2026-10-03 matrix. No /hardware page yet; www product knot_gateway_lr8 exists (verified 2026-10-03)."

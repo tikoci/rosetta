@@ -13,13 +13,13 @@ describe("device-exceptions loader", () => {
   });
 
   test("a no-hardware-page device maps to its verified www code", () => {
-    expect(exceptionWwwCodeForDevice("KNOT Gateway HL9")).toBe("knot_gateway_hl");
+    expect(exceptionWwwCodeForDevice("LtAP LTE7 kit")).toBe("ltap_lte7_kit");
     expect(exceptionWwwCodeForDevice("hAP ax3")).toBe(undefined); // auto-resolves, not listed
   });
 
   test("exceptionWwwCodes is the de-duplicated set of www_code values", () => {
     const codes = exceptionWwwCodes();
-    expect(codes).toContain("knot_gateway_lr8");
+    expect(codes).toContain("chateau_lte12_2025");
     expect(new Set(codes).size).toBe(codes.length);
   });
 });

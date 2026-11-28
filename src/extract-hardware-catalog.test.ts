@@ -194,6 +194,14 @@ describe("buildCatalog — collapsed concatenation aliases (#67)", () => {
     expect(byAlias.get("rbcapgi5acd2nd")).toMatchObject({ rosettaDeviceId: "cap-ac", source: "collapsed" });
   });
 
+  test("Quick Guides pages are documents, not devices: no row, no aliases", () => {
+    const guide = mkPage({ slug: "quick-guide-zenith", category: "Quick Guides", tableModelCodes: ["ZL-1000x"] });
+    const device = mkPage({ slug: "zenith", category: "Ethernet routers", tableModelCodes: ["ZL-1000x"] });
+    const result = buildCatalog([], new Map(), [guide, device], []);
+    expect(result.catalogRows.map((r) => r.rosettaDeviceId)).toEqual(["hw-zenith"]);
+    expect(result.aliasRows.every((a) => a.rosettaDeviceId === "hw-zenith")).toBe(true);
+  });
+
   test("collapses a standalone row's own slug — its only identity — but never hardware-table codes", () => {
     // hw-chateau-lte12's single alias is its page slug; without collapsing it,
     // "chateaulte12" resolves to nothing.
