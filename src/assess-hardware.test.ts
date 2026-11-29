@@ -9,17 +9,18 @@
  */
 import { describe, expect, test } from "bun:test";
 import {
+  type Classification,
   canon,
   canonForms,
   canonNoRev,
   classify,
   computeSharedSubCodes,
   isBogusProductToken,
-  isDocumentOnlyPage,
   isHardwarePageSlug,
   type MatrixRow,
   type PageInfo,
   parsePage,
+  resolveCrossPageClaims,
   suppressLinkOnlyClaims,
 } from "./assess-hardware.ts";
 
@@ -254,14 +255,43 @@ describe("sitemap scope: hardware page slugs", () => {
   });
 });
 
-describe("document-only /hardware pages", () => {
-  test("Quick Guides category and manual/guide titles are documents", () => {
-    expect(isDocumentOnlyPage({ category: "Quick Guides", title: "Quick Guide - cAP ax" })).toBe(true);
-    expect(isDocumentOnlyPage({ category: "Quick Guides", title: "Safety and regulatory information - Chateau" })).toBe(true);
-    expect(isDocumentOnlyPage({ category: "IoT products", title: "TG-LR82 / TG-LR92 User Manual" })).toBe(true);
+describe("resolveCrossPageClaims: document pages", () => {
+  const mkClassification = (over: Partial<Classification> & { slug: string }): Classification => ({
+    cause: "unmatched",
+    matchedMatrixNames: [],
+    tableOnlyNames: [],
+    linkOnlyNames: [],
+    ownNames: [],
+    ...over,
   });
-  test("device pages are not", () => {
-    expect(isDocumentOnlyPage({ category: "IoT products", title: "TG-LR82" })).toBe(false);
-    expect(isDocumentOnlyPage({ category: null, title: "LtAP LTE12 ax" })).toBe(false);
+
+  test("a Quick Guide's code claim does not suppress the device page's table claim", () => {
+    // The device page lists its own model only in its regulatory table (a table-only claim);
+    // the quick guide links the product by code. Without the document rule, the guide's
+    // stronger claim would strip the device page's claim and orphan the row.
+    const pages = [
+      { category: "IoT products", title: "TG-LR82" },
+      { category: "Quick Guides", title: "Quick Guide - TG-LR82" },
+    ];
+    const device = mkClassification({ slug: "tg-lr82", cause: "matched-by-table", matchedMatrixNames: ["TG-LR82"], tableOnlyNames: ["TG-LR82"] });
+    const guide = mkClassification({ slug: "quick-guide-tg-lr82", cause: "matched-by-code", matchedMatrixNames: ["TG-LR82"] });
+    resolveCrossPageClaims(pages, [device, guide]);
+    expect(device.matchedMatrixNames).toEqual(["TG-LR82"]);
+    expect(device.cause).toBe("matched-by-table");
+    expect(guide.matchedMatrixNames).toEqual([]);
+    expect(guide.cause).toBe("unmatched");
+  });
+
+  test("a device page's code claim still suppresses another page's table-only claim", () => {
+    const pages = [
+      { category: "LTE products", title: "Chateau LTE7" },
+      { category: "LTE products", title: "Chateau LTE6 US" },
+    ];
+    const owner = mkClassification({ slug: "chateau-lte7", cause: "matched-by-code", matchedMatrixNames: ["Chateau LTE7"] });
+    const lister = mkClassification({ slug: "chateau-lte6-us", cause: "matched-by-table", matchedMatrixNames: ["Chateau LTE7"], tableOnlyNames: ["Chateau LTE7"] });
+    resolveCrossPageClaims(pages, [owner, lister]);
+    expect(owner.matchedMatrixNames).toEqual(["Chateau LTE7"]);
+    expect(lister.matchedMatrixNames).toEqual([]);
+    expect(lister.cause).toBe("unmatched");
   });
 });

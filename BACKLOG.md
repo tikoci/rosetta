@@ -15,6 +15,7 @@
 
 Drop one-line thoughts here. Promote later — to an issue if it gains shape, to a briefing if it needs thinking-first, or delete if it doesn't survive a re-read.
 
+- Property lookup ignores `cliref_flags`: since the November 2026 manual rewrite, former Bridge Hosts properties such as `disabled` and `dynamic` are described only as CLI-Reference print flags (`/interface/bridge/host`), so `routeros_lookup_property` can't answer them (0.12.1 Codex review, #255). CLI-Reference defaults also stay inside description text while `default_val` is null.
 - Keep merging `actions/setup-node`, `actions/upload-artifact`, and Docker action Dependabot bumps before GitHub's forced runtime transitions turn warnings into failures.
 - Benchmark feedback loop: periodically compare retrieval/explain changes against `~/GitHub/bench-routeros-tools`; promote `route-blackhole`, version-new Wi-Fi `ssid=`, and skill-vs-raw-doc packaging into rosetta fixtures when the benchmark corpus stabilizes.
 - Future `routeros_validate_command`: carry explicit static-vs-runtime provenance and include a bare-flag `blackhole` regression fixture because `/console/inspect` can accept forms that RouterOS runtime rejects.

@@ -1,7 +1,7 @@
 # cli-reference entry→inspect crosswalk (V-cliref-link-drift baseline; regenerate: make link-cliref-baseline)
 # counts 7.24	exact=962	alias=0	manual-only=98	entries=1060
 # counts 7.25	exact=967	alias=0	manual-only=96	entries=1063
-# counts 7.26	exact=967	alias=0	manual-only=149	entries=1116
+# counts 7.26	exact=966	alias=0	manual-only=158	entries=1124
 manual_version	source_path	source_type	match_kind	match_detail
 7.24	interface/bridge/msrp	Directory	manual-only	
 7.24	interface/bridge/msrp/attributes	Directory	manual-only	
@@ -197,6 +197,7 @@ manual_version	source_path	source_type	match_kind	match_detail
 7.25	system/swos/reset-config	Command	manual-only	
 7.25	system/swos/save-config	Command	manual-only	
 7.25	system/swos/upgrade	Command	manual-only	
+7.26	app/check-update	Command	manual-only	
 7.26	app/settings/remove-certificate	Command	manual-only	
 7.26	cmr	Settings Directory	manual-only	
 7.26	cmr/alert	Directory	manual-only	
@@ -230,6 +231,7 @@ manual_version	source_path	source_type	match_kind	match_detail
 7.26	cmr/vlan	Directory	manual-only	
 7.26	cmr/wifi	Directory	manual-only	
 7.26	cmr/wifi/radio	Directory	manual-only	
+7.26	container/check-update	Command	manual-only	
 7.26	interface/ethernet/poe	Directory	manual-only	
 7.26	interface/ethernet/poe/monitor	Command	manual-only	
 7.26	interface/ethernet/poe/power-cycle	Command	manual-only	
@@ -263,6 +265,7 @@ manual_version	source_path	source_type	match_kind	match_detail
 7.26	interface/ethernet/switch/qos/port/reset-counters	Command	manual-only	
 7.26	interface/ethernet/switch/qos/priority-flow-control	Directory	manual-only	
 7.26	interface/ethernet/switch/qos/profile	Directory	manual-only	
+7.26	interface/ethernet/switch/qos/reset-counters	Command	manual-only	
 7.26	interface/ethernet/switch/qos/settings	Settings Directory	manual-only	
 7.26	interface/ethernet/switch/qos/tx-manager	Directory	manual-only	
 7.26	interface/ethernet/switch/qos/tx-manager/queue	Directory	manual-only	
@@ -275,6 +278,7 @@ manual_version	source_path	source_type	match_kind	match_detail
 7.26	interface/ethernet/switch/unicast-fdb	Directory	manual-only	
 7.26	interface/ethernet/switch/unicast-fdb/flush	Command	manual-only	
 7.26	interface/lte/run-modem-update	Command	manual-only	
+7.26	interface/macsec/reset-counters	Command	manual-only	
 7.26	interface/pwr-line	Directory	manual-only	
 7.26	interface/pwr-line/blink	Command	manual-only	
 7.26	interface/pwr-line/configure	Command	manual-only	
@@ -301,6 +305,7 @@ manual_version	source_path	source_type	match_kind	match_detail
 7.26	interface/wifi/easymesh/sta	Directory	manual-only	
 7.26	interface/wifi/easymesh/topology	Directory	manual-only	
 7.26	interface/wifi/easymesh/wps-push-button	Command	manual-only	
+7.26	interface/wifi/meshpoint-paths	Command	manual-only	
 7.26	interface/wifi/trigger-radar	Command	manual-only	
 7.26	iot/gpio	Directory	manual-only	
 7.26	iot/gpio/analog	Directory	manual-only	
@@ -324,6 +329,7 @@ manual_version	source_path	source_type	match_kind	match_detail
 7.26	partitions/save-config-to	Command	manual-only	
 7.26	root/terminal	Directory	manual-only	
 7.26	routing/bfd/authentication	Directory	manual-only	
+7.26	routing/bgp/evpn/esi	Directory	manual-only	
 7.26	system/dashboard/settings	Settings Directory	manual-only	
 7.26	system/dashboard/show	Command	manual-only	
 7.26	system/default-configuration/wps-sync-mode-script	Settings Directory	manual-only	
@@ -342,6 +348,9 @@ manual_version	source_path	source_type	match_kind	match_detail
 7.26	system/swos/reset-config	Command	manual-only	
 7.26	system/swos/save-config	Command	manual-only	
 7.26	system/swos/upgrade	Command	manual-only	
+7.26	system/sync-e	Settings Directory	manual-only	
+7.26	system/sync-e/monitor	Command	manual-only	
+7.26	system/sync-e/port	Directory	manual-only	
 7.26	tool/apptraffic	Settings Directory	manual-only	
 7.26	tool/apptraffic/stats	Directory	manual-only	
 7.26	tool/apptraffic/stats/categories	Directory	manual-only	

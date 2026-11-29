@@ -60,7 +60,7 @@ r11e-lr9	module	IoT products		0		no-product-link	https://manual.mikrotik.com/har
 r11e-lr9g	module	IoT products		0		no-product-link	https://manual.mikrotik.com/hardware/r11e-lr9g	R11e-LR9G
 tg-bt5-in	module	IoT products	tg_bt5_in	9		unmatched	https://manual.mikrotik.com/hardware/tg-bt5-in	
 tg-bt5-out	module	IoT products	tg_bt5_out	9		unmatched	https://manual.mikrotik.com/hardware/tg-bt5-out	
-tg-lr-setup-guide	module	IoT products				unmatched	https://manual.mikrotik.com/hardware/tg-lr-setup-guide	
+tg-lr-setup-guide	series-or-doc	IoT products				unmatched	https://manual.mikrotik.com/hardware/tg-lr-setup-guide	
 tg-lr82	module	IoT products	tg_lr82	6		unmatched	https://manual.mikrotik.com/hardware/tg-lr82	
 tg-lr92	module	IoT products	tg_lr92	6		unmatched	https://manual.mikrotik.com/hardware/tg-lr92	
 wap-lr9-kit	device	IoT products	wap_lr9_kit	33		unmatched	https://manual.mikrotik.com/hardware/wap-lr9-kit	RB912R-2nD-LTm RBwAPR-2nD
@@ -85,128 +85,128 @@ wap-ac-kit-series	series-or-doc	LTE products		0	yes	unmatched	https://manual.mik
 wap-kit-series	series-or-doc	LTE products		0	yes	unmatched	https://manual.mikrotik.com/hardware/wap-kit-series	
 wap-r-ac	device	LTE products	wap_r_ac	41		unmatched	https://manual.mikrotik.com/hardware/wap-r-ac	
 quick-guide-5ghz-routerboard-ax-series	series-or-doc	Quick Guides			yes	unmatched	https://manual.mikrotik.com/hardware/quick-guide-5ghz-routerboard-ax-series	L11UG-5HaxD
-quick-guide-atl-lte18-kit	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-atl-lte18-kit	ATLGM EG18-EA
+quick-guide-atl-lte18-kit	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-atl-lte18-kit	ATLGM EG18-EA
 quick-guide-audience-series	series-or-doc	Quick Guides			yes	unmatched	https://manual.mikrotik.com/hardware/quick-guide-audience-series	
-quick-guide-cap-ax	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-cap-ax	cAPGi-5HaxD2HaxD
-quick-guide-cap-xl-ac	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-cap-xl-ac	RBcAPGi-5acD2nD
-quick-guide-ccr2004-16g-2s-plus	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2004-16g-2s-plus	
-quick-guide-ccr2004-16g-2s-plus-pc	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2004-16g-2s-plus-pc	CCR2004-16G-2S+PC
-quick-guide-ccr2004-1g-12s-plus-2xs	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2004-1g-12s-plus-2xs	CCR2004-1G-12S+2XS
-quick-guide-ccr2004-1g-2xs-pcie	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2004-1g-2xs-pcie	CCR2004-1G-2XS-PCIe
-quick-guide-ccr2116-12g-4s-plus	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2116-12g-4s-plus	CCR2116-12G-4S+
-quick-guide-ccr2216-1g-12xs-2xq	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2216-1g-12xs-2xq	CCR2216-1G-12XS-2XQ
-quick-guide-chateau-5g	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-5g	D53G-5HacD2HnD-TC
-quick-guide-chateau-5g-ax	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-5g-ax	
-quick-guide-chateau-5g-r16	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-5g-r16	RG520F-EU D53G-5HacD2HnD-TC
-quick-guide-chateau-lte18-ax	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-lte18-ax	EG18-EA S53UG+5HaxD2HaxD-TC
-quick-guide-chateau-lte6-ax	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-ax	S53UG+5HaxD2HaxD-TC
-quick-guide-chateau-lte6-us-us-version	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-us-us-version	D53G-5HacD2HnD-TC EG06-A
-quick-guide-crs106-1c-5s	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs106-1c-5s	CRS106-1C-5S
-quick-guide-crs112-8p-4s-in	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs112-8p-4s-in	CRS112-8P-4S-IN
-quick-guide-crs305-1g-4s-plus-out	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs305-1g-4s-plus-out	
-quick-guide-crs310-1g-5s-4s-plus-in	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs310-1g-5s-4s-plus-in	CRS310-1G-5S-4S+IN
-quick-guide-crs310-8g-plus-2s-plus-in	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs310-8g-plus-2s-plus-in	CRS310-8G+2S+IN
-quick-guide-crs312-4c-plus-8xg-rm	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs312-4c-plus-8xg-rm	CRS312-4C+8XG-RM
-quick-guide-crs318-16p-2s-plus-out	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs318-16p-2s-plus-out	CRS318-1Fi-15Fr-2S-OUT CRS318-16P-2S+OUT
-quick-guide-crs320-8p-8b-4s-plus-rm	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs320-8p-8b-4s-plus-rm	CRS320-8P-8B-4S+RM
-quick-guide-crs326-24s-plus-2q-plus-rm	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs326-24s-plus-2q-plus-rm	CRS326-24S+2Q+RM
-quick-guide-crs354-48g-4s-plus-2q-plus	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs354-48g-4s-plus-2q-plus	CRS354-48G-4S+2Q+RM
-quick-guide-crs504-4xq-in	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs504-4xq-in	CRS504-4XQ-IN
-quick-guide-crs504-4xq-out	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs504-4xq-out	CRS504-4XQ-OUT
-quick-guide-crs510-8xs-2xq-in	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs510-8xs-2xq-in	CRS510-8XS-2XQ-IN
-quick-guide-crs518-16xs-2xq-rm	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs518-16xs-2xq-rm	CRS518-16XS-2XQ-RM
-quick-guide-css610-1gi-7r-2s-plus-out	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-css610-1gi-7r-2s-plus-out	CSS610-1Gi-7R-2S+OUT
-quick-guide-css610-8g-2s-plus-in	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-css610-8g-2s-plus-in	CSS610-8G-2S+IN
-quick-guide-css610-8p-2s-plus-in	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-css610-8p-2s-plus-in	CSS610-8P-2S+IN
-quick-guide-css610-8p-2s-plus-out	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-css610-8p-2s-plus-out	CSS610-8P-2S+OUT
+quick-guide-cap-ax	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-cap-ax	cAPGi-5HaxD2HaxD
+quick-guide-cap-xl-ac	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-cap-xl-ac	RBcAPGi-5acD2nD
+quick-guide-ccr2004-16g-2s-plus	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2004-16g-2s-plus	
+quick-guide-ccr2004-16g-2s-plus-pc	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2004-16g-2s-plus-pc	CCR2004-16G-2S+PC
+quick-guide-ccr2004-1g-12s-plus-2xs	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2004-1g-12s-plus-2xs	CCR2004-1G-12S+2XS
+quick-guide-ccr2004-1g-2xs-pcie	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2004-1g-2xs-pcie	CCR2004-1G-2XS-PCIe
+quick-guide-ccr2116-12g-4s-plus	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2116-12g-4s-plus	CCR2116-12G-4S+
+quick-guide-ccr2216-1g-12xs-2xq	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ccr2216-1g-12xs-2xq	CCR2216-1G-12XS-2XQ
+quick-guide-chateau-5g	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-5g	D53G-5HacD2HnD-TC
+quick-guide-chateau-5g-ax	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-5g-ax	
+quick-guide-chateau-5g-r16	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-5g-r16	RG520F-EU D53G-5HacD2HnD-TC
+quick-guide-chateau-lte18-ax	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-lte18-ax	EG18-EA S53UG+5HaxD2HaxD-TC
+quick-guide-chateau-lte6-ax	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-ax	S53UG+5HaxD2HaxD-TC
+quick-guide-chateau-lte6-us-us-version	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-us-us-version	D53G-5HacD2HnD-TC EG06-A
+quick-guide-crs106-1c-5s	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs106-1c-5s	CRS106-1C-5S
+quick-guide-crs112-8p-4s-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs112-8p-4s-in	CRS112-8P-4S-IN
+quick-guide-crs305-1g-4s-plus-out	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs305-1g-4s-plus-out	
+quick-guide-crs310-1g-5s-4s-plus-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs310-1g-5s-4s-plus-in	CRS310-1G-5S-4S+IN
+quick-guide-crs310-8g-plus-2s-plus-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs310-8g-plus-2s-plus-in	CRS310-8G+2S+IN
+quick-guide-crs312-4c-plus-8xg-rm	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs312-4c-plus-8xg-rm	CRS312-4C+8XG-RM
+quick-guide-crs318-16p-2s-plus-out	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs318-16p-2s-plus-out	CRS318-1Fi-15Fr-2S-OUT CRS318-16P-2S+OUT
+quick-guide-crs320-8p-8b-4s-plus-rm	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs320-8p-8b-4s-plus-rm	CRS320-8P-8B-4S+RM
+quick-guide-crs326-24s-plus-2q-plus-rm	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs326-24s-plus-2q-plus-rm	CRS326-24S+2Q+RM
+quick-guide-crs354-48g-4s-plus-2q-plus	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs354-48g-4s-plus-2q-plus	CRS354-48G-4S+2Q+RM
+quick-guide-crs504-4xq-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs504-4xq-in	CRS504-4XQ-IN
+quick-guide-crs504-4xq-out	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs504-4xq-out	CRS504-4XQ-OUT
+quick-guide-crs510-8xs-2xq-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs510-8xs-2xq-in	CRS510-8XS-2XQ-IN
+quick-guide-crs518-16xs-2xq-rm	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs518-16xs-2xq-rm	CRS518-16XS-2XQ-RM
+quick-guide-css610-1gi-7r-2s-plus-out	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-css610-1gi-7r-2s-plus-out	CSS610-1Gi-7R-2S+OUT
+quick-guide-css610-8g-2s-plus-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-css610-8g-2s-plus-in	CSS610-8G-2S+IN
+quick-guide-css610-8p-2s-plus-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-css610-8p-2s-plus-in	CSS610-8P-2S+IN
+quick-guide-css610-8p-2s-plus-out	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-css610-8p-2s-plus-out	CSS610-8P-2S+OUT
 quick-guide-cube-60g-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-cube-60g-series	
 quick-guide-cube-60pro-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-cube-60pro-series	CubeG-5ac60ay CubeG-5ac60aypair
-quick-guide-ftc11xg	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ftc11xg	FTC11XG
-quick-guide-ftc21	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ftc21	
-quick-guide-ftc21-ups	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ftc21-ups	FTC21-ups
-quick-guide-g1-b	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g1-b	CRS317-1G-16S+RM CRS328-4C-20S-4S+RM CRS328-24P-4S+RM CRS354-48P-4S+2Q+RM
-quick-guide-g1-c	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g1-c	RB750UPr2
+quick-guide-ftc11xg	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ftc11xg	FTC11XG
+quick-guide-ftc21	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ftc21	
+quick-guide-ftc21-ups	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ftc21-ups	FTC21-ups
+quick-guide-g1-b	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g1-b	CRS317-1G-16S+RM CRS328-4C-20S-4S+RM CRS328-24P-4S+RM CRS354-48P-4S+2Q+RM
+quick-guide-g1-c	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g1-c	RB750UPr2
 quick-guide-g1-crs-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g1-crs-series	CRS305-1G-4S+IN CRS309-1G-8S+IN CRS326-24G-2S+RM
 quick-guide-g1-css106-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g1-css106-series	CSS106-5G-1S CSS106-1G-4P-1S
-quick-guide-g1-d	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g1-d	RB750Gr3 RB750r2 RB960PGS RB760iGS RB450Gx4 RB4011iGS+RM
+quick-guide-g1-d	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g1-d	RB750Gr3 RB750r2 RB960PGS RB760iGS RB450Gx4 RB4011iGS+RM
 quick-guide-g1-m-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g1-m-series	RBM33G
-quick-guide-g10a	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g10a	RB911G-5HPnD-QRT RB911G-5HPnD
-quick-guide-g10b	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g10b	RBOmniTikPG-5HacD
-quick-guide-g11	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g11	
-quick-guide-g12-a	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g12-a	RBcAP2nD RBcAPL-2nD RB951Ui-2nD RBmAP2nD RB951Ui-2HnD
-quick-guide-g12-b	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g12-b	RB941-2nD RB941-2nD-TC
-quick-guide-g14-a-hap-ac-lte6	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-g14-a-hap-ac-lte6	
-quick-guide-g14-b-chateau-lte12	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g14-b-chateau-lte12	EG12-EA
-quick-guide-g15	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g15	RB912R-2nD-LTm RBwAPR-2nD
+quick-guide-g10a	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g10a	RB911G-5HPnD-QRT RB911G-5HPnD
+quick-guide-g10b	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g10b	RBOmniTikPG-5HacD
+quick-guide-g11	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g11	
+quick-guide-g12-a	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g12-a	RBcAP2nD RBcAPL-2nD RB951Ui-2nD RBmAP2nD RB951Ui-2HnD
+quick-guide-g12-b	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g12-b	RB941-2nD RB941-2nD-TC
+quick-guide-g14-a-hap-ac-lte6	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-g14-a-hap-ac-lte6	
+quick-guide-g14-b-chateau-lte12	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g14-b-chateau-lte12	EG12-EA
+quick-guide-g15	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g15	RB912R-2nD-LTm RBwAPR-2nD
 quick-guide-g16-a-lhgr-kit-series	series-or-doc	Quick Guides			yes	unmatched	https://manual.mikrotik.com/hardware/quick-guide-g16-a-lhgr-kit-series	
 quick-guide-g16-b-sxtr-kit-series	series-or-doc	Quick Guides			yes	unmatched	https://manual.mikrotik.com/hardware/quick-guide-g16-b-sxtr-kit-series	SXTR
-quick-guide-g17-a-wap-lr8-kit	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g17-a-wap-lr8-kit	RBwAPR-2nD
-quick-guide-g17-b-wap-lr9-kit	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-g17-b-wap-lr9-kit	RBwAPR-2nD
-quick-guide-g19-b-lr-mini-pcie-card	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-g19-b-lr-mini-pcie-card	
-quick-guide-g19-c-5ghz-mini-pcie-card	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-g19-c-5ghz-mini-pcie-card	
-quick-guide-g19-d-2-4-ghz-mini-pcie	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g19-d-2-4-ghz-mini-pcie	
-quick-guide-g19-lte-mini-pcie-card	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-g19-lte-mini-pcie-card	
-quick-guide-g2	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g2	SXTR
+quick-guide-g17-a-wap-lr8-kit	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g17-a-wap-lr8-kit	RBwAPR-2nD
+quick-guide-g17-b-wap-lr9-kit	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-g17-b-wap-lr9-kit	RBwAPR-2nD
+quick-guide-g19-b-lr-mini-pcie-card	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-g19-b-lr-mini-pcie-card	
+quick-guide-g19-c-5ghz-mini-pcie-card	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-g19-c-5ghz-mini-pcie-card	
+quick-guide-g19-d-2-4-ghz-mini-pcie	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g19-d-2-4-ghz-mini-pcie	
+quick-guide-g19-lte-mini-pcie-card	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-g19-lte-mini-pcie-card	
+quick-guide-g2	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g2	SXTR
 quick-guide-g20-5ghz-routerboard-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g20-5ghz-routerboard-series	RB911G-5HPnD RB912UAG-5HPnD RB922UAGS-5HPacD
-quick-guide-g3	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g3	RBLDF-5nD RBLHG-5nD RBLHG-5HPnD-XL SXTsq RBSXTsq5nD
-quick-guide-g4	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g4	SXTsq RBSXTsq2nD
-quick-guide-g5	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g5	RBGrooveGA-52HPacn RBMetalG-52SHPacn
-quick-guide-g6	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g6	RB912UAG-5HPnD-OUT RB922UAGS-5HPacD-NM RB912UAG-5HPnD RB922UAGS-5HPacD
-quick-guide-g7-basebox-2	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g7-basebox-2	RB912UAG-2HPnD
-quick-guide-g8-a-cube-lite60	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g8-a-cube-lite60	
+quick-guide-g3	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g3	RBLDF-5nD RBLHG-5nD RBLHG-5HPnD-XL SXTsq RBSXTsq5nD
+quick-guide-g4	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g4	SXTsq RBSXTsq2nD
+quick-guide-g5	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g5	RBGrooveGA-52HPacn RBMetalG-52SHPacn
+quick-guide-g6	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g6	RB912UAG-5HPnD-OUT RB922UAGS-5HPacD-NM RB912UAG-5HPnD RB922UAGS-5HPacD
+quick-guide-g7-basebox-2	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g7-basebox-2	RB912UAG-2HPnD
+quick-guide-g8-a-cube-lite60	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g8-a-cube-lite60	
 quick-guide-g8-b-wap-60g-series	series-or-doc	Quick Guides			yes	unmatched	https://manual.mikrotik.com/hardware/quick-guide-g8-b-wap-60g-series	
 quick-guide-g8-c-lhg-60g-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g8-c-lhg-60g-series	
-quick-guide-g9-a	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g9-a	
-quick-guide-g9-b	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g9-b	RBcAPGi-5acD2nD RB952Ui-5ac2nD RB952Ui-5ac2nD-TC
-quick-guide-gpen21	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-gpen21	GPEN21
-quick-guide-groovea-52	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-groovea-52	
-quick-guide-hap-ac	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-hap-ac	RB962UiGS-5HacT2HnT
-quick-guide-hap-ac-3	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-hap-ac-3	RBD53iG-5HacD2HnD
-quick-guide-hap-ax	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-hap-ax	C52iG-5HaxD2HaxD-TC
-quick-guide-hap-ax-3	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-hap-ax-3	C53UiG+5HPaxD2HPaxD
-quick-guide-hap-ax-lite	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite	L41G-2axD
-quick-guide-hap-ax-lite-lte6	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite-lte6	L41G-2axD
-quick-guide-hex	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-hex	E50UG
-quick-guide-knot-lr8-kit	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-knot-lr8-kit	RB924iR-2nD-BT5
-quick-guide-knot-lr9-kit	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-knot-lr9-kit	RB924iR-2nD-BT5
-quick-guide-knot-r5	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-knot-r5	RB924i-2nD-BT5
-quick-guide-l009uigs-2haxd-in	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-l009uigs-2haxd-in	L009UiGS-2HaxD-IN
-quick-guide-l009uigs-rm	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-l009uigs-rm	L009UiGS-RM
-quick-guide-l23ugsr-5haxd2haxd	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-l23ugsr-5haxd2haxd	L23UGSR-5HaxD2HaxD
-quick-guide-ldf-lte6-kit	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-ldf-lte6-kit	
-quick-guide-lhgg-lte6-kit	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-lhgg-lte6-kit	
-quick-guide-lhggm-and-eg18-ea	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-lhggm-and-eg18-ea	EG18-EA LHGGM
-quick-guide-ltap-lr8-lte-kit	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte-kit	
-quick-guide-ltap-lr8-lte6-kit	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte6-kit	LtAP-2HnD
-quick-guide-ltap-lr9-lte-kit	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-ltap-lr9-lte-kit	
+quick-guide-g9-a	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g9-a	
+quick-guide-g9-b	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-g9-b	RBcAPGi-5acD2nD RB952Ui-5ac2nD RB952Ui-5ac2nD-TC
+quick-guide-gpen21	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-gpen21	GPEN21
+quick-guide-groovea-52	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-groovea-52	
+quick-guide-hap-ac	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-hap-ac	RB962UiGS-5HacT2HnT
+quick-guide-hap-ac-3	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-hap-ac-3	RBD53iG-5HacD2HnD
+quick-guide-hap-ax	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-hap-ax	C52iG-5HaxD2HaxD-TC
+quick-guide-hap-ax-3	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-hap-ax-3	C53UiG+5HPaxD2HPaxD
+quick-guide-hap-ax-lite	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite	L41G-2axD
+quick-guide-hap-ax-lite-lte6	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite-lte6	L41G-2axD
+quick-guide-hex	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-hex	E50UG
+quick-guide-knot-lr8-kit	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-knot-lr8-kit	RB924iR-2nD-BT5
+quick-guide-knot-lr9-kit	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-knot-lr9-kit	RB924iR-2nD-BT5
+quick-guide-knot-r5	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-knot-r5	RB924i-2nD-BT5
+quick-guide-l009uigs-2haxd-in	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-l009uigs-2haxd-in	L009UiGS-2HaxD-IN
+quick-guide-l009uigs-rm	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-l009uigs-rm	L009UiGS-RM
+quick-guide-l23ugsr-5haxd2haxd	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-l23ugsr-5haxd2haxd	L23UGSR-5HaxD2HaxD
+quick-guide-ldf-lte6-kit	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-ldf-lte6-kit	
+quick-guide-lhgg-lte6-kit	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-lhgg-lte6-kit	
+quick-guide-lhggm-and-eg18-ea	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-lhggm-and-eg18-ea	EG18-EA LHGGM
+quick-guide-ltap-lr8-lte-kit	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte-kit	
+quick-guide-ltap-lr8-lte6-kit	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte6-kit	LtAP-2HnD
+quick-guide-ltap-lr9-lte-kit	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-ltap-lr9-lte-kit	
 quick-guide-ltap-series	series-or-doc	Quick Guides			yes	unmatched	https://manual.mikrotik.com/hardware/quick-guide-ltap-series	
-quick-guide-mantbox-2-12s	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-mantbox-2-12s	
+quick-guide-mantbox-2-12s	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-mantbox-2-12s	
 quick-guide-mantbox-5-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-mantbox-5-series	
-quick-guide-mantbox-52-15s	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-mantbox-52-15s	
-quick-guide-netbox-5	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-netbox-5	
-quick-guide-netfiber-9	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-netfiber-9	CRS310-1G-5S-4S+OUT
+quick-guide-mantbox-52-15s	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-mantbox-52-15s	
+quick-guide-netbox-5	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-netbox-5	
+quick-guide-netfiber-9	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-netfiber-9	CRS310-1G-5S-4S+OUT
 quick-guide-netmetal-5-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-netmetal-5-series	RB922UAGS-5HPacD-NM RB922UAGS-5HPacD
-quick-guide-netmetal-ac	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-netmetal-ac	
+quick-guide-netmetal-ac	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-netmetal-ac	
 quick-guide-nray-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-nray-series	
 quick-guide-pwr-line-ap-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-pwr-line-ap-series	
-quick-guide-r11e-lr2	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-r11e-lr2	R11e-LR2
-quick-guide-r11el-ec200a-eu	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-r11el-ec200a-eu	
-quick-guide-r11el-fg621-ea	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-r11el-fg621-ea	
-quick-guide-rb4011igs-plus-5hacq2hnd-in	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-rb4011igs-plus-5hacq2hnd-in	RB4011iGS+5HacQ2HnD-IN
-quick-guide-rb5009ug-plus-s-plus-in	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rb5009ug-plus-s-plus-in	RB5009UG+S+IN
-quick-guide-rb5009upr-plus-s-plus-in	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rb5009upr-plus-s-plus-in	RB5009UPr+S+IN
-quick-guide-rb5009upr-plus-s-plus-out	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rb5009upr-plus-s-plus-out	RB5009UPr+S+OUT
-quick-guide-rb912uag-2hpnd	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rb912uag-2hpnd	RB912UAG-2HPnD
-quick-guide-rb960pgs-pb-powerbox-pro	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rb960pgs-pb-powerbox-pro	RB960PGS RB960PGS-PB
-quick-guide-rbftc11	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rbftc11	
-quick-guide-rbmapl-2nd	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-rbmapl-2nd	RBmAPL-2nD
-quick-guide-sxt-lte6-kit-us	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-sxt-lte6-kit-us	SXTR
-quick-guide-tg-bt5-in	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-in	
-quick-guide-tg-bt5-out	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-out	
+quick-guide-r11e-lr2	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-r11e-lr2	R11e-LR2
+quick-guide-r11el-ec200a-eu	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-r11el-ec200a-eu	
+quick-guide-r11el-fg621-ea	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-r11el-fg621-ea	
+quick-guide-rb4011igs-plus-5hacq2hnd-in	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-rb4011igs-plus-5hacq2hnd-in	RB4011iGS+5HacQ2HnD-IN
+quick-guide-rb5009ug-plus-s-plus-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rb5009ug-plus-s-plus-in	RB5009UG+S+IN
+quick-guide-rb5009upr-plus-s-plus-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rb5009upr-plus-s-plus-in	RB5009UPr+S+IN
+quick-guide-rb5009upr-plus-s-plus-out	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rb5009upr-plus-s-plus-out	RB5009UPr+S+OUT
+quick-guide-rb912uag-2hpnd	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rb912uag-2hpnd	RB912UAG-2HPnD
+quick-guide-rb960pgs-pb-powerbox-pro	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rb960pgs-pb-powerbox-pro	RB960PGS RB960PGS-PB
+quick-guide-rbftc11	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-rbftc11	
+quick-guide-rbmapl-2nd	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-rbmapl-2nd	RBmAPL-2nD
+quick-guide-sxt-lte6-kit-us	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-sxt-lte6-kit-us	SXTR
+quick-guide-tg-bt5-in	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-in	
+quick-guide-tg-bt5-out	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-out	
 quick-guide-wap-ac-series	series-or-doc	Quick Guides			yes	unmatched	https://manual.mikrotik.com/hardware/quick-guide-wap-ac-series	
-quick-guide-wap-lr2-kit	device	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-wap-lr2-kit	RBwAPR-2nD R11e-LR2
+quick-guide-wap-lr2-kit	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-wap-lr2-kit	RBwAPR-2nD R11e-LR2
 quick-guide-wap-r-ac-series	series-or-doc	Quick Guides			yes	unmatched	https://manual.mikrotik.com/hardware/quick-guide-wap-r-ac-series	
-safety-regulatory-information-chateau	device	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/safety-regulatory-information-chateau	D53G-5HacD2HnD-TC
+safety-regulatory-information-chateau	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/safety-regulatory-information-chateau	D53G-5HacD2HnD-TC
 rbm11g	device	RouterBOARD	m11g	25		unmatched	https://manual.mikrotik.com/hardware/rbm11g	
 crs-series	series-or-doc	Switches		0	yes	no-product-link	https://manual.mikrotik.com/hardware/crs-series	
 crs112-8g-4s-in	device	Switches	CRS112-8G-4S-IN	28		unmatched	https://manual.mikrotik.com/hardware/crs112-8g-4s-in	

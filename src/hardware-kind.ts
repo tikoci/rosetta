@@ -47,20 +47,43 @@ const DOC_SLUGS = new Set(["compliance"]);
 /** Standalone radio-module SKUs (LoRa/LTE/BT plug-ins), matched on their code prefix. */
 const MODULE_SLUG_RE = /^(r11e-(lr|lte)|tg-(lr|bt))/;
 
+/**
+ * /hardware sidebar categories that hold documents about devices, not devices. MikroTik added
+ * "Quick Guides" in Nov 2026: one quick-start page per product that already has its own
+ * /hardware page.
+ */
+export const DOC_ONLY_HARDWARE_CATEGORIES: ReadonlySet<string> = new Set(["Quick Guides"]);
+
+/** Titles of a document filed under a device category ("TG-LR82 / TG-LR92 User Manual"). */
+const DOC_TITLE_RE = /\b(?:user manual|setup guide|quick guide)\b/i;
+
+/**
+ * Whether a /hardware page documents devices rather than being one. Such a page claims no
+ * matrix row (assess-hardware resolveCrossPageClaims), never becomes a hardware_catalog row
+ * (extract-hardware-catalog), and is audited as `series-or-doc`, because its model codes would
+ * otherwise compete with the real devices'.
+ */
+export function isDocumentOnlyPage(page: { category: string | null; title: string }): boolean {
+  return (page.category !== null && DOC_ONLY_HARDWARE_CATEGORIES.has(page.category)) || DOC_TITLE_RE.test(page.title);
+}
+
 /** manual.mikrotik.com/hardware categories that are accessories/interfaces, not devices. */
 const ACCESSORY_CATEGORIES = new Set(["Accessories", "Antennas", "Interfaces"]);
 
 /**
  * Classify a /hardware page. `slug` is the page slug (last URL segment), `category` its
- * declared hardware category (may be null), `isSeries` whether the page is a series/index page.
+ * declared hardware category (may be null), `isSeries` whether the page is a series/index page,
+ * `title` its page title (a document page is `series-or-doc`, see isDocumentOnlyPage).
  */
 export function classifyHardwareKind(
   slug: string,
   category: string | null,
   isSeries: boolean,
+  title = "",
 ): HardwareKind {
   if (Object.hasOwn(OVERRIDES, slug)) return OVERRIDES[slug];
   if (isSeries || slug.endsWith("-series") || DOC_SLUGS.has(slug)) return "series-or-doc";
+  if (isDocumentOnlyPage({ category, title })) return "series-or-doc";
   if (MODULE_SLUG_RE.test(slug)) return "module";
   if (category && ACCESSORY_CATEGORIES.has(category)) return "accessory";
   return "device";

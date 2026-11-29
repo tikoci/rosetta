@@ -54,9 +54,10 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { canon, isDocumentOnlyPage, loadMatrixRows, type MatrixRow, normCode, slugify } from "./assess-hardware.ts";
+import { canon, loadMatrixRows, type MatrixRow, normCode, slugify } from "./assess-hardware.ts";
 import { db, initDb, setDbMeta } from "./db.ts";
 import { exceptionWwwCodeForDevice } from "./device-exceptions.ts";
+import { isDocumentOnlyPage } from "./hardware-kind.ts";
 import { curatedWwwCodeForSlug, curatedWwwRows } from "./hardware-www-map.ts";
 import { MATRIX_CSV_RELATIVE_PATH } from "./paths.ts";
 

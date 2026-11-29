@@ -7,7 +7,7 @@
  * briefings/B-0018-product-naming-three-source-map.md.
  */
 import { describe, expect, test } from "bun:test";
-import { classifyHardwareKind } from "./hardware-kind.ts";
+import { classifyHardwareKind, isDocumentOnlyPage } from "./hardware-kind.ts";
 
 describe("classifyHardwareKind", () => {
   test("off-matrix routers/CPEs are devices", () => {
@@ -50,5 +50,22 @@ describe("classifyHardwareKind", () => {
   test("a kit that bundles a module is a device, not a module (only standalone SKUs are modules)", () => {
     expect(classifyHardwareKind("ltap-lr8-lte6-kit", "IoT products", false)).toBe("device");
     expect(classifyHardwareKind("wap-lr9-kit", "IoT products", false)).toBe("device");
+  });
+});
+
+describe("document-only /hardware pages", () => {
+  test("Quick Guides category and manual/guide titles are documents", () => {
+    expect(isDocumentOnlyPage({ category: "Quick Guides", title: "Quick Guide - cAP ax" })).toBe(true);
+    expect(isDocumentOnlyPage({ category: "Quick Guides", title: "Safety and regulatory information - Chateau" })).toBe(true);
+    expect(isDocumentOnlyPage({ category: "IoT products", title: "TG-LR82 / TG-LR92 User Manual" })).toBe(true);
+  });
+  test("device pages are not", () => {
+    expect(isDocumentOnlyPage({ category: "IoT products", title: "TG-LR82" })).toBe(false);
+    expect(isDocumentOnlyPage({ category: null, title: "LtAP LTE12 ax" })).toBe(false);
+  });
+  test("documents are audited as series-or-doc, not device or module", () => {
+    expect(classifyHardwareKind("quick-guide-cap-ax", "Quick Guides", false, "Quick Guide - cAP ax")).toBe("series-or-doc");
+    expect(classifyHardwareKind("tg-lr-setup-guide", "IoT products", false, "TG-LR82 / TG-LR92 User Manual")).toBe("series-or-doc");
+    expect(classifyHardwareKind("tg-lr82", "IoT products", false, "TG-LR82")).toBe("module");
   });
 });
