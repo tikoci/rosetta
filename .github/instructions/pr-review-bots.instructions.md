@@ -16,7 +16,7 @@ one signal will mis-read the state of the PR.
 - **CodeRabbit is a status check, not a findings gate.** Its check turns **green when
   its review run finishes** — green means "CodeRabbit is done looking," **not** "your
   findings are addressed." Do not read a green CodeRabbit check as permission to merge.
-  It re-reviews on demand via an `@coderabbitai review` PR comment.
+  It re-reviews on demand via an `@coderabbitai review` PR comment: the maintainer's call, never an agent's.
 - **Copilot is a requested reviewer.** Its review lands as state **`COMMENTED`**, never
   `CHANGES_REQUESTED`. So `gh pr view N --json reviewDecision` will **not** show it as
   blocking or pending the way a human "changes requested" review would — the findings
@@ -70,10 +70,13 @@ a one-shot you do once and forget. Two behaviors trip agents up:
   auto-resolves a subset when the anchored lines move), so the unresolved count will
   often be **smaller than the comment count** — reconcile against the GraphQL
   `isResolved==false` list above, never against `pulls/N/comments`.
-- **Your fix push triggers a fresh bot pass that can open *new* threads.** CodeRabbit
-  re-reviews on push (Copilot may too), so re-run the unresolved-threads query **after**
-  the re-review settles, not the moment you push. Reply-then-resolve each new thread; only
-  when that list is empty *and* the re-review check is green is the conversation gate clear.
+- **A fix push does not start a new bot pass, and you must not ask for one.** CodeRabbit
+  reviews once on ready (`auto_incremental_review: false` in `.coderabbit.yaml`), per the
+  house PR flow (<https://tikoci.dev/house/skills/tikoci-pr-flow/SKILL.md>); an agent never
+  comments `@coderabbitai review` or re-requests Copilot. If new threads do appear (the
+  maintainer asked for a re-review), reply-then-resolve them too. The conversation gate is
+  clear when the unresolved list is empty and `copilot-gate.yml` is green (it fails while
+  Copilot is still a pending reviewer).
 
 Reply to a bot thread with the fixing commit SHA before resolving it — it leaves an audit
 trail of *why* it was closed, and mirrors the flow used across recent rosetta PRs.

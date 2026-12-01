@@ -286,7 +286,7 @@ table move fail release QA instead of reaching an agent.
 
 ### CSV requires manual download
 
-The old `curl -X POST -d "ax=matrix"` API is dead (late 2025). MikroTik's product matrix is now a Laravel Livewire/PowerGrid table. Export via browser: visit `mikrotik.com/products/matrix`, click export, choose "All". See `matrix/CLAUDE.md` for column schema.
+The old `curl -X POST -d "ax=matrix"` API is dead (late 2025). MikroTik's product matrix is now a Laravel Livewire/PowerGrid table. Export via browser: visit `mikrotik.com/products/matrix`, click export, choose "All". The column schema is the positional mapping in `src/extract-devices.ts` (`main()`), which assumes the export's header row as committed in the dated `matrix/<YYYY-MM-DD>/` snapshots.
 
 ### Product page test results + block diagrams
 

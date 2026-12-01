@@ -23,10 +23,10 @@ procedure; read that file for the "why."
 ## When NOT to use
 
 - Draft PRs — bots don't review drafts.
-- As a substitute for requesting a fresh bot pass. Re-review costs money (Copilot) or burns
-  a rate-limited slot (CodeRabbit: 1-3/hour) — only request one (`@coderabbitai review` PR
-  comment, or re-request the Copilot reviewer) for fixes big/ambiguous enough to warrant a
-  second look. A one-line string fix doesn't need it; resolve the thread and move on.
+- To get another bot pass. Never request one yourself (no `@coderabbitai review` comment,
+  no re-requesting Copilot): in the house PR flow
+  (<https://tikoci.dev/house/skills/tikoci-pr-flow/SKILL.md>) CodeRabbit reviews once on
+  ready, and any re-review is the maintainer's call.
 
 ## Procedure
 
@@ -80,8 +80,9 @@ procedure; read that file for the "why."
 6. **After pushing fixes, re-check — don't assume the push resolved anything.**
    - A fix push does **not** auto-resolve the thread it fixes; it may flip to `isOutdated`,
      which looks handled in the UI but is not `isResolved`.
-   - The push also triggers a fresh CodeRabbit pass (and possibly Copilot) that can open
-     **new** threads. Wait for that re-review to settle, then repeat step 3.
+   - A push does not start a new CodeRabbit pass here (`auto_incremental_review: false` in
+     `.coderabbit.yaml`). Don't wait for one or ask for one. If new bot threads do appear
+     (for example the maintainer requested a re-review), repeat step 3 for them.
    - Loop steps 3-6 until the unresolved list is empty.
 
 7. **Confirm the gate is actually clear.**

@@ -20,7 +20,7 @@ cleanup build?
 
 ## What's grounding this
 
-- `tikoci/bench-routeros-tools` `REPORT.md` + `docs/REPORT_LIVE.md` (structural
+- [tikoci/bench-routeros-tools](https://github.com/tikoci/bench-routeros-tools) `REPORT.md` + `docs/REPORT_LIVE.md` (structural
   metrics and live pilots, incl. the `vendordoc-steer` condition — literally the
   forum-post steering workflow — added as a 4th live rung).
 - Forum thread [#270916](https://forum.mikrotik.com/t/steering-ai-to-use-new-manual-mikrotik-com/270916)
