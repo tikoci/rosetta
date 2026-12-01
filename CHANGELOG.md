@@ -22,6 +22,11 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **QA content floors follow MikroTik's move of property tables into the CLI Reference.** On 2026-11-30 the Bridging, Bridge IGMP/MLD snooping, legacy CAPsMAN and Wi-Fi CAPsMAN pages lost their property tables, and their descriptions moved to the CLI Reference. The table floors now sit about 10% under the current corpus (≥475 page tables, ≥4,750 data rows, ≥1,250 table-linked properties). The page spot check pins Ethernet instead of Bridging. The migrated-property check now requires six moved menus, adding `interface/bridge`, `caps-man/manager` and `interface/wifi/capsman`, to answer from described CLI Reference fields.
+- **`routeros_explain_command`'s `model` argument no longer promises a future feature.** Its description and the `model-context-unused` warning now say that rosetta has no per-device command data, and point to `routeros_device_lookup` for hardware and to centrs for validation against a real router.
+
 ## [0.12.1] — 2026-11-28
 
 ### Changed
