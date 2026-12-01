@@ -1,6 +1,6 @@
 ---
 description: "Pointer for the work-tracking split: GitHub issues are commitments, briefings are research, backlog is the loose/thinking-first layer, tasks/ is a frozen archive."
-applyTo: "tasks/**, briefings/**, BACKLOG.md, VALIDATION.md, CLAUDE.md"
+applyTo: "tasks/**, briefings/**, BACKLOG.md, VALIDATION.md, AGENTS.md"
 ---
 # Issues vs briefings (tasks/ is archived)
 

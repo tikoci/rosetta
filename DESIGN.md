@@ -1,7 +1,7 @@
 # Design — rosetta
 
 > **Audience:** LLM agents working on this codebase. Explains *why* things are the way they are.
-> For project orientation and the routing map, see `CLAUDE.md`.
+> For project orientation and the routing map, see `AGENTS.md`.
 > For install, operations, and schema reference, see `MANUAL.md`.
 > For ideas and future work, see `BACKLOG.md`.
 
@@ -373,7 +373,7 @@ Rosetta may return commands an operator or runner could execute, but it must not
 
 ### External benchmark feedback loop
 
-`~/GitHub/bench-routeros-tools` is the local benchmark harness that compares agentic RouterOS approaches. It treats rosetta as one grounding source alongside baseline model knowledge, skill-file context, and live-device checks. Its reports are **pilot evidence**, not rosetta's CI contract, but they are useful regression signals when changing retrieval, skills, `routeros_explain_command`, or future validation surfaces.
+[tikoci/bench-routeros-tools](https://github.com/tikoci/bench-routeros-tools) is the benchmark harness that compares agentic RouterOS approaches. It treats rosetta as one grounding source alongside baseline model knowledge, skill-file context, and live-device checks. Its reports are **pilot evidence**, not rosetta's CI contract, but they are useful regression signals when changing retrieval, skills, `routeros_explain_command`, or future validation surfaces.
 
 Durable lessons from the May 2026 live pilots:
 
@@ -415,7 +415,7 @@ Current lean:
 | [tikoci/vscode-tikbook](https://github.com/tikoci/vscode-tikbook) | RouterOS script notebook for VSCode. Potential consumer of this DB for Copilot-assisted scripting. |
 | [tikoci/lsp-routeros-ts](https://github.com/tikoci/lsp-routeros-ts) | Consumer: hover help, property docs, command path → URL mapping. |
 | [tikoci/netinstall](https://github.com/tikoci/netinstall) | RouterOS REST API gotchas (HTTP verb mapping, property name differences). |
-| `~/GitHub/bench-routeros-tools` | Local benchmark harness for structural and live-agent RouterOS command-generation tests. Uses rosetta as a grounding source and quickchr/CHR as device truth for selected cases. |
+| [tikoci/bench-routeros-tools](https://github.com/tikoci/bench-routeros-tools) | Benchmark harness for structural and live-agent RouterOS command-generation tests. Uses rosetta as a grounding source and quickchr/CHR as device truth for selected cases. |
 
 ### restraml GitHub Pages tools
 

@@ -10,7 +10,7 @@ AGENTS.md
 .github/copilot-instructions.md
 .github/instructions/**
 .github/prompts/**
-.github/skills/**
+.agents/skills/**
 
 # Test fixtures — intentionally malformed Markdown that exercises the parser
 fixtures/**

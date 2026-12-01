@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && if out=$(bun run scripts/db-doctor.ts 2>&1); then echo \"ros-help.db grounding: OK ($(echo \"$out\" | grep -m1 release_tag | tr -s ' '))\"; else echo \"$out\"; echo 'ros-help.db is NOT trusted for grounding. Run make db-sync (stop the rosetta MCP server first) before making claims about shipped data.'; fi; exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
