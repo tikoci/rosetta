@@ -13,10 +13,10 @@ Instead of vector embeddings, rosetta uses **SQLite [FTS5](https://www.sqlite.or
 | Data Source | Coverage |
 |-------------|----------|
 | Documentation pages | ~400 pages from MikroTik's live Docusaurus manual |
-| Property definitions | Every menu's arguments and flags from MikroTik's CLI Reference, plus the property tables still on manual pages (fewer each release as MikroTik moves them into the CLI Reference) |
-| Command tree | Every menu, command and argument from `/console/inspect` (~5,000 commands) |
+| Property definitions | Published CLI Reference arguments and flags, plus the property tables still on manual pages (fewer each release as MikroTik moves them into the CLI Reference); some CLI Reference menus still lack descriptions |
+| Command tree | Menus, commands and arguments captured by `/console/inspect` on CHR (~5,000 commands); build-flag and hardware-gated menus are absent |
 | Version history | Command data for 70+ RouterOS 7 releases from 7.9 on, stable and development |
-| Changelogs | Every RouterOS 7 changelog entry, by version and category |
+| Changelogs | Indexed RouterOS 7 changelog entries, by version and category |
 | Hardware products | The current product matrix (~150 devices): specs, pricing, block diagrams |
 | Hardware overlay | ~250 devices (matrix + legacy/EOL + accessories), with ~1,300 curated aliases for cross-source device lookup |
 | Performance benchmarks | ~3,000 ethernet and IPSec test results from product pages |
