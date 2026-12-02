@@ -129,11 +129,10 @@ House rules: <https://tikoci.dev/house/skills/tikoci-house/SKILL.md>. All are **
 URL** (`https://tikoci.dev/house/skills/<name>/SKILL.md`); read the one that matches the task.
 Where rosetta differs, House exceptions says how; adopt the rest as the work touches it.
 
-- Adopted as written: `tikoci-house`, `tikoci-grounding`, `tikoci-testing`, `tikoci-cli-mcp`,
-  `tikoci-crossref`.
+- Adopted as written: `tikoci-house`, `tikoci-grounding`, `tikoci-testing`, `tikoci-crossref`.
 - Partial (see exceptions): `tikoci-docs`, `tikoci-pr-flow`, `tikoci-release`, `tikoci-ci`,
   `tikoci-github`, `tikoci-dependencies`, `tikoci-data-contracts`, `tikoci-toolchain`,
-  `tikoci-linting`, `tikoci-home`.
+  `tikoci-linting`, `tikoci-home`, `tikoci-cli-mcp`.
 
 ## House exceptions
 
@@ -156,6 +155,9 @@ Where rosetta differs, House exceptions says how; adopt the rest as the work tou
     `exactOptionalPropertyTypes`.
   - `tikoci-data-contracts`: the release DB asset ships in WAL mode and installs convert it;
     `src/db.ts` opens its connection at import.
+  - `tikoci-cli-mcp`: "shared core, thin adapters" is the target, not yet met; `src/mcp.ts` and
+    `src/browse.ts` still carry logic that belongs in `src/query.ts`, and every surface that
+    imports `src/db.ts` opens the database at import.
 
 ## Development defaults
 

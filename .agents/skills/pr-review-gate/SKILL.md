@@ -18,11 +18,11 @@ procedure; read that file for the "why."
 - A PR just went Ready for Review, or you pushed a fix commit, and you're about to tell the
   user the PR is done/mergeable.
 - `gh pr merge` refuses despite green checks.
-- The user asks to address, triage, or close out review comments.
+- The user asks to address, triage, or close out review comments — on a draft too. CodeRabbit
+  skips drafts, but Copilot can review one, so check for existing threads either way.
 
 ## When NOT to use
 
-- Draft PRs — bots don't review drafts.
 - To get another bot pass. Never request one yourself (no `@coderabbitai review` comment,
   no re-requesting Copilot): in the house PR flow
   (<https://tikoci.dev/house/skills/tikoci-pr-flow/SKILL.md>) CodeRabbit reviews once on
@@ -109,6 +109,6 @@ Re-review settled, no new threads. mergeStateStatus: CLEAN. Mergeable.
 ## What this skill does NOT do
 
 - Merge the PR — that's a separate explicit action.
-- Request a fresh bot review automatically — ask the user first; it costs money or burns a
-  rate-limited slot (see "When NOT to use").
+- Request a fresh bot review, or suggest one. Re-reviews are the maintainer's call (see
+  "When NOT to use").
 - Resolve a human reviewer's thread on their behalf.
