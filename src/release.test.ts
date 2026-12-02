@@ -1358,9 +1358,9 @@ describe("qa.yml", () => {
       /COMMANDS.*-lt 1000/,
       /DEVICES.*-lt 100/,
       /PROPERTIES.*-lt 1000/,
-      /PAGE_TABLES.*-lt 500/,
-      /PAGE_TABLE_DATA_ROWS.*-lt 5100/,
-      /TABLE_PROPERTIES.*-lt 1600/,
+      /PAGE_TABLES.*-lt 475/,
+      /PAGE_TABLE_DATA_ROWS.*-lt 4750/,
+      /TABLE_PROPERTIES.*-lt 1250/,
       /HARDWARE_CATALOG.*-lt 200/,
       /DEVICE_ALIASES.*-lt 600/,
       /TEST_RESULTS.*-lt 2000/,
@@ -1383,15 +1383,22 @@ describe("qa.yml", () => {
 
   test("pins page-level spot checks the corpus-wide table floors are too loose to catch", () => {
     const qa = readText(".github/workflows/qa.yml");
-    expect(qa).toMatch(/BRIDGE_PROPS.*-lt 100/);
+    expect(qa).toMatch(/ETHERNET_PROPS.*-lt 100/);
     expect(qa).toMatch(/UM_TABLES.*-lt 3/);
-    expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 3/);
-    // Bridging counts table-linked rows only (bullet-list properties would mask a table loss),
-    // and each requested CLI-Reference field counts once however often the parser stored it.
-    expect(qa).toMatch(/BRIDGE_PROPS=.*LIKE '%\/docs\/bridging-and-switching' OR p\.url LIKE '%\/docs\/bridging-and-switching\/'\) AND r\.source_table_row_id IS NOT NULL/);
+    expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 6/);
+    // The pinned page counts table-linked rows only (bullet-list properties would mask a table
+    // loss), and each requested CLI-Reference field counts once however often the parser stored it.
+    expect(qa).toMatch(/ETHERNET_PROPS=.*LIKE '%\/docs\/wired-connections\/ethernet' OR p\.url LIKE '%\/docs\/wired-connections\/ethernet\/'\) AND r\.source_table_row_id IS NOT NULL/);
     expect(qa).toMatch(/UM_TABLES=.*user-manager' OR p\.url LIKE '%\/docs\/authentication-authorization-accounting\/user-manager\/'/);
     expect(qa).toMatch(/MIGRATED_FIELDS=.*COUNT\(DISTINCT e\.source_path \|\| ' ' \|\| f\.name\)/);
-    for (const field of ["'user-manager/user' AND f.name = 'shared-users'", "'ip/hotspot/user/profile' AND f.name = 'rate-limit'", "'queue/simple' AND f.name = 'max-limit'"]) {
+    for (const field of [
+      "'user-manager/user' AND f.name = 'shared-users'",
+      "'ip/hotspot/user/profile' AND f.name = 'rate-limit'",
+      "'queue/simple' AND f.name = 'max-limit'",
+      "'interface/bridge' AND f.name = 'ageing-time'",
+      "'caps-man/manager' AND f.name = 'enabled'",
+      "'interface/wifi/capsman' AND f.name = 'enabled'",
+    ]) {
       expect(qa).toContain(field);
     }
   });

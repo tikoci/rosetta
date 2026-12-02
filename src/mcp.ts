@@ -959,7 +959,7 @@ Boundaries: Documentation is RouterOS v7 from the manual export this DB was buil
       model: z
         .string()
         .optional()
-        .describe("Optional device model context. Accepted for future use; device-specific validation is not implemented."),
+        .describe("Optional device model. Not used to check the command: rosetta has no per-device command data. Use routeros_device_lookup for hardware specs; validating against a real router belongs to centrs."),
     },
   },
   async ({ command, ros_version, model }) => {

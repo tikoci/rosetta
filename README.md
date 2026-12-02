@@ -12,17 +12,18 @@ Instead of vector embeddings, rosetta uses **SQLite [FTS5](https://www.sqlite.or
 
 | Data Source | Coverage |
 |-------------|----------|
-| Documentation pages | 369 pages (~641K words) from MikroTik's live Docusaurus manual |
-| Property definitions | 2,799 from manual tables, plus 10,833 fields from the CLI Reference (1,062 menus and commands) |
-| Command tree | 5,333 commands, 576 dirs, 37K arguments |
-| Version history | 67 RouterOS versions with command data (7.9–7.25rc1) |
-| Hardware products | 155 current matrix devices — specs, pricing, block diagrams |
-| Hardware overlay | 258 devices (matrix + legacy/EOL + accessories), resolved via ~1,280 curated alias mappings for cross-source device lookup |
-| Performance benchmarks | 3,162 tests across 143 devices (ethernet + IPSec) |
-| YouTube transcripts | 746 videos, ~2,479 transcript segments |
-| Callout blocks | 880 warnings, notes, and tips |
+| Documentation pages | ~400 pages from MikroTik's live Docusaurus manual |
+| Property definitions | Published CLI Reference arguments and flags, plus the property tables still on manual pages (fewer each release as MikroTik moves them into the CLI Reference); some CLI Reference menus still lack descriptions |
+| Command tree | Menus, commands and arguments captured by `/console/inspect` on CHR (~5,000 commands); build-flag and hardware-gated menus are absent |
+| Version history | Command data for 70+ RouterOS 7 releases from 7.9 on, stable and development |
+| Changelogs | Indexed RouterOS 7 changelog entries, by version and category |
+| Hardware products | The current product matrix (~150 devices): specs, pricing, block diagrams |
+| Hardware overlay | ~250 devices (matrix + legacy/EOL + accessories), with ~1,300 curated aliases for cross-source device lookup |
+| Performance benchmarks | ~3,000 ethernet and IPSec test results from product pages |
+| YouTube transcripts | ~750 MikroTik videos with chapter-level transcript segments |
+| Callout blocks | ~800 warnings, notes, and tips |
 
-Counts are from the 0.11.3-next.114 release DB; `routeros_stats` reports the live numbers for the DB you're running.
+Sizes are rough; `routeros_stats` reports exact counts for the DB you're running.
 
 Documentation covers RouterOS **v7 only**. Prose is extracted live from <https://manual.mikrotik.com> on each release build — no more stale export to keep in sync. MikroTik is moving property tables from the manual pages into its CLI Reference, which rosetta also ingests: property lookups and command explanations use the CLI Reference entry for a menu when it has the better answer, and say which source each answer came from (see `DESIGN.md`). The command tree itself comes from inspect.json.
 
@@ -134,10 +135,10 @@ Rosetta answers the MCP handshake, and some clients time out while it downloads.
 For a pinned install, use the same exact package version as the client's config:
 
 ```sh
-bunx @tikoci/rosetta@0.11.3 --setup
+bunx @tikoci/rosetta@X.Y.Z --setup
 ```
 
-Replace `0.11.3` with your configured version and use the same `--db` / `DB_PATH`
+Replace `X.Y.Z` with your configured version and use the same `--db` / `DB_PATH`
 if overridden. Each package version has its own default DB, so setting up one
 version does not prepare another. Setup still prints floating stable config
 snippets: for a pinned or prerelease install, edit the package argument to retain
@@ -164,7 +165,7 @@ bunx @tikoci/rosetta@next     # newest build: a prerelease, or latest when none 
 
 `@next` is never behind `latest`: each stable release also moves `next` unless a newer prerelease is already there, so it is safe to leave `@next` in an MCP config. `bunx @tikoci/rosetta` (no tag) and `bunx @tikoci/rosetta@latest` always resolve to the default, non-prerelease channel — publishing a prerelease never moves `latest`.
 
-> **Dist-tags, not semver ranges.** A version range like `^0.11.3-next` is **not** equivalent to a dist-tag. npm's prerelease range matching only spans the exact `[major,minor,patch]` tuple written in the range, so it stops tracking new prereleases the moment a patch/minor bump happens. `@next` is the "follow forever" mechanism. The older `@alpha` / `@beta` / `@rc` tags are retired and no longer receive updates — switch any config using them to `@next`.
+> **Dist-tags, not semver ranges.** A version range like `^X.Y.Z-next` is **not** equivalent to a dist-tag. npm's prerelease range matching only spans the exact `[major,minor,patch]` tuple written in the range, so it stops tracking new prereleases the moment a patch/minor bump happens. `@next` is the "follow forever" mechanism. The older `@alpha` / `@beta` / `@rc` tags are retired and no longer receive updates — switch any config using them to `@next`.
 
 ### Configure your MCP client
 
