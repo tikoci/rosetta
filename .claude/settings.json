@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" 2>/dev/null || { echo \"ros-help.db grounding: NOT CHECKED (cannot cd to CLAUDE_PROJECT_DIR). Treat ros-help.db as untrusted until make db-doctor says OK.\"; exit 0; }; command -v bun >/dev/null 2>&1 || { echo \"ros-help.db grounding: NOT CHECKED (bun is not on PATH; install Bun per CONTRIBUTING.md, then run make db-doctor). Treat ros-help.db as untrusted.\"; exit 0; }; if out=$(bun run scripts/db-doctor.ts 2>&1); then echo \"ros-help.db grounding: OK ($(echo \"$out\" | grep -m1 release_tag | tr -s ' '))\"; else echo \"$out\"; echo \"ros-help.db is NOT trusted for grounding. Run make db-sync (stop the rosetta MCP server first) before making claims about shipped data.\"; fi; exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

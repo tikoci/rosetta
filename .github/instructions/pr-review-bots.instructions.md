@@ -6,17 +6,19 @@ applyTo: "src/**, bin/**, scripts/**, .github/**, *.md, tasks/**, briefings/**"
 
 This is the rationale doc. For the runnable step-by-step procedure (list unresolved
 threads, resolve them, re-check after a push), use the `pr-review-gate` skill
-(`.github/skills/pr-review-gate/SKILL.md`) instead of re-deriving the `gh` commands here.
+(`.agents/skills/pr-review-gate/SKILL.md`) instead of re-deriving the `gh` commands here.
 
-When a rosetta PR is marked **Ready for Review** (not while it is a draft), **two**
-bots review it: `copilot-pull-request-reviewer` and `coderabbitai`. They surface
+When a rosetta PR is marked **Ready for Review**, **two** bots review it:
+`copilot-pull-request-reviewer` and `coderabbitai`. CodeRabbit skips drafts and PRs labeled
+`skip-review` (docs, nits, version bumps; set it before ready); Copilot can
+also review a draft, so a draft may already carry Copilot threads. They surface
 their findings through *different* GitHub mechanisms, so an agent that checks only
 one signal will mis-read the state of the PR.
 
 - **CodeRabbit is a status check, not a findings gate.** Its check turns **green when
   its review run finishes** — green means "CodeRabbit is done looking," **not** "your
   findings are addressed." Do not read a green CodeRabbit check as permission to merge.
-  It re-reviews on demand via an `@coderabbitai review` PR comment.
+  It re-reviews on demand via an `@coderabbitai review` PR comment: the maintainer's call, never an agent's.
 - **Copilot is a requested reviewer.** Its review lands as state **`COMMENTED`**, never
   `CHANGES_REQUESTED`. So `gh pr view N --json reviewDecision` will **not** show it as
   blocking or pending the way a human "changes requested" review would — the findings
@@ -70,10 +72,13 @@ a one-shot you do once and forget. Two behaviors trip agents up:
   auto-resolves a subset when the anchored lines move), so the unresolved count will
   often be **smaller than the comment count** — reconcile against the GraphQL
   `isResolved==false` list above, never against `pulls/N/comments`.
-- **Your fix push triggers a fresh bot pass that can open *new* threads.** CodeRabbit
-  re-reviews on push (Copilot may too), so re-run the unresolved-threads query **after**
-  the re-review settles, not the moment you push. Reply-then-resolve each new thread; only
-  when that list is empty *and* the re-review check is green is the conversation gate clear.
+- **A fix push does not start a new bot pass, and you must not ask for one.** CodeRabbit
+  reviews once on ready (`auto_incremental_review: false` in `.coderabbit.yaml`), per the
+  house PR flow (<https://tikoci.dev/house/skills/tikoci-pr-flow/SKILL.md>); an agent never
+  comments `@coderabbitai review` or re-requests Copilot. If new threads do appear (the
+  maintainer asked for a re-review), reply-then-resolve them too. The conversation gate is
+  clear when the unresolved list is empty and `copilot-gate.yml` is green (it fails while
+  Copilot is still a pending reviewer).
 
 Reply to a bot thread with the fixing commit SHA before resolving it — it leaves an audit
 trail of *why* it was closed, and mirrors the flow used across recent rosetta PRs.

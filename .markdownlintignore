@@ -5,12 +5,14 @@
 
 # LLM instruction files (agent-facing, intentionally use patterns linters flag) —
 # see .github/instructions/llm-instruction-files-excluded-from-mdlint.instructions.md
-CLAUDE.md
-AGENTS.md
+**/CLAUDE.md
+**/AGENTS.md
 .github/copilot-instructions.md
 .github/instructions/**
 .github/prompts/**
-.github/skills/**
+.agents/skills/**
+.claude/prompts/**
+.claude/skills/**
 
 # Test fixtures — intentionally malformed Markdown that exercises the parser
 fixtures/**

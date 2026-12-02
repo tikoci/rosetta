@@ -36,14 +36,19 @@ ros-help.db.gz
 cliref-archive/
 
 # Skills cache (fetched from GitHub API — not committed like transcripts/dude).
-# Anchored to root so .github/skills/ (Claude Code skills) is NOT ignored.
+# Anchored to root so .agents/skills/ (repo skills) is NOT ignored.
 /skills/
 
 # Claude Code local settings (settings.local.json, scheduled_tasks.lock) —
-# but .claude/skills/ is committed: symlinks into .github/skills/ so Claude
-# Code can see this repo's skills, same as Copilot does.
+# but .claude/skills (a symlink to ../.agents/skills, so Claude Code sees the
+# repo skills) and the shared .claude/settings.json (SessionStart db-doctor
+# hook) are committed.
 .claude/*
-!.claude/skills/
+!.claude/skills
+!.claude/settings.json
+
+# Temporary agent/human work (tikoci-house): repro scripts, logs, drafts.
+.scratch/
 .mcp.json
 
 # Coverage output should not be .git; CI saves as artifact

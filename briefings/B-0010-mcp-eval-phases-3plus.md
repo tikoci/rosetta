@@ -43,7 +43,7 @@ duplicating:
   expansion (24→35 queries), self-supervised baseline regeneration against the Docusaurus corpus, and a
   "Bug Ledger" of real ETL/MCP defects the audit surfaced (routed to issues #58–#60). That's Phase 0/1
   work in this briefing's terms, not Phase 3+.
-- `~/GitHub/bench-routeros-tools` — external benchmark of RouterOS agent-support strategies (MCPs,
+- [tikoci/bench-routeros-tools](https://github.com/tikoci/bench-routeros-tools) — external benchmark of RouterOS agent-support strategies (MCPs,
   skills, retrieval); grounds rosetta's value proposition from outside its own eval harness. See
   `DESIGN.md` → "External benchmark feedback loop."
 

@@ -15,9 +15,8 @@
 
 Drop one-line thoughts here. Promote later — to an issue if it gains shape, to a briefing if it needs thinking-first, or delete if it doesn't survive a re-read.
 
-- Property lookup ignores `cliref_flags`: since the November 2026 manual rewrite, former Bridge Hosts properties such as `disabled` and `dynamic` are described only as CLI-Reference print flags (`/interface/bridge/host`), so `routeros_lookup_property` can't answer them (0.12.1 Codex review, #255). CLI-Reference defaults also stay inside description text while `default_val` is null.
 - Keep merging `actions/setup-node`, `actions/upload-artifact`, and Docker action Dependabot bumps before GitHub's forced runtime transitions turn warnings into failures.
-- Benchmark feedback loop: periodically compare retrieval/explain changes against `~/GitHub/bench-routeros-tools`; promote `route-blackhole`, version-new Wi-Fi `ssid=`, and skill-vs-raw-doc packaging into rosetta fixtures when the benchmark corpus stabilizes.
+- Benchmark feedback loop: periodically compare retrieval/explain changes against [tikoci/bench-routeros-tools](https://github.com/tikoci/bench-routeros-tools); promote `route-blackhole`, version-new Wi-Fi `ssid=`, and skill-vs-raw-doc packaging into rosetta fixtures when the benchmark corpus stabilizes.
 - Future `routeros_validate_command`: carry explicit static-vs-runtime provenance and include a bare-flag `blackhole` regression fixture because `/console/inspect` can accept forms that RouterOS runtime rejects.
 - TUI longer wishlist: tab completion, persistent history (`~/.rosetta/browse_history`), export (JSON/CSV/Markdown), audit views, bookmarks. None individually picked up — promote one to an issue if a real need surfaces (the former TUI umbrella #27 closed 2026-10-04; promote individual items directly).
 - Rung-1 steering skill: a skill encoding the `llms.txt → .md → cli-reference` workflow (per B-0013), possibly wrapping the one-shot CLI idea tracked in B-0015. Cross-repo (`routeros-skills` or repo-local per the centrs#150 pattern) — promote once centrs#150's onboarding pilot lands.
@@ -51,11 +50,6 @@ Fired 2026-10-20: **versioned manual** — `/docs/7.24/` and `/docs/7.25/` now s
 ---
 
 ## Active work
-
-The bounded next stable release is tracked in
-[#204](https://github.com/tikoci/rosetta/issues/204). The `0.12 — MCP surface`
-milestone is a longer-term theme, not a requirement to finish every member before
-0.12.0. The 0.11.3 release tracker and milestone are closed.
 
 Tracked in [GitHub Issues](https://github.com/tikoci/rosetta/issues) since 2026-07-10 (migration: [#18](https://github.com/tikoci/rosetta/issues/18)). The commands below need an authenticated [`gh` CLI](https://cli.github.com/); without it, the [Issues tab](https://github.com/tikoci/rosetta/issues) shows the same thing. List it live:
 

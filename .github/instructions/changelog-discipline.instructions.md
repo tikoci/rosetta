@@ -1,6 +1,6 @@
 ---
 description: "Use when a change has a user-visible effect. Records exactly one CHANGELOG.md bullet under [Unreleased]."
-applyTo: "src/**, bin/**, scripts/**, .github/workflows/**, README.md, MANUAL.md, DESIGN.md, CLAUDE.md, CHANGELOG.md, tasks/**, briefings/**, BACKLOG.md, VALIDATION.md"
+applyTo: "src/**, bin/**, scripts/**, .github/workflows/**, README.md, MANUAL.md, DESIGN.md, AGENTS.md, CHANGELOG.md, tasks/**, briefings/**, BACKLOG.md, VALIDATION.md"
 ---
 # Changelog discipline
 

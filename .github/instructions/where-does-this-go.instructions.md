@@ -1,5 +1,5 @@
 ---
-description: "Canonical routing rule for where information belongs: GitHub issue, briefing, backlog, DESIGN, MANUAL, CHANGELOG, VALIDATION, or CLAUDE."
+description: "Canonical routing rule for where information belongs: GitHub issue, briefing, backlog, DESIGN, MANUAL, CHANGELOG, VALIDATION, or AGENTS."
 applyTo: "*.md, .github/instructions/**"
 ---
 # Where does this go?
@@ -12,9 +12,11 @@ Use one canonical home for each kind of information:
 - **Waiting on a specific external event** → `BACKLOG.md` Triggers
 - **Durable rationale or architecture tradeoff** → `DESIGN.md`
 - **Operator, install, release, or re-extraction procedure** → `MANUAL.md`
-- **Project orientation and routing map** → `CLAUDE.md`
+- **Project orientation, routing map, house adoption and exceptions** → `AGENTS.md`
 - **User-visible shipped behavior** → `CHANGELOG.md`
 - **Load-bearing invariant and proof** → `VALIDATION.md`
-- **Agent-specific entrypoint shim** → `AGENTS.md` or `.github/copilot-instructions.md`, pointing back to `CLAUDE.md`
+- **Agent-specific entrypoint shim** → `CLAUDE.md` (only `@AGENTS.md`) or `.github/copilot-instructions.md` (a pointer to `AGENTS.md`)
+- **A repeatable agent workflow** → `.agents/skills/<name>/SKILL.md` (never a new `.github/instructions` file)
+- **Temporary work** (repro scripts, logs, drafts) → gitignored `.scratch/`; move anything worth keeping to its proper home
 
-Other files should point at the canonical home, not restate it.
+Other files should point at the canonical home, not restate it. The house version of this rule is <https://tikoci.dev/house/skills/tikoci-docs/SKILL.md>; rosetta's extra homes (MANUAL, VALIDATION, briefings) are listed as exceptions in `AGENTS.md`.

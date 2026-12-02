@@ -6,7 +6,7 @@ applyTo: "src/db.ts"
 
 ## Key Rules
 - Use `bun:sqlite` — never `better-sqlite3` or other drivers
-- WAL mode + foreign keys enabled in `initDb()`
+- Journal mode depends on who opens the file. Writable dev and extract databases run `initDb()`, which sets WAL and `foreign_keys=ON`. Package-managed databases (`DB_READONLY`, `isManagedDbPath`) are opened `{ readonly: true }` in rollback-journal mode. Opening a WAL file read-only is not reliable: it fails on macOS when the `-shm` sidecar is missing, and in a read-only directory where SQLite can't create the sidecars (it can work on Linux with a writable directory). So installs convert the downloaded file with `journal_mode=DELETE` (`src/db-lifecycle.ts`), and `src/setup.ts`'s probes open read-write. The release asset itself still ships as WAL (#265).
 - `DB_PATH` env var overrides default `ros-help.db`
 - Singleton pattern: one `Database` instance shared across modules
 
