@@ -9,7 +9,8 @@ threads, resolve them, re-check after a push), use the `pr-review-gate` skill
 (`.agents/skills/pr-review-gate/SKILL.md`) instead of re-deriving the `gh` commands here.
 
 When a rosetta PR is marked **Ready for Review**, **two** bots review it:
-`copilot-pull-request-reviewer` and `coderabbitai`. CodeRabbit skips drafts; Copilot can
+`copilot-pull-request-reviewer` and `coderabbitai`. CodeRabbit skips drafts and PRs labeled
+`skip-review` (docs, nits, version bumps; set it before ready); Copilot can
 also review a draft, so a draft may already carry Copilot threads. They surface
 their findings through *different* GitHub mechanisms, so an agent that checks only
 one signal will mis-read the state of the PR.

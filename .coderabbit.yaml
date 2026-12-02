@@ -5,6 +5,8 @@
 #   - review only when a PR is marked ready-for-review (skip drafts)
 #   - one review per ready PR; no automatic per-commit incremental re-reviews
 #   - re-review on demand with an `@coderabbitai review` PR comment
+#   - the `skip-review` label keeps CodeRabbit off a PR (docs, nits, version
+#     bumps; house tikoci-pr-flow). Set it before marking the PR ready.
 # If the OSS rate limit becomes painful, the next step is to set
 # reviews.auto_review.enabled=false and have a workflow_run job comment
 # `@coderabbitai review` only after CI succeeds for the PR head SHA.
@@ -28,6 +30,8 @@ reviews:
     enabled: true
     drafts: false
     auto_incremental_review: false
+    labels:
+      - "!skip-review"
     ignore_usernames:
       - dependabot[bot]
   tools:
