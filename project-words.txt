@@ -104,6 +104,7 @@ descr
 descs
 dfn
 dfstest
+DGX
 dhcpv
 diffable
 directivity
@@ -442,6 +443,7 @@ strawman
 streamable
 subcodes
 subdirs
+sublist
 subpages
 subshell
 subshells

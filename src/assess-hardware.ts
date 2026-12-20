@@ -286,31 +286,50 @@ function canonicalizeRegulatoryType(headerType: RegulatoryType, id: string): Reg
  *
  * Category titles are HTML-attribute text, sometimes quoted ("60 GHz products", contains a
  * space) and sometimes bare (title=Switches, single word) — both forms must be matched.
+ *
+ * The expanded marker moved in December 2026: it used to be `aria-expanded=true` on the
+ * category <a> itself; now the <a> is followed by a separate caret
+ * `<button aria-label="Collapse sidebar category '…'" aria-expanded=true>`. Both are matched.
  */
-function extractSidebarCategory(html: string): { name: string; members: Array<{ slug: string; title: string }> } | null {
+export function extractSidebarCategory(html: string): { name: string; slug: string; members: Array<{ slug: string; title: string }> } | null {
   const sidebarStart = html.indexOf("theme-doc-sidebar");
   if (sidebarStart === -1) return null;
   const sidebarEnd = html.indexOf("</nav>", sidebarStart);
   const sidebar = html.slice(sidebarStart, sidebarEnd === -1 ? undefined : sidebarEnd);
 
   const titleRe = 'title=(?:"([^"]*)"|([^ >]+))';
-  const activeRe = new RegExp(`aria-expanded=true[^>]*href=([^ >]+)><span ${titleRe}`);
-  const active = activeRe.exec(sidebar);
+  const buttonActiveRe = new RegExp(`href=([^ >]+)><span ${titleRe}[^>]*>[^<]*</span></a><button[^>]*aria-expanded=true`);
+  const linkActiveRe = new RegExp(`aria-expanded=true[^>]*href=([^ >]+)><span ${titleRe}`);
+  const active = buttonActiveRe.exec(sidebar) ?? linkActiveRe.exec(sidebar);
   if (!active) return null;
   const name = active[2] || active[3];
+  const slug = hardwareHrefSlug(active[1]);
 
   const ulStart = sidebar.indexOf("<ul class=menu__list>", active.index + active[0].length);
   const ulEnd = sidebar.indexOf("</ul>", ulStart);
-  if (ulStart === -1 || ulEnd === -1) return { name, members: [] };
+  if (ulStart === -1 || ulEnd === -1) return { name, slug, members: [] };
   const membersHtml = sidebar.slice(ulStart, ulEnd);
 
   const memberRe = new RegExp(`href=([^ >]+)><span ${titleRe}`, "g");
   const members: Array<{ slug: string; title: string }> = [];
   for (const m of membersHtml.matchAll(memberRe)) {
-    const slug = m[1].replace(/^\/hardware\//, "").replace(/\/$/, "");
-    if (slug) members.push({ slug, title: m[2] || m[3] });
+    const memberSlug = hardwareHrefSlug(m[1]);
+    if (memberSlug) members.push({ slug: memberSlug, title: m[2] || m[3] });
   }
-  return { name, members };
+  return { name, slug, members };
+}
+
+function hardwareHrefSlug(href: string): string {
+  return href.replace(/^\/hardware\//, "").replace(/\/$/, "");
+}
+
+/**
+ * A sidebar category's own landing page (/hardware/switches, /hardware/quick-guides, …) lists
+ * its members; it is not a device or a document. They entered the sitemap in December 2026.
+ * Recognized as the page whose slug is its own expanded category's link.
+ */
+export function isCategoryIndexPage(slug: string, html: string): boolean {
+  return extractSidebarCategory(html)?.slug === slug;
 }
 
 export function parsePage(slug: string, url: string, html: string): PageInfo {
@@ -722,6 +741,7 @@ async function main() {
   mkdirSync(DEFAULT_CACHE_DIR, { recursive: true });
 
   const pages: PageInfo[] = [];
+  const categoryIndexPages: string[] = [];
   let fetchErrors = 0;
 
   for (const slug of slugs) {
@@ -743,10 +763,15 @@ async function main() {
       }
     }
 
+    if (isCategoryIndexPage(slug, html)) {
+      categoryIndexPages.push(slug);
+      continue;
+    }
     pages.push(parsePage(slug, url, html));
   }
 
-  console.log(`Fetched/read: ${pages.length}, errors: ${fetchErrors}`);
+  console.log(`Fetched/read: ${pages.length + categoryIndexPages.length}, errors: ${fetchErrors}`);
+  console.log(`Skipped ${categoryIndexPages.length} sidebar category index page(s): ${categoryIndexPages.join(", ")}`);
 
   // ── Cross-reference against matrix.csv ──
   const matrixRows = loadMatrixRows(MATRIX_CSV);

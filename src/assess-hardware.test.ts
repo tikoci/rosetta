@@ -15,7 +15,9 @@ import {
   canonNoRev,
   classify,
   computeSharedSubCodes,
+  extractSidebarCategory,
   isBogusProductToken,
+  isCategoryIndexPage,
   isHardwarePageSlug,
   type MatrixRow,
   type PageInfo,
@@ -240,6 +242,39 @@ describe("productLinks sort order", () => {
     </article></body></html>`;
     const p = parsePage("cube-lite60", "https://manual.mikrotik.com/hardware/cube-lite60", html);
     expect(p.productLinks).toEqual(["cube_lite60", "qm_x"]);
+  });
+});
+
+describe("extractSidebarCategory: expanded sidebar category", () => {
+  const members = `<ul class=menu__list><li class="theme-doc-sidebar-item-link menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/hardware/apa-1/><span title=APA-1 class=linkLabel_WmDU>APA-1</span></a><li class="theme-doc-sidebar-item-link menu__list-item"><a class=menu__link tabindex=0 href=/hardware/ftc11xg/><span title=FTC11XG class=linkLabel_WmDU>FTC11XG</span></a></ul>`;
+  const collapsed = `<li class="theme-doc-sidebar-item-category menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist" href=/hardware/quick-guides/><span title="Quick Guides" class=categoryLinkLabel_W154>Quick Guides</span></a><button aria-label="Expand sidebar category 'Quick Guides'" aria-expanded=false type=button class="clean-btn menu__caret"></button></div>`;
+
+  test("caret-button form (manual.mikrotik.com since Dec 2026)", () => {
+    const html = `<div class="theme-doc-sidebar-container"><nav>${collapsed}<li class="theme-doc-sidebar-item-category menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href=/hardware/accessories/><span title=Accessories class=categoryLinkLabel_W154>Accessories</span></a><button aria-label="Collapse sidebar category 'Accessories'" aria-expanded=true type=button class="clean-btn menu__caret"></button></div>${members}</nav></div>`;
+    expect(extractSidebarCategory(html)).toEqual({
+      name: "Accessories",
+      slug: "accessories",
+      members: [
+        { slug: "apa-1", title: "APA-1" },
+        { slug: "ftc11xg", title: "FTC11XG" },
+      ],
+    });
+  });
+
+  test("aria-expanded on the category link (pre-Dec 2026 form)", () => {
+    const html = `<div class="theme-doc-sidebar-container"><nav><a class="menu__link menu__link--sublist" aria-expanded=true href=/hardware/60-ghz-products/><span title="60 GHz products">60 GHz products</span></a>${members}</nav></div>`;
+    expect(extractSidebarCategory(html)?.name).toBe("60 GHz products");
+    expect(extractSidebarCategory(html)?.members.map((m) => m.slug)).toEqual(["apa-1", "ftc11xg"]);
+  });
+
+  test("a category's own landing page is recognized as its index, a member page is not", () => {
+    const html = (active: string) => `<div class="theme-doc-sidebar-container"><nav><a class="menu__link menu__link--sublist" href=/hardware/${active}/><span title=Accessories class=categoryLinkLabel_W154>Accessories</span></a><button aria-label="Collapse sidebar category 'Accessories'" aria-expanded=true type=button></button></div>${members}</nav></div>`;
+    expect(isCategoryIndexPage("accessories", html("accessories"))).toBe(true);
+    expect(isCategoryIndexPage("apa-1", html("accessories"))).toBe(false);
+  });
+
+  test("no expanded category returns null", () => {
+    expect(extractSidebarCategory(`<div class="theme-doc-sidebar-container"><nav>${collapsed}</nav></div>`)).toBeNull();
   });
 });
 
