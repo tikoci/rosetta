@@ -2115,19 +2115,13 @@
         "cap_ax"
       ],
       "tableModelCodes": [
-        "cAPGi-5HaxD2HaxD",
-        "---"
+        "cAPGi-5HaxD2HaxD"
       ],
       "regulatoryIds": [
         {
           "model": "cAPGi-5HaxD2HaxD",
           "type": "FCC ID",
           "id": "TV7CPG52X"
-        },
-        {
-          "model": "---",
-          "type": "FCC ID",
-          "id": "---"
         }
       ],
       "nonDefaultIps": [],

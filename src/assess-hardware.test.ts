@@ -19,6 +19,7 @@ import {
   isBogusProductToken,
   isCategoryIndexPage,
   isHardwarePageSlug,
+  isPlaceholderCell,
   type MatrixRow,
   type PageInfo,
   parsePage,
@@ -328,5 +329,24 @@ describe("resolveCrossPageClaims: document pages", () => {
     expect(owner.matchedMatrixNames).toEqual(["Chateau LTE7"]);
     expect(lister.matchedMatrixNames).toEqual([]);
     expect(lister.cause).toBe("unmatched");
+  });
+});
+
+describe("placeholder cells in Model / regulatory tables", () => {
+  // The December 2026 cAP ax page added a "---" row to its FCC ID table; it reached the
+  // catalog as a cAP ax alias and an FCC ID until placeholders were filtered.
+  const capAx = `<article><h1>cAP ax</h1><table><thead><tr><th>Model</th><th>FCC ID</th></tr></thead>
+    <tbody><tr><td>cAPGi-5HaxD2HaxD</td><td>TV7CPG52X</td></tr><tr><td>---</td><td>---</td></tr>
+    <tr><td>cAPGi-5HaxD2HaxD-US</td><td>—</td></tr></tbody></table></article>`;
+
+  test("punctuation-only rows add no model code and no regulatory ID", () => {
+    const p = parsePage("cap-ax", "https://manual.mikrotik.com/hardware/cap-ax", capAx);
+    expect(p.tableModelCodes).toEqual(["cAPGi-5HaxD2HaxD", "cAPGi-5HaxD2HaxD-US"]);
+    expect(p.regulatoryIds).toEqual([{ model: "cAPGi-5HaxD2HaxD", type: "FCC ID", id: "TV7CPG52X" }]);
+  });
+
+  test("isPlaceholderCell: empty, none and punctuation only; real codes pass", () => {
+    for (const v of [undefined, "", "-", "---", "—", "None", " - "]) expect(isPlaceholderCell(v)).toBe(true);
+    for (const v of ["TV7CPG52X", "RB5009UG+S+IN", "7442A-CPG52X"]) expect(isPlaceholderCell(v)).toBe(false);
   });
 });

@@ -78,6 +78,7 @@ coderabbitai
 configur
 conntrack
 cpe
+cpg
 crl
 crossref
 crs

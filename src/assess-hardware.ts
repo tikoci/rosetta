@@ -401,6 +401,11 @@ function classifyRegulatoryColumn(header: string): RegulatoryType | null {
  * instead of discarding them. Model + id-type are read from the header; the id is the
  * clean cell value (the header cell text is DOM-mangled, but tbody cells are clean).
  */
+/** Table cells that stand for "no value": empty, "none", or punctuation only ("-", "---", "—"). */
+export function isPlaceholderCell(value: string | undefined): boolean {
+  return !value || value.toLowerCase() === "none" || !/[\p{L}\p{N}]/u.test(value);
+}
+
 function extractRegulatoryIds(article: Element | null): RegulatoryId[] {
   const out: RegulatoryId[] = [];
   for (const table of article?.querySelectorAll("table") ?? []) {
@@ -416,10 +421,10 @@ function extractRegulatoryIds(article: Element | null): RegulatoryId[] {
     for (const row of table.querySelector("tbody")?.children ?? []) {
       const cells = [...row.children].map((c) => c.textContent?.trim() ?? "");
       const model = cells[modelIdx];
-      if (!model || model === "-") continue;
+      if (isPlaceholderCell(model)) continue;
       for (const col of idCols) {
         const id = cells[col.i];
-        if (id && id !== "-" && id.toLowerCase() !== "none") {
+        if (!isPlaceholderCell(id)) {
           out.push({ model, type: canonicalizeRegulatoryType(col.type, id), id });
         }
       }
@@ -451,7 +456,7 @@ function extractModelColumnCodes(article: Element | null): string[] {
     for (const row of bodyRows) {
       const cells = [...row.children];
       const val = cells[modelIdx]?.textContent?.trim();
-      if (val && val !== "-" && val.toLowerCase() !== "none") codes.add(val);
+      if (val && !isPlaceholderCell(val)) codes.add(val);
     }
   }
   return [...codes];
@@ -772,6 +777,9 @@ async function main() {
 
   console.log(`Fetched/read: ${pages.length + categoryIndexPages.length}, errors: ${fetchErrors}`);
   console.log(`Skipped ${categoryIndexPages.length} sidebar category index page(s): ${categoryIndexPages.join(", ")}`);
+  // Same guard after the loop: a scope of only category index pages (or only fetch errors)
+  // would otherwise replace the committed assessment with zero pages.
+  if (pages.length === 0) throw new Error("No device pages left after skipping category index pages and fetch errors; leaving the existing assessment unchanged");
 
   // ── Cross-reference against matrix.csv ──
   const matrixRows = loadMatrixRows(MATRIX_CSV);
