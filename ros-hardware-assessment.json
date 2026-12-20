@@ -1,39 +1,41 @@
 {
-  "pageCount": 375,
+  "pageCount": 387,
   "seriesPageCount": 49,
-  "medianWordCount": 2399,
-  "matrixRowCount": 155,
-  "matchedByCode": 56,
+  "medianWordCount": 2529,
+  "matrixRowCount": 154,
+  "matchedByCode": 55,
   "matchedByTable": 1,
   "matchedBySlug": 89,
-  "unmatched": 131,
-  "noProductLink": 98,
-  "seriesWithMultipleMatches": 5,
+  "unmatched": 142,
+  "noProductLink": 100,
+  "seriesWithMultipleMatches": 4,
   "matrixRowsWithNoHardwarePage": [
     "Chateau LTE12 (2025)",
+    "CRS306-6S",
     "KNOT Embedded LTE4 Global",
     "LtAP LTE7 kit",
     "R11e-LTE7",
+    "RB6011UiG+S+RM",
     "ROSE Data server (RDS)"
   ],
   "headingFrequency": {
     "250": 1,
-    "Federal Communication Commission Interference Statement": 229,
-    "Safety Warnings": 227,
-    "Operating system support": 226,
-    "UKCA marking": 224,
+    "Federal Communication Commission Interference Statement": 241,
+    "UKCA marking": 239,
+    "Safety Warnings": 235,
+    "Operating system support": 234,
+    "Innovation, Science and Economic Development Canada": 224,
+    "CE Declaration of Conformity": 221,
     "Powering": 214,
-    "Innovation, Science and Economic Development Canada": 212,
-    "CE Declaration of Conformity": 208,
+    "Quickstart": 213,
+    "Extension slots and ports": 188,
     "Mounting": 187,
-    "Extension slots and ports": 186,
-    "Configuration": 182,
-    "Quickstart": 168,
-    "Accessories": 157,
+    "Configuration": 184,
+    "Specifications": 162,
+    "Accessories": 161,
     "Eurasian Conformity Mark": 136,
     "Norma Oficial Mexicana": 135,
-    "Reset button": 126,
-    "Specifications": 125,
+    "Reset button": 129,
     "EN - English - Quick Guide": 122,
     "ES - Español. Guía rápida": 121,
     "BG - Български. Бързо ръководство": 119,
@@ -43,6 +45,7 @@
     "FR - Français. Guide rapide": 119,
     "HR - Hrvatski. Brzi vodič": 119,
     "HU - Magyar. Gyors útmutató": 119,
+    "IT - Italiano. Guida veloce": 119,
     "NO - Norsk. Hurtiginnføring": 119,
     "MT - Malti. Gwida Quick": 119,
     "NL - Nederlands. Snelgids": 119,
@@ -52,49 +55,77 @@
     "SL - Slovenščina. Hitri vodnik": 119,
     "SV - Svenska. Snabb guide": 119,
     "PRC - 中文. 快速指南": 119,
+    "RU - Русский. Краткое пособие. Евразийский экономический союз информация": 119,
     "ET - Eestlane. Kiirjuhend": 118,
     "FI - Suomalainen. Pikaopas": 118,
-    "IT - Italiano. Guida veloce": 118,
     "IS - Íslensku. Fljótur leiðarvísir": 118,
     "PL - Polskie. Szybka porada": 118,
-    "RU - Русский. Краткое пособие. Евразийский экономический союз информация": 118,
     "DE - Deutsche. Kurzanleitung": 117,
     "LV - Latviešu. Īsa rokasgrāmata": 117,
-    "UA - Українська. Короткий посібник": 110,
-    "Buttons and jumpers": 90,
+    "UA - Українська. Короткий посібник": 114,
+    "Buttons and jumpers": 87,
     "The National Commission for the State Regulation of Communications and Informatization by Ukraine": 85,
+    "Safety notice": 84,
     "MikroTik mobile app": 66,
     "LT - Lietuvių. Trumpas vadovas": 64,
     "LT - Lietuvis. Trumpas vadovas": 55,
-    "WLAN": 42,
-    "ID - Bahasa Indonesia. Panduan Cepat": 42,
-    "Setup": 32,
+    "WLAN": 53,
+    "ID - Bahasa Indonesia. Panduan Cepat": 43,
+    "Mode button": 31,
     "Notice": 29,
-    "Mode button": 29,
     "Grounding": 29,
     "UKCA Marking": 27,
-    "Safety notice": 24,
     "ID - Bahasa Indonesia. Panduan cepat": 22,
     "LED indicators": 21,
     "Power output": 20,
     "Bottom Lid": 20,
     "SIM slot usage": 19,
-    "First use": 15,
     "Antenna usage": 15,
     "Innovation, Science, and Economic Development Canada": 15,
+    "Información México": 14,
     "Front status LED behavior": 13,
-    "Connecting": 12,
-    "Sync button": 12,
+    "First use": 13,
+    "Sync button": 13,
+    "ES - Español. Información de seguridad y reglamentaria": 13,
+    "FR - Français. Informations sur la sécurité et la réglementation": 13,
+    "LV - Latviešu. Drošības un reglamentējošā informācija": 13,
+    "PT - Português. Informações de segurança e regulamentação": 13,
+    "RO - Română. Informații privind siguranța și reglementările": 13,
+    "SK - Slovenský. Bezpečnostné a regulačné informácie": 13,
+    "UA - Українська. Інформація про безпеку та нормативні вимоги": 13,
     "Front LED status": 12,
+    "EN - English - Safety and Regulatory information": 12,
     "Connecting with a mobile app": 11,
+    "BG - Български. Информация за безопасност и нормативна уредба": 11,
     "Booting process": 10,
     "Overview": 10,
     "Assembly": 10,
+    "CS - Česko. Bezpečnostní a regulační informace": 10,
+    "DA - Dansk. Sikkerhed og lovgivningsmæssige oplysninger": 10,
+    "DE - Deutsche. Sicherheits- und aufsichtsrechtliche Informationen": 10,
+    "EL - Ελληνικά. Πληροφορίες ασφάλειας και κανονισμών": 10,
+    "ET - Eestlane. Ohutus- ja regulatiivne teave": 10,
+    "FI - Suomalainen. Turvallisuus- ja määräystiedot": 10,
+    "HR - Hrvatski. Informacije o sigurnosti i propisima": 10,
+    "HU - Magyar. Biztonsági és szabályozási információk": 10,
+    "IT - Italiano. Informazioni sulla sicurezza e sulle normative": 10,
+    "IS - Íslensku. Öryggis- og reglugerðarupplýsingar": 10,
+    "NO - Norsk. Informasjon om sikkerhet og forskrifter": 10,
     "HI - हिंदी. त्वरित मार्गदर्शिका": 9,
-    "ID - Indonesian. Panduan Cepat": 9,
+    "ID - Bahasa Indonesia - Informasi keselamatan dan peraturan": 9,
+    "LT - Lietuvis. Saugos ir reguliavimo informacija": 9,
+    "MT - Malti. Informazzjoni dwar is-sigurtà u r-regolamentazzjoni": 9,
+    "NL - Nederlands. Informatie over veiligheid en regelgeving": 9,
+    "PL - Polskie. Informacje dotyczące bezpieczeństwa i przepisów": 9,
+    "SL - Slovenščina. Informacije o varnosti in predpisih": 9,
+    "SV - Svenska. Säkerhets- och föreskrifter": 9,
+    "PRC - 中文. 安全和法规信息": 9,
+    "RU - Русский. Евразийский экономический союз. Информация о безопасности и нормативно-правовая база": 9,
     "Assembly and mounting": 8,
     "GPIO pinout": 8,
-    "UA - Yкраїнська. Короткий посібник": 8,
+    "ID - Indonesian. Panduan Cepat": 8,
+    "WLAN / WCDMA / LTE / 5G": 7,
+    "Connecting": 7,
     "Included parts": 7,
     "LED": 6,
     "miniPCIe slot usage": 6,
@@ -115,33 +146,55 @@
     "HTTP fetch with script scenario": 5,
     "Connecting to the antenna": 5,
     "Configuration for RouterOS": 5,
+    "Using the module in other devices": 5,
     "Included Parts": 4,
     "Removing back cover to access PCB": 4,
+    "Reset button and backup firmware": 4,
+    "WLAN / 2G / 3G / LTE": 4,
     "Cellular modem configuration": 4,
     "Rackmount": 4,
     "Assembly and Mounting": 4,
     "Case assembly": 4,
     "Opening the case cover": 4,
     "GPS": 4,
-    "Opening cover": 4,
+    "miniPCIe slot": 4,
+    "Notes": 4,
+    "UA - Yкраїнська. Короткий посібник": 4,
     "Pinout": 4,
-    "Information": 3,
+    "MT - Malti. Informazzjoni dwar is-sigurtà u r-regolamentazzjoni": 4,
+    "NL - Nederlands. Informatie over veiligheid en regelgeving": 4,
+    "PL - Polskie. Informacje dotyczące bezpieczeństwa i przepisów": 4,
+    "SL - Slovenščina. Informacije o varnosti in predpisih": 4,
+    "SV - Svenska. Säkerhets- och föreskrifter": 4,
+    "PRC - 中文. 安全和法规信息": 4,
+    "RU - Русский. Евразийский экономический союз. Информация о безопасности и нормативно-правовая база": 4,
     "Installation": 3,
     "Symbols on the Product": 3,
-    "Safety Notice": 3,
+    "WLAN/WCDMA/LTE": 3,
     "LTE Antenna usage": 3,
-    "Configuration and operating system support": 3,
-    "miniPCIe slot": 3,
-    "Notes": 3,
+    "WLAN / WCDMA / LTE": 3,
+    "Opening cover": 3,
     "Opening latch": 3,
-    "WLAN / WCDMA / LTE / 5G": 3,
+    "WLAN / Bluetooth / LTE": 3,
+    "WCDMA / LTE": 3,
+    "CS - Česko. Bezpečnostní a regulační informace": 3,
+    "DA - Dansk. Sikkerhed og lovgivningsmæssige oplysninger": 3,
+    "DE - Deutsche. Sicherheits- und aufsichtsrechtliche Informationen": 3,
+    "EL - Ελληνικά. Πληροφορίες ασφάλειας και κανονισμών": 3,
+    "ET - Eestlane. Ohutus- ja regulatiivne teave": 3,
+    "FI - Suomalainen. Turvallisuus- ja määräystiedot": 3,
+    "HR - Hrvatski. Informacije o sigurnosti i propisima": 3,
+    "HU - Magyar. Biztonsági és szabályozási információk": 3,
+    "ID - Bahasa Indonesia. Informasi keselamatan dan peraturan": 3,
+    "IT - Italiano. Informazioni sulla sicurezza e sulle normative": 3,
+    "IS - Íslensku. Öryggis- og reglugerðarupplýsingar": 3,
+    "NO - Norsk. Informasjon om sikkerhet og forskrifter": 3,
     "Removing front cover to access PCB": 2,
     "Supported 2xCA combinations": 2,
     "Supported 2×CA (UL) LTE bands (Intra-band contiguous only)": 2,
     "Wireless specifications": 2,
+    "PoE output": 2,
     "Cooling": 2,
-    "First steps:": 2,
-    "Operation Environment": 2,
     "Base plate mounting instruction": 2,
     "Antenna Connections": 2,
     "GNSS configuration": 2,
@@ -154,18 +207,19 @@
     "Removing upper cover": 2,
     "Opening bottom cover": 2,
     "ID - Bahasa Indonesia - Panduan Cepat": 2,
-    "Información México": 2,
-    "WLAN/WCDMA/LTE": 2,
     "LV - Latviešu. Īsā rokasgrāmata": 2,
-    "WLAN / 2G / 3G / LTE": 2,
-    "WLAN / WCDMA / LTE": 2,
-    "WLAN / Bluetooth / LTE": 2,
     "Block diagram": 2,
+    "LT - Lietuvių. Saugos ir reguliavimo informacija": 2,
+    "BG - Български. Информация за безопасност и нормативна уредба": 2,
+    "LT - Lietuvių. Saugos ir reguliavimo informacija": 2,
     "Software-related links": 2,
     "Tag modes": 2,
     "Initial steps": 2,
     "Documentation": 2,
+    "WLAN / LR": 2,
+    "APA-1": 1,
     "ATL LTE18 kit (ATLGM&EG18-EA)": 1,
+    "WLAN/LTE": 1,
     "ATL 5G R16 (ATLGM&RG520F-EU)": 1,
     "Audience (RBD25G-5HPacQD2HPnD)": 1,
     "Audience LTE6 kit (RBD25GR-5HPacQD2HPnD&R11e-LTE6)": 1,
@@ -205,13 +259,14 @@
     "Chateau LTE7 (D53G-5HacD2HnD-TC&R11e-LTE7)": 1,
     "Chateau LTE7 ax (S53UG+5HaxD2HaxD-TC&R11e-LTE7)": 1,
     "Chateau PRO ax (H53UiG-5HaxQ2HaxQ)": 1,
+    "CME Gateway (CME22-2n-BG77)": 1,
     "Mounting and bottom lid": 1,
     "GPS and CAT-M": 1,
     "Default configuration": 1,
     "CRS106-1C-5S": 1,
     "CRS112-8G-4S-IN": 1,
     "CRS112-8P-4S-IN": 1,
-    "PoE output": 1,
+    "Safety Notice": 1,
     "CRS304-4XG-IN": 1,
     "CRS305-1G-4S+IN": 1,
     "CRS309-1G-8S+IN": 1,
@@ -227,17 +282,27 @@
     "CRS326-24G-2S+RM": 1,
     "CRS326-24S+2Q+RM": 1,
     "Combo ports": 1,
+    "CRS518-16XS-2XQ": 1,
     "PoE-Out": 1,
     "Cube 60G ac (CubeG-5ac60ad)": 1,
     "Cube Lite60 (RBCube-60ad)": 1,
     "DISC Lite5 (RBDisc-5nD)": 1,
     "DISC Lite5 ac (RBDiscG-5acD)": 1,
+    "DynaDish 5 (RBDynaDishG-5HacDr3)": 1,
     "DynaDish 5 (RBDynaDishG-5HacD)": 1,
     "DynaDish 6 (RBDynaDishG-6HnD)": 1,
+    "FiberBox (CRS105-5S-FB)": 1,
+    "FiberBox Plus (CRS305-1G-4S+OUT)": 1,
+    "FTC11XG": 1,
+    "FTC21": 1,
     "FTC21-ups": 1,
-    "Reset button and backup firmware": 1,
-    "Reset and Reinstall": 1,
-    "The Reset button": 1,
+    "G1040A-60WN": 1,
+    "GESP+POE-IN": 1,
+    "GPEN11": 1,
+    "GPEN21": 1,
+    "GPeR": 1,
+    "GPeRx4": 1,
+    "GPERx6 (CSS606-1G-2Gi-3S+OUT)": 1,
     "hAP (RB951Ui-2nD)": 1,
     "hAP ac (RB962UiGS-5HacT2HnT)": 1,
     "hAP ac² (RBd52G-5HacD2HnD-TC)": 1,
@@ -249,6 +314,7 @@
     "hAP ax² (C52iG-5HaxD2HaxD-TC)": 1,
     "hAP ax³ (C53UiG+5HPaxD2HPaxD)": 1,
     "hAP ax lite (L41G-2axD)": 1,
+    "hAP ax lite LTE6 (L41G-2axD&FG621-EA)": 1,
     "hAP ax S (E62iUGS-2axD5axT)": 1,
     "hAP be lite (A42G-HbeP)": 1,
     "hAP be³ Media (MA53UG+HbeH)": 1,
@@ -280,6 +346,13 @@
     "Configuration import": 1,
     "Monitoring": 1,
     "Full dual-carrier configuration": 1,
+    "KNOT (RB924i-2nD-BT5&BG77)": 1,
+    "KNOT Embedded LTE4 (EC25-EU&KNe)": 1,
+    "KNOT Embedded LTE4 Global (EG25-G&KNe)": 1,
+    "KNOT LR8 kit (RB924iR-2nD-BT5&BG77&R11e-LR8)": 1,
+    "KNOT LR8G kit (RB924iR-2nD-BT5&BG770A&R11e-LR8G)": 1,
+    "KNOT LR9 kit (RB924iR-2nD-BT5&BG77&R11e-LR9)": 1,
+    "KNOT LR9G kit (RB924iR-2nD-BT5&BG770A&R11e-LR9G)": 1,
     "L009UiGS-2HaxD-IN (L009UiGS-2HaxD-IN)": 1,
     "L009UiGS-RM": 1,
     "L11UG-5HaxD": 1,
@@ -307,11 +380,15 @@
     "LHGG LTE6 kit (RBLHGGR&R11e-LTE6)": 1,
     "LHGG LTE7 kit (LHGGR&R11e-LTE7)": 1,
     "LtAP (RBLtAP-2HnD)": 1,
+    "LtAP LR8 LTE kit (RBLtAP-2HnD&R11e-LTE&LR8)": 1,
     "LR usage": 1,
     "USB usage": 1,
     "Automotive connector usage": 1,
+    "LtAP LR8 LTE6 kit (LtAP-2HnD&FG621-EA&LR8)": 1,
+    "LtAP LR8G LTE6 kit (LtAP-2HnD&FG621-EA&LR8G)": 1,
     "LtAP LTE12 ax (LtAP-5HaxT2HaxD&EG120K-EA)": 1,
     "LtAP mini (RB912R-2nD-LTm)": 1,
+    "Opening the cover": 1,
     "mANTBox 52 15s (RBD22UGS-5HPacD2HnD-15S)": 1,
     "mANTBox ax 15s (L22UGS-5HaxD2HaxD-15S)": 1,
     "mANTBox 2 12s (RB911G-2HPnD-12S)": 1,
@@ -321,14 +398,20 @@
     "mAP lite (RBmAPL-2nD)": 1,
     "Metal 52 ac (RBMetalG-52SHPacn)": 1,
     "Opening Ethernet cover": 1,
+    "MQS": 1,
     "Upgrading": 1,
     "Інформація для користувачів в Україні": 1,
     "NetBox 5 (RB911G-5HPacD-NB)": 1,
     "NetBox 5 ax (L11UG-5HaxD-NB)": 1,
+    "netFiber 9 (CRS310-1G-5S-4S+OUT)": 1,
     "NetMetal ac² (RBD23UGS-5HPacD2HnD-NM)": 1,
     "NetMetal ax (L23UGSR-5HaxD2HaxD-NM)": 1,
     "Removing upper and bottom covers": 1,
     "NetMetal 5 (RB922UAGS-5HPacD-NM)": 1,
+    "netPower 15FR (CRS318-1Fi-15Fr-2S-OUT)": 1,
+    "netPower 16P (CRS318-16P-2S+OUT)": 1,
+    "netPower Lite 7R (CSS610-1Gi-7R-2S+OUT)": 1,
+    "netPower Lite 8P (CSS610-8P-2S+OUT)": 1,
     "Battery Charger Description": 1,
     "External Temperature sensor connection": 1,
     "Wireless Wire nRAY (nRAYG-60adpair)": 1,
@@ -336,7 +419,8 @@
     "OmniTIK 5 PoE ac (RBOmniTikPG-5HacD)": 1,
     "PowerBox (RB750P-PBr2)": 1,
     "PowerBox Pro (RB960PGS-PB)": 1,
-    "LED lights and PoE switch": 1,
+    "PWR-LINE PRO (PL7510Gi)": 1,
+    "Buttons and LED lights": 1,
     "QRT 2 (RBQRTG-2SHPnD)": 1,
     "QRT 5 (RB911G-5HPnD-QRT)": 1,
     "QRT 5 ac (RB911G-5HPacD-QRT)": 1,
@@ -351,12 +435,12 @@
     "GSM / WCDMA / LTE": 1,
     "UKCA": 1,
     "WLAN/BlueTooth/LR/LTE": 1,
-    "WCDMA / LTE": 1,
     "WLAN/WCDMA/LTE/LR (SRD)": 1,
     "Note": 1,
+    "2G/3G/LTE": 1,
     "ID - BAHASA INDONESIA - Panduan Cepat": 1,
     "ID- Bahasa Indonesia - Panduan Cepat": 1,
-    "(EN) Technical Specifications / (DE) Technische Spezifikationen / (FR) Spécifications techniques / (IT) Specifiche tecniche / (ES) Especificaciones técnicas / (RU) Технические характеристики": 1,
+    "Bluetooth": 1,
     "LE-LAN device restriction": 1,
     "Important Notice to OEM integrators": 1,
     "RB2011iL-IN": 1,
@@ -374,9 +458,9 @@
     "RB5009UPr+S+IN": 1,
     "RB5009UPr+S+OUT": 1,
     "RB922UAGS-5HPacD": 1,
-    "Model: RB951G-2HnD": 1,
-    "Model: RB951Ui-2HnDr2": 1,
-    "First steps": 1,
+    "Models: RB951G-2HnD": 1,
+    "Models: RB951Ui-2HnDr2": 1,
+    "RBFTC11": 1,
     "RBM11G": 1,
     "MiniPCIe slot": 1,
     "RBM33G": 1,
@@ -385,34 +469,9 @@
     "MiniPCIe, SIM slot usage": 1,
     "ROSE Data Server (RDS2216-2XG-4S+4XS-2XQ)": 1,
     "Install disks": 1,
-    "EN - English - Safety and Regulatory information": 1,
-    "BG - Български. Информация за безопасност и нормативна уредба": 1,
-    "CS - Česko. Bezpečnostní a regulační informace": 1,
-    "DA - Dansk. Sikkerhed og lovgivningsmæssige oplysninger": 1,
-    "DE - Deutsche. Sicherheits- und aufsichtsrechtliche Informationen": 1,
-    "EL - Ελληνικά. Πληροφορίες ασφάλειας και κανονισμών": 1,
-    "ES - Español. Información de seguridad y reglamentaria": 1,
-    "ET - Eestlane. Ohutus- ja regulatiivne teave": 1,
-    "FI - Suomalainen. Turvallisuus- ja määräystiedot": 1,
-    "FR - Français. Informations sur la sécurité et la réglementation": 1,
-    "HR - Hrvatski. Informacije o sigurnosti i propisima": 1,
-    "HU - Magyar. Biztonsági és szabályozási információk": 1,
-    "IT - Italiano. Informazioni sulla sicurezza e sulle normative": 1,
-    "IS - Íslensku. Öryggis- og reglugerðarupplýsingar": 1,
-    "NO - Norsk. Informasjon om sikkerhet og forskrifter": 1,
-    "LT - Lietuvių. Saugos ir reguliavimo informacija": 1,
-    "LV - Latviešu. Drošības un reglamentējošā informācija": 1,
-    "MT - Malti. Informazzjoni dwar is-sigurtà u r-regolamentazzjoni": 1,
-    "NL - Nederlands. Informatie over veiligheid en regelgeving": 1,
-    "PL - Polskie. Informacje dotyczące bezpieczeństwa i przepisów": 1,
-    "PT - Português. Informações de segurança e regulamentação": 1,
-    "RO - Română. Informații privind siguranța și reglementările": 1,
-    "SK - Slovenský. Bezpečnostné a regulačné informácie": 1,
-    "SL - Slovenščina. Informacije o varnosti in predpisih": 1,
-    "SV - Svenska. Säkerhets- och föreskrifter": 1,
-    "PRC - 中文. 安全和法规信息": 1,
-    "RU - Русский. Евразийский экономический союз. Информация о безопасности и нормативно-правовая база": 1,
-    "UA - Українська. Інформація про безпеку та нормативні вимоги": 1,
+    "Pre-installed apps": 1,
+    "EN - English - Safety and Regulatory information": 1,
+    "WLAN/2G/3G/LTE": 1,
     "SEXTANT G (RBSEXTANTG-5HPnD)": 1,
     "SXT 2 (RBSXTG-2HnD)": 1,
     "SXT 6 (RBSXTG-6HPnD)": 1,
@@ -427,6 +486,7 @@
     "Quickstart Guide": 1,
     "Functionality": 1,
     "Related Documents": 1,
+    "UP1302C-12": 1,
     "Installing": 1,
     "Configuration and connecting": 1,
     "Included items": 1,
@@ -435,13 +495,19 @@
     "Mounting on the ceiling": 1,
     "wAP ax LTE7 kit (wAPGR-5HaxD2HaxD&R11e-LTE7)": 1,
     "Operating System Support": 1,
+    "WLAN/ GSM / WCDMA / LTE /": 1,
+    "wAP LR2 kit (RBwAPR-2nD&R11e-LR2)": 1,
+    "wAP LR8G kit (RBwAPR-2nD&R11e-LR8G)": 1,
+    "wAP LR9 kit (RBwAPR-2nD&R11e-LR9)": 1,
+    "wAP LR9G kit (RBwAPR-2nD&R11e-LR9G)": 1,
     "wAP LTE kit (2024) (RBwAPR-2nD&EC200A-EU)": 1,
     "wAP R (RBwAPR-2nD)": 1,
     "wAP R ac (RBwAPGR-5HacD2HnD)": 1,
     "Wireless Wire Cube (CubeG-5ac60adpair)": 1,
     "Wireless Wire Dish (RBLHGG-60adkit)": 1,
+    "Woobm-USB": 1,
     "First startup": 1,
-    "WEB interface": 1,
+    "Web interface": 1,
     "Settings": 1,
     "Upgrade firmware": 1,
     "Telnet access": 1,
@@ -729,7 +795,8 @@
     {
       "slug": "ftc11xg",
       "ips": [
-        "192.168.88.2"
+        "192.168.88.2",
+        "192.168.88.0"
       ]
     },
     {
@@ -1064,6 +1131,12 @@
       ]
     },
     {
+      "slug": "quick-guide-netfiber-9",
+      "ips": [
+        "192.168.88.2"
+      ]
+    },
+    {
       "slug": "quick-guide-nray-series",
       "ips": [
         "192.168.88.2",
@@ -1162,10 +1235,6 @@
       "inferredMatrixNames": []
     },
     {
-      "slug": "mant-series",
-      "inferredMatrixNames": []
-    },
-    {
       "slug": "quick-guide-5ghz-routerboard-ax-series",
       "inferredMatrixNames": [
         "L11UG-5HaxD"
@@ -1182,7 +1251,6 @@
     {
       "slug": "quick-guide-cube-60pro-series",
       "inferredMatrixNames": [
-        "Cube 60Pro ac",
         "Wireless Wire Cube Pro"
       ]
     },
@@ -1271,22 +1339,18 @@
     {
       "slug": "sxt-kit-series",
       "inferredMatrixNames": []
-    },
-    {
-      "slug": "wap-series",
-      "inferredMatrixNames": [
-        "cAP lite"
-      ]
     }
   ],
   "lifecycleKeywordPages": [
     "ccr2116-12g-4s-plus",
     "ftc21-ups",
     "g1040a-60wn",
+    "hap-ax-2",
     "lhg-kit-series",
     "lhgg-lte6-kit",
     "lhgg-lte7-kit",
     "ltap-mini-kit-series",
+    "mqs",
     "netfiber-9",
     "quick-guide-ftc21-ups",
     "r11e-lr9",
@@ -1297,12 +1361,13 @@
     "wap-ax-lte7-kit",
     "wap-lte-kit-2024",
     "wap-r",
-    "wap-series"
+    "wap-series",
+    "woobm-usb"
   ],
   "categories": [
     {
       "name": "Quick Guides",
-      "memberCount": 123,
+      "memberCount": 135,
       "members": [
         "quick-guide-5ghz-routerboard-ax-series",
         "quick-guide-atl-lte18-kit",
@@ -1426,7 +1491,19 @@
         "quick-guide-wap-ac-series",
         "quick-guide-wap-lr2-kit",
         "quick-guide-wap-r-ac-series",
-        "safety-regulatory-information-chateau"
+        "safety-and-regulatory-information-wap-ax",
+        "safety-regulatory-information-chateau",
+        "safety-regulatory-information-chateau-2",
+        "safety-regulatory-information-crs326-4c",
+        "safety-regulatory-information-css318",
+        "safety-regulatory-information-css326",
+        "safety-regulatory-information-lhgg-lte6",
+        "safety-regulatory-information-ltap-lte6",
+        "safety-regulatory-information-mantbox",
+        "safety-regulatory-information-netbox-5",
+        "safety-regulatory-information-netmetal",
+        "safety-regulatory-information-sxtr",
+        "safety-regulatory-information-wap-lte"
       ]
     },
     {
@@ -1761,8 +1838,8 @@
       "slug": "apa-1",
       "title": "APA-1",
       "url": "https://manual.mikrotik.com/hardware/apa-1",
-      "wordCount": 917,
-      "tableCount": 0,
+      "wordCount": 986,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "apa_1"
@@ -1848,11 +1925,10 @@
       "slug": "audience",
       "title": "Audience",
       "url": "https://manual.mikrotik.com/hardware/audience",
-      "wordCount": 3158,
-      "tableCount": 4,
+      "wordCount": 3211,
+      "tableCount": 5,
       "isSeries": false,
       "productLinks": [
-        "RBD25G-5HPacQD2HPnD",
         "audience"
       ],
       "tableModelCodes": [
@@ -1978,8 +2054,8 @@
       "slug": "cap",
       "title": "cAP",
       "url": "https://manual.mikrotik.com/hardware/cap",
-      "wordCount": 2725,
-      "tableCount": 2,
+      "wordCount": 2749,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RBcAP2nD"
@@ -2003,8 +2079,8 @@
       "slug": "cap-ac",
       "title": "cAP ac",
       "url": "https://manual.mikrotik.com/hardware/cap-ac",
-      "wordCount": 3322,
-      "tableCount": 2,
+      "wordCount": 3386,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "cap_ac"
@@ -2032,14 +2108,28 @@
       "slug": "cap-ax",
       "title": "cAP ax",
       "url": "https://manual.mikrotik.com/hardware/cap-ax",
-      "wordCount": 3491,
-      "tableCount": 5,
+      "wordCount": 3518,
+      "tableCount": 6,
       "isSeries": false,
       "productLinks": [
         "cap_ax"
       ],
-      "tableModelCodes": [],
-      "regulatoryIds": [],
+      "tableModelCodes": [
+        "cAPGi-5HaxD2HaxD",
+        "---"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "cAPGi-5HaxD2HaxD",
+          "type": "FCC ID",
+          "id": "TV7CPG52X"
+        },
+        {
+          "model": "---",
+          "type": "FCC ID",
+          "id": "---"
+        }
+      ],
       "nonDefaultIps": [],
       "category": "Indoor wireless",
       "cause": "matched-by-slug",
@@ -2061,8 +2151,8 @@
       "slug": "cap-lite",
       "title": "cAP lite",
       "url": "https://manual.mikrotik.com/hardware/cap-lite",
-      "wordCount": 2317,
-      "tableCount": 2,
+      "wordCount": 2486,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RBcAPL-2nD-307"
@@ -2120,8 +2210,8 @@
       "slug": "cap-xl-ac",
       "title": "cAP XL ac",
       "url": "https://manual.mikrotik.com/hardware/cap-xl-ac",
-      "wordCount": 2743,
-      "tableCount": 4,
+      "wordCount": 2878,
+      "tableCount": 5,
       "isSeries": false,
       "productLinks": [
         "cap_xl_ac"
@@ -2157,7 +2247,7 @@
       "slug": "ccr1009-7g-1c-1s-plus",
       "title": "CCR1009-7G-1C-1S+",
       "url": "https://manual.mikrotik.com/hardware/ccr1009-7g-1c-1s-plus",
-      "wordCount": 1290,
+      "wordCount": 1298,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -2180,7 +2270,7 @@
       "slug": "ccr1009-7g-1c-1s-plus-pc",
       "title": "CCR1009-7G-1C-1S+PC",
       "url": "https://manual.mikrotik.com/hardware/ccr1009-7g-1c-1s-plus-pc",
-      "wordCount": 1312,
+      "wordCount": 1320,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -2203,7 +2293,7 @@
       "slug": "ccr1009-7g-1c-pc",
       "title": "CCR1009-7G-1C-PC",
       "url": "https://manual.mikrotik.com/hardware/ccr1009-7g-1c-pc",
-      "wordCount": 1312,
+      "wordCount": 1320,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -2226,8 +2316,8 @@
       "slug": "ccr1016-12g",
       "title": "CCR1016-12G",
       "url": "https://manual.mikrotik.com/hardware/ccr1016-12g",
-      "wordCount": 1460,
-      "tableCount": 0,
+      "wordCount": 1525,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "CCR1016-12G"
@@ -2249,8 +2339,8 @@
       "slug": "ccr1016-12s-1s-plus",
       "title": "CCR1016-12S-1S+",
       "url": "https://manual.mikrotik.com/hardware/ccr1016-12s-1s-plus",
-      "wordCount": 1450,
-      "tableCount": 0,
+      "wordCount": 1513,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "CCR1016-12S-1Splus"
@@ -2272,8 +2362,8 @@
       "slug": "ccr1036-12g-4s-series",
       "title": "CCR1036-12G-4S-series",
       "url": "https://manual.mikrotik.com/hardware/ccr1036-12g-4s-series",
-      "wordCount": 1473,
-      "tableCount": 0,
+      "wordCount": 1589,
+      "tableCount": 1,
       "isSeries": true,
       "productLinks": [
         "CCR1036-12G-4S-149",
@@ -2296,8 +2386,8 @@
       "slug": "ccr1036-8g-2s-plus-series",
       "title": "CCR1036-8G-2S+-series",
       "url": "https://manual.mikrotik.com/hardware/ccr1036-8g-2s-plus-series",
-      "wordCount": 1464,
-      "tableCount": 0,
+      "wordCount": 1572,
+      "tableCount": 1,
       "isSeries": true,
       "productLinks": [
         "CCR1036-8G-2Splus",
@@ -2320,7 +2410,7 @@
       "slug": "ccr1072-1g-8s-plus",
       "title": "CCR1072-1G-8S+",
       "url": "https://manual.mikrotik.com/hardware/ccr1072-1g-8s-plus",
-      "wordCount": 1388,
+      "wordCount": 1389,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -2343,7 +2433,7 @@
       "slug": "ccr2004-16g-2s-plus",
       "title": "CCR2004-16G-2S+",
       "url": "https://manual.mikrotik.com/hardware/ccr2004-16g-2s-plus",
-      "wordCount": 862,
+      "wordCount": 911,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -2370,7 +2460,7 @@
       "slug": "ccr2004-16g-2s-plus-pc",
       "title": "CCR2004-16G-2S+PC",
       "url": "https://manual.mikrotik.com/hardware/ccr2004-16g-2s-plus-pc",
-      "wordCount": 1534,
+      "wordCount": 1583,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -2401,7 +2491,7 @@
       "slug": "ccr2004-1g-12s-plus-2xs",
       "title": "CCR2004-1G-12S+2XS",
       "url": "https://manual.mikrotik.com/hardware/ccr2004-1g-12s-plus-2xs",
-      "wordCount": 1568,
+      "wordCount": 1567,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -2432,7 +2522,7 @@
       "slug": "ccr2004-1g-2xs-pcie",
       "title": "CCR2004-1G-2XS-PCIe",
       "url": "https://manual.mikrotik.com/hardware/ccr2004-1g-2xs-pcie",
-      "wordCount": 1278,
+      "wordCount": 1286,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -2461,7 +2551,7 @@
       "slug": "ccr2116-12g-4s-plus",
       "title": "CCR2116-12G-4S+",
       "url": "https://manual.mikrotik.com/hardware/ccr2116-12g-4s-plus",
-      "wordCount": 1162,
+      "wordCount": 1211,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -2492,8 +2582,8 @@
       "slug": "ccr2216-1g-12xs-2xq",
       "title": "CCR2216-1G-12XS-2XQ",
       "url": "https://manual.mikrotik.com/hardware/ccr2216-1g-12xs-2xq",
-      "wordCount": 1065,
-      "tableCount": 0,
+      "wordCount": 1198,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "ccr2216_1g_12xs_2xq"
@@ -2836,8 +2926,8 @@
       "slug": "chateau-pro-ax",
       "title": "Chateau PRO ax",
       "url": "https://manual.mikrotik.com/hardware/chateau-pro-ax",
-      "wordCount": 1375,
-      "tableCount": 0,
+      "wordCount": 1437,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "chateau_pro_ax"
@@ -2923,13 +3013,9 @@
       "regulatoryIds": [],
       "nonDefaultIps": [],
       "category": "Switches",
-      "cause": "matched-by-code",
-      "matchedMatrixNames": [
-        "CRS106-1C-5S"
-      ],
-      "ownMatrixNames": [
-        "CRS106-1C-5S"
-      ],
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
       "mentionedCodes": [],
       "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
@@ -4123,8 +4209,8 @@
       "slug": "ftc11xg",
       "title": "FTC11XG",
       "url": "https://manual.mikrotik.com/hardware/ftc11xg",
-      "wordCount": 1037,
-      "tableCount": 0,
+      "wordCount": 1212,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "ftc11xg"
@@ -4132,7 +4218,8 @@
       "tableModelCodes": [],
       "regulatoryIds": [],
       "nonDefaultIps": [
-        "192.168.88.2"
+        "192.168.88.2",
+        "192.168.88.0"
       ],
       "category": "Accessories",
       "cause": "matched-by-code",
@@ -4150,8 +4237,8 @@
       "slug": "ftc21",
       "title": "FTC21",
       "url": "https://manual.mikrotik.com/hardware/ftc21",
-      "wordCount": 1059,
-      "tableCount": 0,
+      "wordCount": 1228,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "ftc21"
@@ -4173,7 +4260,7 @@
       "slug": "ftc21-ups",
       "title": "FTC21-ups",
       "url": "https://manual.mikrotik.com/hardware/ftc21-ups",
-      "wordCount": 1069,
+      "wordCount": 1079,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -4204,15 +4291,17 @@
       "slug": "g1040a-60wn",
       "title": "G1040A-60WN",
       "url": "https://manual.mikrotik.com/hardware/g1040a-60wn",
-      "wordCount": 358,
-      "tableCount": 1,
+      "wordCount": 407,
+      "tableCount": 2,
       "isSeries": false,
-      "productLinks": [],
+      "productLinks": [
+        "g1040a_60wf"
+      ],
       "tableModelCodes": [],
       "regulatoryIds": [],
       "nonDefaultIps": [],
       "category": "Accessories",
-      "cause": "no-product-link",
+      "cause": "unmatched",
       "matchedMatrixNames": [],
       "ownMatrixNames": [],
       "mentionedCodes": [],
@@ -4223,8 +4312,8 @@
       "slug": "gesp-plus-poe-in",
       "title": "GESP+POE-IN",
       "url": "https://manual.mikrotik.com/hardware/gesp-plus-poe-in",
-      "wordCount": 160,
-      "tableCount": 0,
+      "wordCount": 406,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "gesp_poe_in"
@@ -4244,8 +4333,8 @@
       "slug": "gpen11",
       "title": "GPEN11",
       "url": "https://manual.mikrotik.com/hardware/gpen11",
-      "wordCount": 608,
-      "tableCount": 0,
+      "wordCount": 846,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "gpen11"
@@ -4265,8 +4354,8 @@
       "slug": "gpen21",
       "title": "GPEN21",
       "url": "https://manual.mikrotik.com/hardware/gpen21",
-      "wordCount": 978,
-      "tableCount": 0,
+      "wordCount": 1540,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "gpen21"
@@ -4290,8 +4379,8 @@
       "slug": "gper",
       "title": "GPeR",
       "url": "https://manual.mikrotik.com/hardware/gper",
-      "wordCount": 995,
-      "tableCount": 0,
+      "wordCount": 1302,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "gper",
@@ -4312,11 +4401,11 @@
       "slug": "gperx4",
       "title": "GPeRx4",
       "url": "https://manual.mikrotik.com/hardware/gperx4",
-      "wordCount": 1461,
-      "tableCount": 0,
+      "wordCount": 1629,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
-        "gper"
+        "gperx4"
       ],
       "tableModelCodes": [],
       "regulatoryIds": [],
@@ -4335,7 +4424,7 @@
       "slug": "gperx6",
       "title": "GPERx6",
       "url": "https://manual.mikrotik.com/hardware/gperx6",
-      "wordCount": 565,
+      "wordCount": 563,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -4400,7 +4489,6 @@
       "category": "Wireless systems",
       "cause": "matched-by-code",
       "matchedMatrixNames": [
-        "GrooveA 52",
         "GrooveA 52 ac"
       ],
       "ownMatrixNames": [],
@@ -4412,8 +4500,8 @@
       "slug": "hap",
       "title": "hAP",
       "url": "https://manual.mikrotik.com/hardware/hap",
-      "wordCount": 2813,
-      "tableCount": 2,
+      "wordCount": 2863,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RB951Ui-2nD"
@@ -4437,8 +4525,8 @@
       "slug": "hap-ac",
       "title": "hAP ac",
       "url": "https://manual.mikrotik.com/hardware/hap-ac",
-      "wordCount": 2924,
-      "tableCount": 2,
+      "wordCount": 2997,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RB962UiGS-5HacT2HnT"
@@ -4462,8 +4550,8 @@
       "slug": "hap-ac-2",
       "title": "hAP ac²",
       "url": "https://manual.mikrotik.com/hardware/hap-ac-2",
-      "wordCount": 2394,
-      "tableCount": 2,
+      "wordCount": 2600,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "hap_ac2"
@@ -4487,8 +4575,8 @@
       "slug": "hap-ac-lite",
       "title": "hAP ac lite",
       "url": "https://manual.mikrotik.com/hardware/hap-ac-lite",
-      "wordCount": 2900,
-      "tableCount": 2,
+      "wordCount": 2962,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RB952Ui-5ac2nD"
@@ -4512,11 +4600,10 @@
       "slug": "hap-ac-lite-tc",
       "title": "hAP ac lite TC",
       "url": "https://manual.mikrotik.com/hardware/hap-ac-lite-tc",
-      "wordCount": 3163,
-      "tableCount": 2,
+      "wordCount": 3215,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
-        "RB952Ui-5ac2nD",
         "RB952Ui-5ac2nD-TC"
       ],
       "tableModelCodes": [],
@@ -4525,22 +4612,25 @@
       "category": "Indoor wireless",
       "cause": "matched-by-code",
       "matchedMatrixNames": [
-        "hAP ac lite",
         "hAP ac lite TC"
       ],
       "ownMatrixNames": [
         "hAP ac lite TC"
       ],
-      "mentionedCodes": [],
-      "inferredMatrixNames": [],
+      "mentionedCodes": [
+        "RB952Ui-5ac2nD"
+      ],
+      "inferredMatrixNames": [
+        "hAP ac lite"
+      ],
       "mentionsLifecycleKeyword": false
     },
     {
       "slug": "hap-ac3",
       "title": "hAP ac3",
       "url": "https://manual.mikrotik.com/hardware/hap-ac3",
-      "wordCount": 2890,
-      "tableCount": 4,
+      "wordCount": 3020,
+      "tableCount": 5,
       "isSeries": false,
       "productLinks": [
         "hap_ac3"
@@ -4610,8 +4700,8 @@
       "slug": "hap-ax-2",
       "title": "hAP ax²",
       "url": "https://manual.mikrotik.com/hardware/hap-ax-2",
-      "wordCount": 3065,
-      "tableCount": 5,
+      "wordCount": 3118,
+      "tableCount": 6,
       "isSeries": false,
       "productLinks": [
         "hap_ax2"
@@ -4641,20 +4731,28 @@
       "inferredMatrixNames": [
         "hAP ax2"
       ],
-      "mentionsLifecycleKeyword": false
+      "mentionsLifecycleKeyword": true
     },
     {
       "slug": "hap-ax-3",
       "title": "hAP ax³",
       "url": "https://manual.mikrotik.com/hardware/hap-ax-3",
-      "wordCount": 3138,
-      "tableCount": 5,
+      "wordCount": 3220,
+      "tableCount": 6,
       "isSeries": false,
       "productLinks": [
         "hap_ax3"
       ],
-      "tableModelCodes": [],
-      "regulatoryIds": [],
+      "tableModelCodes": [
+        "C53UiG+5HPaxD2HPaxD-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "C53UiG+5HPaxD2HPaxD-US",
+          "type": "FCC ID",
+          "id": "TV7C53-5AXD2AXD"
+        }
+      ],
       "nonDefaultIps": [],
       "category": "Indoor wireless",
       "cause": "matched-by-slug",
@@ -4676,8 +4774,8 @@
       "slug": "hap-ax-lite",
       "title": "hAP ax lite",
       "url": "https://manual.mikrotik.com/hardware/hap-ax-lite",
-      "wordCount": 1274,
-      "tableCount": 0,
+      "wordCount": 1301,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "hap_ax_lite"
@@ -4705,8 +4803,8 @@
       "slug": "hap-ax-lite-lte6",
       "title": "hAP ax lite LTE6",
       "url": "https://manual.mikrotik.com/hardware/hap-ax-lite-lte6",
-      "wordCount": 1053,
-      "tableCount": 0,
+      "wordCount": 1256,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "hap_ax_lite_lte6"
@@ -4730,7 +4828,7 @@
       "slug": "hap-ax-s",
       "title": "hAP ax S",
       "url": "https://manual.mikrotik.com/hardware/hap-ax-s",
-      "wordCount": 1194,
+      "wordCount": 1290,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -4759,7 +4857,7 @@
       "slug": "hap-be-lite",
       "title": "hAP be lite",
       "url": "https://manual.mikrotik.com/hardware/hap-be-lite",
-      "wordCount": 1057,
+      "wordCount": 974,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -4788,7 +4886,7 @@
       "slug": "hap-be-media",
       "title": "hAP be³ Media",
       "url": "https://manual.mikrotik.com/hardware/hap-be-media",
-      "wordCount": 1316,
+      "wordCount": 1146,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -4815,8 +4913,8 @@
       "slug": "hap-lite",
       "title": "hAP lite",
       "url": "https://manual.mikrotik.com/hardware/hap-lite",
-      "wordCount": 2399,
-      "tableCount": 2,
+      "wordCount": 2444,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RB941-2nD"
@@ -4840,8 +4938,8 @@
       "slug": "hap-lite-tc",
       "title": "hAP lite TC",
       "url": "https://manual.mikrotik.com/hardware/hap-lite-tc",
-      "wordCount": 2662,
-      "tableCount": 2,
+      "wordCount": 2694,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RB941-2nD-TC"
@@ -4869,8 +4967,8 @@
       "slug": "hap-mini",
       "title": "hAP mini",
       "url": "https://manual.mikrotik.com/hardware/hap-mini",
-      "wordCount": 2517,
-      "tableCount": 2,
+      "wordCount": 2562,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RB931-2nD"
@@ -4890,7 +4988,7 @@
       "slug": "hex",
       "title": "hEX",
       "url": "https://manual.mikrotik.com/hardware/hex",
-      "wordCount": 1703,
+      "wordCount": 1704,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -4915,7 +5013,7 @@
       "slug": "hex-lite",
       "title": "hEX lite",
       "url": "https://manual.mikrotik.com/hardware/hex-lite",
-      "wordCount": 1571,
+      "wordCount": 1572,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -4940,7 +5038,7 @@
       "slug": "hex-poe",
       "title": "hEX PoE",
       "url": "https://manual.mikrotik.com/hardware/hex-poe",
-      "wordCount": 1821,
+      "wordCount": 1822,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -4965,7 +5063,7 @@
       "slug": "hex-poe-lite",
       "title": "hEX PoE lite",
       "url": "https://manual.mikrotik.com/hardware/hex-poe-lite",
-      "wordCount": 1514,
+      "wordCount": 1522,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -4990,7 +5088,7 @@
       "slug": "hex-refresh",
       "title": "hEX refresh",
       "url": "https://manual.mikrotik.com/hardware/hex-refresh",
-      "wordCount": 778,
+      "wordCount": 836,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -5019,7 +5117,7 @@
       "slug": "hex-s",
       "title": "hEX S",
       "url": "https://manual.mikrotik.com/hardware/hex-s",
-      "wordCount": 1705,
+      "wordCount": 1707,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -5048,7 +5146,7 @@
       "slug": "hex-s-2025",
       "title": "hEX S (2025)",
       "url": "https://manual.mikrotik.com/hardware/hex-s-2025",
-      "wordCount": 1191,
+      "wordCount": 1194,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -5077,15 +5175,28 @@
       "slug": "iaqm-thc2pv-w-and-iaqm-thc2pv-g",
       "title": "IAQM-THC2PV-W and IAQM-THC2PV-G",
       "url": "https://manual.mikrotik.com/hardware/iaqm-thc2pv-w-and-iaqm-thc2pv-g",
-      "wordCount": 2585,
-      "tableCount": 2,
+      "wordCount": 3126,
+      "tableCount": 4,
       "isSeries": false,
       "productLinks": [
         "claire",
         "claire_lite"
       ],
-      "tableModelCodes": [],
-      "regulatoryIds": [],
+      "tableModelCodes": [
+        "IAQM-THC2PV-W, IAQM-THC2PV-G"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "IAQM-THC2PV-W, IAQM-THC2PV-G",
+          "type": "FCC ID",
+          "id": "TV7THC2PV"
+        },
+        {
+          "model": "IAQM-THC2PV-W, IAQM-THC2PV-G",
+          "type": "IC",
+          "id": "7442A-THC2PV"
+        }
+      ],
       "nonDefaultIps": [],
       "category": "IoT products",
       "cause": "unmatched",
@@ -5335,8 +5446,8 @@
       "slug": "l009uigs-2haxd-in",
       "title": "L009UiGS-2HaxD-IN",
       "url": "https://manual.mikrotik.com/hardware/l009uigs-2haxd-in",
-      "wordCount": 1446,
-      "tableCount": 0,
+      "wordCount": 1477,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "l009uigs_2haxd_in"
@@ -5364,7 +5475,7 @@
       "slug": "l009uigs-rm",
       "title": "L009UiGS-RM",
       "url": "https://manual.mikrotik.com/hardware/l009uigs-rm",
-      "wordCount": 1242,
+      "wordCount": 1241,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -6224,7 +6335,7 @@
       "slug": "ltap-lte12-ax",
       "title": "LtAP LTE12 ax",
       "url": "https://manual.mikrotik.com/hardware/ltap-lte12-ax",
-      "wordCount": 1932,
+      "wordCount": 2437,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -6358,17 +6469,20 @@
     },
     {
       "slug": "mant-series",
-      "title": "mANT-series",
+      "title": "mANT series",
       "url": "https://manual.mikrotik.com/hardware/mant-series",
-      "wordCount": 878,
-      "tableCount": 0,
+      "wordCount": 1043,
+      "tableCount": 1,
       "isSeries": true,
-      "productLinks": [],
+      "productLinks": [
+        "MTAS-5G-15D120",
+        "MTAS-5G-19D120"
+      ],
       "tableModelCodes": [],
       "regulatoryIds": [],
       "nonDefaultIps": [],
       "category": "Antennas",
-      "cause": "no-product-link",
+      "cause": "unmatched",
       "matchedMatrixNames": [],
       "ownMatrixNames": [],
       "mentionedCodes": [],
@@ -6482,8 +6596,8 @@
       "slug": "map",
       "title": "mAP",
       "url": "https://manual.mikrotik.com/hardware/map",
-      "wordCount": 2704,
-      "tableCount": 2,
+      "wordCount": 2780,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RBmAP2nD"
@@ -6507,8 +6621,8 @@
       "slug": "map-lite",
       "title": "mAP lite",
       "url": "https://manual.mikrotik.com/hardware/map-lite",
-      "wordCount": 2146,
-      "tableCount": 2,
+      "wordCount": 2218,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RBmAPL-2nD"
@@ -6565,8 +6679,8 @@
       "slug": "mqs",
       "title": "MQS",
       "url": "https://manual.mikrotik.com/hardware/mqs",
-      "wordCount": 1860,
-      "tableCount": 4,
+      "wordCount": 2073,
+      "tableCount": 5,
       "isSeries": false,
       "productLinks": [
         "mqs"
@@ -6590,14 +6704,14 @@
       "ownMatrixNames": [],
       "mentionedCodes": [],
       "inferredMatrixNames": [],
-      "mentionsLifecycleKeyword": false
+      "mentionsLifecycleKeyword": true
     },
     {
       "slug": "mtp250-series",
       "title": "MTP250 series",
       "url": "https://manual.mikrotik.com/hardware/mtp250-series",
-      "wordCount": 957,
-      "tableCount": 1,
+      "wordCount": 1080,
+      "tableCount": 2,
       "isSeries": true,
       "productLinks": [
         "mtp250_26v94_od",
@@ -7006,7 +7120,7 @@
       "slug": "powerbox",
       "title": "PowerBox",
       "url": "https://manual.mikrotik.com/hardware/powerbox",
-      "wordCount": 1213,
+      "wordCount": 1221,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -7027,7 +7141,7 @@
       "slug": "powerbox-pro",
       "title": "PowerBox Pro",
       "url": "https://manual.mikrotik.com/hardware/powerbox-pro",
-      "wordCount": 1221,
+      "wordCount": 1229,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -7056,15 +7170,18 @@
       "slug": "pwr-line",
       "title": "PWR-LINE",
       "url": "https://manual.mikrotik.com/hardware/pwr-line",
-      "wordCount": 942,
-      "tableCount": 0,
+      "wordCount": 1164,
+      "tableCount": 1,
       "isSeries": false,
-      "productLinks": [],
+      "productLinks": [
+        "pwr_line_eu",
+        "pwr_line_us"
+      ],
       "tableModelCodes": [],
       "regulatoryIds": [],
       "nonDefaultIps": [],
       "category": "Data over Powerlines",
-      "cause": "no-product-link",
+      "cause": "unmatched",
       "matchedMatrixNames": [],
       "ownMatrixNames": [],
       "mentionedCodes": [],
@@ -7075,15 +7192,18 @@
       "slug": "pwr-line-ap",
       "title": "PWR-LINE AP",
       "url": "https://manual.mikrotik.com/hardware/pwr-line-ap",
-      "wordCount": 1805,
-      "tableCount": 2,
+      "wordCount": 1964,
+      "tableCount": 3,
       "isSeries": false,
-      "productLinks": [],
+      "productLinks": [
+        "pwr_line_ap",
+        "pwr_line_ap_us_plug"
+      ],
       "tableModelCodes": [],
       "regulatoryIds": [],
       "nonDefaultIps": [],
       "category": "Data over Powerlines",
-      "cause": "no-product-link",
+      "cause": "unmatched",
       "matchedMatrixNames": [],
       "ownMatrixNames": [],
       "mentionedCodes": [],
@@ -7094,8 +7214,8 @@
       "slug": "pwr-line-pro",
       "title": "PWR-LINE PRO",
       "url": "https://manual.mikrotik.com/hardware/pwr-line-pro",
-      "wordCount": 994,
-      "tableCount": 0,
+      "wordCount": 1486,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "pl7510gi"
@@ -7186,7 +7306,7 @@
       "slug": "quick-guide-5ghz-routerboard-ax-series",
       "title": "Quick Guide - 5GHz RouterBOARD ax series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-5ghz-routerboard-ax-series",
-      "wordCount": 24864,
+      "wordCount": 24863,
       "tableCount": 38,
       "isSeries": true,
       "productLinks": [],
@@ -7217,7 +7337,7 @@
       "slug": "quick-guide-atl-lte18-kit",
       "title": "Quick Guide - ATL LTE18 kit",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-atl-lte18-kit",
-      "wordCount": 19640,
+      "wordCount": 19639,
       "tableCount": 31,
       "isSeries": false,
       "productLinks": [],
@@ -7244,7 +7364,7 @@
       "slug": "quick-guide-audience-series",
       "title": "Quick Guide - Audience series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-audience-series",
-      "wordCount": 20264,
+      "wordCount": 20263,
       "tableCount": 34,
       "isSeries": true,
       "productLinks": [],
@@ -7287,7 +7407,7 @@
       "slug": "quick-guide-cap-ax",
       "title": "Quick Guide - cAP ax",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-cap-ax",
-      "wordCount": 20581,
+      "wordCount": 20580,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -7323,7 +7443,7 @@
       "slug": "quick-guide-cap-xl-ac",
       "title": "Quick Guide - cAP XL ac",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-cap-xl-ac",
-      "wordCount": 20394,
+      "wordCount": 20393,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -7498,7 +7618,7 @@
       "slug": "quick-guide-chateau-5g",
       "title": "Quick Guide - Chateau 5G",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-chateau-5g",
-      "wordCount": 19322,
+      "wordCount": 19321,
       "tableCount": 31,
       "isSeries": false,
       "productLinks": [],
@@ -7540,7 +7660,7 @@
       "slug": "quick-guide-chateau-5g-r16",
       "title": "Quick Guide - Chateau 5G R16",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-chateau-5g-r16",
-      "wordCount": 19970,
+      "wordCount": 19969,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -7565,7 +7685,7 @@
       "slug": "quick-guide-chateau-lte18-ax",
       "title": "Quick Guide - Chateau LTE18 ax",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-chateau-lte18-ax",
-      "wordCount": 19025,
+      "wordCount": 19024,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -7590,7 +7710,7 @@
       "slug": "quick-guide-chateau-lte6-ax",
       "title": "Quick Guide - Chateau LTE6 ax",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-ax",
-      "wordCount": 19873,
+      "wordCount": 19872,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -7659,12 +7779,8 @@
       "cause": "no-product-link",
       "matchedMatrixNames": [],
       "ownMatrixNames": [],
-      "mentionedCodes": [
-        "CRS106-1C-5S"
-      ],
-      "inferredMatrixNames": [
-        "CRS106-1C-5S"
-      ],
+      "mentionedCodes": [],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -8092,7 +8208,7 @@
       "slug": "quick-guide-cube-60g-series",
       "title": "Quick Guide - Cube 60G series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-cube-60g-series",
-      "wordCount": 18258,
+      "wordCount": 18259,
       "tableCount": 32,
       "isSeries": true,
       "productLinks": [],
@@ -8114,7 +8230,7 @@
       "slug": "quick-guide-cube-60pro-series",
       "title": "Quick Guide - Cube 60Pro Series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-cube-60pro-series",
-      "wordCount": 18549,
+      "wordCount": 18550,
       "tableCount": 33,
       "isSeries": true,
       "productLinks": [],
@@ -8129,11 +8245,9 @@
       "matchedMatrixNames": [],
       "ownMatrixNames": [],
       "mentionedCodes": [
-        "CubeG-5ac60ay",
         "CubeG-5ac60aypair"
       ],
       "inferredMatrixNames": [
-        "Cube 60Pro ac",
         "Wireless Wire Cube Pro"
       ],
       "mentionsLifecycleKeyword": false
@@ -8377,7 +8491,7 @@
       "slug": "quick-guide-g10a",
       "title": "Quick Guide G10a",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g10a",
-      "wordCount": 20244,
+      "wordCount": 20241,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -8402,7 +8516,7 @@
       "slug": "quick-guide-g10b",
       "title": "Quick Guide G10b",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g10b",
-      "wordCount": 20185,
+      "wordCount": 20184,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -8425,7 +8539,7 @@
       "slug": "quick-guide-g11",
       "title": "Quick Guide G11",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g11",
-      "wordCount": 19297,
+      "wordCount": 19296,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -8444,7 +8558,7 @@
       "slug": "quick-guide-g12-a",
       "title": "Quick Guide G12-a",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g12-a",
-      "wordCount": 20276,
+      "wordCount": 20275,
       "tableCount": 36,
       "isSeries": false,
       "productLinks": [],
@@ -8475,7 +8589,7 @@
       "slug": "quick-guide-g12-b",
       "title": "Quick Guide G12-b",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g12-b",
-      "wordCount": 19784,
+      "wordCount": 19783,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -8500,7 +8614,7 @@
       "slug": "quick-guide-g14-a-hap-ac-lte6",
       "title": "Quick Guide G14-a-hap-ac-lte6",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g14-a-hap-ac-lte6",
-      "wordCount": 17013,
+      "wordCount": 17012,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -8532,7 +8646,7 @@
       "slug": "quick-guide-g14-b-chateau-lte12",
       "title": "Quick Guide G14-b - Chateau LTE12",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g14-b-chateau-lte12",
-      "wordCount": 19535,
+      "wordCount": 19534,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -8555,7 +8669,7 @@
       "slug": "quick-guide-g15",
       "title": "Quick Guide G15",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g15",
-      "wordCount": 22481,
+      "wordCount": 22480,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -8580,7 +8694,7 @@
       "slug": "quick-guide-g16-a-lhgr-kit-series",
       "title": "Quick Guide G16-a - LHGR kit series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g16-a-lhgr-kit-series",
-      "wordCount": 19528,
+      "wordCount": 19527,
       "tableCount": 33,
       "isSeries": true,
       "productLinks": [],
@@ -8605,7 +8719,7 @@
       "slug": "quick-guide-g16-b-sxtr-kit-series",
       "title": "Quick Guide G16-b - SXTR kit series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g16-b-sxtr-kit-series",
-      "wordCount": 20590,
+      "wordCount": 20589,
       "tableCount": 32,
       "isSeries": true,
       "productLinks": [],
@@ -8634,7 +8748,7 @@
       "slug": "quick-guide-g17-a-wap-lr8-kit",
       "title": "Quick Guide G17-a - wAP LR8 kit",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g17-a-wap-lr8-kit",
-      "wordCount": 21737,
+      "wordCount": 21736,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -8720,14 +8834,13 @@
       "slug": "quick-guide-g19-c-5ghz-mini-pcie-card",
       "title": "Quick Guide G19-c - 5GHz mini PCIe card series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g19-c-5ghz-mini-pcie-card",
-      "wordCount": 16558,
+      "wordCount": 16535,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
       "tableModelCodes": [
         "R11e-5HnD",
-        "R11e-5HacD",
-        "R11e-5HacT"
+        "R11e-5HacD"
       ],
       "regulatoryIds": [
         {
@@ -8739,11 +8852,6 @@
           "model": "R11e-5HacD",
           "type": "FCC ID",
           "id": "TV7R11E5HAM"
-        },
-        {
-          "model": "R11e-5HacT",
-          "type": "FCC ID",
-          "id": "TV7R11E5HACT"
         }
       ],
       "nonDefaultIps": [],
@@ -8759,7 +8867,7 @@
       "slug": "quick-guide-g19-d-2-4-ghz-mini-pcie",
       "title": "Quick Guide G19-d - 2.4 GHz mini PCIe card series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g19-d-2-4-ghz-mini-pcie",
-      "wordCount": 15050,
+      "wordCount": 15049,
       "tableCount": 31,
       "isSeries": false,
       "productLinks": [],
@@ -8778,7 +8886,7 @@
       "slug": "quick-guide-g19-lte-mini-pcie-card",
       "title": "Quick Guide G19-a - LTE mini PCIe card series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g19-lte-mini-pcie-card",
-      "wordCount": 14831,
+      "wordCount": 14830,
       "tableCount": 31,
       "isSeries": false,
       "productLinks": [],
@@ -8840,7 +8948,7 @@
       "slug": "quick-guide-g20-5ghz-routerboard-series",
       "title": "Quick Guide G20 - 5GHz RouterBOARD series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g20-5ghz-routerboard-series",
-      "wordCount": 25970,
+      "wordCount": 25969,
       "tableCount": 33,
       "isSeries": true,
       "productLinks": [],
@@ -8867,7 +8975,7 @@
       "slug": "quick-guide-g3",
       "title": "Quick Guide G3",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g3",
-      "wordCount": 21414,
+      "wordCount": 21413,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -8898,7 +9006,7 @@
       "slug": "quick-guide-g4",
       "title": "Quick Guide G4",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g4",
-      "wordCount": 19993,
+      "wordCount": 19992,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -8923,7 +9031,7 @@
       "slug": "quick-guide-g5",
       "title": "Quick Guide G5",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g5",
-      "wordCount": 21695,
+      "wordCount": 21694,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -8948,7 +9056,7 @@
       "slug": "quick-guide-g6",
       "title": "Quick Guide G6",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g6",
-      "wordCount": 21033,
+      "wordCount": 21032,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -8977,7 +9085,7 @@
       "slug": "quick-guide-g7-basebox-2",
       "title": "Quick Guide G7 - BaseBox 2",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g7-basebox-2",
-      "wordCount": 19494,
+      "wordCount": 19493,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -9000,7 +9108,7 @@
       "slug": "quick-guide-g8-a-cube-lite60",
       "title": "Quick Guide G8-a - Cube Lite60",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g8-a-cube-lite60",
-      "wordCount": 18436,
+      "wordCount": 18438,
       "tableCount": 31,
       "isSeries": false,
       "productLinks": [],
@@ -9019,7 +9127,7 @@
       "slug": "quick-guide-g8-b-wap-60g-series",
       "title": "Quick Guide G8-b - wAP 60G series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g8-b-wap-60g-series",
-      "wordCount": 19043,
+      "wordCount": 19044,
       "tableCount": 34,
       "isSeries": true,
       "productLinks": [],
@@ -9064,7 +9172,7 @@
       "slug": "quick-guide-g8-c-lhg-60g-series",
       "title": "Quick Guide G8-c - LHG 60G series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g8-c-lhg-60g-series",
-      "wordCount": 20012,
+      "wordCount": 20011,
       "tableCount": 32,
       "isSeries": true,
       "productLinks": [],
@@ -9086,7 +9194,7 @@
       "slug": "quick-guide-g9-a",
       "title": "Quick Guide G9-a",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g9-a",
-      "wordCount": 18643,
+      "wordCount": 18642,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -9105,7 +9213,7 @@
       "slug": "quick-guide-g9-b",
       "title": "Quick Guide G9-b",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-g9-b",
-      "wordCount": 19448,
+      "wordCount": 19447,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -9155,7 +9263,7 @@
       "slug": "quick-guide-groovea-52",
       "title": "Quick Guide GrooveA 52",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-groovea-52",
-      "wordCount": 20949,
+      "wordCount": 20948,
       "tableCount": 35,
       "isSeries": false,
       "productLinks": [],
@@ -9182,7 +9290,7 @@
       "slug": "quick-guide-hap-ac",
       "title": "Quick Guide - hAP ac",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ac",
-      "wordCount": 21073,
+      "wordCount": 21072,
       "tableCount": 35,
       "isSeries": false,
       "productLinks": [],
@@ -9213,7 +9321,7 @@
       "slug": "quick-guide-hap-ac-3",
       "title": "Quick Guide - hAP ac³",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ac-3",
-      "wordCount": 20558,
+      "wordCount": 20557,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -9244,7 +9352,7 @@
       "slug": "quick-guide-hap-ax",
       "title": "Quick Guide - hAP ax²",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ax",
-      "wordCount": 19702,
+      "wordCount": 19701,
       "tableCount": 35,
       "isSeries": false,
       "productLinks": [],
@@ -9275,7 +9383,7 @@
       "slug": "quick-guide-hap-ax-3",
       "title": "Quick Guide - hAP ax³",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ax-3",
-      "wordCount": 19671,
+      "wordCount": 19670,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -9306,7 +9414,7 @@
       "slug": "quick-guide-hap-ax-lite",
       "title": "Quick Guide - hAP ax lite",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite",
-      "wordCount": 18828,
+      "wordCount": 18827,
       "tableCount": 35,
       "isSeries": false,
       "productLinks": [],
@@ -9337,7 +9445,7 @@
       "slug": "quick-guide-hap-ax-lite-lte6",
       "title": "Quick Guide - hAP ax lite LTE6",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite-lte6",
-      "wordCount": 12871,
+      "wordCount": 12870,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -9383,7 +9491,7 @@
       "slug": "quick-guide-knot-lr8-kit",
       "title": "Quick Guide - KNOT LR8 kit",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-knot-lr8-kit",
-      "wordCount": 18338,
+      "wordCount": 18337,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -9406,7 +9514,7 @@
       "slug": "quick-guide-knot-lr9-kit",
       "title": "Quick Guide - KNOT LR9 kit",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-knot-lr9-kit",
-      "wordCount": 16157,
+      "wordCount": 16156,
       "tableCount": 29,
       "isSeries": false,
       "productLinks": [],
@@ -9442,7 +9550,7 @@
       "slug": "quick-guide-knot-r5",
       "title": "Quick Guide - KNOT (r5)",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-knot-r5",
-      "wordCount": 19351,
+      "wordCount": 19350,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -9479,7 +9587,7 @@
       "slug": "quick-guide-l009uigs-2haxd-in",
       "title": "Quick Guide - L009UiGS-2HaxD-IN",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-l009uigs-2haxd-in",
-      "wordCount": 20594,
+      "wordCount": 20593,
       "tableCount": 35,
       "isSeries": false,
       "productLinks": [],
@@ -9538,7 +9646,7 @@
       "slug": "quick-guide-l23ugsr-5haxd2haxd",
       "title": "Quick Guide - L23UGSR-5HaxD2HaxD",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-l23ugsr-5haxd2haxd",
-      "wordCount": 25895,
+      "wordCount": 25894,
       "tableCount": 38,
       "isSeries": false,
       "productLinks": [],
@@ -9569,7 +9677,7 @@
       "slug": "quick-guide-ldf-lte6-kit",
       "title": "Quick Guide - LDF LTE6 kit",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-ldf-lte6-kit",
-      "wordCount": 19511,
+      "wordCount": 19510,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -9590,7 +9698,7 @@
       "slug": "quick-guide-lhgg-lte6-kit",
       "title": "Quick Guide - LHGG LTE6 kit",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-lhgg-lte6-kit",
-      "wordCount": 19219,
+      "wordCount": 19218,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -9613,7 +9721,7 @@
       "slug": "quick-guide-lhggm-and-eg18-ea",
       "title": "Quick Guide - LHGGM&EG18-EA",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-lhggm-and-eg18-ea",
-      "wordCount": 20028,
+      "wordCount": 20027,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -9639,7 +9747,7 @@
       "slug": "quick-guide-ltap-lr8-lte-kit",
       "title": "Quick Guide - LtAP LR8 LTE kit",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte-kit",
-      "wordCount": 17061,
+      "wordCount": 19253,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -9658,7 +9766,7 @@
       "slug": "quick-guide-ltap-lr8-lte6-kit",
       "title": "Quick Guide - LtAP LR8 LTE6 kit",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte6-kit",
-      "wordCount": 20497,
+      "wordCount": 20496,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -9681,7 +9789,7 @@
       "slug": "quick-guide-ltap-lr9-lte-kit",
       "title": "Quick Guide - LtAP LR9 LTE kit",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-ltap-lr9-lte-kit",
-      "wordCount": 2985,
+      "wordCount": 3292,
       "tableCount": 6,
       "isSeries": false,
       "productLinks": [],
@@ -9713,7 +9821,7 @@
       "slug": "quick-guide-ltap-series",
       "title": "Quick Guide - LtAP series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-ltap-series",
-      "wordCount": 18723,
+      "wordCount": 19576,
       "tableCount": 34,
       "isSeries": true,
       "productLinks": [],
@@ -9767,7 +9875,7 @@
       "slug": "quick-guide-mantbox-2-12s",
       "title": "Quick Guide - mANTBox 2 12s",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-mantbox-2-12s",
-      "wordCount": 20047,
+      "wordCount": 20050,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -9786,7 +9894,7 @@
       "slug": "quick-guide-mantbox-5-series",
       "title": "Quick Guide - mANTBox 5 Series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-mantbox-5-series",
-      "wordCount": 20399,
+      "wordCount": 21065,
       "tableCount": 31,
       "isSeries": true,
       "productLinks": [],
@@ -9805,7 +9913,7 @@
       "slug": "quick-guide-mantbox-52-15s",
       "title": "Quick Guide - mANTBox 52 15s",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-mantbox-52-15s",
-      "wordCount": 18539,
+      "wordCount": 20078,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -9824,8 +9932,8 @@
       "slug": "quick-guide-netbox-5",
       "title": "Quick Guide - NetBox 5",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-netbox-5",
-      "wordCount": 18694,
-      "tableCount": 31,
+      "wordCount": 22112,
+      "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
       "tableModelCodes": [],
@@ -9843,13 +9951,15 @@
       "slug": "quick-guide-netfiber-9",
       "title": "Quick Guide - netFiber 9",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-netfiber-9",
-      "wordCount": 12289,
+      "wordCount": 14432,
       "tableCount": 29,
       "isSeries": false,
       "productLinks": [],
       "tableModelCodes": [],
       "regulatoryIds": [],
-      "nonDefaultIps": [],
+      "nonDefaultIps": [
+        "192.168.88.2"
+      ],
       "category": "Quick Guides",
       "cause": "no-product-link",
       "matchedMatrixNames": [],
@@ -9866,8 +9976,8 @@
       "slug": "quick-guide-netmetal-5-series",
       "title": "Quick Guide - NetMetal 5 series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-netmetal-5-series",
-      "wordCount": 23389,
-      "tableCount": 34,
+      "wordCount": 23599,
+      "tableCount": 35,
       "isSeries": true,
       "productLinks": [],
       "tableModelCodes": [],
@@ -9891,8 +10001,8 @@
       "slug": "quick-guide-netmetal-ac",
       "title": "Quick Guide - NetMetal ac²",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-netmetal-ac",
-      "wordCount": 18624,
-      "tableCount": 35,
+      "wordCount": 21929,
+      "tableCount": 36,
       "isSeries": false,
       "productLinks": [],
       "tableModelCodes": [
@@ -9918,7 +10028,7 @@
       "slug": "quick-guide-nray-series",
       "title": "Quick Guide - nRAY series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-nray-series",
-      "wordCount": 18951,
+      "wordCount": 19688,
       "tableCount": 33,
       "isSeries": true,
       "productLinks": [],
@@ -9940,7 +10050,7 @@
       "slug": "quick-guide-pwr-line-ap-series",
       "title": "Quick Guide - PWR-LINE AP series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-pwr-line-ap-series",
-      "wordCount": 16372,
+      "wordCount": 16556,
       "tableCount": 32,
       "isSeries": true,
       "productLinks": [],
@@ -9959,7 +10069,7 @@
       "slug": "quick-guide-r11e-lr2",
       "title": "Quick Guide - R11e-LR2",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-r11e-lr2",
-      "wordCount": 12892,
+      "wordCount": 13011,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -9995,8 +10105,8 @@
       "slug": "quick-guide-r11el-ec200a-eu",
       "title": "Quick Guide - R11eL-EC200A-EU",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-r11el-ec200a-eu",
-      "wordCount": 13377,
-      "tableCount": 30,
+      "wordCount": 13466,
+      "tableCount": 31,
       "isSeries": false,
       "productLinks": [],
       "tableModelCodes": [],
@@ -10014,8 +10124,8 @@
       "slug": "quick-guide-r11el-fg621-ea",
       "title": "Quick Guide - R11eL-FG621-EA",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-r11el-fg621-ea",
-      "wordCount": 13498,
-      "tableCount": 30,
+      "wordCount": 13569,
+      "tableCount": 31,
       "isSeries": false,
       "productLinks": [],
       "tableModelCodes": [],
@@ -10033,7 +10143,7 @@
       "slug": "quick-guide-rb4011igs-plus-5hacq2hnd-in",
       "title": "Quick Guide - RB4011iGS+5HacQ2HnD-IN",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-rb4011igs-plus-5hacq2hnd-in",
-      "wordCount": 18876,
+      "wordCount": 19326,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -10069,7 +10179,7 @@
       "slug": "quick-guide-rb5009ug-plus-s-plus-in",
       "title": "Quick Guide - RB5009UG+S+IN",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-rb5009ug-plus-s-plus-in",
-      "wordCount": 15949,
+      "wordCount": 15993,
       "tableCount": 30,
       "isSeries": false,
       "productLinks": [],
@@ -10092,7 +10202,7 @@
       "slug": "quick-guide-rb5009upr-plus-s-plus-in",
       "title": "Quick Guide - RB5009UPr+S+IN",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-rb5009upr-plus-s-plus-in",
-      "wordCount": 16375,
+      "wordCount": 16419,
       "tableCount": 30,
       "isSeries": false,
       "productLinks": [],
@@ -10115,8 +10225,8 @@
       "slug": "quick-guide-rb5009upr-plus-s-plus-out",
       "title": "Quick Guide - RB5009UPr+S+OUT",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-rb5009upr-plus-s-plus-out",
-      "wordCount": 18535,
-      "tableCount": 30,
+      "wordCount": 18579,
+      "tableCount": 31,
       "isSeries": false,
       "productLinks": [],
       "tableModelCodes": [],
@@ -10138,7 +10248,7 @@
       "slug": "quick-guide-rb912uag-2hpnd",
       "title": "Quick Guide - RB912UAG-2HPnD",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-rb912uag-2hpnd",
-      "wordCount": 22835,
+      "wordCount": 23410,
       "tableCount": 32,
       "isSeries": false,
       "productLinks": [],
@@ -10161,7 +10271,7 @@
       "slug": "quick-guide-rb960pgs-pb-powerbox-pro",
       "title": "Quick Guide - RB960PGS-PB (PowerBox Pro)",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-rb960pgs-pb-powerbox-pro",
-      "wordCount": 17334,
+      "wordCount": 17390,
       "tableCount": 30,
       "isSeries": false,
       "productLinks": [],
@@ -10186,7 +10296,7 @@
       "slug": "quick-guide-rbftc11",
       "title": "Quick Guide - RBFTC11",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-rbftc11",
-      "wordCount": 11053,
+      "wordCount": 11097,
       "tableCount": 29,
       "isSeries": false,
       "productLinks": [],
@@ -10205,7 +10315,7 @@
       "slug": "quick-guide-rbmapl-2nd",
       "title": "Quick Guide RBmAPL-2nD",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-rbmapl-2nd",
-      "wordCount": 20066,
+      "wordCount": 20097,
       "tableCount": 35,
       "isSeries": false,
       "productLinks": [],
@@ -10236,7 +10346,7 @@
       "slug": "quick-guide-sxt-lte6-kit-us",
       "title": "Quick Guide - SXT LTE6 kit-US",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-sxt-lte6-kit-us",
-      "wordCount": 17114,
+      "wordCount": 17301,
       "tableCount": 29,
       "isSeries": false,
       "productLinks": [],
@@ -10263,7 +10373,7 @@
       "slug": "quick-guide-tg-bt5-in",
       "title": "Quick Guide - TG-BT5-IN",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-in",
-      "wordCount": 11832,
+      "wordCount": 12027,
       "tableCount": 33,
       "isSeries": false,
       "productLinks": [],
@@ -10290,7 +10400,7 @@
       "slug": "quick-guide-tg-bt5-out",
       "title": "Quick Guide - TG-BT5-OUT",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-out",
-      "wordCount": 12940,
+      "wordCount": 13035,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -10317,7 +10427,7 @@
       "slug": "quick-guide-wap-ac-series",
       "title": "Quick Guide - wAP ac series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-wap-ac-series",
-      "wordCount": 17963,
+      "wordCount": 20267,
       "tableCount": 34,
       "isSeries": true,
       "productLinks": [],
@@ -10350,7 +10460,7 @@
       "slug": "quick-guide-wap-lr2-kit",
       "title": "Quick Guide - wAP LR2 kit",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-wap-lr2-kit",
-      "wordCount": 17012,
+      "wordCount": 20765,
       "tableCount": 34,
       "isSeries": false,
       "productLinks": [],
@@ -10388,7 +10498,7 @@
       "slug": "quick-guide-wap-r-ac-series",
       "title": "Quick Guide - wAP R ac series",
       "url": "https://manual.mikrotik.com/hardware/quick-guide-wap-r-ac-series",
-      "wordCount": 19047,
+      "wordCount": 20768,
       "tableCount": 34,
       "isSeries": true,
       "productLinks": [],
@@ -10453,7 +10563,7 @@
       "slug": "r11e-lr2",
       "title": "R11e-LR2",
       "url": "https://manual.mikrotik.com/hardware/r11e-lr2",
-      "wordCount": 1394,
+      "wordCount": 1399,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -10482,7 +10592,7 @@
       "slug": "r11e-lr8",
       "title": "R11e-LR8",
       "url": "https://manual.mikrotik.com/hardware/r11e-lr8",
-      "wordCount": 1318,
+      "wordCount": 1323,
       "tableCount": 2,
       "isSeries": false,
       "productLinks": [
@@ -10503,7 +10613,7 @@
       "slug": "r11e-lr8g",
       "title": "R11e-LR8G",
       "url": "https://manual.mikrotik.com/hardware/r11e-lr8g",
-      "wordCount": 1009,
+      "wordCount": 1014,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -10528,7 +10638,7 @@
       "slug": "r11e-lr9",
       "title": "R11e-LR9",
       "url": "https://manual.mikrotik.com/hardware/r11e-lr9",
-      "wordCount": 1937,
+      "wordCount": 1942,
       "tableCount": 1,
       "isSeries": false,
       "productLinks": [
@@ -10549,7 +10659,7 @@
       "slug": "r11e-lr9g",
       "title": "R11e-LR9G",
       "url": "https://manual.mikrotik.com/hardware/r11e-lr9g",
-      "wordCount": 1001,
+      "wordCount": 1006,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -10629,8 +10739,8 @@
       "slug": "rb1100-series",
       "title": "RB1100-series",
       "url": "https://manual.mikrotik.com/hardware/rb1100-series",
-      "wordCount": 1560,
-      "tableCount": 0,
+      "wordCount": 1659,
+      "tableCount": 1,
       "isSeries": true,
       "productLinks": [
         "RB1100Dx4",
@@ -10656,7 +10766,7 @@
       "slug": "rb2011il-in",
       "title": "RB2011iL-IN",
       "url": "https://manual.mikrotik.com/hardware/rb2011il-in",
-      "wordCount": 1603,
+      "wordCount": 1608,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -10699,7 +10809,7 @@
       "slug": "rb2011ils-in",
       "title": "RB2011iLS-IN",
       "url": "https://manual.mikrotik.com/hardware/rb2011ils-in",
-      "wordCount": 1616,
+      "wordCount": 1621,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -10721,8 +10831,8 @@
       "slug": "rb2011uias-2hnd-in",
       "title": "RB2011UiAS-2HnD-IN",
       "url": "https://manual.mikrotik.com/hardware/rb2011uias-2hnd-in",
-      "wordCount": 2892,
-      "tableCount": 2,
+      "wordCount": 2953,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "RB2011UiAS-2HnD-IN"
@@ -10742,7 +10852,7 @@
       "slug": "rb2011uias-in",
       "title": "RB2011UiAS-IN",
       "url": "https://manual.mikrotik.com/hardware/rb2011uias-in",
-      "wordCount": 1630,
+      "wordCount": 1635,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -10816,7 +10926,7 @@
       "slug": "rb3011uias-rm",
       "title": "RB3011UiAS-RM",
       "url": "https://manual.mikrotik.com/hardware/rb3011uias-rm",
-      "wordCount": 1823,
+      "wordCount": 1822,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -10837,8 +10947,8 @@
       "slug": "rb4011igs-plus-5hacq2hnd-in",
       "title": "RB4011iGS+5HacQ2HnD-IN",
       "url": "https://manual.mikrotik.com/hardware/rb4011igs-plus-5hacq2hnd-in",
-      "wordCount": 3085,
-      "tableCount": 4,
+      "wordCount": 3158,
+      "tableCount": 5,
       "isSeries": false,
       "productLinks": [
         "rb4011igs_5hacq2hnd_in"
@@ -10879,7 +10989,7 @@
       "slug": "rb4011igs-plus-rm",
       "title": "RB4011iGS+RM",
       "url": "https://manual.mikrotik.com/hardware/rb4011igs-plus-rm",
-      "wordCount": 1721,
+      "wordCount": 1717,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -10933,7 +11043,7 @@
       "slug": "rb5009ug-plus-s-plus-in",
       "title": "RB5009UG+S+IN",
       "url": "https://manual.mikrotik.com/hardware/rb5009ug-plus-s-plus-in",
-      "wordCount": 1222,
+      "wordCount": 1221,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -10962,7 +11072,7 @@
       "slug": "rb5009upr-plus-s-plus-in",
       "title": "RB5009UPr+S+IN",
       "url": "https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-in",
-      "wordCount": 1271,
+      "wordCount": 1270,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -10991,7 +11101,7 @@
       "slug": "rb5009upr-plus-s-plus-out",
       "title": "RB5009UPr+S+OUT",
       "url": "https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-out",
-      "wordCount": 1093,
+      "wordCount": 1097,
       "tableCount": 0,
       "isSeries": false,
       "productLinks": [
@@ -11135,10 +11245,11 @@
       "slug": "rb951-series",
       "title": "RB951-series",
       "url": "https://manual.mikrotik.com/hardware/rb951-series",
-      "wordCount": 2915,
-      "tableCount": 5,
+      "wordCount": 3065,
+      "tableCount": 6,
       "isSeries": true,
       "productLinks": [
+        "RB951G-2HnD",
         "RB951Ui-2HnD"
       ],
       "tableModelCodes": [
@@ -11172,8 +11283,8 @@
       "slug": "rbftc11",
       "title": "RBFTC11",
       "url": "https://manual.mikrotik.com/hardware/rbftc11",
-      "wordCount": 1130,
-      "tableCount": 0,
+      "wordCount": 1229,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "RBFTC11"
@@ -11239,8 +11350,8 @@
       "slug": "rose-data-server",
       "title": "ROSE Data Server",
       "url": "https://manual.mikrotik.com/hardware/rose-data-server",
-      "wordCount": 1504,
-      "tableCount": 1,
+      "wordCount": 1620,
+      "tableCount": 2,
       "isSeries": false,
       "productLinks": [
         "rds2216"
@@ -11284,10 +11395,41 @@
       "mentionsLifecycleKeyword": false
     },
     {
+      "slug": "safety-and-regulatory-information-wap-ax",
+      "title": "Safety and regulatory information - wAP ax",
+      "url": "https://manual.mikrotik.com/hardware/safety-and-regulatory-information-wap-ax",
+      "wordCount": 15675,
+      "tableCount": 35,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "wAPG-5HaxD2HaxD-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "wAPG-5HaxD2HaxD-US",
+          "type": "FCC ID",
+          "id": "TV7WAPGR52AX"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "wAPG-5HaxD2HaxD"
+      ],
+      "inferredMatrixNames": [
+        "wAP ax"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
       "slug": "safety-regulatory-information-chateau",
       "title": "Safety and regulatory information - Chateau LTE6",
       "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-chateau",
-      "wordCount": 13538,
+      "wordCount": 13537,
       "tableCount": 31,
       "isSeries": false,
       "productLinks": [],
@@ -11303,6 +11445,300 @@
       ],
       "inferredMatrixNames": [
         "Chateau LTE12 (2025)"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-chateau-2",
+      "title": "Safety and regulatory information - Chateau Pro ax",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-chateau-2",
+      "wordCount": 14200,
+      "tableCount": 36,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "H53UiG-5HaxQ2HaxQ-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "H53UiG-5HaxQ2HaxQ-US",
+          "type": "FCC ID",
+          "id": "TV7H53U52HAX"
+        },
+        {
+          "model": "H53UiG-5HaxQ2HaxQ-US",
+          "type": "IC",
+          "id": "7442A-H53U52HAX"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "H53UiG-5HaxQ2HaxQ"
+      ],
+      "inferredMatrixNames": [
+        "Chateau PRO ax"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-crs326-4c",
+      "title": "Safety and regulatory information - CRS326-4C+20G+2Q+RM",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-crs326-4c",
+      "wordCount": 11416,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CRS326-4C+20G+2Q+RM"
+      ],
+      "inferredMatrixNames": [
+        "CRS326-4C+20G+2Q+RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-css318",
+      "title": "Safety and Regulatory information - CSS318-16G-2S+IN",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-css318",
+      "wordCount": 11420,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CSS318-16G-2S+IN"
+      ],
+      "inferredMatrixNames": [
+        "CSS318-16G-2S+IN"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-css326",
+      "title": "Safety and Regulatory information - CSS326-24G-2S+RM",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-css326",
+      "wordCount": 11136,
+      "tableCount": 30,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "CSS326-24G-2S+RM"
+      ],
+      "inferredMatrixNames": [
+        "CSS326-24G-2S+RM"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-lhgg-lte6",
+      "title": "Safety and regulatory information - LHGG LTE6 kit",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-lhgg-lte6",
+      "wordCount": 14499,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "LHGGR"
+      ],
+      "inferredMatrixNames": [
+        "LHGG LTE7 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-ltap-lte6",
+      "title": "Safety and regulatory information - LtAP LTE6 kit",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-ltap-lte6",
+      "wordCount": 14054,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "LtAP-2HnD"
+      ],
+      "inferredMatrixNames": [
+        "LtAP LTE7 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-mantbox",
+      "title": "Safety and Regulatory information - mANTBox ax 15s Lite",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-mantbox",
+      "wordCount": 16318,
+      "tableCount": 35,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "L22UGS-5HaxD2HaxD-15S-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "L22UGS-5HaxD2HaxD-15S-US",
+          "type": "FCC ID",
+          "id": "TV7L22AX52"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "L22UGS-5HaxD2HaxD-15S"
+      ],
+      "inferredMatrixNames": [
+        "mANTBox ax 15s"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-netbox-5",
+      "title": "Safety and Regulatory information - NetBox 5 ax Lite",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-netbox-5",
+      "wordCount": 16449,
+      "tableCount": 37,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "L11UG-5HaxD-NB-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "L11UG-5HaxD-NB-US",
+          "type": "FCC ID",
+          "id": "TV7L11AX5"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "L11UG-5HaxD",
+        "L11UG-5HaxD-NB"
+      ],
+      "inferredMatrixNames": [
+        "L11UG-5HaxD",
+        "NetBox 5 ax"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-netmetal",
+      "title": "Safety and regulatory information - NetMetal ax",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-netmetal",
+      "wordCount": 16679,
+      "tableCount": 37,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [
+        "L23UGSR-5HaxD2HaxD-NM-US"
+      ],
+      "regulatoryIds": [
+        {
+          "model": "L23UGSR-5HaxD2HaxD-NM-US",
+          "type": "FCC ID",
+          "id": "TV7L23AX52"
+        }
+      ],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "unmatched",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "L23UGSR-5HaxD2HaxD",
+        "L23UGSR-5HaxD2HaxD-NM"
+      ],
+      "inferredMatrixNames": [
+        "L23UGSR-5HaxD2HaxD",
+        "NetMetal ax"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-sxtr",
+      "title": "Safety and Regulatory information - SXTR&FG621-EA",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-sxtr",
+      "wordCount": 14462,
+      "tableCount": 32,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "SXTR"
+      ],
+      "inferredMatrixNames": [
+        "SXT LTE7 kit"
+      ],
+      "mentionsLifecycleKeyword": false
+    },
+    {
+      "slug": "safety-regulatory-information-wap-lte",
+      "title": "Safety and regulatory information - wAP LTE kit",
+      "url": "https://manual.mikrotik.com/hardware/safety-regulatory-information-wap-lte",
+      "wordCount": 15058,
+      "tableCount": 33,
+      "isSeries": false,
+      "productLinks": [],
+      "tableModelCodes": [],
+      "regulatoryIds": [],
+      "nonDefaultIps": [],
+      "category": "Quick Guides",
+      "cause": "no-product-link",
+      "matchedMatrixNames": [],
+      "ownMatrixNames": [],
+      "mentionedCodes": [
+        "wAPR-2nD"
+      ],
+      "inferredMatrixNames": [
+        "wAP LTE kit"
       ],
       "mentionsLifecycleKeyword": false
     },
@@ -11744,8 +12180,8 @@
       "slug": "up1302c-12",
       "title": "UP1302C-12",
       "url": "https://manual.mikrotik.com/hardware/up1302c-12",
-      "wordCount": 390,
-      "tableCount": 0,
+      "wordCount": 563,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "up1302c_12"
@@ -11757,8 +12193,12 @@
       "cause": "unmatched",
       "matchedMatrixNames": [],
       "ownMatrixNames": [],
-      "mentionedCodes": [],
-      "inferredMatrixNames": [],
+      "mentionedCodes": [
+        "CCR2116-12G-4S+"
+      ],
+      "inferredMatrixNames": [
+        "CCR2116-12G-4S+"
+      ],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -11816,8 +12256,8 @@
       "slug": "wap-ac",
       "title": "wAP ac",
       "url": "https://manual.mikrotik.com/hardware/wap-ac",
-      "wordCount": 3168,
-      "tableCount": 4,
+      "wordCount": 3214,
+      "tableCount": 5,
       "isSeries": false,
       "productLinks": [
         "wap_ac"
@@ -11907,8 +12347,8 @@
       "slug": "wap-ax",
       "title": "wAP ax",
       "url": "https://manual.mikrotik.com/hardware/wap-ax",
-      "wordCount": 1813,
-      "tableCount": 0,
+      "wordCount": 1879,
+      "tableCount": 1,
       "isSeries": false,
       "productLinks": [
         "wap_ax"
@@ -12229,15 +12669,18 @@
       "slug": "wap-series",
       "title": "wAP-series",
       "url": "https://manual.mikrotik.com/hardware/wap-series",
-      "wordCount": 2845,
-      "tableCount": 2,
+      "wordCount": 2854,
+      "tableCount": 3,
       "isSeries": true,
-      "productLinks": [],
+      "productLinks": [
+        "RBwAP2nD",
+        "RBwAP2nD-BE"
+      ],
       "tableModelCodes": [],
       "regulatoryIds": [],
       "nonDefaultIps": [],
       "category": "Indoor wireless",
-      "cause": "no-product-link",
+      "cause": "unmatched",
       "matchedMatrixNames": [],
       "ownMatrixNames": [],
       "mentionedCodes": [
@@ -12301,16 +12744,13 @@
       "category": "60 GHz products",
       "cause": "matched-by-slug",
       "matchedMatrixNames": [
-        "Cube 60Pro ac",
         "Wireless Wire Cube Pro"
       ],
       "ownMatrixNames": [],
       "mentionedCodes": [
-        "CubeG-5ac60ay",
         "CubeG-5ac60aypair"
       ],
       "inferredMatrixNames": [
-        "Cube 60Pro ac",
         "Wireless Wire Cube Pro"
       ],
       "mentionsLifecycleKeyword": false
@@ -12343,8 +12783,8 @@
       "slug": "woobm-usb",
       "title": "Woobm-USB",
       "url": "https://manual.mikrotik.com/hardware/woobm-usb",
-      "wordCount": 1781,
-      "tableCount": 7,
+      "wordCount": 2262,
+      "tableCount": 8,
       "isSeries": false,
       "productLinks": [
         "woobm"
@@ -12370,14 +12810,14 @@
       "ownMatrixNames": [],
       "mentionedCodes": [],
       "inferredMatrixNames": [],
-      "mentionsLifecycleKeyword": false
+      "mentionsLifecycleKeyword": true
     },
     {
       "slug": "wsap-ac-lite",
       "title": "wsAP ac lite",
       "url": "https://manual.mikrotik.com/hardware/wsap-ac-lite",
-      "wordCount": 3163,
-      "tableCount": 2,
+      "wordCount": 3238,
+      "tableCount": 3,
       "isSeries": false,
       "productLinks": [
         "wsap_ac_lite"

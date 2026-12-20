@@ -22,6 +22,17 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Product matrix refreshed to the 2026-12-20 snapshot, including MikroTik's December price increase.** `devices` and the hardware overlay now read `matrix/2026-12-20/matrix.csv` (154 products). MSRP rose on 38 products and fell on none, mostly wireless, LTE and home products: for example hAP ax² $99 → $156, hAP ax³ $139 → $199, hAP lite $24.95 → $36, Chateau 5G R17 ax $349 → $513, cAP ax $129 → $184, and hAP be³ Media $179 → $284. Added: CRS306-6S ($139) and RB6011UiG+S+RM ($399). Removed: CRS106-1C-5S, Cube 60Pro ac (`CubeG-5ac60ay`) and GrooveA 52 (`RBGrooveA-52HPnr2`). KNOT Gateway HL9 and LR8 are corrected to ARM 32bit (previously ARM 64bit).
+- **The hardware and product-page assessments were re-scraped on 2026-12-20.** CRS306-6S and RB6011UiG+S+RM have no `/hardware` page yet, so `routeros_device_lookup` links their mikrotik.com product pages (`crs306_6s`, `rb6011`) through curated exceptions. The three removed products keep discontinued `hardware_catalog` rows from their www pages: Cube 60Pro ac and GrooveA 52 through `hardware-www-map.toml`, and CRS106-1C-5S through its own `/hardware` page, so its catalog id is now `hw-crs106-1c-5s`. The manual also gained 12 safety-and-regulatory Quick Guides, which stay out of the device catalog like the other guides.
+- **YouTube transcript cache refreshed to the 2026-12-20 snapshot.** 750 videos (1 new): "RoCE compute clusters with DGX Sparks and other AI boxes". The CRS306-6S and RB6011 launch videos are not included yet, because YouTube answered every caption request for them with HTTP 429. All 749 earlier entries are unchanged.
+
+### Fixed
+
+- **The hardware assessment reads MikroTik's new sidebar markup again.** In December the manual moved a sidebar category's "expanded" marker from the category link to a separate caret button, so every `/hardware` page lost its category (13 categories → 0). Because "Quick Guides" membership is what keeps guides out of the device catalog, the scheduled device-map refresh had reported a large drift since early December (#264). Both markup forms are now recognized. The 13 category landing pages that entered the sitemap at the same time (`/hardware/switches`, `/hardware/quick-guides` and so on) are skipped like the tag routes, since they are not devices.
+- **The CLI-Reference crosswalk baseline follows the December 7.26 manual.** The manual dropped `system/sync-e` (with its `monitor` and `port`) and `tr069-client/reset-tr069-config`, so `cli-reference-links.tsv` loses the three `sync-e` manual-only rows. Without this the release's link-drift gate would fail.
+
 ## [0.12.1] — 2026-11-28
 
 ### Changed
