@@ -710,7 +710,7 @@ export function explainCommand(command: string, rosVersion?: string, model?: str
   if (model) {
     warnings.push({
       kind: "model-context-unused",
-      message: `Model context "${model}" was accepted but device-specific command validation is not implemented yet.`,
+      message: `Model context "${model}" is not used: rosetta has no per-device command data, so the command is explained the same for every device.`,
       suggestion: "Use routeros_device_lookup separately for hardware specs; this tool stays read-only and documentation-backed.",
     });
   }
