@@ -567,7 +567,7 @@ describe("release.yml", () => {
       src,
       "Verify CHANGELOG promotion for latest-channel release",
     );
-    const preflightIdx = mustIndex(src, "Verify npm publish access");
+    const preflightIdx = mustIndex(src, "Verify npm release version");
     const resolveVersionIdx = mustIndex(src, "Resolve release version");
     const installIdx = mustIndex(src, "bun install");
 
@@ -651,7 +651,7 @@ describe("release.yml", () => {
     });
 
     test("latest-channel CHANGELOG gate fails without a matching [<version>] heading, skips for prerelease and republish", () => {
-      const gateIdx2 = mustIndex(src, "Verify npm publish access");
+      const gateIdx2 = mustIndex(src, "Verify npm release version");
       const gateBlock = src.slice(changelogGateIdx, gateIdx2);
       expect(gateBlock).toContain('if: inputs.republish_assets != true');
       expect(gateBlock).toContain('steps.channel.outputs.channel');
@@ -956,9 +956,9 @@ describe("release.yml", () => {
     expect(earlyTestIdx).toBeLessThan(extractIdx);
   });
 
-  test("preflights npm publish access before release side effects", () => {
+  test("preflights the npm release version before release side effects", () => {
     const src = readText(".github/workflows/release.yml");
-    const preflightIdx = mustIndex(src, "Verify npm publish access");
+    const preflightIdx = mustIndex(src, "Verify npm release version");
     const extractIdx = mustIndex(src, "Extract Docusaurus pages, properties, callouts");
     const ociIdx = mustIndex(src, "Build and push OCI images");
     const releaseIdx = mustIndex(src, "Create or update GitHub Release");
@@ -969,11 +969,13 @@ describe("release.yml", () => {
     expect(preflightIdx).toBeLessThan(ociIdx);
     expect(preflightIdx).toBeLessThan(releaseIdx);
     expect(preflightIdx).toBeLessThan(publishIdx);
-    expect(preflightBlock).toContain("NODE_AUTH_TOKEN");
-    expect(preflightBlock).toContain("npm whoami");
-    expect(preflightBlock).toContain("npm access list collaborators");
-    expect(preflightBlock).toContain("read-write access");
+    expect(preflightBlock).toContain("does not match package.json version");
+    expect(preflightBlock).toContain("is already published");
     expect(preflightBlock).toContain("npm view");
+    // Trusted publishing has no token to preflight with: npm says whoami is not a
+    // check of trusted-publishing permissions, and npm access needs a token.
+    expect(preflightBlock).not.toContain("NODE_AUTH_TOKEN");
+    expect(preflightBlock).not.toContain("npm whoami");
   });
 
   test("keeps post-extraction DB-wipe guard after extraction", () => {
@@ -1094,10 +1096,24 @@ exit $?`,
     expect(src).not.toContain("Promoted [Unreleased]");
   });
 
-  test("publishes to npm", () => {
+  test("publishes to npm by trusted publishing (OIDC), not NPM_TOKEN", () => {
     const src = readText(".github/workflows/release.yml");
     expect(src).toContain("npm publish --access public --registry https://registry.npmjs.org/");
-    expect(src).toContain("NPM_TOKEN");
+    expect(src).not.toContain("secrets.NPM_TOKEN");
+    expect(src).not.toMatch(/^\s+NODE_AUTH_TOKEN:/m);
+
+    const publishJob = src.slice(mustIndex(src, "\n  publish:\n"), mustIndex(src, "\n  smoke-oci:"));
+    // Job-level permissions replace the workflow's, so the publish job must restate every
+    // workflow-level grant (GitHub Release needs contents, the GHCR push needs packages)
+    // and add id-token for OIDC.
+    const workflowPerms = src.slice(mustIndex(src, "\npermissions:\n"), mustIndex(src, "\njobs:\n"));
+    const grants = [...workflowPerms.matchAll(/^ {2}([a-z-]+): write$/gm)].map((m) => m[1]);
+    expect(grants).toEqual(expect.arrayContaining(["contents", "packages"]));
+    const publishPerms = publishJob.slice(mustIndex(publishJob, "    permissions:\n"), mustIndex(publishJob, "    outputs:"));
+    for (const g of [...grants, "id-token"]) expect(publishPerms).toContain(`      ${g}: write`);
+    // Trusted publishing needs npm >= 11.5.1 and dist-tag by OIDC >= 11.21.0; Node 22 bundles npm 10.
+    const installIdx = mustIndex(publishJob, "npm install -g npm@^11.21.0");
+    expect(installIdx).toBeLessThan(mustIndex(publishJob, "Publish to npm"));
   });
 
   test("bunx-smoke covers windows with bash steps and a runner temp log", () => {
