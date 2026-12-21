@@ -9,7 +9,7 @@ wireless-wire-cube	device	60 GHz products	wireless_wire_cube	28		unmatched	https
 wireless-wire-dish	device	60 GHz products	wireless_wire_dish	23		unmatched	https://manual.mikrotik.com/hardware/wireless-wire-dish	
 apa-1	accessory	Accessories	apa_1	9		unmatched	https://manual.mikrotik.com/hardware/apa-1	
 ftc21	accessory	Accessories	ftc21	16		unmatched	https://manual.mikrotik.com/hardware/ftc21	
-g1040a-60wn	accessory	Accessories	g1040a_60wf	4		no-product-link	https://manual.mikrotik.com/hardware/g1040a-60wn	
+g1040a-60wn	accessory	Accessories	g1040a_60wf	4		unmatched	https://manual.mikrotik.com/hardware/g1040a-60wn	
 gesp-plus-poe-in	accessory	Accessories	gesp_poe_in	2		unmatched	https://manual.mikrotik.com/hardware/gesp-plus-poe-in	
 gpen11	accessory	Accessories	gpen11	14		unmatched	https://manual.mikrotik.com/hardware/gpen11	
 gper	accessory	Accessories	gper	9		unmatched	https://manual.mikrotik.com/hardware/gper	
@@ -17,11 +17,11 @@ gperx4	accessory	Accessories	gperx4	23		unmatched	https://manual.mikrotik.com/ha
 mqs	accessory	Accessories	mqs	11		unmatched	https://manual.mikrotik.com/hardware/mqs	
 mtp250-series	series-or-doc	Accessories		0	yes	unmatched	https://manual.mikrotik.com/hardware/mtp250-series	
 rbftc11	accessory	Accessories	RBFTC11	13		unmatched	https://manual.mikrotik.com/hardware/rbftc11	
-up1302c-12	accessory	Accessories	up1302c_12	3		unmatched	https://manual.mikrotik.com/hardware/up1302c-12	
+up1302c-12	accessory	Accessories	up1302c_12	3		unmatched	https://manual.mikrotik.com/hardware/up1302c-12	CCR2116-12G-4S+
 woobm-usb	accessory	Accessories	woobm	4		unmatched	https://manual.mikrotik.com/hardware/woobm-usb	
-mant-series	series-or-doc	Antennas		0	yes	no-product-link	https://manual.mikrotik.com/hardware/mant-series	
-pwr-line	device	Data over Powerlines		0		no-product-link	https://manual.mikrotik.com/hardware/pwr-line	
-pwr-line-ap	device	Data over Powerlines		0		no-product-link	https://manual.mikrotik.com/hardware/pwr-line-ap	
+mant-series	series-or-doc	Antennas		0	yes	unmatched	https://manual.mikrotik.com/hardware/mant-series	
+pwr-line	device	Data over Powerlines		0		unmatched	https://manual.mikrotik.com/hardware/pwr-line	
+pwr-line-ap	device	Data over Powerlines	pwr_line_ap	26		unmatched	https://manual.mikrotik.com/hardware/pwr-line-ap	
 pwr-line-pro	device	Data over Powerlines	pl7510gi	11		unmatched	https://manual.mikrotik.com/hardware/pwr-line-pro	
 ccr1009-7g-1c-1s-plus	device	Ethernet routers	CCR1009-7G-1C-1Splus	43		unmatched	https://manual.mikrotik.com/hardware/ccr1009-7g-1c-1s-plus	
 ccr1009-7g-1c-1s-plus-pc	device	Ethernet routers	CCR1009-7G-1C-1SplusPC	40		unmatched	https://manual.mikrotik.com/hardware/ccr1009-7g-1c-1s-plus-pc	
@@ -44,9 +44,9 @@ hap-ax-lite-lte6	device	Indoor wireless	hap_ax_lite_lte6	39		unmatched	https://m
 hap-mini	device	Indoor wireless	RB931-2nD	28		unmatched	https://manual.mikrotik.com/hardware/hap-mini	
 rb2011uias-2hnd-in	device	Indoor wireless	RB2011UiAS-2HnD-IN	45		unmatched	https://manual.mikrotik.com/hardware/rb2011uias-2hnd-in	
 wap-ac	device	Indoor wireless	wap_ac	41		unmatched	https://manual.mikrotik.com/hardware/wap-ac	
-wap-series	series-or-doc	Indoor wireless		0	yes	no-product-link	https://manual.mikrotik.com/hardware/wap-series	RBcAPL-2nD
+wap-series	series-or-doc	Indoor wireless		0	yes	unmatched	https://manual.mikrotik.com/hardware/wap-series	RBcAPL-2nD
 wsap-ac-lite	device	Indoor wireless	wsap_ac_lite	47		unmatched	https://manual.mikrotik.com/hardware/wsap-ac-lite	RB962UiGS-5HacT2HnT
-s-3553lc20d	accessory	Interfaces	S-3553LC20D	2		unmatched	https://manual.mikrotik.com/hardware/s-3553lc20d	
+s-3553lc20d	accessory	Interfaces	S-3553LC20D	3		unmatched	https://manual.mikrotik.com/hardware/s-3553lc20d	
 iaqm-thc2pv-w-and-iaqm-thc2pv-g	device	IoT products		0		unmatched	https://manual.mikrotik.com/hardware/iaqm-thc2pv-w-and-iaqm-thc2pv-g	
 knot-embedded-lte4-global-eg25-g-and-kne	device	IoT products	knot_emb_lte4_global	39		unmatched	https://manual.mikrotik.com/hardware/knot-embedded-lte4-global-eg25-g-and-kne	EG25-G
 knot-lr8-kit	device	IoT products	knot_lr8	45		unmatched	https://manual.mikrotik.com/hardware/knot-lr8-kit	RB924i-2nD-BT5 RB924iR-2nD-BT5
@@ -101,7 +101,7 @@ quick-guide-chateau-5g-r16	series-or-doc	Quick Guides				no-product-link	https:/
 quick-guide-chateau-lte18-ax	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-lte18-ax	EG18-EA S53UG+5HaxD2HaxD-TC
 quick-guide-chateau-lte6-ax	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-ax	S53UG+5HaxD2HaxD-TC
 quick-guide-chateau-lte6-us-us-version	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-us-us-version	D53G-5HacD2HnD-TC EG06-A
-quick-guide-crs106-1c-5s	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs106-1c-5s	CRS106-1C-5S
+quick-guide-crs106-1c-5s	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs106-1c-5s	
 quick-guide-crs112-8p-4s-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs112-8p-4s-in	CRS112-8P-4S-IN
 quick-guide-crs305-1g-4s-plus-out	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs305-1g-4s-plus-out	
 quick-guide-crs310-1g-5s-4s-plus-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-crs310-1g-5s-4s-plus-in	CRS310-1G-5S-4S+IN
@@ -120,7 +120,7 @@ quick-guide-css610-8g-2s-plus-in	series-or-doc	Quick Guides				no-product-link	h
 quick-guide-css610-8p-2s-plus-in	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-css610-8p-2s-plus-in	CSS610-8P-2S+IN
 quick-guide-css610-8p-2s-plus-out	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-css610-8p-2s-plus-out	CSS610-8P-2S+OUT
 quick-guide-cube-60g-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-cube-60g-series	
-quick-guide-cube-60pro-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-cube-60pro-series	CubeG-5ac60ay CubeG-5ac60aypair
+quick-guide-cube-60pro-series	series-or-doc	Quick Guides			yes	no-product-link	https://manual.mikrotik.com/hardware/quick-guide-cube-60pro-series	CubeG-5ac60aypair
 quick-guide-ftc11xg	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ftc11xg	FTC11XG
 quick-guide-ftc21	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ftc21	
 quick-guide-ftc21-ups	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/quick-guide-ftc21-ups	FTC21-ups
@@ -206,9 +206,22 @@ quick-guide-tg-bt5-out	series-or-doc	Quick Guides				unmatched	https://manual.mi
 quick-guide-wap-ac-series	series-or-doc	Quick Guides			yes	unmatched	https://manual.mikrotik.com/hardware/quick-guide-wap-ac-series	
 quick-guide-wap-lr2-kit	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/quick-guide-wap-lr2-kit	RBwAPR-2nD R11e-LR2
 quick-guide-wap-r-ac-series	series-or-doc	Quick Guides			yes	unmatched	https://manual.mikrotik.com/hardware/quick-guide-wap-r-ac-series	
+safety-and-regulatory-information-wap-ax	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/safety-and-regulatory-information-wap-ax	wAPG-5HaxD2HaxD
 safety-regulatory-information-chateau	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/safety-regulatory-information-chateau	D53G-5HacD2HnD-TC
+safety-regulatory-information-chateau-2	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/safety-regulatory-information-chateau-2	H53UiG-5HaxQ2HaxQ
+safety-regulatory-information-crs326-4c	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/safety-regulatory-information-crs326-4c	CRS326-4C+20G+2Q+RM
+safety-regulatory-information-css318	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/safety-regulatory-information-css318	CSS318-16G-2S+IN
+safety-regulatory-information-css326	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/safety-regulatory-information-css326	CSS326-24G-2S+RM
+safety-regulatory-information-lhgg-lte6	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/safety-regulatory-information-lhgg-lte6	LHGGR
+safety-regulatory-information-ltap-lte6	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/safety-regulatory-information-ltap-lte6	LtAP-2HnD
+safety-regulatory-information-mantbox	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/safety-regulatory-information-mantbox	L22UGS-5HaxD2HaxD-15S
+safety-regulatory-information-netbox-5	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/safety-regulatory-information-netbox-5	L11UG-5HaxD L11UG-5HaxD-NB
+safety-regulatory-information-netmetal	series-or-doc	Quick Guides				unmatched	https://manual.mikrotik.com/hardware/safety-regulatory-information-netmetal	L23UGSR-5HaxD2HaxD L23UGSR-5HaxD2HaxD-NM
+safety-regulatory-information-sxtr	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/safety-regulatory-information-sxtr	SXTR
+safety-regulatory-information-wap-lte	series-or-doc	Quick Guides				no-product-link	https://manual.mikrotik.com/hardware/safety-regulatory-information-wap-lte	wAPR-2nD
 rbm11g	device	RouterBOARD	m11g	25		unmatched	https://manual.mikrotik.com/hardware/rbm11g	
 crs-series	series-or-doc	Switches		0	yes	no-product-link	https://manual.mikrotik.com/hardware/crs-series	
+crs106-1c-5s	device	Switches	CRS106-1C-5S	26		unmatched	https://manual.mikrotik.com/hardware/crs106-1c-5s	
 crs112-8g-4s-in	device	Switches	CRS112-8G-4S-IN	28		unmatched	https://manual.mikrotik.com/hardware/crs112-8g-4s-in	
 crs125-24g-1s-series	series-or-doc	Switches		0	yes	no-product-link	https://manual.mikrotik.com/hardware/crs125-24g-1s-series	
 fiberbox	device	Switches	fiberbox	22		unmatched	https://manual.mikrotik.com/hardware/fiberbox	

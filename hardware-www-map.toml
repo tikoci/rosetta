@@ -171,12 +171,12 @@ note = "Bare LR8 page shares the LR8G kit product: sitemap lists only ltap_lr8g_
 # ── Products that left the matrix, documented only on a shared page (www_rows) ──
 
 ["wireless-wire-cube-pro-cube-60pro-ac"]
-www_rows = ["cubesa_60pro_ac"]
-note = "MikroTik combines two products on one /hardware page, which links only cube_60pro_ac and wireless_wire_cube_pro. CubeSA 60Pro ac left the matrix in the 2026-10-29 snapshot (www: discontinued); until then device-exceptions.toml attached it to its matrix row."
+www_rows = ["cubesa_60pro_ac", "cube_60pro_ac"]
+note = "MikroTik combines two products on one /hardware page, which links only cube_60pro_ac and wireless_wire_cube_pro. CubeSA 60Pro ac left the matrix in the 2026-10-29 snapshot (www: discontinued); until then device-exceptions.toml attached it to its matrix row. Cube 60Pro ac left the matrix in the 2026-12-20 snapshot; the page's slug match goes to Wireless Wire Cube Pro, so it needs its own row here."
 
 ["groove-series"]
-www_rows = ["RBGroove52HPnr2"]
-note = "Groove 52 left the matrix in the 2026-10-03 snapshot (www: discontinued). The series page matches the GrooveA 52 / GrooveA 52 ac matrix rows, so Groove 52 had no row of its own."
+www_rows = ["RBGroove52HPnr2", "RBGrooveA-52HPnr2"]
+note = "Groove 52 left the matrix in the 2026-10-03 snapshot and GrooveA 52 in the 2026-12-20 snapshot (www: discontinued). The series page matches the remaining GrooveA 52 ac matrix row, so neither had a row of its own."
 
 ["sxtsq-series"]
 www_rows = ["sxtsq_5_ac"]

@@ -22,10 +22,10 @@ Chateau LTE12 (2025)	D53G-5HacD2HnD-TC&EG120K-EA		no-hardware-page		https://mikr
 Chateau LTE18 ax	S53UG+5HaxD2HaxD-TC&EG18-EA	LTE products	auto	https://manual.mikrotik.com/hardware/chateau-lte18-ax	https://mikrotik.com/product/chateaulte18_ax		
 Chateau PRO ax	H53UiG-5HaxQ2HaxQ	Indoor wireless	auto	https://manual.mikrotik.com/hardware/chateau-pro-ax	https://mikrotik.com/product/chateau_pro_ax		
 CME Gateway	CME22-2n-BG77	IoT products	auto	https://manual.mikrotik.com/hardware/cme22-2n-bg77	https://mikrotik.com/product/cme_gateway		
-CRS106-1C-5S	CRS106-1C-5S	Switches	auto	https://manual.mikrotik.com/hardware/crs106-1c-5s	https://mikrotik.com/product/CRS106-1C-5S		
 CRS112-8P-4S-IN	CRS112-8P-4S-IN	Switches	auto	https://manual.mikrotik.com/hardware/crs112-8p-4s-in	https://mikrotik.com/product/crs112_8p_4s_in		
 CRS304-4XG-IN	CRS304-4XG-IN	Switches	auto	https://manual.mikrotik.com/hardware/crs304-4xg-in	https://mikrotik.com/product/crs304_4xg_in		
 CRS305-1G-4S+IN	CRS305-1G-4S+IN	Switches	auto	https://manual.mikrotik.com/hardware/crs305-1g-4s-plus-in	https://mikrotik.com/product/crs305_1g_4s_in		
+CRS306-6S	CRS306-6S		no-hardware-page		https://mikrotik.com/product/crs306_6s	no-hardware-page	New in the 2026-12-20 matrix. www product crs306_6s exists and declares CRS306-6S (verified 2026-12-20); no /hardware page yet. The matcher's code guesses (CRS306-6S) 404 on www.
 CRS309-1G-8S+IN	CRS309-1G-8S+IN	Switches	auto	https://manual.mikrotik.com/hardware/crs309-1g-8s-plus-in	https://mikrotik.com/product/crs309_1g_8s_in		
 CRS310-1G-5S-4S+IN	CRS310-1G-5S-4S+IN	Switches	auto	https://manual.mikrotik.com/hardware/crs310-1g-5s-4s-plus-in	https://mikrotik.com/product/crs310_1g_5s_4s_in		
 CRS310-8G+2S+IN	CRS310-8G+2S+IN	Switches	auto	https://manual.mikrotik.com/hardware/crs310-8g-plus-2s-plus-in	https://mikrotik.com/product/crs310_8g_2s_in		
@@ -53,13 +53,11 @@ CSS318-16G-2S+IN	CSS318-16G-2S+IN	Switches	auto	https://manual.mikrotik.com/hard
 CSS326-24G-2S+RM	CSS326-24G-2S+RM	Switches	auto	https://manual.mikrotik.com/hardware/css326-24g-2s-plus-rm	https://mikrotik.com/product/CSS326-24G-2SplusRM		
 CSS610-8G-2S+IN	CSS610-8G-2S+IN	Switches	auto	https://manual.mikrotik.com/hardware/css610-8g-2s-plus-in	https://mikrotik.com/product/css610_8g_2s_in		
 CSS610-8P-2S+IN	CSS610-8P-2S+IN	Switches	auto	https://manual.mikrotik.com/hardware/css610-8p-2s-plus-in	https://mikrotik.com/product/css610_8p_2s_in		
-Cube 60Pro ac	CubeG-5ac60ay	60 GHz products	auto	https://manual.mikrotik.com/hardware/wireless-wire-cube-pro-cube-60pro-ac	https://mikrotik.com/product/cube_60pro_ac		
 FiberBox Plus	CRS305-1G-4S+OUTr2	Switches	auto	https://manual.mikrotik.com/hardware/fiberbox-plus	https://mikrotik.com/product/fiberboxplus		
 FTC11XG	FTC11XG	Accessories	auto	https://manual.mikrotik.com/hardware/ftc11xg	https://mikrotik.com/product/ftc11xg		
 FTC21-ups	FTC21-ups	Accessories	auto	https://manual.mikrotik.com/hardware/ftc21-ups	https://mikrotik.com/product/ftc21_ups		
 GPEN21	GPEN21	Accessories	auto	https://manual.mikrotik.com/hardware/gpen21	https://mikrotik.com/product/gpen21		
 GPERx6	CSS606-1G-2Gi-3S+OUT	Switches	auto	https://manual.mikrotik.com/hardware/gperx6	https://mikrotik.com/product/gperx6		
-GrooveA 52	RBGrooveA-52HPnr2	Wireless systems	auto	https://manual.mikrotik.com/hardware/groove-series	https://mikrotik.com/product/RBGrooveA-52HPnr2		
 GrooveA 52 ac	RBGrooveGA-52HPacn	Wireless systems	auto	https://manual.mikrotik.com/hardware/groove-series	https://mikrotik.com/product/RBGrooveGA-52HPacn		
 hAP	RB951Ui-2nD	Indoor wireless	auto	https://manual.mikrotik.com/hardware/hap	https://mikrotik.com/product/RB951Ui-2nD		
 hAP ac	RB962UiGS-5HacT2HnT	Indoor wireless	auto	https://manual.mikrotik.com/hardware/hap-ac	https://mikrotik.com/product/RB962UiGS-5HacT2HnT		
@@ -137,6 +135,7 @@ RB4011iGS+RM	RB4011iGS+RM	Ethernet routers	auto	https://manual.mikrotik.com/hard
 RB5009UG+S+IN	RB5009UG+S+IN	Ethernet routers	auto	https://manual.mikrotik.com/hardware/rb5009ug-plus-s-plus-in	https://mikrotik.com/product/rb5009ug_s_in		
 RB5009UPr+S+IN	RB5009UPr+S+IN	Ethernet routers	auto	https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-in	https://mikrotik.com/product/rb5009upr_s_in		
 RB5009UPr+S+OUT	RB5009UPr+S+OUT	Ethernet routers	auto	https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-out	https://mikrotik.com/product/rb5009_out		
+RB6011UiG+S+RM	RB6011UiG+S+RM		no-hardware-page		https://mikrotik.com/product/rb6011	no-hardware-page	New in the 2026-12-20 matrix. www product rb6011 exists and declares RB6011UiG+S+RM (verified 2026-12-20); no /hardware page yet. The matcher's code guesses (RB6011UiGplusSplusRM) 404 on www.
 RBM33G	RBM33G	RouterBOARD	auto	https://manual.mikrotik.com/hardware/rbm33g	https://mikrotik.com/product/rbm33g		
 ROSE Data server (RDS)	RDS2216-2XG-4S+4XS-2XQ		curated-alias	https://manual.mikrotik.com/hardware/rose-data-server	https://mikrotik.com/product/rds2216		Marketing name; matrix code RDS2216-2XG-4S+4XS-2XQ, www product rds2216.
 SXT LTE7 kit	SXTR&R11e-LTE7r3	LTE products	auto	https://manual.mikrotik.com/hardware/sxt-r	https://mikrotik.com/product/sxt_r		

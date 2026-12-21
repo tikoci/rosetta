@@ -52,6 +52,16 @@ class = "no-hardware-page"
 www_code = "chateau_lte12_2025"
 note = "www product chateau_lte12_2025 exists (maintainer-confirmed 2026-07-11); very recent SKU (D53G-5HacD2HnD-TC&EG120K-EA) with the refreshed LTE12 modem, no /hardware page yet. Do not bind to chateau-lte6-us (shares the base code before the &)."
 
+["CRS306-6S"]
+class = "no-hardware-page"
+www_code = "crs306_6s"
+note = "New in the 2026-12-20 matrix. www product crs306_6s exists and declares CRS306-6S (verified 2026-12-20); no /hardware page yet. The matcher's code guesses (CRS306-6S) 404 on www."
+
+["RB6011UiG+S+RM"]
+class = "no-hardware-page"
+www_code = "rb6011"
+note = "New in the 2026-12-20 matrix. www product rb6011 exists and declares RB6011UiG+S+RM (verified 2026-12-20); no /hardware page yet. The matcher's code guesses (RB6011UiGplusSplusRM) 404 on www."
+
 ["LtAP LTE7 kit"]
 class = "no-hardware-page"
 www_code = "ltap_lte7_kit"
