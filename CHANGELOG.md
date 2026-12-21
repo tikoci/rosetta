@@ -22,6 +22,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.12.2] — 2026-12-21
+
 ### Changed
 
 - **Product matrix refreshed to the 2026-12-20 snapshot, including MikroTik's December price increase.** `devices` and the hardware overlay now read `matrix/2026-12-20/matrix.csv` (154 products). MSRP rose on 38 products and fell on none, mostly wireless, LTE and home products: for example hAP ax² $99 → $156, hAP ax³ $139 → $199, hAP lite $24.95 → $36, Chateau 5G R17 ax $349 → $513, cAP ax $129 → $184, and hAP be³ Media $179 → $284. Added: CRS306-6S ($139) and RB6011UiG+S+RM ($399). Removed: CRS106-1C-5S, Cube 60Pro ac (`CubeG-5ac60ay`) and GrooveA 52 (`RBGrooveA-52HPnr2`). KNOT Gateway HL9 and LR8 are corrected to ARM 32bit (previously ARM 64bit).
@@ -993,7 +995,8 @@ Initial public release.
   dev / package at `~/.rosetta/`).
 - Bun tests for the query planner + schema health.
 
-[Unreleased]: https://github.com/tikoci/rosetta/compare/v0.12.1...HEAD
+[Unreleased]: https://github.com/tikoci/rosetta/compare/v0.12.2...HEAD
+[0.12.2]: https://github.com/tikoci/rosetta/compare/v0.12.1...v0.12.2
 [0.12.1]: https://github.com/tikoci/rosetta/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/tikoci/rosetta/compare/v0.11.3...v0.12.0
 [0.11.3]: https://github.com/tikoci/rosetta/compare/v0.11.2...v0.11.3
