@@ -6,12 +6,12 @@
     "url": "https://github.com/tikoci/rosetta",
     "source": "github"
   },
-  "version": "0.12.1",
+  "version": "0.12.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@tikoci/rosetta",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "transport": {
         "type": "stdio"
       }
