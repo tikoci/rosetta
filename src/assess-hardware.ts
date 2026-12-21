@@ -811,7 +811,14 @@ async function main() {
   // ── Cross-mention pass: body-text scan for codes not already linked ──
   const allCodes = [...new Set(matrixRows.flatMap((r) => r.subCodes))];
   const codeToRow = new Map<string, MatrixRow>();
-  for (const r of matrixRows) for (const c of r.subCodes) codeToRow.set(normCode(c), r);
+  // A sub-code shared by several matrix rows (cAPGi-5HaxD2HaxD is both cAP ax and the base of
+  // cAP LTE12 ax) names no single product, so it infers no name; classify() skips them the same way.
+  for (const r of matrixRows) {
+    for (const c of r.subCodes) {
+      if (sharedSubCodes.has(canon(c))) continue;
+      codeToRow.set(normCode(c), r);
+    }
+  }
 
   const mentionedBySlug = new Map<string, { codes: string[]; names: string[] }>();
   for (const p of pages) {

@@ -1882,10 +1882,7 @@
         "ATLGM",
         "EG18-EA"
       ],
-      "inferredMatrixNames": [
-        "ATL LTE18 kit",
-        "LHG LTE18 kit"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -1915,10 +1912,7 @@
         "ATLGM",
         "RG520F-EU"
       ],
-      "inferredMatrixNames": [
-        "ATL LTE18 kit",
-        "LAMP 5G R16"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -2136,9 +2130,7 @@
       "mentionedCodes": [
         "cAPGi-5HaxD2HaxD"
       ],
-      "inferredMatrixNames": [
-        "cAP LTE12 ax"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -2623,9 +2615,7 @@
       "mentionedCodes": [
         "D53G-5HacD2HnD-TC"
       ],
-      "inferredMatrixNames": [
-        "Chateau LTE12 (2025)"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -2670,10 +2660,7 @@
         "RG520F-EU",
         "D53G-5HacD2HnD-TC"
       ],
-      "inferredMatrixNames": [
-        "LAMP 5G R16",
-        "Chateau LTE12 (2025)"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -2702,7 +2689,6 @@
         "RG650E-EU"
       ],
       "inferredMatrixNames": [
-        "Chateau LTE18 ax",
         "Chateau 5G R17 ax"
       ],
       "mentionsLifecycleKeyword": false
@@ -2758,10 +2744,7 @@
         "EG18-EA",
         "S53UG+5HaxD2HaxD-TC"
       ],
-      "inferredMatrixNames": [
-        "LHG LTE18 kit",
-        "Chateau LTE18 ax"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -2785,9 +2768,7 @@
       "mentionedCodes": [
         "D53G-5HacD2HnD-TC"
       ],
-      "inferredMatrixNames": [
-        "Chateau LTE12 (2025)"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -2810,9 +2791,7 @@
       "mentionedCodes": [
         "S53UG+5HaxD2HaxD-TC"
       ],
-      "inferredMatrixNames": [
-        "Chateau LTE18 ax"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -2849,7 +2828,6 @@
         "EG06-A"
       ],
       "inferredMatrixNames": [
-        "Chateau LTE12 (2025)",
         "Chateau LTE6-US"
       ],
       "mentionsLifecycleKeyword": false
@@ -2879,10 +2857,7 @@
         "D53G-5HacD2HnD-TC",
         "R11e-LTE7"
       ],
-      "inferredMatrixNames": [
-        "Chateau LTE12 (2025)",
-        "wAP ax LTE7 kit"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -2910,10 +2885,7 @@
         "S53UG+5HaxD2HaxD-TC",
         "R11e-LTE7"
       ],
-      "inferredMatrixNames": [
-        "Chateau LTE18 ax",
-        "wAP ax LTE7 kit"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -5278,9 +5250,7 @@
       "mentionedCodes": [
         "EC25-EU"
       ],
-      "inferredMatrixNames": [
-        "SXTsq Embedded LTE4"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -5305,9 +5275,7 @@
       "mentionedCodes": [
         "EG25-G"
       ],
-      "inferredMatrixNames": [
-        "SXTsq Embedded LTE4 Global"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -5333,8 +5301,7 @@
         "RB924iR-2nD-BT5"
       ],
       "inferredMatrixNames": [
-        "KNOT",
-        "KNOT LR9G kit"
+        "KNOT"
       ],
       "mentionsLifecycleKeyword": false
     },
@@ -5367,9 +5334,7 @@
         "R11e-LR8G"
       ],
       "inferredMatrixNames": [
-        "KNOT",
-        "KNOT LR9G kit",
-        "wAP LR8G kit"
+        "KNOT"
       ],
       "mentionsLifecycleKeyword": false
     },
@@ -5396,8 +5361,7 @@
         "RB924iR-2nD-BT5"
       ],
       "inferredMatrixNames": [
-        "KNOT",
-        "KNOT LR9G kit"
+        "KNOT"
       ],
       "mentionsLifecycleKeyword": false
     },
@@ -5430,9 +5394,7 @@
         "R11e-LR9G"
       ],
       "inferredMatrixNames": [
-        "KNOT",
-        "KNOT LR9G kit",
-        "wAP LR9G kit"
+        "KNOT"
       ],
       "mentionsLifecycleKeyword": false
     },
@@ -6193,7 +6155,6 @@
         "LHGGR"
       ],
       "inferredMatrixNames": [
-        "wAP ax LTE7 kit",
         "LHGG LTE7 kit"
       ],
       "mentionsLifecycleKeyword": true
@@ -6320,7 +6281,6 @@
         "LtAP-2HnD"
       ],
       "inferredMatrixNames": [
-        "wAP LR8G kit",
         "LtAP LTE7 kit"
       ],
       "mentionsLifecycleKeyword": false
@@ -6390,9 +6350,7 @@
       "mentionedCodes": [
         "RB912R-2nD-LTm"
       ],
-      "inferredMatrixNames": [
-        "LtAP mini LTE kit"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -6456,9 +6414,7 @@
       "mentionedCodes": [
         "RB912R-2nD-LTm"
       ],
-      "inferredMatrixNames": [
-        "LtAP mini LTE kit"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": true
     },
     {
@@ -7348,10 +7304,7 @@
         "ATLGM",
         "EG18-EA"
       ],
-      "inferredMatrixNames": [
-        "ATL LTE18 kit",
-        "LHG LTE18 kit"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -7428,9 +7381,7 @@
       "mentionedCodes": [
         "cAPGi-5HaxD2HaxD"
       ],
-      "inferredMatrixNames": [
-        "cAP LTE12 ax"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -7626,9 +7577,7 @@
       "mentionedCodes": [
         "D53G-5HacD2HnD-TC"
       ],
-      "inferredMatrixNames": [
-        "Chateau LTE12 (2025)"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -7669,10 +7618,7 @@
         "RG520F-EU",
         "D53G-5HacD2HnD-TC"
       ],
-      "inferredMatrixNames": [
-        "LAMP 5G R16",
-        "Chateau LTE12 (2025)"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -7694,10 +7640,7 @@
         "EG18-EA",
         "S53UG+5HaxD2HaxD-TC"
       ],
-      "inferredMatrixNames": [
-        "LHG LTE18 kit",
-        "Chateau LTE18 ax"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -7718,9 +7661,7 @@
       "mentionedCodes": [
         "S53UG+5HaxD2HaxD-TC"
       ],
-      "inferredMatrixNames": [
-        "Chateau LTE18 ax"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -7751,7 +7692,6 @@
         "EG06-A"
       ],
       "inferredMatrixNames": [
-        "Chateau LTE12 (2025)",
         "Chateau LTE6-US"
       ],
       "mentionsLifecycleKeyword": false
@@ -8678,10 +8618,7 @@
         "RB912R-2nD-LTm",
         "RBwAPR-2nD"
       ],
-      "inferredMatrixNames": [
-        "LtAP mini LTE kit",
-        "wAP R"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -8756,9 +8693,7 @@
       "mentionedCodes": [
         "RBwAPR-2nD"
       ],
-      "inferredMatrixNames": [
-        "wAP R"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -8792,9 +8727,7 @@
       "mentionedCodes": [
         "RBwAPR-2nD"
       ],
-      "inferredMatrixNames": [
-        "wAP R"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -8991,7 +8924,6 @@
         "LDF 5",
         "LHG 5",
         "LHG XL HP5",
-        "SXTsq Embedded LTE4 Global",
         "SXTsq Lite5"
       ],
       "mentionsLifecycleKeyword": false
@@ -9016,7 +8948,6 @@
         "RBSXTsq2nD"
       ],
       "inferredMatrixNames": [
-        "SXTsq Embedded LTE4 Global",
         "SXTsq Lite2"
       ],
       "mentionsLifecycleKeyword": false
@@ -9499,9 +9430,7 @@
       "mentionedCodes": [
         "RB924iR-2nD-BT5"
       ],
-      "inferredMatrixNames": [
-        "KNOT LR9G kit"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -9535,9 +9464,7 @@
       "mentionedCodes": [
         "RB924iR-2nD-BT5"
       ],
-      "inferredMatrixNames": [
-        "KNOT LR9G kit"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -10483,7 +10410,6 @@
         "R11e-LR2"
       ],
       "inferredMatrixNames": [
-        "wAP R",
         "wAP LR2 kit"
       ],
       "mentionsLifecycleKeyword": false
@@ -10623,9 +10549,7 @@
       "mentionedCodes": [
         "R11e-LR8G"
       ],
-      "inferredMatrixNames": [
-        "wAP LR8G kit"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -10669,9 +10593,7 @@
       "mentionedCodes": [
         "R11e-LR9G"
       ],
-      "inferredMatrixNames": [
-        "wAP LR9G kit"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -11437,9 +11359,7 @@
       "mentionedCodes": [
         "D53G-5HacD2HnD-TC"
       ],
-      "inferredMatrixNames": [
-        "Chateau LTE12 (2025)"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -11877,8 +11797,7 @@
         "SXTsq"
       ],
       "inferredMatrixNames": [
-        "SXT SA5 ac",
-        "SXTsq Embedded LTE4 Global"
+        "SXT SA5 ac"
       ],
       "mentionsLifecycleKeyword": false
     },
@@ -11909,8 +11828,7 @@
         "SXTsq"
       ],
       "inferredMatrixNames": [
-        "SXTsq 5 ax",
-        "SXTsq Embedded LTE4 Global"
+        "SXTsq 5 ax"
       ],
       "mentionsLifecycleKeyword": false
     },
@@ -11942,10 +11860,7 @@
         "EG25-G",
         "SXTsq"
       ],
-      "inferredMatrixNames": [
-        "SXTsq Embedded LTE4",
-        "SXTsq Embedded LTE4 Global"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -11976,10 +11891,7 @@
         "EG25-G",
         "SXTsq"
       ],
-      "inferredMatrixNames": [
-        "SXTsq Embedded LTE4",
-        "SXTsq Embedded LTE4 Global"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -12035,9 +11947,7 @@
       "mentionedCodes": [
         "SXTsq"
       ],
-      "inferredMatrixNames": [
-        "SXTsq Embedded LTE4 Global"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -12468,7 +12378,6 @@
         "R11e-LR2"
       ],
       "inferredMatrixNames": [
-        "wAP R",
         "wAP LR2 kit"
       ],
       "mentionsLifecycleKeyword": false
@@ -12499,10 +12408,7 @@
         "R11e-LR8G",
         "RBwAPR-2nD"
       ],
-      "inferredMatrixNames": [
-        "wAP LR8G kit",
-        "wAP R"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -12540,10 +12446,7 @@
         "RB912R-2nD-LTm",
         "RBwAPR-2nD"
       ],
-      "inferredMatrixNames": [
-        "LtAP mini LTE kit",
-        "wAP R"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -12572,10 +12475,7 @@
         "R11e-LR9G",
         "RBwAPR-2nD"
       ],
-      "inferredMatrixNames": [
-        "wAP LR9G kit",
-        "wAP R"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": false
     },
     {
@@ -12600,9 +12500,7 @@
       "mentionedCodes": [
         "RBwAPR-2nD"
       ],
-      "inferredMatrixNames": [
-        "wAP R"
-      ],
+      "inferredMatrixNames": [],
       "mentionsLifecycleKeyword": true
     },
     {
