@@ -1373,10 +1373,10 @@ describe("qa.yml", () => {
       /PAGES.*-lt 200/,
       /COMMANDS.*-lt 1000/,
       /DEVICES.*-lt 100/,
-      /"\$\{PROPERTIES:-0\}" -lt 750/,
-      /PAGE_TABLES.*-lt 450/,
-      /PAGE_TABLE_DATA_ROWS.*-lt 4350/,
-      /TABLE_PROPERTIES.*-lt 750/,
+      /"\$\{PROPERTIES:-0\}" -lt 400/,
+      /PAGE_TABLES.*-lt 410/,
+      /PAGE_TABLE_DATA_ROWS.*-lt 4000/,
+      /TABLE_PROPERTIES.*-lt 400/,
       /HARDWARE_CATALOG.*-lt 200/,
       /DEVICE_ALIASES.*-lt 600/,
       /TEST_RESULTS.*-lt 2000/,
@@ -1399,12 +1399,12 @@ describe("qa.yml", () => {
 
   test("pins page-level spot checks the corpus-wide table floors are too loose to catch", () => {
     const qa = readText(".github/workflows/qa.yml");
-    expect(qa).toMatch(/ETHERNET_PROPS.*-lt 100/);
+    expect(qa).toMatch(/LTE_PROPS.*-lt 40/);
     expect(qa).toMatch(/UM_TABLES.*-lt 3/);
-    expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 6/);
+    expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 7/);
     // The pinned page counts table-linked rows only (bullet-list properties would mask a table
     // loss), and each requested CLI-Reference field counts once however often the parser stored it.
-    expect(qa).toMatch(/ETHERNET_PROPS=.*LIKE '%\/docs\/wired-connections\/ethernet' OR p\.url LIKE '%\/docs\/wired-connections\/ethernet\/'\) AND r\.source_table_row_id IS NOT NULL/);
+    expect(qa).toMatch(/LTE_PROPS=.*LIKE '%\/docs\/mobile-networking\/lte-5g' OR p\.url LIKE '%\/docs\/mobile-networking\/lte-5g\/'\) AND r\.source_table_row_id IS NOT NULL/);
     expect(qa).toMatch(/UM_TABLES=.*user-manager' OR p\.url LIKE '%\/docs\/authentication-authorization-accounting\/user-manager\/'/);
     expect(qa).toMatch(/MIGRATED_FIELDS=.*COUNT\(DISTINCT e\.source_path \|\| ' ' \|\| f\.name\)/);
     for (const field of [
@@ -1414,6 +1414,7 @@ describe("qa.yml", () => {
       "'interface/bridge' AND f.name = 'ageing-time'",
       "'caps-man/manager' AND f.name = 'enabled'",
       "'interface/wifi/capsman' AND f.name = 'enabled'",
+      "'interface/ethernet' AND f.name = 'auto-negotiation'",
     ]) {
       expect(qa).toContain(field);
     }
