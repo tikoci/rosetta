@@ -1103,8 +1103,14 @@ exit $?`,
     expect(src).not.toMatch(/^\s+NODE_AUTH_TOKEN:/m);
 
     const publishJob = src.slice(mustIndex(src, "\n  publish:\n"), mustIndex(src, "\n  smoke-oci:"));
-    // Job-level permissions replace the workflow's, so contents: write must be restated.
-    expect(publishJob).toMatch(/permissions:\n\s+contents: write\n\s+id-token: write/);
+    // Job-level permissions replace the workflow's, so the publish job must restate every
+    // workflow-level grant (GitHub Release needs contents, the GHCR push needs packages)
+    // and add id-token for OIDC.
+    const workflowPerms = src.slice(mustIndex(src, "\npermissions:\n"), mustIndex(src, "\njobs:\n"));
+    const grants = [...workflowPerms.matchAll(/^ {2}([a-z-]+): write$/gm)].map((m) => m[1]);
+    expect(grants).toEqual(expect.arrayContaining(["contents", "packages"]));
+    const publishPerms = publishJob.slice(mustIndex(publishJob, "    permissions:\n"), mustIndex(publishJob, "    outputs:"));
+    for (const g of [...grants, "id-token"]) expect(publishPerms).toContain(`      ${g}: write`);
     // Trusted publishing needs npm >= 11.5.1 and dist-tag by OIDC >= 11.21.0; Node 22 bundles npm 10.
     const installIdx = mustIndex(publishJob, "npm install -g npm@^11.21.0");
     expect(installIdx).toBeLessThan(mustIndex(publishJob, "Publish to npm"));

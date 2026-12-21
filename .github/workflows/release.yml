@@ -654,11 +654,13 @@ jobs:
   publish:
     needs: [build, qa]
     runs-on: ubuntu-latest
-    # The workflow-level contents: write, plus the OIDC token that npm trusted
-    # publishing exchanges for a short-lived credential (npm package settings →
-    # Trusted Publisher: tikoci/rosetta, release.yml, npm publish + npm dist-tag).
+    # Job-level permissions replace the workflow's, so this restates contents: write
+    # (GitHub Release) and packages: write (GHCR push), and adds the OIDC token that
+    # npm trusted publishing exchanges for a short-lived credential (npm package
+    # settings → Trusted Publisher: tikoci/rosetta, release.yml, npm publish + npm dist-tag).
     permissions:
       contents: write
+      packages: write
       id-token: write
     outputs:
       version: ${{ needs.build.outputs.version }}
