@@ -252,16 +252,16 @@
       "query": "wireguard listen-port property",
       "shape": "property",
       "surface": "property",
-      "expected_property": { "path": "/interface/wireguard", "name": "listen-port", "page": "docs/cli-reference/interface/wireguard/wireguard" },
-      "notes": "#53: +property (exact path+name direct lookup via routeros_lookup_property). Anchors that the direct property surface works at all. Until October 2026 this resolved to the WireGuard manual page at `medium` (a bare property table that never names /interface/wireguard, B-0024 step 4). MikroTik then moved that table to the CLI Reference, so the prose row is gone and the answer is the CLI-Reference fallback at `high` (#169)."
+      "expected_property": { "path": "/interface/wireguard", "name": "listen-port", "page": "docs/cli-reference/interface/wireguard" },
+      "notes": "#53: +property (exact path+name direct lookup via routeros_lookup_property). Anchors that the direct property surface works at all. Until October 2026 this resolved to the WireGuard manual page at `medium` (a bare property table that never names /interface/wireguard, B-0024 step 4). MikroTik then moved that table to the CLI Reference, so the prose row is gone and the answer is the CLI-Reference fallback at `high` (#169). By 2026-12-02 the CLI Reference had dropped the doubled segment, so the page is `cli-reference/interface/wireguard` (#270)."
     },
     {
       "id": "prop-vxlan-vni",
       "query": "vxlan vni property",
       "shape": "property",
       "surface": "property",
-      "expected_property": { "path": "/interface/vxlan", "name": "vni", "page": "docs/bridging-and-switching/vxlan" },
-      "notes": "#53: +property (exact path+name direct lookup). VXLAN vni resolves HIGH to the VXLAN page — its section names /interface/vxlan outright. Second clean anchor for the direct property surface."
+      "expected_property": { "path": "/interface/vxlan", "name": "vni", "page": "docs/cli-reference/interface/vxlan" },
+      "notes": "#53: +property (exact path+name direct lookup). Second clean anchor for the direct property surface. Until late November 2026 vni resolved HIGH to the VXLAN manual page, whose section names /interface/vxlan outright; by 2026-12-02 MikroTik had moved that table to the CLI Reference, so the answer is the CLI-Reference fallback at `high` (#270)."
     },
     {
       "id": "prop-firewall-filter-action",
