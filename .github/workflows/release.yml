@@ -266,18 +266,19 @@ jobs:
       # against itself and passes. Supplying inputs.version for a prerelease
       # run will (correctly, loudly) fail this check rather than silently
       # publishing under a version nobody asked for.
-      - name: Verify npm publish access
+      #
+      # npm authenticates the publish job by trusted publishing (OIDC, no NPM_TOKEN),
+      # so publish access cannot be checked here: npm says whoami is not a check of
+      # trusted-publishing permissions, and `npm access` needs a token. This step
+      # keeps the checks that need no credentials; a wrong trusted-publisher config
+      # fails at the npm publish step, after the GitHub Release and the sha-tagged OCI
+      # image exist, and re-running the publish job retries it.
+      - name: Verify npm release version
         if: inputs.republish_assets != true
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           INPUT_VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
-          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
-            echo "::error::NPM_TOKEN secret is empty or unavailable to this workflow"
-            exit 1
-          fi
-
           PKG_NAME=$(node -p "require('./package.json').name")
           PKG_VERSION=$(node -p "require('./package.json').version")
           RELEASE_VERSION="${INPUT_VERSION:-v${PKG_VERSION}}"
@@ -297,23 +298,7 @@ jobs:
             exit 1
           fi
 
-          NPM_USER=$(npm whoami --registry https://registry.npmjs.org/)
-          COLLABORATORS=$(npm access list collaborators "$PKG_NAME" --json --registry https://registry.npmjs.org/)
-          NPM_USER="$NPM_USER" PKG_NAME="$PKG_NAME" COLLABORATORS="$COLLABORATORS" node <<'NODE'
-          const user = process.env.NPM_USER;
-          const packageName = process.env.PKG_NAME;
-          const collaborators = JSON.parse(process.env.COLLABORATORS ?? "{}");
-          if (collaborators[user] !== "read-write") {
-            const writers = Object.entries(collaborators)
-              .filter(([, access]) => access === "read-write")
-              .map(([name]) => name)
-              .join(", ") || "(none)";
-            console.error(`::error::NPM_TOKEN authenticates as ${user}, but ${user} does not have read-write access to ${packageName}. Read-write collaborators: ${writers}`);
-            process.exit(1);
-          }
-          NODE
-
-          echo "✓ npm publish access verified for $PKG_NAME@$PKG_VERSION as $NPM_USER"
+          echo "✓ ${PKG_NAME}@${PKG_VERSION} is unpublished and matches the release version"
 
       # ── Fast-fail quality gate ──
       # Run before the ~2-minute extraction pipeline so a typecheck/lint
@@ -669,6 +654,12 @@ jobs:
   publish:
     needs: [build, qa]
     runs-on: ubuntu-latest
+    # The workflow-level contents: write, plus the OIDC token that npm trusted
+    # publishing exchanges for a short-lived credential (npm package settings →
+    # Trusted Publisher: tikoci/rosetta, release.yml, npm publish + npm dist-tag).
+    permissions:
+      contents: write
+      id-token: write
     outputs:
       version: ${{ needs.build.outputs.version }}
       move_next: ${{ steps.next_tag.outputs.move }}
@@ -684,6 +675,14 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+
+      # Node 22 bundles npm 10. Trusted publishing needs npm >= 11.5.1, and moving a
+      # dist-tag (next, on a stable release) by OIDC needs npm >= 11.21.0.
+      - name: Install npm with trusted-publishing support
+        run: |
+          set -euo pipefail
+          npm install -g npm@^11.21.0
+          echo "npm $(npm --version)"
 
       # The DB that passed the qa gates — the ONLY DB that reaches publishing.
       - name: Download built DB artifact
@@ -920,10 +919,12 @@ jobs:
       # Two channels (#152). Prerelease runs publish with --tag next only.
       # Bare (latest-channel) publishes take the default `latest` dist-tag, then
       # also move `next` when the decision step says it is behind.
+      #
+      # No NODE_AUTH_TOKEN: npm publish and npm dist-tag authenticate by trusted
+      # publishing (the job's id-token), which also attaches a provenance attestation.
       - name: Publish to npm
         if: inputs.republish_assets != true
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           MOVE_NEXT: ${{ steps.next_tag.outputs.move }}
         run: |
           set -euo pipefail
