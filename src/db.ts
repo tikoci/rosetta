@@ -79,18 +79,23 @@ export const DB_READONLY = isManagedDbPath(DB_PATH);
 
 export const db = DB_READONLY ? new Database(DB_PATH, { readonly: true }) : new Database(DB_PATH);
 
+/** Drop and recreate a view as one step, so another process running initDb() never sees it missing or half replaced. */
+function replaceView(name: string, createSql: string) {
+  db.transaction(() => {
+    db.run(`DROP VIEW IF EXISTS ${name};`);
+    db.run(createSql);
+  }).immediate();
+}
+
 export function initDb() {
   if (DB_READONLY) {
     db.run("PRAGMA foreign_keys=ON;");
     return;
   }
+  // Long enough to wait out another process converting this DB to schema v13 (about 13s).
+  db.run("PRAGMA busy_timeout=60000;");
   db.run("PRAGMA journal_mode=WAL;");
   db.run("PRAGMA foreign_keys=ON;");
-  // Stamp schema version unconditionally — initDb() is only called by extractors
-  // (which produce a current-schema DB) and by the MCP server after the version
-  // check in mcp.ts. If you ever need to open a DB read-only without touching
-  // user_version, call `db.run("PRAGMA foreign_keys=ON;")` directly and skip initDb().
-  db.run(`PRAGMA user_version = ${SCHEMA_VERSION};`);
   db.run(`CREATE TABLE IF NOT EXISTS schema_migrations (
     version TEXT PRIMARY KEY,
     applied_at TEXT NOT NULL
@@ -695,8 +700,7 @@ export function initDb() {
   // child command's arg nodes; Command entries match their direct arg children.
   // Definition + rationale live in the exported CLIREF_FIELD_VIEW_SQL constant so tests
   // exercise the shipped SQL rather than a hand-copied duplicate.
-  db.run(`DROP VIEW IF EXISTS cliref_field_inspect_links;`);
-  db.run(CLIREF_FIELD_VIEW_SQL);
+  replaceView("cliref_field_inspect_links", CLIREF_FIELD_VIEW_SQL);
 
   // -- Devices (MikroTik product matrix) --
 
@@ -852,8 +856,7 @@ export function initDb() {
   // always take effect. The join is on device_id (the FK captured fresh at build
   // time); extract-hardware-catalog.ts validates that FK against devices.product_name — the
   // UNIQUE, rename-stable key — on every write so a stale AUTOINCREMENT link fails loud.
-  db.run("DROP VIEW IF EXISTS device_overview;");
-  db.run(`CREATE VIEW device_overview AS
+  replaceView("device_overview", `CREATE VIEW device_overview AS
     SELECT
       hc.rosetta_device_id,
       hc.name,
@@ -1094,6 +1097,12 @@ export function initDb() {
   db.run(`CREATE INDEX IF NOT EXISTS idx_glossary_term ON glossary(term);`);
 
   seedGlossary();
+
+  // Stamped last, so a DB whose upgrade was interrupted keeps its old version. initDb() is only
+  // called by extractors (which produce a current-schema DB) and by the MCP server after the
+  // version check in mcp.ts. To open a DB read-only without touching user_version, call
+  // `db.run("PRAGMA foreign_keys=ON;")` directly and skip initDb().
+  db.run(`PRAGMA user_version = ${SCHEMA_VERSION};`);
 }
 
 /**

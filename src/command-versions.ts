@@ -103,7 +103,7 @@ export function replaceVersionPaths(
         for (const path of members) deletePath.run(path);
         continue;
       }
-      const key = versions.join(",");
+      const key = JSON.stringify(versions);
       let id = idByVersions.get(key);
       if (id === undefined) {
         id = oldSet !== null && !taken.has(oldSet) ? oldSet : nextId++;
@@ -115,6 +115,6 @@ export function replaceVersionPaths(
 
     db.run("DELETE FROM command_version_sets");
     const insertSet = db.prepare("INSERT INTO command_version_sets (set_id, ros_version) VALUES (?, ?)");
-    for (const [key, id] of idByVersions) for (const v of key.split(",")) insertSet.run(id, v);
-  })();
+    for (const [key, id] of idByVersions) for (const v of JSON.parse(key) as string[]) insertSet.run(id, v);
+  }).immediate();
 }

@@ -1,5 +1,8 @@
 import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createCommandVersionsSchema, replaceVersionPaths } from "./command-versions.ts";
 
 function open(): Database {
@@ -47,6 +50,13 @@ describe("command_versions storage", () => {
     expect(rows(db)).toEqual(["/a@7.1", "/arm64@7.1", "/x86@7.1"]);
   });
 
+  test("a version label may contain a comma", () => {
+    const db = open();
+    replaceVersionPaths(db, "7.1,7.2", ["/a"]);
+    replaceVersionPaths(db, "7.1", ["/b"]);
+    expect(rows(db)).toEqual(["/a@7.1,7.2", "/b@7.1"]);
+  });
+
   test("matches a plain row-per-version model over a random sequence of writes", () => {
     const db = open();
     const model = new Map<string, Set<string>>();
@@ -77,5 +87,53 @@ describe("command_versions storage", () => {
     expect(rows(db)).toEqual(before);
     expectCanonical(db);
     expect(db.prepare("SELECT name FROM sqlite_master WHERE name LIKE '%v12%' OR name = 'idx_cmdver_version'").all()).toEqual([]);
+  });
+});
+
+describe("initDb on a v12 file", () => {
+  /** Run initDb() on a v12 file in its own process. `hold` sets up the file first and may wait for the process to start. */
+  async function upgrade(hold: (db: Database, started: Promise<unknown>) => Promise<void>) {
+    const dir = mkdtempSync(join(tmpdir(), "rosetta-v12-"));
+    const db = new Database(join(dir, "ros-help.db"));
+    try {
+      db.run("PRAGMA journal_mode=WAL;");
+      db.run("CREATE TABLE command_versions (command_path TEXT NOT NULL, ros_version TEXT NOT NULL, PRIMARY KEY (command_path, ros_version));");
+      db.run("INSERT INTO command_versions VALUES ('/a','7.1'),('/a','7.2'),('/b','7.2')");
+      db.run("PRAGMA user_version = 12;");
+      const started = Promise.withResolvers<unknown>();
+      const held = hold(db, started.promise);
+      const child = Bun.spawn(
+        [process.execPath, "-e", `const { initDb } = await import(${JSON.stringify(join(import.meta.dir, "db.ts"))}); console.log("start"); initDb();`],
+        { env: { ...process.env, DB_PATH: join(dir, "ros-help.db") }, stdin: "ignore", stdout: "pipe", stderr: "pipe" },
+      );
+      const reader = child.stdout.getReader();
+      started.resolve(await reader.read());
+      await held;
+      const [exitCode, stderr] = await Promise.all([child.exited, new Response(child.stderr).text()]);
+      const { user_version } = db.prepare("PRAGMA user_version").get() as { user_version: number };
+      return { exitCode, stderr, user_version, rows: rows(db) };
+    } finally {
+      db.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  test("waits for another process that is writing to the file", async () => {
+    const result = await upgrade(async (db, started) => {
+      db.run("BEGIN IMMEDIATE");
+      await started;
+      await Bun.sleep(300);
+      db.run("COMMIT");
+    });
+    expect(result).toMatchObject({ exitCode: 0, user_version: 13, rows: ["/a@7.1", "/a@7.2", "/b@7.2"] });
+  });
+
+  test("a failed conversion leaves the old version stamp and rows", async () => {
+    const result = await upgrade(async (db) => {
+      db.run("CREATE TABLE command_path_sets (in_the_way TEXT)");
+    });
+    expect(result.exitCode).not.toBe(0);
+    expect(result.stderr).toContain("command_path_sets already exists");
+    expect(result).toMatchObject({ user_version: 12, rows: ["/a@7.1", "/a@7.2", "/b@7.2"] });
   });
 });
