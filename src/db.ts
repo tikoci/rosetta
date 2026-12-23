@@ -14,7 +14,7 @@
  *   callouts         — note/warning/info callout blocks from pages
  *   callouts_fts     — FTS5 over callout content
  *   commands         — RouterOS command tree from inspect.json (latest version)
- *   command_versions — junction: which commands exist in which RouterOS versions
+ *   command_versions — view: which commands exist in which RouterOS versions (command-versions.ts)
  *   ros_versions     — metadata for each extracted RouterOS version
  *   schema_nodes     — structured command tree from deep-inspect.json (richer desc, arch, completion)
  *   schema_node_presence — junction: which schema_nodes exist in which versions
@@ -38,6 +38,7 @@
  */
 
 import { Database } from "bun:sqlite";
+import { createCommandVersionsSchema } from "./command-versions.ts";
 import { classifyDbGrounding, detectMode, isManagedDbPath, newerLocalVersions, resolveDbPath, resolveVersion, SCHEMA_VERSION } from "./paths.ts";
 import { compareVersions } from "./version-compare.ts";
 
@@ -398,10 +399,8 @@ export function initDb() {
   // catch-all for forward-compat: anything restraml later emits lands here
   // first and gets promoted to a column once shape is stable.
   //
-  // command_versions intentionally has no FK to ros_versions — the composite
-  // PK on the parent makes a single-column FK invalid, and command_versions
-  // is slated for replacement by schema_node_presence in the upcoming
-  // schema_nodes refactor (BACKLOG.md "Multi-arch schema import").
+  // command_versions has no FK to ros_versions: the composite PK on the parent
+  // makes a single-column FK invalid.
 
   // Migration: legacy ros_versions had `version TEXT PRIMARY KEY` with no
   // arch column. Detect via PRAGMA table_info and rebuild both tables in
@@ -478,13 +477,7 @@ export function initDb() {
     }
   }
 
-  db.run(`CREATE TABLE IF NOT EXISTS command_versions (
-    command_path TEXT NOT NULL,
-    ros_version  TEXT NOT NULL,
-    PRIMARY KEY (command_path, ros_version)
-  );`);
-
-  db.run(`CREATE INDEX IF NOT EXISTS idx_cmdver_version ON command_versions(ros_version);`);
+  createCommandVersionsSchema(db);
 
   // -- Schema nodes (structured command tree from deep-inspect.json) --
   //
@@ -1239,7 +1232,7 @@ function versionRange(sql: string): [string | null, string | null] {
  * (7.9–7.23beta2 while the DB served 7.25rc1).
  */
 export function getCommandVersionRange(): { min: string | null; max: string | null } {
-  const [min, max] = versionRange("SELECT DISTINCT ros_version AS version FROM command_versions");
+  const [min, max] = versionRange("SELECT DISTINCT ros_version AS version FROM command_version_sets");
   return { min, max };
 }
 
@@ -1266,7 +1259,7 @@ export function getCommandVersionArches(): Map<string, string[]> {
   const rows = db
     .prepare(
       `SELECT version, arch FROM ros_versions
-       WHERE version IN (SELECT DISTINCT ros_version FROM command_versions)
+       WHERE version IN (SELECT ros_version FROM command_version_sets)
        ORDER BY arch`,
     )
     .all() as Array<{ version: string; arch: string }>;

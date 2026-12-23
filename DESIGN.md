@@ -130,9 +130,9 @@ https://upgrade.mikrotik.com/routeros/NEWESTa7.development
 
 Each returns a plain-text response with the version string (e.g., `7.22.1`). The **long-term** channel is our northstar — docs align best with whatever version is current there. The actual version at extraction was ~7.22.
 
-### Junction table for version tracking
+### Version tracking stores each distinct version list once
 
-`command_versions` is a (command_path, ros_version) junction table — not per-version columns or per-version rows in `commands`. This scales to hundreds of versions without schema changes. The `commands` table holds only the primary version (latest stable at extraction).
+`command_versions` reads as a (command_path, ros_version) junction — not per-version columns or per-version rows in `commands`. This scales to hundreds of versions without schema changes. It is a view: as a real table it was 3M rows and 81% of the DB, but only 131 distinct version lists cover all 49,506 paths (v0.12.2), so `command_version_sets` holds each list once and `command_path_sets` points every path at one. That took the DB from 492 MB to 95 MB with the same rows, which is why the history is kept in full instead of pruned to one patch per minor (B-0027). The `commands` table holds only the primary version (latest stable at extraction).
 
 ### Primary version = latest stable
 
@@ -446,7 +446,7 @@ Bun bakes `import.meta.dirname` at compile time — a compiled binary looks for 
 
 ### Database via GitHub Releases
 
-The SQLite DB occupies hundreds of MB on disk; compressed asset size varies by release. GitHub Releases has no bandwidth cap for public repos and allows 2 GB per asset. Setup tries the running version's release asset first, then `/releases/latest/download/ros-help.db.gz` as a fallback. Same-tag asset recovery is not automatically detected: users must stop owners and refresh that version/path, while normal corrected content should ship as a new patch.
+The SQLite DB occupies about 95 MB on disk; compressed asset size varies by release. GitHub Releases has no bandwidth cap for public repos and allows 2 GB per asset. Setup tries the running version's release asset first, then `/releases/latest/download/ros-help.db.gz` as a fallback. Same-tag asset recovery is not automatically detected: users must stop owners and refresh that version/path, while normal corrected content should ship as a new patch.
 
 Alternatives considered:
 

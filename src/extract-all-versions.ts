@@ -245,7 +245,7 @@ async function main() {
   const { db, initDb, setDbMeta } = await import("./db.ts");
   initDb();
   const present = db
-    .prepare("SELECT DISTINCT ros_version AS v FROM command_versions")
+    .prepare("SELECT DISTINCT ros_version AS v FROM command_version_sets")
     .all()
     .map((r) => (r as { v: string }).v);
   const missing = missingVersions(versions.map((v) => v.version), present);

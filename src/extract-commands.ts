@@ -181,7 +181,7 @@ async function main() {
   // Always populate command_versions for this version (merging when another arch is recorded, #91)
   writeCommandVersions(db, version, [arch], rows.map((r) => r.path));
 
-  const totalVersions = (db.prepare("SELECT COUNT(DISTINCT ros_version) as c FROM command_versions").get() as { c: number }).c;
+  const totalVersions = (db.prepare("SELECT COUNT(DISTINCT ros_version) as c FROM command_version_sets").get() as { c: number }).c;
   console.log(`Total versions tracked: ${totalVersions}`);
 
   if (!accumulate) {

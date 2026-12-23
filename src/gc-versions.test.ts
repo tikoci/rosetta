@@ -1,5 +1,6 @@
 import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
+import { createCommandVersionsSchema, replaceVersionPaths } from "./command-versions.ts";
 import {
   compareRouterOsVersions,
   computeActiveChannelHeads,
@@ -33,11 +34,7 @@ function createTestDb(): Database {
     PRIMARY KEY (node_id, version)
   );`);
 
-  db.run(`CREATE TABLE command_versions (
-    command_path TEXT NOT NULL,
-    ros_version TEXT NOT NULL,
-    PRIMARY KEY (command_path, ros_version)
-  );`);
+  createCommandVersionsSchema(db);
 
   for (let i = 1; i <= 3; i++) {
     db.run("INSERT INTO schema_nodes (id, path, name, type) VALUES (?, ?, ?, 'cmd')", [
@@ -65,7 +62,7 @@ function insertPresence(db: Database, version: string, nodeIds = [1, 2]): void {
 }
 
 function insertCommandVersion(db: Database, version: string): void {
-  db.run("INSERT INTO command_versions (command_path, ros_version) VALUES (?, ?)", ["/ip/address/add", version]);
+  replaceVersionPaths(db, version, ["/ip/address/add"]);
 }
 
 function count(db: Database, sql: string): number {

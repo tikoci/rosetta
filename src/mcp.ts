@@ -493,7 +493,7 @@ the corpus grows every extraction, so no exact count is baked in here.
 | \`properties\` | ~4.6K | CLI property rows extracted from doc tables and property lists. |
 | \`callouts\` | ~950 | Note/Warning/Info/Tip admonition blocks lifted from the docs. |
 | \`commands\` | ~40K | RouterOS command tree entries (dir/cmd/arg) from inspect.json. |
-| \`command_versions\` | ~2M+ | Junction: which command paths exist in which RouterOS versions. |
+| \`command_versions\` | ~3M | View: which command paths exist in which RouterOS versions. Backed by \`command_path_sets\` and \`command_version_sets\`. |
 | \`ros_versions\` | dozens | Metadata per extracted RouterOS version (range reported by \`routeros_stats\`). |
 | \`devices\` | ~155 | MikroTik hardware specs from product matrix CSV. |
 | \`hardware_catalog\` | ~255 | Wider device universe (matrix + accessories/series/legacy) from manual.mikrotik.com/hardware + mikrotik.com/product. |

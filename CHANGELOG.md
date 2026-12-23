@@ -22,6 +22,10 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The database is about 80% smaller: 95 MB on disk instead of 492 MB, and a 23 MB download instead of 104 MB** (measured on v0.12.2 data). `command_versions` stored one row per command path per RouterOS version. Each distinct list of versions is now stored once, and `command_versions` is a view with the same rows, so no history is dropped and SQL that reads it still works. `routeros_command_version_check` and `routeros_command_diff` return the same answers faster. DB schema is now v13; direct writes to `command_versions` no longer work.
+
 ## [0.12.2] — 2026-12-21
 
 ### Changed

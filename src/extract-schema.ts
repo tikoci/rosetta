@@ -25,6 +25,8 @@
  *   --arm64=<src>     Path or URL to deep-inspect.arm64.json
  */
 
+import { replaceVersionPaths } from "./command-versions.ts";
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -322,20 +324,10 @@ export function writeCommandVersions(
   const recorded = (db.prepare("SELECT arch FROM ros_versions WHERE version = ?").all(version) as Array<{ arch: string }>)
     .map((r) => r.arch);
   const missing = recorded.filter((a) => !runArches.includes(a));
-  if (missing.length === 0) {
-    db.run("DELETE FROM command_versions WHERE ros_version = ?", [version]);
-  } else {
+  if (missing.length > 0) {
     console.log(`  ${version}: ros_versions also records ${missing.join(", ")}; merging ${runArches.join(", ")} paths into the stored set`);
   }
-
-  const insertVersion = db.prepare(`
-    INSERT OR IGNORE INTO command_versions (command_path, ros_version)
-    VALUES (?, ?)
-  `);
-  const insertVersions = db.transaction(() => {
-    for (const path of paths) insertVersion.run(path, version);
-  });
-  insertVersions();
+  replaceVersionPaths(db, version, paths, { merge: missing.length > 0 });
 
   const versionCount = (
     db.prepare("SELECT COUNT(*) as c FROM command_versions WHERE ros_version = ?").get(version) as { c: number }

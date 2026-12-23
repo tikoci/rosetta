@@ -98,7 +98,7 @@ These are the same images used by the [MikroTik /app install](README.md#install-
 The `/app` install needs its storage disk to have room to spare (see the README prerequisites). Measured on CHR (RouterOS 7.25, `v0.12.0` image):
 
 - Extracted app footprint: ~1 GB on x86, ~600 MB on arm64.
-- First start copies the ~415 MB database aside (the image layer is read-only, so the first write duplicates the file into writable storage). The disk needs that much free *beyond* the extracted size: with under ~250 MB free the container crash-loops (`attempt to write a readonly database` is the symptom — the underlying failure is out-of-space on that copy), while ~450 MB free was enough. A 4 GB app disk leaves comfortable headroom on both architectures.
+- First start copies the ~95 MB database aside (the image layer is read-only, so the first write duplicates the file into writable storage). The disk needs that much free *beyond* the extracted size: with under ~250 MB free the container crash-loops (`attempt to write a readonly database` is the symptom — the underlying failure is out-of-space on that copy), while ~450 MB free was enough. A 4 GB app disk leaves comfortable headroom on both architectures.
 - A swap file roughly matching RAM (~500 MB on a 512 MB CHR, ~1 GB on a 1 GB CHR) may also be created on the app disk automatically; allow for it.
 - No LAN bridge is required: without one the app runs on an internal NAT network with automatic port redirects to the container's port 8080.
 - With `use-https=no` the endpoint is plain HTTP through those redirects, not through the reverse proxy (which only serves `use-https=yes` apps).
@@ -487,7 +487,9 @@ sqlite3 ros-help.db "SELECT title, url FROM pages_fts WHERE pages_fts MATCH 'DHC
 | `page_table_cells` | ~25K | Decoded cells at their actual source width; backslash-escaped pipe syntax is stored without the backslash |
 | `properties` | ~2.5K | Command properties — name, type, default value, description (from doc tables) |
 | `commands` | ~42K | RouterOS command hierarchy — dirs, commands, arguments from `/console/inspect` |
-| `command_versions` | ~2M+ | Junction table: which command paths exist in which RouterOS versions |
+| `command_versions` | ~3M | View: which command paths exist in which RouterOS versions, expanded from the two tables below |
+| `command_path_sets` | ~50K | Each command path and the `set_id` of the versions it exists in |
+| `command_version_sets` | ~5K | The RouterOS versions in each distinct set (~130 sets) |
 | `schema_nodes` | ~40K | Rich command-tree nodes from `deep-inspect.json` — arch tags, parsed descriptions, completion metadata |
 | `cliref_trees` | ~3 | One row per CLI Reference tree MikroTik serves (`7.24`, `7.25`, default), with its `llms.txt`, landing page, `retained` and `cli_compare_mismatches` |
 | `cliref_pages` / `cliref_entries` / `cliref_fields` / `cliref_flags` | ~3K / ~3K / ~33K / ~3K | CLI Reference pages (byte-exact source), their menus and commands, arguments, and print flags, per tree |
@@ -634,9 +636,18 @@ ros_versions (
     crash_paths_safe     -- deep-inspect crash safety metadata
 )
 
-command_versions (
-    command_path, ros_version,
-    PRIMARY KEY (command_path, ros_version)
+-- View. One row per command path per version it exists in. Each distinct list of
+-- versions is stored once and paths point at it (src/command-versions.ts).
+command_versions (command_path, ros_version)
+
+command_path_sets (
+    command_path PRIMARY KEY,
+    set_id
+)
+
+command_version_sets (
+    set_id, ros_version,
+    PRIMARY KEY (set_id, ros_version)
 )
 
 -- Multi-arch schema nodes (from deep-inspect.json — richer than commands table)
@@ -1032,7 +1043,7 @@ Once configured as an MCP server, rosetta should keep itself up to date without 
 
 | Issue | Solution |
 |-------|----------|
-| **First launch is slow** | One-time database download (~50 MB). Subsequent starts are instant. |
+| **First launch is slow** | One-time database download (~23 MB). Subsequent starts are instant. |
 | **`npx @tikoci/rosetta` fails** | Not supported: this package requires Bun, not Node.js. Use `bunx` instead of `npx`. Without Bun on PATH, `npx` fails with `env: bun: No such file or directory` (the entry point has a `bun` shebang, #175). |
 | **`npm install -g` then `rosetta` fails** | A global npm install works only if Bun is on PATH, because the `rosetta` command runs under `bun`. Prefer `bunx`: it's simpler and auto-updates. |
 | **ChatGPT Apps can't connect** | ChatGPT Apps require a remote HTTPS MCP endpoint. Use the [MikroTik /app install](README.md#install-on-mikrotik-app) for a hosted endpoint, or Codex CLI for local stdio. |
