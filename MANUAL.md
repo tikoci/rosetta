@@ -98,7 +98,7 @@ These are the same images used by the [MikroTik /app install](README.md#install-
 The `/app` install needs its storage disk to have room to spare (see the README prerequisites). Measured on CHR (RouterOS 7.25, `v0.12.0` image):
 
 - Extracted app footprint: ~1 GB on x86, ~600 MB on arm64.
-- First start copies the ~95 MB database aside (the image layer is read-only, so the first write duplicates the file into writable storage). The disk needs that much free *beyond* the extracted size: with under ~250 MB free the container crash-loops (`attempt to write a readonly database` is the symptom — the underlying failure is out-of-space on that copy), while ~450 MB free was enough. A 4 GB app disk leaves comfortable headroom on both architectures.
+- First start copies the ~415 MB database aside (the image layer is read-only, so the first write duplicates the file into writable storage). The disk needs that much free *beyond* the extracted size: with under ~250 MB free the container crash-loops (`attempt to write a readonly database` is the symptom — the underlying failure is out-of-space on that copy), while ~450 MB free was enough. A 4 GB app disk leaves comfortable headroom on both architectures. Releases after v0.12.2 ship a ~95 MB database, so this copy needs much less.
 - A swap file roughly matching RAM (~500 MB on a 512 MB CHR, ~1 GB on a 1 GB CHR) may also be created on the app disk automatically; allow for it.
 - No LAN bridge is required: without one the app runs on an internal NAT network with automatic port redirects to the container's port 8080.
 - With `use-https=no` the endpoint is plain HTTP through those redirects, not through the reverse proxy (which only serves `use-https=yes` apps).
@@ -1043,7 +1043,7 @@ Once configured as an MCP server, rosetta should keep itself up to date without 
 
 | Issue | Solution |
 |-------|----------|
-| **First launch is slow** | One-time database download (~23 MB). Subsequent starts are instant. |
+| **First launch is slow** | One-time database download (~100 MB through v0.12.2, ~23 MB after). Subsequent starts are instant. |
 | **`npx @tikoci/rosetta` fails** | Not supported: this package requires Bun, not Node.js. Use `bunx` instead of `npx`. Without Bun on PATH, `npx` fails with `env: bun: No such file or directory` (the entry point has a `bun` shebang, #175). |
 | **`npm install -g` then `rosetta` fails** | A global npm install works only if Bun is on PATH, because the `rosetta` command runs under `bun`. Prefer `bunx`: it's simpler and auto-updates. |
 | **ChatGPT Apps can't connect** | ChatGPT Apps require a remote HTTPS MCP endpoint. Use the [MikroTik /app install](README.md#install-on-mikrotik-app) for a hosted endpoint, or Codex CLI for local stdio. |
