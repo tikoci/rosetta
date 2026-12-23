@@ -1,7 +1,7 @@
 ---
 id: B-0028-datasets-first-cli-reference-era
 topic: Restructure rosetta around MikroTik's CLI Reference — datasets first, a search index built from them, and about five MCP tools
-status: open
+status: resolved
 related_tasks: ["#269", "#271", "#257", "#173", "#104", "#230", "#250", "#219", "#220", "#221", "#279", "tikoci/restraml#132", "B-0011", "B-0016", "B-0024", "B-0025", "B-0027"]
 created: 2026-12-23
 last_revisited: 2026-12-23
@@ -94,8 +94,11 @@ Accepted by the maintainer 2026-12-23.
    versioned datasets. SQLite is a search index built from them. MCP, TUI and CLI are thin readers.
 2. **The CLI Reference is the property source.** Prose is prose. There is no second property store to
    rank against it.
-3. **Version is a label, not a copy of the manual.** One current reference, with "available in" per
-   menu and field. Text borrowed from a newer tree is allowed and always says so.
+3. **Version is a label in answers, not a separate manual to pick.** An answer starts from the current
+   reference and says which versions have each menu and field. Text borrowed from a newer tree is
+   allowed and always says so. This is how rosetta answers, not how the data is published: the CLI
+   Reference dataset stays one snapshot per manual version, as MikroTik wrote it, because centrs needs
+   the exact tree for a version. The merged view is built from those snapshots.
 4. **MikroTik's own links are the page ↔ menu join.** The inferred join is deleted, not repaired.
 5. **centrs owns syntax.** Rosetta normalizes a path well enough to find it, and stops there.
 6. **About five MCP tools, with parameters instead of more tools.** This reverses the "Not pursuing"
@@ -110,7 +113,7 @@ changelogs and hardware have no equivalent on the manual site.
 
 | Dataset | Source | State |
 |---|---|---|
-| CLI Reference, per manual version | manual.mikrotik.com | published (#188, #199) |
+| CLI Reference, one snapshot per manual version | manual.mikrotik.com | published (#188, #199) |
 | Manual pages and sections | manual.mikrotik.com | in the DB, not published |
 | Page/section → menu/field links | links MikroTik wrote in the pages | **not extracted yet** |
 | Command history: path → versions | restraml inspect data | in the DB (#279), not published |
@@ -200,8 +203,9 @@ Steps 3 and 7 are independent of the MCP change and can move earlier.
 
 | Issue | Effect |
 |---|---|
-| #257, #203 | Settled by decision 2. #257's flag gap (`cliref_flags`) moves into `routeros_get` |
-| #267 | Done by deleting `properties`, which holds `default_val` |
+| #257 | Decision 2 settles precedence. Still to do: answer from `cliref_flags`, and the regression set |
+| #203 | Direction settled. Still to do: standard properties and type descriptions in answers |
+| #267 | Still open. Deleting `properties` in step 6 removes the column, but the deprecation notice and the export-consumer check come first |
 | #268 | Unchanged |
 | #220 | Moot: `explain_command` is folded, not renamed |
 | #221 | Build the CLI on the new five tools rather than the current 14 |
@@ -209,7 +213,7 @@ Steps 3 and 7 are independent of the MCP change and can move earlier.
 | #271 | Step 4 |
 | #5 | Shrinks to path normalization |
 
-# Open questions
+# Open questions (follow-up work)
 
 - **Old and new tools side by side?** The lean is one breaking release with a clear note. npm shows
   about 2,500 downloads a month, so some users will notice.

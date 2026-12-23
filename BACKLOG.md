@@ -84,7 +84,7 @@ Grounded research and decision notes. Open items are ongoing thinking; resolved 
 | B-0008 | `/app` auto-update pull-vs-cache behaviour | open |
 | B-0009 | Future ETL pipeline streamlining — resolved 2026-07-14: CI already extracts from cache consistently; only remaining gap (yt-dlp-in-CI) now tracked on [#21](https://github.com/tikoci/rosetta/issues/21) | resolved |
 | B-0010 | MCP behavioral testing phases 3+ | open |
-| B-0011 | Audit the 14-tool MCP surface for consolidation. 2026-07-31: the `routeros_lookup_property` fold is **preconditioned** on B-0024 — fix the join, recalibrate confidence, then decide the surface. 2026-10-04: premise moved (CLI Reference now carries descriptions); the fold is B-0025's B-vs-D question, pending cross-repo planning with centrs/lsp 2026-12-23: target surface decided in B-0028 (about five tools) | open |
+| B-0011 | Audit the 14-tool MCP surface for consolidation. 2026-07-31: the `routeros_lookup_property` fold is **preconditioned** on B-0024 — fix the join, recalibrate confidence, then decide the surface. 2026-10-04: premise moved (CLI Reference now carries descriptions); the fold is B-0025's B-vs-D question, pending cross-repo planning with centrs/lsp. 2026-12-23: target surface decided in B-0028 (about five tools) | open |
 | B-0012 | Docusaurus manual migration after Confluence retirement | open |
 | B-0013 | Steering / skills / rosetta / centrs positioning ladder | open |
 | B-0014 | CI is release-workflow-locked, not PR/main-gated — QA cleanup plan. Resolved 2026-10-04: `qa.yml` (reusable, called by Release), `test.yml` on PRs, branch protection, coverage reporting (`V-coverage-reported`) and the `next` channel all shipped | resolved |
@@ -101,7 +101,7 @@ Grounded research and decision notes. Open items are ongoing thinking; resolved 
 | B-0025 | Which store answers "what does argument X at menu Y mean" — superseded by B-0028: the CLI Reference is the property source | resolved |
 | B-0026 | Antenna/RF data triage for [#190](https://github.com/tikoci/rosetta/issues/190): plots are not in brochures (verified by render) but as legacy product-page attachments in three shapes (pattern PDFs, CST `.txt`, `.ant`); modern gear has none (frozen backfill). FCC exhibits sometimes carry vendor antenna datasheets, CE never. Proposes `device_documents` with `rf_content` tags + pattern tables, folded into `routeros_device_lookup` (no new tool), interpretation in a skill. **Resolved 2026-10-29:** #190 split into [#233](https://github.com/tikoci/rosetta/issues/233) (`device_documents`, verbatim labels, no `rf_content`), [#234](https://github.com/tikoci/rosetta/issues/234) (FCC ID from grant-PDF text) and [#235](https://github.com/tikoci/rosetta/issues/235) (beamwidth, grounding first) | resolved |
 | B-0027 | DB size / command-version retention — resolved 2026-12-23: prune nothing; storing each distinct version list once takes the DB from 492 MB to 95 MB ([#279](https://github.com/tikoci/rosetta/pull/279)) | resolved |
-| B-0028 | **Current direction** ([#269](https://github.com/tikoci/rosetta/issues/269)): datasets first, CLI Reference as the property source, MikroTik's own links as the join, about five MCP tools, and drift checks split from release gates | open |
+| B-0028 | **Current direction** ([#269](https://github.com/tikoci/rosetta/issues/269)): datasets first, CLI Reference as the property source, MikroTik's own links as the join, about five MCP tools, and drift checks split from release gates | resolved |
 
 ## Done index
 
