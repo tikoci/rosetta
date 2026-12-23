@@ -16,12 +16,14 @@
 import type { Database } from "bun:sqlite";
 
 export function createCommandVersionsSchema(db: Database): void {
-  const existing = db.prepare("SELECT type FROM sqlite_master WHERE name = 'command_versions'").get() as {
-    type: string;
-  } | null;
-  if (existing?.type === "view") return;
+  const storedAs = () =>
+    (db.prepare("SELECT type FROM sqlite_master WHERE name = 'command_versions'").get() as { type: string } | null)?.type;
+  if (storedAs() === "view") return;
 
+  // Immediate, and checked again inside: another process may convert the same DB first.
   db.transaction(() => {
+    const existing = storedAs();
+    if (existing === "view") return;
     db.run(`CREATE TABLE command_version_sets (
       set_id      INTEGER NOT NULL,
       ros_version TEXT NOT NULL,
@@ -34,7 +36,8 @@ export function createCommandVersionsSchema(db: Database): void {
     db.run("CREATE INDEX idx_command_path_sets_set ON command_path_sets(set_id);");
 
     // Pre-v13 DBs stored one row per path per version in a table of the same name.
-    if (existing?.type === "table") {
+    if (existing === "table") {
+      console.error("Converting this database to schema v13. This happens once and takes several seconds.");
       db.run("ALTER TABLE command_versions RENAME TO command_versions_v12;");
       const versions = db.prepare("SELECT DISTINCT ros_version AS v FROM command_versions_v12").all() as Array<{ v: string }>;
       const pathsOf = db.prepare("SELECT command_path AS p FROM command_versions_v12 WHERE ros_version = ?");
@@ -48,7 +51,7 @@ export function createCommandVersionsSchema(db: Database): void {
       SELECT p.command_path, s.ros_version
       FROM command_path_sets p
       JOIN command_version_sets s ON s.set_id = p.set_id;`);
-  })();
+  }).immediate();
 }
 
 /** Make `paths` the exact set of command paths in `version`. With `merge`, add to the paths it already has. */
