@@ -7,8 +7,8 @@ created: 2026-10-04
 last_revisited: 2026-12-23
 ---
 
-> **Resolved 2026-12-23, superseded by B-0028.** The CLI Reference is the property source. The B-vs-D choice
-> below no longer applies: only 440 prose property rows are left, so there is nothing to rank against.
+> **Resolved 2026-12-23, superseded by B-0028.** A described CLI Reference field wins, and prose fills
+> the gaps. That replaces the B-vs-D choice below. 440 prose property rows were left in v0.12.2.
 
 # Question
 

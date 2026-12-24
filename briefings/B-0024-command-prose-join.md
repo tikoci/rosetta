@@ -7,8 +7,9 @@ created: 2026-07-31
 last_revisited: 2026-12-23
 ---
 
-> **Resolved 2026-12-23, superseded by B-0028.** The inferred command↔prose join is replaced by the links
-> MikroTik writes from manual pages to CLI Reference menus. Kept for the measurements.
+> **Resolved 2026-12-23, superseded by B-0028.** The links MikroTik writes from manual pages to CLI Reference
+> menus will replace the inferred command↔prose join, once what callers lose is measured. Kept for the
+> measurements.
 
 # Question
 
