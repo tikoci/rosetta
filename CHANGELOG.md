@@ -22,6 +22,10 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **QA content floors follow the 2026-12-23 move of more property tables into the CLI Reference.** The GPS, Modbus, Bluetooth, W60G and Wiliot pages lost their property tables, and so did part of LCD Touchscreen. The floors now sit about 10% under the 2026-12-23 corpus (≥390 page tables, ≥3,900 data rows, ≥300 properties, all of them table-linked). The migrated-property check now requires ten moved menus, adding `interface/w60g`, `iot/modbus` and `iot/bluetooth/advertisers`, to answer from described CLI Reference fields.
+
 ## [0.12.2] — 2026-12-21
 
 ### Changed
