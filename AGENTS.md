@@ -149,8 +149,9 @@ Where rosetta differs, House exceptions says how; adopt the rest as the work tou
   - `tikoci-toolchain`: no `packageManager` Bun pin; the Makefile is the main entry point.
   - `tikoci-ci`: workflows run `bun-version: latest`; no single required gate job.
   - `tikoci-dependencies` / `tikoci-github`: actions pinned by tag, not SHA.
-  - `tikoci-release`: npm publish uses `NPM_TOKEN`, not trusted publishing; `republish_assets`
-    replaces assets with `--clobber`; the install smoke runs after publish.
+  - `tikoci-release`: npm publishes by trusted publishing, but not from a `main`-only GitHub
+    environment; `republish_assets` replaces assets with `--clobber`; the install smoke runs after
+    publish.
   - `tikoci-linting`: tsc `strict` without `noUncheckedIndexedAccess` /
     `exactOptionalPropertyTypes`.
   - `tikoci-data-contracts`: the release DB asset ships in WAL mode and installs convert it;
@@ -176,6 +177,9 @@ Where rosetta differs, House exceptions says how; adopt the rest as the work tou
   the file first). In Claude Code a SessionStart hook (`.claude/settings.json`) runs the doctor;
   it is a POSIX shell command, so on Windows it needs Git Bash.
 - **Current corpus counts** → `routeros_stats`, never numbers copied into docs.
+- **Current direction**: `briefings/B-0028-datasets-first-cli-reference-era.md` (#269): datasets
+  first, the CLI Reference first for properties with prose filling gaps, about five MCP tools.
+  It replaces B-0024 and B-0025; read it before planning retrieval, extraction or tool changes.
 - **Manual-site migration**: MikroTik moved docs to Docusaurus at <https://manual.mikrotik.com>
   and keeps moving property tables into `/docs/cli-reference/`. Also read
   `briefings/B-0012-docusaurus-manual-migration.md` and #269 before extraction, MCP or TUI

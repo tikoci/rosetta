@@ -68,7 +68,9 @@ procedure; read that file for the "why."
    - Fix: make the code change locally.
    - Dismiss: only when the finding is wrong or out of scope — say why.
    - Don't resolve a thread opened by a *human* reviewer on their behalf; you own bot
-     threads (Copilot/CodeRabbit) once handled.
+     threads (Copilot/CodeRabbit) once handled. An agent cross-review posted under the
+     maintainer's account counts as a bot review: its body starts with `Reviewer` and names
+     the harness and model.
    - Replying does not resolve — resolving is a separate mutation:
 
    ```sh
