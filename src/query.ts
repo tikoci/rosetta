@@ -629,6 +629,7 @@ type ExplainCommandArg = {
 type ExplainCommandWarning = {
   kind:
     | "no-command"
+    | "unknown-command"
     | "low-confidence"
     | "unknown-arg"
     | "no-description"
@@ -636,6 +637,8 @@ type ExplainCommandWarning = {
     | "model-context-unused";
   message: string;
   arg?: string;
+  /** unknown-command only: the token that is neither a command nor a submenu of `canonical.path`. */
+  command?: string;
   suggestion?: string;
 };
 
@@ -670,6 +673,59 @@ function explainCommandSearchText(command: string, canonical: ExplainCommandCano
 }
 
 /**
+ * What rosetta knows a path to be, from any source: the current command tree, the CLI Reference
+ * (menus a CHR tree lacks, such as /interface/w60g), or another tracked version.
+ */
+function knownPathKind(path: string): "menu" | "command" | null {
+  if (path === "/") return "menu";
+  const node = db.prepare("SELECT type FROM commands WHERE path = ?").get(path) as { type: string } | null;
+  if (node) return node.type === "dir" ? "menu" : "command";
+  const entry = db.prepare("SELECT source_type FROM cliref_entries WHERE source_path = ? LIMIT 1").get(path.slice(1)) as
+    | { source_type: string }
+    | null;
+  if (entry) return entry.source_type === "Command" ? "command" : "menu";
+  // command_versions has no type column, but a menu has at least one of these under it.
+  const versioned = db.prepare("SELECT 1 FROM command_versions WHERE command_path IN (?, ?, ?, ?) LIMIT 1");
+  if (versioned.get(`${path}/print`, `${path}/get`, `${path}/set`, `${path}/export`)) return "menu";
+  return versioned.get(path, path, path, path) ? "command" : null;
+}
+
+/**
+ * Re-read a command whose verb the pure canonicalizer did not recognize (#277).
+ *
+ * The canonicalizer cannot tell `/ip/address/ad` from a deeper menu, so it folds the word and the
+ * bare arguments after it into the path. rosetta's data can: parse again, taking the first word
+ * under a known menu that is not itself a menu as the verb. `known` is false when no source has
+ * that command. Returns null when the first parse stands.
+ */
+function rereadUnrecognizedVerb(
+  command: string,
+  commands: CanonicalCommand[],
+): { menu: string; verb: string; args: string[]; known: boolean } | null {
+  const topLevel = commands.find((cmd) => !cmd.subshell);
+  if (topLevel?.verb) return null;
+  const primary = topLevel ?? commands[0];
+  if (primary && !primary.verb && knownPathKind(primary.path)) return null;
+  if (!db.prepare("SELECT 1 FROM commands WHERE type = 'dir' LIMIT 1").get()) return null;
+
+  const childPath = (menu: string, token: string) => (menu === "/" ? `/${token}` : `${menu}/${token}`);
+  const isVerb = getVerbResolver();
+  // The parser only looks for a verb once it has a path, so a relative input gets its leading slash.
+  const relative = /^\s*[a-z]/i.test(command);
+  const reading = canonicalize(relative ? `/${command.trimStart()}` : command, "/", {
+    isVerb: (token, menu) =>
+      isVerb(token, menu) || (knownPathKind(menu) === "menu" && knownPathKind(childPath(menu, token)) !== "menu"),
+  }).commands;
+
+  // A subshell only counts when the first parse found no verb at all.
+  const found = reading.find((cmd) => !cmd.subshell) ?? (primary?.verb ? undefined : reading[0]);
+  if (!found?.verb) return null;
+  // Prose: nothing in it matched a menu or looked like an argument.
+  if (relative && found.path === "/" && !primary) return null;
+  return { menu: found.path, verb: found.verb, args: found.args, known: knownPathKind(childPath(found.path, found.verb)) !== null };
+}
+
+/**
  * Explain a candidate RouterOS CLI command using only the local rosetta DB.
  *
  * This is read-only: it canonicalizes the command, annotates key=value args
@@ -679,9 +735,24 @@ function explainCommandSearchText(command: string, canonical: ExplainCommandCano
 export function explainCommand(command: string, rosVersion?: string, model?: string): ExplainCommandResult {
   const parsed = canonicalize(command, "/", { isVerb: getVerbResolver() });
   const primary = parsed.commands.find((cmd) => !cmd.subshell) ?? parsed.commands[0] ?? null;
+  const reread = rereadUnrecognizedVerb(command, parsed.commands);
   const warnings: ExplainCommandWarning[] = [];
 
-  if (!primary?.verb) {
+  if (reread && !reread.known) {
+    const { menu, verb } = reread;
+    let suggestion = `Use routeros_command_tree path="${menu}" to list what exists there.`;
+    if (menu === "/") {
+      suggestion = `Pass the full menu path, such as '/ip/address add ...'. Use routeros_command_tree path="" to list the top-level menus.`;
+    } else if (!db.prepare("SELECT 1 FROM commands WHERE path = ?").get(menu)) {
+      suggestion = `The current command tree does not have ${menu}, so use routeros_search for its documentation.`;
+    }
+    warnings.push({
+      kind: "unknown-command",
+      command: verb,
+      message: `"${verb}" is not a command or submenu of ${menu} in rosetta's data. It may be a typo, or a command that data does not cover. The words after it are read as its arguments.`,
+      suggestion,
+    });
+  } else if (!reread && !primary?.verb) {
     warnings.push({
       kind: "no-command",
       message: "No primary RouterOS command verb could be extracted from the input.",
@@ -689,14 +760,12 @@ export function explainCommand(command: string, rosVersion?: string, model?: str
     });
   }
 
-  const canonical = primary
-    ? {
-      path: primary.path,
-      verb: primary.verb,
-      args: primary.args,
-      confidence: primary.confidence,
-    }
-    : null;
+  let canonical: ExplainCommandCanonical | null = null;
+  if (reread) {
+    canonical = { path: reread.menu, verb: reread.known ? reread.verb : "", args: reread.args, confidence: "medium" };
+  } else if (primary) {
+    canonical = { path: primary.path, verb: primary.verb, args: primary.args, confidence: primary.confidence };
+  }
   const confidence: ExplainCommandConfidence = canonical?.confidence ?? "none";
 
   if (confidence === "low") {
@@ -777,12 +846,15 @@ export function explainCommand(command: string, rosVersion?: string, model?: str
   }
 
   let version_check: ReturnType<typeof checkCommandVersions> | undefined;
-  if (canonical) {
-    version_check = checkCommandVersions(canonical.path);
+  // The root menu has no version rows: check a re-read root command itself, or nothing if unknown.
+  let versionPath = canonical?.path;
+  if (reread && reread.menu === "/") versionPath = reread.known ? `/${reread.verb}` : undefined;
+  if (versionPath) {
+    version_check = checkCommandVersions(versionPath);
     if (rosVersion && !version_check.versions.includes(rosVersion)) {
       warnings.push({
         kind: "command-not-in-version",
-        message: `${canonical.path} is not present in tracked command data for RouterOS ${rosVersion}.`,
+        message: `${versionPath} is not present in tracked command data for RouterOS ${rosVersion}.`,
         suggestion: version_check.versions.length > 0
           ? `Tracked range for this path: ${version_check.first_seen}–${version_check.last_seen}. Use routeros_command_diff for upgrade changes.`
           : "Use routeros_command_tree/routeros_search to confirm the path, or check routeros_stats for tracked version coverage.",

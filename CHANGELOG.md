@@ -26,6 +26,10 @@ uses [Semantic Versioning](https://semver.org/).
 
 - **QA content floors follow the 2026-12-23 move of more property tables into the CLI Reference.** The GPS, Modbus, Bluetooth, W60G and Wiliot pages lost their property tables, and so did part of LCD Touchscreen. The floors now sit about 10% under the 2026-12-23 corpus (≥390 page tables, ≥3,900 data rows, ≥300 properties, all of them table-linked). The migrated-property check now requires ten moved menus, adding `interface/w60g`, `iot/modbus` and `iot/bluetooth/advertisers`, to answer from described CLI Reference fields.
 
+### Fixed
+
+- **`routeros_explain_command` names a verb it doesn't recognize instead of folding it into the menu path.** `/ip/address/ad 192.0.2.1/24 interface=ether1` now reports the menu as `/ip/address`, keeps `192.0.2.1/24` as an argument, and raises a new `unknown-command` warning with `command: "ad"`. Argument lookup, `version_check` and the suggested `routeros_command_tree` path all use the known menu. Before, they used `/ip/address/ad/192.0.2.1/24`, which never existed, and `/interface/ethernet/monit ether1 once` returned no command at all. A real command the parser missed, such as `/ping 192.0.2.1 count=3`, is now read as the verb too (#277).
+
 ## [0.12.2] — 2026-12-21
 
 ### Changed
