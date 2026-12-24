@@ -413,6 +413,7 @@ scorable
 scorables
 seafile
 seccfg
+secp
 sed
 seg
 segs
