@@ -1871,7 +1871,7 @@ export function checkCommandVersions(
     if (ancestor && gaps.length > 0) {
       const covered = versionArches.filter(([, arches]) => arches.includes(ancestor.arch)).map(([version]) => version);
       const missed = gaps.map((g) => `${g.count} version(s) extracted for ${g.arches} only (${g.shown})`).join(" and ");
-      notes.push(`The nearest known menu, ${ancestor.path}, is on ${ancestor.arch} only in the current command tree, so the ${missed} could not have shown this path: absence there proves nothing. ${covered.length > 0 ? `Real coverage is the ${covered.length} version(s) extracted with ${ancestor.arch}, from ${covered[0]}.` : `No version was extracted with ${ancestor.arch}.`}`);
+      notes.push(`The nearest known path, ${ancestor.path}, is on ${ancestor.arch} only in the current command tree, so the ${missed} could not have shown this path: absence there proves nothing. ${covered.length > 0 ? `Real coverage is the ${covered.length} version(s) extracted with ${ancestor.arch}, from ${covered[0]}.` : `No version was extracted with ${ancestor.arch}.`}`);
     } else {
       for (const g of gaps) {
         notes.push(`${g.count} version(s) were extracted for ${g.arches} only (${g.shown}): they cannot show a command that exists only on another arch.`);

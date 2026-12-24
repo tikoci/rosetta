@@ -2007,12 +2007,23 @@ describe("command-version arch coverage (#91)", () => {
   });
 
   describe("path with no version data (#278)", () => {
+    test("under a one-arch command, not just a menu, absence still proves nothing", () => {
+      db.run("INSERT INTO schema_nodes (path, name, type, parent_path, _arch) VALUES ('/arm-only-cmd', 'arm-only-cmd', 'cmd', '/', 'arm64')");
+      try {
+        const res = checkCommandVersions("/arm-only-cmd/missing-arg");
+        expect(res.absent_in_single_arch_versions).toEqual(["7.9", "7.10.2", "7.22", "9.3"]);
+        expect(res.note).toContain("nearest known path, /arm-only-cmd, is on arm64 only");
+      } finally {
+        db.run("DELETE FROM schema_nodes WHERE path = '/arm-only-cmd'");
+      }
+    });
+
     test("under a one-arch menu, lists the versions that could not have shown it", () => {
       const res = checkCommandVersions("/interface/ethernet/switch/no-such/thing");
       expect(res.versions).toEqual([]);
       expect(res.absent_in_single_arch_versions).toEqual(["7.9", "7.10.2", "7.22", "9.3"]);
       expect(res.note).toContain("No version data found");
-      expect(res.note).toContain("nearest known menu, /interface/ethernet/switch, is on arm64 only");
+      expect(res.note).toContain("nearest known path, /interface/ethernet/switch, is on arm64 only");
       expect(res.note).toContain("4 version(s) extracted for x86 only (7.9, 7.10.2, 7.22, 9.3)");
       expect(res.note).toContain("absence there proves nothing");
       expect(res.note).toContain("2 version(s) extracted with arm64, from 9.2");
@@ -2027,7 +2038,7 @@ describe("command-version arch coverage (#91)", () => {
       expect(res.note).toContain("No version data found");
       expect(res.note).toContain("4 version(s) were extracted for x86 only (7.9, 7.10.2, 7.22, 9.3)");
       expect(res.note).toContain("a command that exists only on another arch");
-      expect(res.note).not.toContain("nearest known menu");
+      expect(res.note).not.toContain("nearest known path");
     });
 
     test("explain carries the same caveat in version_check and command-not-in-version", () => {
