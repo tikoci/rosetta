@@ -78,6 +78,7 @@ coderabbitai
 configur
 conntrack
 cpe
+cpg
 crl
 crossref
 crs
@@ -104,6 +105,7 @@ descr
 descs
 dfn
 dfstest
+DGX
 dhcpv
 diffable
 directivity
@@ -411,6 +413,7 @@ scorable
 scorables
 seafile
 seccfg
+secp
 sed
 seg
 segs
@@ -442,6 +445,7 @@ strawman
 streamable
 subcodes
 subdirs
+sublist
 subpages
 subshell
 subshells

@@ -567,7 +567,7 @@ describe("release.yml", () => {
       src,
       "Verify CHANGELOG promotion for latest-channel release",
     );
-    const preflightIdx = mustIndex(src, "Verify npm publish access");
+    const preflightIdx = mustIndex(src, "Verify npm release version");
     const resolveVersionIdx = mustIndex(src, "Resolve release version");
     const installIdx = mustIndex(src, "bun install");
 
@@ -651,7 +651,7 @@ describe("release.yml", () => {
     });
 
     test("latest-channel CHANGELOG gate fails without a matching [<version>] heading, skips for prerelease and republish", () => {
-      const gateIdx2 = mustIndex(src, "Verify npm publish access");
+      const gateIdx2 = mustIndex(src, "Verify npm release version");
       const gateBlock = src.slice(changelogGateIdx, gateIdx2);
       expect(gateBlock).toContain('if: inputs.republish_assets != true');
       expect(gateBlock).toContain('steps.channel.outputs.channel');
@@ -956,9 +956,9 @@ describe("release.yml", () => {
     expect(earlyTestIdx).toBeLessThan(extractIdx);
   });
 
-  test("preflights npm publish access before release side effects", () => {
+  test("preflights the npm release version before release side effects", () => {
     const src = readText(".github/workflows/release.yml");
-    const preflightIdx = mustIndex(src, "Verify npm publish access");
+    const preflightIdx = mustIndex(src, "Verify npm release version");
     const extractIdx = mustIndex(src, "Extract Docusaurus pages, properties, callouts");
     const ociIdx = mustIndex(src, "Build and push OCI images");
     const releaseIdx = mustIndex(src, "Create or update GitHub Release");
@@ -969,11 +969,13 @@ describe("release.yml", () => {
     expect(preflightIdx).toBeLessThan(ociIdx);
     expect(preflightIdx).toBeLessThan(releaseIdx);
     expect(preflightIdx).toBeLessThan(publishIdx);
-    expect(preflightBlock).toContain("NODE_AUTH_TOKEN");
-    expect(preflightBlock).toContain("npm whoami");
-    expect(preflightBlock).toContain("npm access list collaborators");
-    expect(preflightBlock).toContain("read-write access");
+    expect(preflightBlock).toContain("does not match package.json version");
+    expect(preflightBlock).toContain("is already published");
     expect(preflightBlock).toContain("npm view");
+    // Trusted publishing has no token to preflight with: npm says whoami is not a
+    // check of trusted-publishing permissions, and npm access needs a token.
+    expect(preflightBlock).not.toContain("NODE_AUTH_TOKEN");
+    expect(preflightBlock).not.toContain("npm whoami");
   });
 
   test("keeps post-extraction DB-wipe guard after extraction", () => {
@@ -1094,10 +1096,24 @@ exit $?`,
     expect(src).not.toContain("Promoted [Unreleased]");
   });
 
-  test("publishes to npm", () => {
+  test("publishes to npm by trusted publishing (OIDC), not NPM_TOKEN", () => {
     const src = readText(".github/workflows/release.yml");
     expect(src).toContain("npm publish --access public --registry https://registry.npmjs.org/");
-    expect(src).toContain("NPM_TOKEN");
+    expect(src).not.toContain("secrets.NPM_TOKEN");
+    expect(src).not.toMatch(/^\s+NODE_AUTH_TOKEN:/m);
+
+    const publishJob = src.slice(mustIndex(src, "\n  publish:\n"), mustIndex(src, "\n  smoke-oci:"));
+    // Job-level permissions replace the workflow's, so the publish job must restate every
+    // workflow-level grant (GitHub Release needs contents, the GHCR push needs packages)
+    // and add id-token for OIDC.
+    const workflowPerms = src.slice(mustIndex(src, "\npermissions:\n"), mustIndex(src, "\njobs:\n"));
+    const grants = [...workflowPerms.matchAll(/^ {2}([a-z-]+): write$/gm)].map((m) => m[1]);
+    expect(grants).toEqual(expect.arrayContaining(["contents", "packages"]));
+    const publishPerms = publishJob.slice(mustIndex(publishJob, "    permissions:\n"), mustIndex(publishJob, "    outputs:"));
+    for (const g of [...grants, "id-token"]) expect(publishPerms).toContain(`      ${g}: write`);
+    // Trusted publishing needs npm >= 11.5.1 and dist-tag by OIDC >= 11.21.0; Node 22 bundles npm 10.
+    const installIdx = mustIndex(publishJob, "npm install -g npm@^11.21.0");
+    expect(installIdx).toBeLessThan(mustIndex(publishJob, "Publish to npm"));
   });
 
   test("bunx-smoke covers windows with bash steps and a runner temp log", () => {
@@ -1357,10 +1373,10 @@ describe("qa.yml", () => {
       /PAGES.*-lt 200/,
       /COMMANDS.*-lt 1000/,
       /DEVICES.*-lt 100/,
-      /PROPERTIES.*-lt 1000/,
-      /PAGE_TABLES.*-lt 500/,
-      /PAGE_TABLE_DATA_ROWS.*-lt 5100/,
-      /TABLE_PROPERTIES.*-lt 1600/,
+      /"\$\{PROPERTIES:-0\}" -lt 300/,
+      /PAGE_TABLES.*-lt 390/,
+      /PAGE_TABLE_DATA_ROWS.*-lt 3900/,
+      /TABLE_PROPERTIES.*-lt 300/,
       /HARDWARE_CATALOG.*-lt 200/,
       /DEVICE_ALIASES.*-lt 600/,
       /TEST_RESULTS.*-lt 2000/,
@@ -1383,15 +1399,26 @@ describe("qa.yml", () => {
 
   test("pins page-level spot checks the corpus-wide table floors are too loose to catch", () => {
     const qa = readText(".github/workflows/qa.yml");
-    expect(qa).toMatch(/BRIDGE_PROPS.*-lt 100/);
+    expect(qa).toMatch(/LTE_PROPS.*-lt 40/);
     expect(qa).toMatch(/UM_TABLES.*-lt 3/);
-    expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 3/);
-    // Bridging counts table-linked rows only (bullet-list properties would mask a table loss),
-    // and each requested CLI-Reference field counts once however often the parser stored it.
-    expect(qa).toMatch(/BRIDGE_PROPS=.*LIKE '%\/docs\/bridging-and-switching' OR p\.url LIKE '%\/docs\/bridging-and-switching\/'\) AND r\.source_table_row_id IS NOT NULL/);
+    expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 10/);
+    // The pinned page counts table-linked rows only (bullet-list properties would mask a table
+    // loss), and each requested CLI-Reference field counts once however often the parser stored it.
+    expect(qa).toMatch(/LTE_PROPS=.*LIKE '%\/docs\/mobile-networking\/lte-5g' OR p\.url LIKE '%\/docs\/mobile-networking\/lte-5g\/'\) AND r\.source_table_row_id IS NOT NULL/);
     expect(qa).toMatch(/UM_TABLES=.*user-manager' OR p\.url LIKE '%\/docs\/authentication-authorization-accounting\/user-manager\/'/);
     expect(qa).toMatch(/MIGRATED_FIELDS=.*COUNT\(DISTINCT e\.source_path \|\| ' ' \|\| f\.name\)/);
-    for (const field of ["'user-manager/user' AND f.name = 'shared-users'", "'ip/hotspot/user/profile' AND f.name = 'rate-limit'", "'queue/simple' AND f.name = 'max-limit'"]) {
+    for (const field of [
+      "'user-manager/user' AND f.name = 'shared-users'",
+      "'ip/hotspot/user/profile' AND f.name = 'rate-limit'",
+      "'queue/simple' AND f.name = 'max-limit'",
+      "'interface/bridge' AND f.name = 'ageing-time'",
+      "'caps-man/manager' AND f.name = 'enabled'",
+      "'interface/wifi/capsman' AND f.name = 'enabled'",
+      "'interface/ethernet' AND f.name = 'auto-negotiation'",
+      "'interface/w60g' AND f.name = 'frequency'",
+      "'iot/modbus' AND f.name = 'hardware-port'",
+      "'iot/bluetooth/advertisers' AND f.name = 'channel-map'",
+    ]) {
       expect(qa).toContain(field);
     }
   });

@@ -281,8 +281,8 @@ jobs:
             echo "::error::DB has only ${DEVICES} devices — expected ≥100 (current matrix is 144)."
             fail=1
           fi
-          if [ "${PROPERTIES:-0}" -lt 1000 ]; then
-            echo "::error::DB has only ${PROPERTIES} properties — expected ≥1000 (Docusaurus export is ~4,509)."
+          if [ "${PROPERTIES:-0}" -lt 300 ]; then
+            echo "::error::DB has only ${PROPERTIES} properties — expected ≥300 (336 on 2026-12-23, all table-linked)."
             fail=1
           fi
           # Generic table floors (#92/#139): MikroTik keeps moving inline property-reference
@@ -291,44 +291,61 @@ jobs:
           # services, packet-sniffer, cloud, … — lost their tables: 661 / 6,764 / 2,745;
           # November 2026, after User Manager, HotSpot, certificates, PPP AAA, dot1x, RADIUS,
           # queues, connection tracking, containers, VXLAN, MACVLAN, MACsec, … were rewritten
-          # to link the CLI Reference instead: 554 / 5,659 / 1,763).
-          # These floors retain roughly 9-11% headroom while proving the prose parser,
+          # to link the CLI Reference instead: 554 / 5,659 / 1,763; 2026-12-01, after Bridging,
+          # Bridge IGMP/MLD snooping, legacy CAPsMAN and Wi-Fi CAPsMAN moved: 531 / 5,289 / 1,414;
+          # 2026-12-20, after Wireless Interface, WiFi, Interworking and HWMP+ moved: 503 / 4,837 / 834;
+          # 2026-12-21, after Ethernet, switch chip, Prestera, MQTT, PoE-out, ports, STP, VLAN,
+          # partitions, LEDs and Loop Protect moved: 456 / 4,459 / 440; 2026-12-23, after GPS, Modbus,
+          # Bluetooth, W60G, Wiliot and part of LCD Touchscreen moved: 436 / 4,337 / 336).
+          # These floors retain roughly 10-12% headroom while proving the prose parser,
           # normalized storage, and property provenance all reached the artifact. CLI-Reference
           # has separate floors and exact discovery/link integrity gates below.
-          if [ "${PAGE_TABLES:-0}" -lt 500 ]; then
-            echo "::error::DB has only ${PAGE_TABLES} page_tables rows — expected ≥500."
+          if [ "${PAGE_TABLES:-0}" -lt 390 ]; then
+            echo "::error::DB has only ${PAGE_TABLES} page_tables rows — expected ≥390 (436 on 2026-12-23)."
             fail=1
           fi
-          if [ "${PAGE_TABLE_DATA_ROWS:-0}" -lt 5100 ]; then
-            echo "::error::DB has only ${PAGE_TABLE_DATA_ROWS} generic table data rows — expected ≥5100."
+          if [ "${PAGE_TABLE_DATA_ROWS:-0}" -lt 3900 ]; then
+            echo "::error::DB has only ${PAGE_TABLE_DATA_ROWS} generic table data rows — expected ≥3900 (4,337 on 2026-12-23)."
             fail=1
           fi
-          if [ "${TABLE_PROPERTIES:-0}" -lt 1600 ]; then
-            echo "::error::DB has only ${TABLE_PROPERTIES} properties linked to source table rows — expected ≥1600."
+          # Table-linked prose properties shrink as MikroTik moves property tables into the
+          # CLI Reference (3,357 Sept → 1,763 at 0.12.1 → 1,414 on 2026-12-01, after Bridging
+          # and CAPsMAN moved → 834 on 2026-12-20, after Wireless Interface, WiFi, Interworking
+          # and HWMP+ moved → 440 on 2026-12-21, after Ethernet, switch chip, MQTT and others
+          # moved → 336 on 2026-12-23, after GPS, Modbus, Bluetooth, W60G and Wiliot moved).
+          # This floor catches a parser loss, not the migration: lower it
+          # when a live page confirms another move. The CLI-Reference floors below and
+          # MIGRATED_FIELDS carry the property contract for the moved menus (#269).
+          if [ "${TABLE_PROPERTIES:-0}" -lt 300 ]; then
+            echo "::error::DB has only ${TABLE_PROPERTIES} properties linked to source table rows — expected ≥300 (336 on 2026-12-23)."
             fail=1
           fi
           # Page-level spot checks (0.12.1 review): the corpus-wide table floors keep ~10%
-          # headroom, so losing every table on one large page (Bridging alone is ~20 tables /
-          # ~160 properties) would still pass them. These pin pages that kept their tables
-          # through the November 2026 rewrite. If MikroTik later moves one of them into the
-          # CLI Reference too, confirm that on the live page and update the check.
-          BRIDGE_PROPS=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM properties r JOIN pages p ON p.id = r.page_id WHERE (p.url LIKE '%/docs/bridging-and-switching' OR p.url LIKE '%/docs/bridging-and-switching/') AND r.source_table_row_id IS NOT NULL" 2>/dev/null || echo 0)
+          # headroom, so losing every table on one large page would still pass them. These pin
+          # pages that still carry their tables. Bridging was the pin until it moved to the CLI
+          # Reference on 2026-11-30 (158 → 0), then Ethernet until it moved on 2026-12-21 (154 → 0).
+          # LTE/5G (55 on 2026-12-21, the largest page still carrying property tables) replaces
+          # it. If MikroTik moves this page too, confirm that on the live page and pin another.
+          LTE_PROPS=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM properties r JOIN pages p ON p.id = r.page_id WHERE (p.url LIKE '%/docs/mobile-networking/lte-5g' OR p.url LIKE '%/docs/mobile-networking/lte-5g/') AND r.source_table_row_id IS NOT NULL" 2>/dev/null || echo 0)
           UM_TABLES=$(sqlite3 ros-help.db "SELECT COUNT(*) FROM page_tables t JOIN pages p ON p.id = t.page_id WHERE p.url LIKE '%/docs/authentication-authorization-accounting/user-manager' OR p.url LIKE '%/docs/authentication-authorization-accounting/user-manager/'" 2>/dev/null || echo 0)
-          echo "✓ spot checks: bridging-and-switching ${BRIDGE_PROPS} properties, user-manager ${UM_TABLES} tables"
-          if [ "${BRIDGE_PROPS:-0}" -lt 100 ]; then
-            echo "::error::bridging-and-switching has only ${BRIDGE_PROPS} table-linked properties — expected ≥100 (158 on 2026-11-28). Did its property tables stop parsing?"
+          echo "✓ spot checks: mobile-networking/lte-5g ${LTE_PROPS} properties, user-manager ${UM_TABLES} tables"
+          if [ "${LTE_PROPS:-0}" -lt 40 ]; then
+            echo "::error::mobile-networking/lte-5g has only ${LTE_PROPS} table-linked properties — expected ≥40 (55 on 2026-12-21). Did its property tables stop parsing, or did MikroTik move them to the CLI Reference (check the live page)?"
             fail=1
           fi
           if [ "${UM_TABLES:-0}" -lt 3 ]; then
             echo "::error::user-manager has only ${UM_TABLES} generic tables — expected ≥3 (7 on 2026-11-28). Did its State/Meaning-style tables stop parsing?"
             fail=1
           fi
-          # Properties that left the prose pages in November 2026 must still answer from the
-          # default CLI-Reference tree, with a description (routeros_lookup_property's fallback).
-          MIGRATED_FIELDS=$(sqlite3 ros-help.db "SELECT COUNT(DISTINCT e.source_path || ' ' || f.name) FROM cliref_fields f JOIN cliref_entries e ON e.id = f.entry_id JOIN cliref_pages p ON p.id = e.page_id JOIN cliref_trees t ON t.manual_version = p.manual_version WHERE t.is_default = 1 AND length(trim(f.description_markdown)) > 20 AND ((e.source_path = 'user-manager/user' AND f.name = 'shared-users') OR (e.source_path = 'ip/hotspot/user/profile' AND f.name = 'rate-limit') OR (e.source_path = 'queue/simple' AND f.name = 'max-limit'))" 2>/dev/null || echo 0)
-          echo "✓ spot checks: ${MIGRATED_FIELDS}/3 migrated properties answer from the default CLI-Reference tree"
-          if [ "${MIGRATED_FIELDS:-0}" -lt 3 ]; then
-            echo "::error::Only ${MIGRATED_FIELDS}/3 of user-manager/user shared-users, ip/hotspot/user/profile rate-limit, queue/simple max-limit have a described default-tree CLI-Reference field. Their prose property tables are gone, so this is their only answer."
+          # Properties that left the prose pages must still answer from the default
+          # CLI-Reference tree, with a description (routeros_lookup_property's overlay). One field
+          # per moved menu: November 2026 (User Manager, HotSpot, queues) and 2026-11-30
+          # (Bridging, legacy CAPsMAN, Wi-Fi CAPsMAN), 2026-12-21 (Ethernet) and 2026-12-23 (W60G, Modbus,
+          # Bluetooth), whose descriptions MikroTik moved too.
+          MIGRATED_FIELDS=$(sqlite3 ros-help.db "SELECT COUNT(DISTINCT e.source_path || ' ' || f.name) FROM cliref_fields f JOIN cliref_entries e ON e.id = f.entry_id JOIN cliref_pages p ON p.id = e.page_id JOIN cliref_trees t ON t.manual_version = p.manual_version WHERE t.is_default = 1 AND length(trim(f.description_markdown)) > 20 AND ((e.source_path = 'user-manager/user' AND f.name = 'shared-users') OR (e.source_path = 'ip/hotspot/user/profile' AND f.name = 'rate-limit') OR (e.source_path = 'queue/simple' AND f.name = 'max-limit') OR (e.source_path = 'interface/bridge' AND f.name = 'ageing-time') OR (e.source_path = 'caps-man/manager' AND f.name = 'enabled') OR (e.source_path = 'interface/wifi/capsman' AND f.name = 'enabled') OR (e.source_path = 'interface/ethernet' AND f.name = 'auto-negotiation') OR (e.source_path = 'interface/w60g' AND f.name = 'frequency') OR (e.source_path = 'iot/modbus' AND f.name = 'hardware-port') OR (e.source_path = 'iot/bluetooth/advertisers' AND f.name = 'channel-map'))" 2>/dev/null || echo 0)
+          echo "✓ spot checks: ${MIGRATED_FIELDS}/10 migrated properties answer from the default CLI-Reference tree"
+          if [ "${MIGRATED_FIELDS:-0}" -lt 10 ]; then
+            echo "::error::Only ${MIGRATED_FIELDS}/10 of user-manager/user shared-users, ip/hotspot/user/profile rate-limit, queue/simple max-limit, interface/bridge ageing-time, caps-man/manager enabled, interface/wifi/capsman enabled, interface/ethernet auto-negotiation, interface/w60g frequency, iot/modbus hardware-port, iot/bluetooth/advertisers channel-map have a described default-tree CLI-Reference field. Their prose property tables are gone, so this is their only answer."
             fail=1
           fi
           # Hardware overlay floors (B-0017/B-0018, PR #41 / issue #38): the tables

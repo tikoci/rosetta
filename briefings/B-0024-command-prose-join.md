@@ -1,11 +1,15 @@
 ---
 id: B-0024-command-prose-join
 topic: The command↔prose join — `commands.page_id` is a page-level proxy for a key that does not exist
-status: open
+status: resolved
 related_tasks: ["#58", "#61", "#131", "#132", "#100", "#25", "B-0001", "B-0011", "B-0016", "B-0023"]
 created: 2026-07-31
-last_revisited: 2026-10-20
+last_revisited: 2026-12-23
 ---
+
+> **Resolved 2026-12-23, superseded by B-0028.** The links MikroTik writes from manual pages to CLI Reference
+> menus will replace the inferred command↔prose join, once what callers lose is measured. Kept for the
+> measurements.
 
 # Question
 

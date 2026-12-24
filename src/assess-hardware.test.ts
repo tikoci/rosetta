@@ -15,8 +15,11 @@ import {
   canonNoRev,
   classify,
   computeSharedSubCodes,
+  extractSidebarCategory,
   isBogusProductToken,
+  isCategoryIndexPage,
   isHardwarePageSlug,
+  isPlaceholderCell,
   type MatrixRow,
   type PageInfo,
   parsePage,
@@ -243,6 +246,39 @@ describe("productLinks sort order", () => {
   });
 });
 
+describe("extractSidebarCategory: expanded sidebar category", () => {
+  const members = `<ul class=menu__list><li class="theme-doc-sidebar-item-link menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/hardware/apa-1/><span title=APA-1 class=linkLabel_WmDU>APA-1</span></a><li class="theme-doc-sidebar-item-link menu__list-item"><a class=menu__link tabindex=0 href=/hardware/ftc11xg/><span title=FTC11XG class=linkLabel_WmDU>FTC11XG</span></a></ul>`;
+  const collapsed = `<li class="theme-doc-sidebar-item-category menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist" href=/hardware/quick-guides/><span title="Quick Guides" class=categoryLinkLabel_W154>Quick Guides</span></a><button aria-label="Expand sidebar category 'Quick Guides'" aria-expanded=false type=button class="clean-btn menu__caret"></button></div>`;
+
+  test("caret-button form (manual.mikrotik.com since Dec 2026)", () => {
+    const html = `<div class="theme-doc-sidebar-container"><nav>${collapsed}<li class="theme-doc-sidebar-item-category menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href=/hardware/accessories/><span title=Accessories class=categoryLinkLabel_W154>Accessories</span></a><button aria-label="Collapse sidebar category 'Accessories'" aria-expanded=true type=button class="clean-btn menu__caret"></button></div>${members}</nav></div>`;
+    expect(extractSidebarCategory(html)).toEqual({
+      name: "Accessories",
+      slug: "accessories",
+      members: [
+        { slug: "apa-1", title: "APA-1" },
+        { slug: "ftc11xg", title: "FTC11XG" },
+      ],
+    });
+  });
+
+  test("aria-expanded on the category link (pre-Dec 2026 form)", () => {
+    const html = `<div class="theme-doc-sidebar-container"><nav><a class="menu__link menu__link--sublist" aria-expanded=true href=/hardware/60-ghz-products/><span title="60 GHz products">60 GHz products</span></a>${members}</nav></div>`;
+    expect(extractSidebarCategory(html)?.name).toBe("60 GHz products");
+    expect(extractSidebarCategory(html)?.members.map((m) => m.slug)).toEqual(["apa-1", "ftc11xg"]);
+  });
+
+  test("a category's own landing page is recognized as its index, a member page is not", () => {
+    const html = (active: string) => `<div class="theme-doc-sidebar-container"><nav><a class="menu__link menu__link--sublist" href=/hardware/${active}/><span title=Accessories class=categoryLinkLabel_W154>Accessories</span></a><button aria-label="Collapse sidebar category 'Accessories'" aria-expanded=true type=button></button></div>${members}</nav></div>`;
+    expect(isCategoryIndexPage("accessories", html("accessories"))).toBe(true);
+    expect(isCategoryIndexPage("apa-1", html("accessories"))).toBe(false);
+  });
+
+  test("no expanded category returns null", () => {
+    expect(extractSidebarCategory(`<div class="theme-doc-sidebar-container"><nav>${collapsed}</nav></div>`)).toBeNull();
+  });
+});
+
 describe("sitemap scope: hardware page slugs", () => {
   test("flat device slugs are in scope", () => {
     expect(isHardwarePageSlug("ltap-lte12-ax")).toBe(true);
@@ -293,5 +329,24 @@ describe("resolveCrossPageClaims: document pages", () => {
     expect(owner.matchedMatrixNames).toEqual(["Chateau LTE7"]);
     expect(lister.matchedMatrixNames).toEqual([]);
     expect(lister.cause).toBe("unmatched");
+  });
+});
+
+describe("placeholder cells in Model / regulatory tables", () => {
+  // The December 2026 cAP ax page added a "---" row to its FCC ID table; it reached the
+  // catalog as a cAP ax alias and an FCC ID until placeholders were filtered.
+  const capAx = `<article><h1>cAP ax</h1><table><thead><tr><th>Model</th><th>FCC ID</th></tr></thead>
+    <tbody><tr><td>cAPGi-5HaxD2HaxD</td><td>TV7CPG52X</td></tr><tr><td>---</td><td>---</td></tr>
+    <tr><td>cAPGi-5HaxD2HaxD-US</td><td>—</td></tr></tbody></table></article>`;
+
+  test("punctuation-only rows add no model code and no regulatory ID", () => {
+    const p = parsePage("cap-ax", "https://manual.mikrotik.com/hardware/cap-ax", capAx);
+    expect(p.tableModelCodes).toEqual(["cAPGi-5HaxD2HaxD", "cAPGi-5HaxD2HaxD-US"]);
+    expect(p.regulatoryIds).toEqual([{ model: "cAPGi-5HaxD2HaxD", type: "FCC ID", id: "TV7CPG52X" }]);
+  });
+
+  test("isPlaceholderCell: empty, none and punctuation only; real codes pass", () => {
+    for (const v of [undefined, "", "-", "---", "—", "None", " - "]) expect(isPlaceholderCell(v)).toBe(true);
+    for (const v of ["TV7CPG52X", "RB5009UG+S+IN", "7442A-CPG52X"]) expect(isPlaceholderCell(v)).toBe(false);
   });
 });

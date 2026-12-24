@@ -1,11 +1,14 @@
 ---
 id: B-0025-property-description-store-of-record
 topic: Which store answers "what does argument X at menu Y mean" now that MikroTik is moving property tables into the CLI Reference
-status: open
+status: resolved
 related_tasks: ["#169", "#170", "#58", "#61", "#100", "#25", "B-0001", "B-0011", "B-0013", "B-0015", "B-0016", "B-0024"]
 created: 2026-10-04
-last_revisited: 2026-10-04
+last_revisited: 2026-12-23
 ---
+
+> **Resolved 2026-12-23, superseded by B-0028.** A described CLI Reference field wins, and prose fills
+> the gaps. That replaces the B-vs-D choice below. 440 prose property rows were left in v0.12.2.
 
 # Question
 
