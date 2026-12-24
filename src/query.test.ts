@@ -8,6 +8,7 @@
  * ensure this env-var assignment wins over Bun's static-import hoisting.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { writeCommandVersions } from "./extract-schema.ts";
 
 // Set BEFORE any import that transitively loads db.ts
 process.env.DB_PATH = ":memory:";
@@ -1684,11 +1685,11 @@ describe("explainCommand", () => {
     });
 
     test("a menu that only older versions have is still a known menu", () => {
-      db.run(`INSERT INTO command_versions (command_path, ros_version) VALUES ('/ip/old-menu', '7.9'), ('/ip/old-menu/print', '7.9')`);
+      writeCommandVersions(db, "9.5", [], ["/ip/old-menu", "/ip/old-menu/print"]);
       try {
         expect(unknownCommand("/ip/old-menu/ad foo x=1")).toMatchObject({ menu: "/ip/old-menu", token: "ad" });
       } finally {
-        db.run(`DELETE FROM command_versions WHERE command_path LIKE '/ip/old-menu%'`);
+        writeCommandVersions(db, "9.5", [], []);
       }
     });
 
@@ -1713,15 +1714,15 @@ describe("explainCommand", () => {
     // The parser missed these verbs, but rosetta's data has them: read them right, without a warning.
     test("a root command (stored without a parent path) keeps its argument and its own version check", () => {
       db.run(`INSERT INTO commands (path, name, type, parent_path, ros_version) VALUES ('/ping-fix', 'ping-fix', 'cmd', NULL, '7.22')`);
-      db.run(`INSERT INTO command_versions (command_path, ros_version) VALUES ('/ping-fix', '7.22')`);
+      writeCommandVersions(db, "9.5", [], ["/ping-fix"]);
       try {
-        const result = explainCommand("/ping-fix 192.0.2.1 count=3", "7.22");
+        const result = explainCommand("/ping-fix 192.0.2.1 count=3", "9.5");
         expect(result.canonical).toEqual({ path: "/", verb: "ping-fix", args: ["192.0.2.1", "count=3"], confidence: "medium" });
-        expect(result.version_check?.versions).toEqual(["7.22"]);
+        expect(result.version_check?.versions).toEqual(["9.5"]);
         expect(result.warnings.map((w) => w.kind)).toEqual(["unknown-arg"]);
       } finally {
         db.run("DELETE FROM commands WHERE path = '/ping-fix'");
-        db.run("DELETE FROM command_versions WHERE command_path = '/ping-fix'");
+        writeCommandVersions(db, "9.5", [], []);
       }
     });
 
