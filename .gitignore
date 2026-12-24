@@ -40,12 +40,10 @@ cliref-archive/
 /skills/
 
 # Claude Code local settings (settings.local.json, scheduled_tasks.lock) —
-# but .claude/skills (a symlink to ../.agents/skills, so Claude Code sees the
-# repo skills) and the shared .claude/settings.json (SessionStart db-doctor
-# hook) are committed.
+# but .claude/skills is committed: a symlink to ../.agents/skills, so Claude
+# Code sees the repo skills.
 .claude/*
 !.claude/skills
-!.claude/settings.json
 
 # Temporary agent/human work (tikoci-house): repro scripts, logs, drafts.
 .scratch/

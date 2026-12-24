@@ -49,7 +49,8 @@ gh api --paginate repos/tikoci/rosetta/pulls/N/comments \
 For each finding: fix it, or dismiss it with a grounded reason. **Replying to a thread
 does not resolve it** — resolving is a separate, explicit action. You own bot threads
 (Copilot/CodeRabbit) once the finding is handled; do not resolve a *human* reviewer's
-thread on their behalf. List and resolve still-open threads:
+thread on their behalf. An agent cross-review can sit under the maintainer's account; the
+skill says when its threads are yours to resolve. List and resolve still-open threads:
 
 ```sh
 # Still-unresolved threads (first:100 is the GraphQL max — on a PR with more

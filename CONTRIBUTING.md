@@ -28,6 +28,10 @@ cd rosetta
 bun install
 ```
 
+Repo skills live in `.agents/skills/`, and `.claude/skills` is a symlink to it. If your Git has
+symlinks turned off (common on Windows), Claude Code won't find them: turn on Developer Mode, run
+`git config core.symlinks true`, then `git checkout -- .claude/skills`.
+
 Get a database — either the fast path (download the CI-built DB) or the full
 local build (live extraction, tens of minutes):
 

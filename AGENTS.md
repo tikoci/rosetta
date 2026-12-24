@@ -105,7 +105,8 @@ the ones matching the surface you touch; each file's frontmatter `applyTo` gives
 **Release and provenance**
 
 - `release-via-ci`: releases go through the Release workflow, never local commands.
-- `manual-version-bump`: a person bumps the version and promotes the CHANGELOG; CI never does.
+- `manual-version-bump`: a person bumps the committed version and promotes the CHANGELOG; CI never
+  commits one (a `-next` run adds its run number in the workspace only).
 - `npm-channel-source-of-truth`: the committed `package.json` version alone picks
   `latest`/`next`.
 - `republish-assets-not-npm`: `republish_assets` re-uploads Release assets and OCI tags only.
@@ -129,10 +130,10 @@ House rules: <https://tikoci.dev/house/skills/tikoci-house/SKILL.md>. All are **
 URL** (`https://tikoci.dev/house/skills/<name>/SKILL.md`); read the one that matches the task.
 Where rosetta differs, House exceptions says how; adopt the rest as the work touches it.
 
-- Adopted as written: `tikoci-house`, `tikoci-grounding`, `tikoci-testing`, `tikoci-crossref`.
+- Adopted as written: `tikoci-house`, `tikoci-grounding`, `tikoci-crossref`.
 - Partial (see exceptions): `tikoci-docs`, `tikoci-pr-flow`, `tikoci-release`, `tikoci-ci`,
   `tikoci-github`, `tikoci-dependencies`, `tikoci-data-contracts`, `tikoci-toolchain`,
-  `tikoci-linting`, `tikoci-home`, `tikoci-cli-mcp`.
+  `tikoci-linting`, `tikoci-testing`, `tikoci-home`, `tikoci-cli-mcp`.
 
 ## House exceptions
 
@@ -147,13 +148,18 @@ Where rosetta differs, House exceptions says how; adopt the rest as the work tou
 - **Code and CI gaps**, tracked in #265, adopted as work touches them:
   - `tikoci-home`: data under `~/.rosetta/`, not `TIKOCI_HOME`.
   - `tikoci-toolchain`: no `packageManager` Bun pin; the Makefile is the main entry point.
-  - `tikoci-ci`: workflows run `bun-version: latest`; no single required gate job.
+  - `tikoci-ci`: workflows run `bun-version: latest`; no single required gate job; `release.yml`
+    grants write permissions to the whole workflow; checkouts persist credentials; no
+    `defaults.run.shell`.
   - `tikoci-dependencies` / `tikoci-github`: actions pinned by tag, not SHA.
   - `tikoci-release`: npm publishes by trusted publishing, but not from a `main`-only GitHub
     environment; `republish_assets` replaces assets with `--clobber`; the install smoke runs after
     publish.
   - `tikoci-linting`: tsc `strict` without `noUncheckedIndexedAccess` /
-    `exactOptionalPropertyTypes`.
+    `exactOptionalPropertyTypes`; `AGENTS.md` and the repo skills are not markdownlinted, and
+    `.markdownlint.yaml` and `.markdownlintignore` sit beside `.markdownlint-cli2.yaml`.
+  - `tikoci-testing`: tests live beside the code in `src/`, not in per-tier directories, and
+    `src/mcp-stdio-client.test.ts` passes the whole `process.env` to its child.
   - `tikoci-data-contracts`: the release DB asset ships in WAL mode and installs convert it;
     `src/db.ts` opens its connection at import.
   - `tikoci-cli-mcp`: "shared core, thin adapters" is the target, not yet met; `src/mcp.ts` and
@@ -166,7 +172,8 @@ Where rosetta differs, House exceptions says how; adopt the rest as the work tou
 - MCP, query, classifier, TUI and canonicalizer behavior goes through shared core code (usually
   `src/query.ts`); `src/mcp.ts` and `src/browse.ts` stay thin adapters.
 - Rosetta is read-only documentation and schema context. It never connects to or changes a router.
-- Dev MCP config: `.mcp.json` (Claude-style clients), `.vscode/mcp.json` (VS Code). Public setup
+- Dev MCP config: `.vscode/mcp.json` (VS Code) is committed; Claude-style clients need a local,
+  gitignored `.mcp.json` (recipe in `CONTRIBUTING.md` → Development). Public setup
   snippets live in `README.md` and `src/setup.ts`; keep them and MANUAL aligned.
 
 ## Fast pointers
@@ -174,11 +181,11 @@ Where rosetta differs, House exceptions says how; adopt the rest as the work tou
 - **How** to run, release or rebuild → `MANUAL.md`.
 - **Trust the local DB** before grounding a claim: repo-root `ros-help.db` is untrusted until
   `make db-doctor` says OK; `make db-sync` fetches the latest CI release DB (stop clients holding
-  the file first). In Claude Code a SessionStart hook (`.claude/settings.json`) runs the doctor;
-  it is a POSIX shell command, so on Windows it needs Git Bash.
+  the file first).
 - **Current corpus counts** → `routeros_stats`, never numbers copied into docs.
 - **Current direction**: `briefings/B-0028-datasets-first-cli-reference-era.md` (#269): datasets
-  first, the CLI Reference first for properties with prose filling gaps, about five MCP tools.
+  first, the CLI Reference first for properties with prose filling gaps, and about five MCP tools
+  once a benchmark confirms them.
   It replaces B-0024 and B-0025; read it before planning retrieval, extraction or tool changes.
 - **Manual-site migration**: MikroTik moved docs to Docusaurus at <https://manual.mikrotik.com>
   and keeps moving property tables into `/docs/cli-reference/`. Also read

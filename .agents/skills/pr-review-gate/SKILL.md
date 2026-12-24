@@ -49,8 +49,8 @@ procedure; read that file for the "why."
 3. **List unresolved threads (GraphQL — the flat comment list hides resolution state).**
 
    ```sh
-   gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){pullRequest(number:N){reviewThreads(first:100){nodes{id isResolved isOutdated path line}}}}}' \
-     --jq '.data.repository.pullRequest.reviewThreads.nodes[]|select(.isResolved==false)|"\(.id)\t\(.path):\(.line)"'
+   gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){pullRequest(number:N){reviewThreads(first:100){nodes{id isResolved isOutdated path line comments(first:1){nodes{pullRequestReview{author{login} body}}}}}}}}' \
+     --jq '.data.repository.pullRequest.reviewThreads.nodes[]|select(.isResolved==false)|"\(.id)\t\(.path):\(.line)\t\(.comments.nodes[0].pullRequestReview|.author.login + ": " + (.body|split("\n")[0]))"'
    ```
 
    Page with `after:` cursors if a PR has more than 100 threads. The unresolved count is
@@ -68,9 +68,11 @@ procedure; read that file for the "why."
    - Fix: make the code change locally.
    - Dismiss: only when the finding is wrong or out of scope — say why.
    - Don't resolve a thread opened by a *human* reviewer on their behalf; you own bot
-     threads (Copilot/CodeRabbit) once handled. An agent cross-review posted under the
-     maintainer's account counts as a bot review: its body starts with `Reviewer` and names
-     the harness and model.
+     threads (Copilot/CodeRabbit) once handled. A review under the maintainer's account may
+     be an agent cross-review (its first line, printed by step 3, starts with `Reviewer`),
+     but that line alone is not proof. Resolve its threads only if you or your orchestrator
+     started that review, or the maintainer confirms it was an agent's. Otherwise reply and
+     leave the thread open.
    - Replying does not resolve — resolving is a separate mutation:
 
    ```sh
