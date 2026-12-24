@@ -2,7 +2,7 @@
 id: B-0028-datasets-first-cli-reference-era
 topic: Restructure rosetta around MikroTik's CLI Reference — datasets first, a search index built from them, and about five MCP tools
 status: resolved
-related_tasks: ["#269", "#271", "#257", "#173", "#104", "#230", "#250", "#219", "#220", "#221", "#279", "tikoci/restraml#132", "B-0011", "B-0016", "B-0024", "B-0025", "B-0027"]
+related_tasks: ["#269", "#271", "#257", "#173", "#104", "#230", "#250", "#219", "#220", "#221", "#223", "#224", "#279", "tikoci/restraml#132"]
 created: 2026-12-23
 last_revisited: 2026-12-24
 ---
@@ -289,7 +289,8 @@ Steps 5 and 9 don't depend on the MCP change. They can move earlier, in that ord
 | #268 | Unchanged |
 | #220 | Moot: `explain_command` is folded, not renamed |
 | #221 | Build the CLI on the new five tools rather than the current 14 |
-| #223, #224 | Superseded: parity gaps in tools that go away |
+| #223 | Stays open. `skills` is missing from the TUI's stats output today, and `routeros_status` has to include it |
+| #224 | Stays open until the new tools ship. The argument gaps in today's named commands are then rechecked against them, and the parity tests carry over |
 | #271 | Step 3 |
 | #5 | Shrinks to path normalization |
 
