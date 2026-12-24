@@ -1869,6 +1869,8 @@ describe("checkCommandVersions", () => {
     expect(res.first_seen).toBeNull();
     expect(res.last_seen).toBeNull();
     expect(res.note).toContain("No version data found");
+    // Every fixture version here is x86, so there is no arch the data could have missed.
+    expect(res.note).not.toContain("extracted for");
   });
 
   test("includes command_path in response", () => {
@@ -2001,6 +2003,38 @@ describe("command-version arch coverage (#91)", () => {
     const res = checkCommandVersions("/system/identity-fixture");
     expect(res.absent_in_single_arch_versions).toEqual([]);
     expect(res.note).toBeNull();
+  });
+
+  describe("path with no version data (#278)", () => {
+    test("under a one-arch menu, lists the versions that could not have shown it", () => {
+      const res = checkCommandVersions("/interface/ethernet/switch/no-such/thing");
+      expect(res.versions).toEqual([]);
+      expect(res.absent_in_single_arch_versions).toEqual(["7.9", "7.10.2", "7.22", "9.3"]);
+      expect(res.note).toContain("No version data found");
+      expect(res.note).toContain("nearest known menu, /interface/ethernet/switch, is on arm64 only");
+      expect(res.note).toContain("4 version(s) extracted for x86 only (7.9, 7.10.2, 7.22, 9.3)");
+      expect(res.note).toContain("absence there proves nothing");
+      expect(res.note).toContain("2 version(s) extracted with arm64, from 9.2");
+    });
+
+    test.each([
+      ["under a menu on every arch", "/ip/no-such-menu"],
+      ["with no known ancestor", "/unknown/cmd"],
+    ])("%s, names the x86-only versions in the note alone", (_name, path) => {
+      const res = checkCommandVersions(path);
+      expect(res.absent_in_single_arch_versions).toEqual([]);
+      expect(res.note).toContain("No version data found");
+      expect(res.note).toContain("4 version(s) were extracted for x86 only (7.9, 7.10.2, 7.22, 9.3)");
+      expect(res.note).toContain("a command that exists only on another arch");
+      expect(res.note).not.toContain("nearest known menu");
+    });
+
+    test("explain carries the same caveat in version_check and command-not-in-version", () => {
+      const result = explainCommand("/interface/ethernet/switch/no-such/print", "9.3");
+      expect(result.version_check?.note).toContain("absence there proves nothing");
+      const warning = result.warnings.find((w) => w.kind === "command-not-in-version");
+      expect(warning?.suggestion).toContain(result.version_check?.note as string);
+    });
   });
 
   test("diff reports each side's arches and warns when they differ", () => {

@@ -857,7 +857,7 @@ export function explainCommand(command: string, rosVersion?: string, model?: str
         message: `${versionPath} is not present in tracked command data for RouterOS ${rosVersion}.`,
         suggestion: version_check.versions.length > 0
           ? `Tracked range for this path: ${version_check.first_seen}–${version_check.last_seen}. Use routeros_command_diff for upgrade changes.`
-          : "Use routeros_command_tree/routeros_search to confirm the path, or check routeros_stats for tracked version coverage.",
+          : `${version_check.note} Use routeros_command_tree/routeros_search to confirm the path, or check routeros_stats for tracked version coverage.`,
       });
     }
   }
@@ -1775,6 +1775,26 @@ export function diffCommandVersions(
   };
 }
 
+/** A sorted version list shortened for a note: the first three and last two once it passes six. */
+function shortVersionList(list: string[]): string {
+  return list.length <= 6 ? list.join(", ") : `${list.slice(0, 3).join(", ")} … ${list.slice(-2).join(", ")}`;
+}
+
+/** Arches the current tree marks a path with; null means every arch. Empty when the path is not in the tree. */
+function schemaPathArches(path: string): Array<string | null> {
+  return (db.prepare("SELECT DISTINCT _arch FROM schema_nodes WHERE path = ?").all(path) as Array<{ _arch: string | null }>)
+    .map((r) => r._arch);
+}
+
+/** The nearest path at or above `path` in the current tree, when that path is on one arch only. */
+function singleArchAncestor(path: string): { path: string; arch: string } | null {
+  for (let p = path; p.length > 1; p = p.slice(0, Math.max(0, p.lastIndexOf("/")))) {
+    const arches = schemaPathArches(p);
+    if (arches.length > 0) return arches.length === 1 && arches[0] ? { path: p, arch: arches[0] } : null;
+  }
+  return null;
+}
+
 /** Check which RouterOS versions include a given command path. */
 export function checkCommandVersions(
   commandPath: string,
@@ -1783,7 +1803,7 @@ export function checkCommandVersions(
   versions: string[];
   first_seen: string | null;
   last_seen: string | null;
-  /** Versions extracted for fewer arches than the corpus that lack this path, where that absence proves nothing (#91). */
+  /** Versions extracted for fewer arches than the corpus that lack this path, where that absence proves nothing (#91, #278). */
   absent_in_single_arch_versions: string[];
   note: string | null;
 } {
@@ -1816,8 +1836,7 @@ export function checkCommandVersions(
   if (versions.length > 0) {
     const versionArches = getCommandVersionArches();
     const allArches = new Set([...versionArches.values()].flat());
-    const pathArches = (db.prepare("SELECT DISTINCT _arch FROM schema_nodes WHERE path = ?").all(commandPath) as Array<{ _arch: string | null }>)
-      .map((r) => r._arch);
+    const pathArches = schemaPathArches(commandPath);
     const onlyArch = pathArches.length === 1 ? pathArches[0] : null;
     const present = new Set(versions);
     const byArches = new Map<string, string[]>();
@@ -1834,8 +1853,29 @@ export function checkCommandVersions(
     }
     for (const [arches, list] of byArches) {
       list.sort(compareVersions);
-      const shown = list.length <= 6 ? list.join(", ") : `${list.slice(0, 3).join(", ")} … ${list.slice(-2).join(", ")}`;
-      notes.push(`Absent from ${list.length} version(s) extracted for ${arches} only (${shown}): that absence is not evidence the command was missing on other arches.`);
+      notes.push(`Absent from ${list.length} version(s) extracted for ${arches} only (${shortVersionList(list)}): that absence is not evidence the command was missing on other arches.`);
+    }
+  } else {
+    // No version has the path, so its own arch is unknown: judge by the nearest path the tree does
+    // have (#278). Without a one-arch answer there, only the note names the versions, not the list.
+    const versionArches = [...getCommandVersionArches()].sort(([a], [b]) => compareVersions(a, b));
+    const ancestor = singleArchAncestor(commandPath);
+    const allArches = new Set(versionArches.flatMap(([, arches]) => arches));
+    const byArches = new Map<string, string[]>();
+    for (const [version, arches] of versionArches) {
+      if (ancestor ? arches.includes(ancestor.arch) : arches.length >= allArches.size) continue;
+      if (ancestor) absentInSingleArch.push(version);
+      byArches.set(arches.join("+"), [...(byArches.get(arches.join("+")) ?? []), version]);
+    }
+    const gaps = [...byArches].map(([arches, list]) => ({ arches, count: list.length, shown: shortVersionList(list) }));
+    if (ancestor && gaps.length > 0) {
+      const covered = versionArches.filter(([, arches]) => arches.includes(ancestor.arch)).map(([version]) => version);
+      const missed = gaps.map((g) => `${g.count} version(s) extracted for ${g.arches} only (${g.shown})`).join(" and ");
+      notes.push(`The nearest known menu, ${ancestor.path}, is on ${ancestor.arch} only in the current command tree, so the ${missed} could not have shown this path: absence there proves nothing. ${covered.length > 0 ? `Real coverage is the ${covered.length} version(s) extracted with ${ancestor.arch}, from ${covered[0]}.` : `No version was extracted with ${ancestor.arch}.`}`);
+    } else {
+      for (const g of gaps) {
+        notes.push(`${g.count} version(s) were extracted for ${g.arches} only (${g.shown}): they cannot show a command that exists only on another arch.`);
+      }
     }
   }
 

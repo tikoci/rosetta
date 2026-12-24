@@ -1299,6 +1299,7 @@ If the command exists in our earliest tracked version, a note warns that it like
 predates our data — check the documentation page for earlier version references.
 Most older versions were extracted for x86 only; absent_in_single_arch_versions lists the ones
 where a missing path proves nothing (e.g. arm64-only switch-chip menus), and the note says so.
+A path with no version data at all is judged by its nearest known menu, and the note says which versions count.
 
 Useful for answering "is /container supported in 7.12?" or "when was /ip/firewall/raw added?".
 
