@@ -156,7 +156,7 @@ Where rosetta differs, House exceptions says how; adopt the rest as the work tou
     environment; `republish_assets` replaces assets with `--clobber`; the install smoke runs after
     publish.
   - `tikoci-linting`: tsc `strict` without `noUncheckedIndexedAccess` /
-    `exactOptionalPropertyTypes`; `AGENTS.md` and the repo skills are not markdownlinted, and
+    `exactOptionalPropertyTypes`; `AGENTS.md` and the repo skills are left out of Markdown lint, and
     `.markdownlint.yaml` and `.markdownlintignore` sit beside `.markdownlint-cli2.yaml`.
   - `tikoci-testing`: tests live beside the code in `src/`, not in per-tier directories, and
     `src/mcp-stdio-client.test.ts` passes the whole `process.env` to its child.
