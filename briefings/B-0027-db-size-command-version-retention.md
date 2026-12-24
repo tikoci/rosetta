@@ -1,11 +1,15 @@
 ---
 id: B-0027-db-size-command-version-retention
 topic: ros-help.db is 390 MB, 76% of it command_versions snapshots — prune to last-patch-per-minor and align retention with MikroTik channels
-status: open
+status: resolved
 related_tasks: ["#91", "#237"]
 created: 2026-10-29
-last_revisited: 2026-10-29
+last_revisited: 2026-12-23
 ---
+
+> **Resolved 2026-12-23: prune nothing.** Only 131 distinct version lists cover all command paths, so storing
+> each list once (#279) takes the DB from 492 MB to 95 MB and keeps every version. This is option P2 taken
+> further. The channel question continues in #237.
 
 # Question
 

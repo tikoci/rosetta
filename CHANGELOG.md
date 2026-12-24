@@ -25,6 +25,7 @@ uses [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - **The database is about 80% smaller: 95 MB on disk instead of 492 MB, and a 23 MB download instead of 104 MB** (measured on v0.12.2 data). `command_versions` stored one row per command path per RouterOS version. Each distinct list of versions is now stored once, and `command_versions` is a view with the same rows, so no history is dropped and SQL that reads it still works. `routeros_command_version_check` and `routeros_command_diff` return the same answers faster. DB schema is now v13; direct writes to `command_versions` no longer work.
+- **QA content floors follow the 2026-12-23 move of more property tables into the CLI Reference.** The GPS, Modbus, Bluetooth, W60G and Wiliot pages lost their property tables, and so did part of LCD Touchscreen. The floors now sit about 10% under the 2026-12-23 corpus (≥390 page tables, ≥3,900 data rows, ≥300 properties, all of them table-linked). The migrated-property check now requires ten moved menus, adding `interface/w60g`, `iot/modbus` and `iot/bluetooth/advertisers`, to answer from described CLI Reference fields.
 
 ## [0.12.2] — 2026-12-21
 

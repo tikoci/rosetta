@@ -1373,10 +1373,10 @@ describe("qa.yml", () => {
       /PAGES.*-lt 200/,
       /COMMANDS.*-lt 1000/,
       /DEVICES.*-lt 100/,
-      /"\$\{PROPERTIES:-0\}" -lt 400/,
-      /PAGE_TABLES.*-lt 410/,
-      /PAGE_TABLE_DATA_ROWS.*-lt 4000/,
-      /TABLE_PROPERTIES.*-lt 400/,
+      /"\$\{PROPERTIES:-0\}" -lt 300/,
+      /PAGE_TABLES.*-lt 390/,
+      /PAGE_TABLE_DATA_ROWS.*-lt 3900/,
+      /TABLE_PROPERTIES.*-lt 300/,
       /HARDWARE_CATALOG.*-lt 200/,
       /DEVICE_ALIASES.*-lt 600/,
       /TEST_RESULTS.*-lt 2000/,
@@ -1401,7 +1401,7 @@ describe("qa.yml", () => {
     const qa = readText(".github/workflows/qa.yml");
     expect(qa).toMatch(/LTE_PROPS.*-lt 40/);
     expect(qa).toMatch(/UM_TABLES.*-lt 3/);
-    expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 7/);
+    expect(qa).toMatch(/MIGRATED_FIELDS.*-lt 10/);
     // The pinned page counts table-linked rows only (bullet-list properties would mask a table
     // loss), and each requested CLI-Reference field counts once however often the parser stored it.
     expect(qa).toMatch(/LTE_PROPS=.*LIKE '%\/docs\/mobile-networking\/lte-5g' OR p\.url LIKE '%\/docs\/mobile-networking\/lte-5g\/'\) AND r\.source_table_row_id IS NOT NULL/);
@@ -1415,6 +1415,9 @@ describe("qa.yml", () => {
       "'caps-man/manager' AND f.name = 'enabled'",
       "'interface/wifi/capsman' AND f.name = 'enabled'",
       "'interface/ethernet' AND f.name = 'auto-negotiation'",
+      "'interface/w60g' AND f.name = 'frequency'",
+      "'iot/modbus' AND f.name = 'hardware-port'",
+      "'iot/bluetooth/advertisers' AND f.name = 'channel-map'",
     ]) {
       expect(qa).toContain(field);
     }
