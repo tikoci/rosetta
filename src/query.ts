@@ -705,7 +705,7 @@ function rereadUnrecognizedVerb(
   const topLevel = commands.find((cmd) => !cmd.subshell);
   if (topLevel?.verb) return null;
   const primary = topLevel ?? commands[0];
-  if (primary && !primary.verb && knownPathKind(primary.path)) return null;
+  if (primary && !primary.verb && knownPathKind(primary.path) === "menu") return null;
   if (!db.prepare("SELECT 1 FROM commands WHERE type = 'dir' LIMIT 1").get()) return null;
 
   const childPath = (menu: string, token: string) => (menu === "/" ? `/${token}` : `${menu}/${token}`);
@@ -1788,7 +1788,8 @@ function schemaPathArches(path: string): Array<string | null> {
 
 /** The nearest path at or above `path` in the current tree, when that path is on one arch only. */
 function singleArchAncestor(path: string): { path: string; arch: string } | null {
-  for (let p = path; p.length > 1; p = p.slice(0, Math.max(0, p.lastIndexOf("/")))) {
+  // The tree is six levels deep. Cap the walk so a caller can't buy one query per level of a huge path.
+  for (let p = path.split("/", 32).join("/"); p.length > 1; p = p.slice(0, Math.max(0, p.lastIndexOf("/")))) {
     const arches = schemaPathArches(p);
     if (arches.length > 0) return arches.length === 1 && arches[0] ? { path: p, arch: arches[0] } : null;
   }

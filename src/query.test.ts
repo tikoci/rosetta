@@ -1702,7 +1702,6 @@ describe("explainCommand", () => {
       ["known verb after an unknown menu line", "/ip/new-menu\nadd x=1", { path: "/ip/new-menu", verb: "add", args: ["x=1"], confidence: "medium" }],
       ["known verb in a subshell under an unknown menu", ":put [/ip/new-menu/get foo]", { path: "/ip/new-menu", verb: "get", args: ["foo"], confidence: "high" }],
       ["menu with arguments but no verb", "/ip/firewall/filter chain=input", { path: "/ip/firewall/filter", verb: "", args: ["chain=input"], confidence: "medium" }],
-      ["path only an older version has", "/ip/old-feature x=1", { path: "/ip/old-feature", verb: "", args: ["x=1"], confidence: "medium" }],
       ["bare menu", "/ip/firewall/filter", null],
       ["bare word", "hello", null],
     ])("unchanged: %s", (_name, command, canonical) => {
@@ -1712,6 +1711,12 @@ describe("explainCommand", () => {
     });
 
     // The parser missed these verbs, but rosetta's data has them: read them right, without a warning.
+    test("a command only an older version has is the verb, even with only key=value arguments", () => {
+      const result = explainCommand("/ip/old-feature x=1");
+      expect(result.canonical).toEqual({ path: "/ip", verb: "old-feature", args: ["x=1"], confidence: "medium" });
+      expect(result.warnings.map((w) => w.kind)).not.toContain("no-command");
+    });
+
     test("a root command (stored without a parent path) keeps its argument and its own version check", () => {
       db.run(`INSERT INTO commands (path, name, type, parent_path, ros_version) VALUES ('/ping-fix', 'ping-fix', 'cmd', NULL, '7.22')`);
       writeCommandVersions(db, "9.5", [], ["/ping-fix"]);
@@ -1744,6 +1749,9 @@ describe("explainCommand", () => {
         expect(explainCommand("/interface/w60g-fix/align radio1").canonical).toMatchObject({
           path: "/interface/w60g-fix", verb: "align", args: ["radio1"],
         });
+        const keyed = explainCommand("/interface/w60g-fix/align radio=1");
+        expect(keyed.canonical).toMatchObject({ path: "/interface/w60g-fix", verb: "align", args: ["radio=1"] });
+        expect(keyed.warnings.map((w) => w.kind)).not.toContain("no-command");
         const result = explainCommand("/interface/w60g-fix/align-x radio1");
         expect(result.canonical?.path).toBe("/interface/w60g-fix");
         expect(result.warnings.find((w) => w.kind === "unknown-command")).toMatchObject({
