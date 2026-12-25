@@ -219,6 +219,11 @@ describe("capture-manual", () => {
     await expect(get(BASE, 0)).rejects.toThrow("redirected to https://example.com/");
   });
 
+  test("a partial response is refused", async () => {
+    serve(() => new Response("# Half a pa", { status: 206 }));
+    await expect(get(BASE, 0)).rejects.toThrow("HTTP 206");
+  });
+
   test("get retries 5xx, then gives up", async () => {
     let calls = 0;
     serve(() => (++calls < 3 ? new Response("busy", { status: 503 }) : new Response("ok")));

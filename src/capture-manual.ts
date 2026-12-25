@@ -38,7 +38,7 @@ export async function get(url: string, retryDelayMs = 2_000): Promise<string | n
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
       if (res.redirected && !res.url.startsWith(`${BASE}/`)) throw new Error(`redirected to ${res.url}`);
-      if (res.ok) return await res.text();
+      if (res.status === 200) return await res.text();
       if (res.status === 404) return null;
       failure = `HTTP ${res.status}`;
       if (res.status !== 429 && res.status < 500) attempt = ATTEMPTS;
