@@ -65,7 +65,9 @@ function checkout(): string {
 }
 
 function git(dir: string, ...args: string[]): void {
-  const result = Bun.spawnSync(["git", "-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", ...args]);
+  const result = Bun.spawnSync(["git", "-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args], {
+    env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null" },
+  });
   expect(result.exitCode, result.stderr.toString()).toBe(0);
 }
 
