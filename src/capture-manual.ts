@@ -115,10 +115,10 @@ export async function fetchCapture(): Promise<Map<string, string>> {
     });
   }
 
-  const { trees, compareText } = await resolveTreesLive(new Map());
+  const { trees, compare, compareText } = await resolveTreesLive(new Map());
   // It is the only list of older versions. The extractor can do without it because a release
   // archive also names them; here a 404 would drop those trees.
-  if (compareText === null) throw new Error("cli-compare.json is missing, so the served versions are unknown");
+  if (compare === null || compareText === null) throw new Error("cli-compare.json is missing, so the served versions are unknown");
   files.set("cli-reference/_cli-compare.json", compareText);
   // Every list the inventory came from, re-read at the end.
   const lists = [
@@ -126,6 +126,11 @@ export async function fetchCapture(): Promise<Map<string, string>> {
     [`${BASE}/sitemap.xml`, sitemapXml],
     [`${BASE}/cli-compare.json`, compareText],
   ];
+  // 404s the capture accepts, also re-read at the end: one that has cleared was an outage or a
+  // deploy, not a removed page. A version whose own index 404s is skipped, or read from /docs/.
+  const absent = [...new Set([...trees.map((t) => t.label), ...compare.versions])]
+    .filter((label) => !trees.some((t) => t.docsPrefix === `/docs/${label}/`))
+    .map((label) => `${BASE}/docs/${label}/llms.txt`);
   for (const tree of trees) {
     const dir = `cli-reference/${tree.label}`;
     const { llmsTxt: treeLlmsTxt, archiveDir: _archive, ...meta } = tree;
@@ -157,9 +162,12 @@ export async function fetchCapture(): Promise<Map<string, string>> {
     // Pages that document no CLI path. The extractor does without them, so a dead link is fine.
     for (const slug of nonCliPages) {
       jobs.push(async () => {
-        const md = await get(`${BASE}${cliPrefix}${slug}.md`);
-        if (md === null) console.log(`::warning::${tree.label}: ${slug} is listed but returned 404`);
-        else files.set(`${dir}/${cacheName(slug)}`, md);
+        const url = `${BASE}${cliPrefix}${slug}.md`;
+        const md = await get(url);
+        if (md === null) {
+          absent.push(url);
+          console.log(`::warning::${tree.label}: ${slug} is listed but returned 404`);
+        } else files.set(`${dir}/${cacheName(slug)}`, md);
       });
     }
     jobs.push(async () => {
@@ -184,6 +192,9 @@ export async function fetchCapture(): Promise<Map<string, string>> {
   // manual. An edit that changes no list isn't caught.
   for (const [url, before] of lists) {
     if ((await getFirst([url])) !== before) throw new Error(`${url} changed during the capture; run it again`);
+  }
+  for (const url of absent) {
+    if ((await get(url)) !== null) throw new Error(`${url} returned 404, then a page; run the capture again`);
   }
   return files;
 }

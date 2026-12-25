@@ -178,6 +178,29 @@ describe("capture-manual", () => {
     await expect(fetchCapture()).rejects.toThrow("changed during the capture");
   });
 
+  // An accepted 404 that clears by the end would otherwise save a capture without that page or tree.
+  test.each([
+    ["an older version's index", "docs/7.24/llms.txt"],
+    ["the default version's own index", "docs/7.26/llms.txt"],
+    ["a page that documents no CLI path", "docs/cli-reference/compare-versions.md"],
+  ])("a 404 that clears during the capture fails it: %s", async (_name, path) => {
+    const routes = site();
+    let served = 0;
+    serve((url) => {
+      if (url === `${BASE}/${path}`) return ++served === 1 ? new Response("not found", { status: 404 }) : new Response("back");
+      const body = routes[url];
+      return typeof body === "string" ? new Response(body) : new Response("not found", { status: 404 });
+    });
+    await expect(fetchCapture()).rejects.toThrow(`${BASE}/${path} returned 404, then a page`);
+  });
+
+  test("a listed version that stays 404 is left out", async () => {
+    serveSite({ ...site(), [`${BASE}/docs/7.24/llms.txt`]: null });
+    const files = await fetchCapture();
+    expect([...files.keys()].some((f) => f.startsWith("cli-reference/7.24/"))).toBe(false);
+    expect(files.get("cli-reference/_cli-compare.json")).toContain("7.24");
+  });
+
   test("a redirect to another host is refused", async () => {
     serve(() => Object.defineProperties(new Response("# Elsewhere"), { redirected: { value: true }, url: { value: "https://example.com/" } }));
     await expect(get(BASE, 0)).rejects.toThrow("redirected to https://example.com/");
