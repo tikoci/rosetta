@@ -2,10 +2,10 @@
 process.env.DB_PATH = ":memory:";
 
 import { afterEach, describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { articleOf, fetchCapture, get, writeCapture } from "./capture-manual.ts";
+import { articleOf, assertCaptureCheckout, fetchCapture, get, writeCapture } from "./capture-manual.ts";
 
 const BASE = "https://manual.mikrotik.com";
 const fixture = (path: string) => readFileSync(join(import.meta.dirname, "..", "fixtures", path), "utf-8");
@@ -15,19 +15,22 @@ const llms = (version: string, pages: string[]) =>
     .map((p) => `- [${p}](${BASE}${p}.md)`)
     .join("\n")}\n`;
 
-/** A small site: a default 7.26 tree, a versioned 7.24 tree, and two /docs pages. */
+/** A small site: a default 7.26 tree, a versioned 7.24 tree, and three /docs pages, two of them in only one list. */
 function site(): Record<string, string | null> {
   const address = fixture("cli-reference/sample.md");
   const page = (body: string) => `<!doctype html><html><nav>build-1234</nav><article>${body}</article><footer></footer></html>`;
   return {
-    [`${BASE}/llms.txt`]: llms("7.26", ["/docs/routing/dhcp", "/docs/only-in-llms", "/docs/cli-reference/ip/address", "/hardware/hap"]),
-    [`${BASE}/sitemap.xml`]: `<urlset>${["/docs/routing/dhcp/", "/docs/cli-reference/ip/address/", "/docs/tags/", "/hardware/hap/"]
+    [`${BASE}/llms.txt`]: llms("7.26", ["/docs/routing/dhcp", "/docs/only-in-llms", "/docs/cli-reference/compare-versions", "/docs/cli-reference/ip/address", "/hardware/hap"]),
+    [`${BASE}/sitemap.xml`]: `<urlset>${["/docs/routing/dhcp/", "/docs/only-in-sitemap/", "/docs/cli-reference/ip/address/", "/docs/tags/", "/hardware/hap/"]
       .map((p) => `<url><loc>${BASE}${p}</loc></url>`)
       .join("")}</urlset>`,
     [`${BASE}/docs/routing/dhcp.md`]: "# DHCP\n\nLeases.\n",
     [`${BASE}/docs/routing/dhcp/`]: page("<h1>DHCP</h1>"),
     [`${BASE}/docs/only-in-llms.md`]: "# Only in llms.txt\n\nText.\n",
     [`${BASE}/docs/only-in-llms`]: page("<h1>Only</h1>"),
+    [`${BASE}/docs/only-in-sitemap.md`]: "# Only in the sitemap\n\nText.\n",
+    [`${BASE}/docs/only-in-sitemap/`]: page("<h1>Only</h1>"),
+    [`${BASE}/docs/cli-reference/compare-versions.md`]: "# /compare-versions\n\nProse.\n",
     [`${BASE}/cli-compare.json`]: JSON.stringify({ versions: ["7.24", "7.26"], pairs: {} }),
     [`${BASE}/docs/7.26/llms.txt`]: null,
     [`${BASE}/docs/cli-reference.md`]: fixture("cli-reference/landing-7.26.md"),
@@ -57,8 +60,18 @@ function serveSite(routes: Record<string, string | null>): void {
 
 function checkout(): string {
   const dir = mkdtempSync(join(tmpdir(), "rosetta-capture-"));
-  mkdirSync(join(dir, ".git"));
+  git(dir, "init", "-q", "-b", "manual-raw");
   return dir;
+}
+
+function git(dir: string, ...args: string[]): void {
+  const result = Bun.spawnSync(["git", "-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", ...args]);
+  expect(result.exitCode, result.stderr.toString()).toBe(0);
+}
+
+function commit(dir: string): void {
+  git(dir, "add", "-A");
+  git(dir, "commit", "-q", "-m", "capture");
 }
 
 describe("capture-manual", () => {
@@ -74,12 +87,15 @@ describe("capture-manual", () => {
       "cli-reference/7.26/_llms.txt",
       "cli-reference/7.26/_sitemap.txt",
       "cli-reference/7.26/_tree.json",
+      "cli-reference/7.26/compare-versions.md",
       "cli-reference/7.26/ip__address.md",
       "cli-reference/_cli-compare.json",
       "html/docs/only-in-llms.html",
+      "html/docs/only-in-sitemap.html",
       "html/docs/routing/dhcp.html",
       "pages/_llms.txt",
       "pages/docs/only-in-llms.md",
+      "pages/docs/only-in-sitemap.md",
       "pages/docs/routing/dhcp.md",
     ]);
     expect(files.get("html/docs/routing/dhcp.html")).toBe("<article><h1>DHCP</h1></article>\n");
@@ -98,7 +114,7 @@ describe("capture-manual", () => {
       expect(result.exitCode, output).toBe(0);
       return output;
     };
-    expect(run("extract-docusaurus.ts", "pages")).toMatch(/Pages:\s+2\n/);
+    expect(run("extract-docusaurus.ts", "pages")).toMatch(/Pages:\s+3\n/);
     expect(run("extract-cliref.ts", "cli-reference", "--check-counts", `--reconcile-report=${join(dir, "r.tsv")}`)).toContain("Stored 2 tree(s)");
   });
 
@@ -106,18 +122,45 @@ describe("capture-manual", () => {
     ["a missing page", `${BASE}/docs/routing/dhcp.md`, null, "HTTP 404"],
     ["a CLI Reference page missing from an older tree", `${BASE}/docs/7.24/cli-reference/ip/address.md`, null, "HTTP 404"],
     ["HTML served in place of Markdown", `${BASE}/docs/routing/dhcp.md`, "<!DOCTYPE html><html></html>", "not Markdown"],
-    ["a page with no article", `${BASE}/docs/routing/dhcp/`, "<html><main></main></html>", "no <article>"],
+    ["an HTML error page served in place of Markdown", `${BASE}/docs/routing/dhcp.md`, "<html><body>Unavailable</body></html>", "not Markdown"],
+    ["an empty page", `${BASE}/docs/routing/dhcp.md`, "\n", "not Markdown"],
+    ["a missing version list", `${BASE}/cli-compare.json`, null, "served versions are unknown"],
+    ["a page with no article", `${BASE}/docs/routing/dhcp/`, "<html><main></main></html>", "no complete <article>"],
   ])("%s fails the capture", async (_name, url, body, message) => {
     // markdownUrlsFor() falls back to <slug>/index.md after a 404.
     serveSite({ ...site(), [`${BASE}/docs/routing/dhcp/index.md`]: null, [url]: body });
     await expect(fetchCapture()).rejects.toThrow(message);
   });
 
-  test("a deploy during the capture fails it", async () => {
+  test("a page listed only as .mdx in llms.txt is not skipped", async () => {
+    const routes = site();
+    routes[`${BASE}/llms.txt`] = String(routes[`${BASE}/llms.txt`]).replace("only-in-llms.md)", "only-in-llms.mdx)");
+    serveSite(routes);
+    expect((await fetchCapture()).has("pages/docs/only-in-llms.md")).toBe(true);
+  });
+
+  test("lists the extractor would refuse are still captured", async () => {
+    const routes = site();
+    routes[`${BASE}/docs/cli-reference/compare-versions.md`] = null;
+    // A menu category with no page of its own (#137).
+    routes[`${BASE}/sitemap.xml`] = String(routes[`${BASE}/sitemap.xml`]).replace("</urlset>", `<url><loc>${BASE}/docs/cli-reference/ip/</loc></url></urlset>`);
+    serveSite(routes);
+    const files = await fetchCapture();
+    expect(files.has("cli-reference/7.26/ip__address.md")).toBe(true);
+    expect(files.has("cli-reference/7.26/compare-versions.md")).toBe(false);
+  });
+
+  // The root llms.txt is read once here and once by resolveTreesLive before any page.
+  test.each([
+    ["llms.txt", 2],
+    ["sitemap.xml", 1],
+    ["cli-compare.json", 1],
+    ["docs/7.24/llms.txt", 1],
+  ])("%s changing during the capture fails it", async (list, readsBefore) => {
     const routes = site();
     let served = 0;
     serve((url) => {
-      if (url === `${BASE}/llms.txt` && ++served > 2) return new Response(llms("7.26", ["/docs/new-page"]));
+      if (url === `${BASE}/${list}` && ++served > readsBefore) return new Response("changed");
       const body = routes[url];
       return typeof body === "string" ? new Response(body) : new Response("not found", { status: 404 });
     });
@@ -133,24 +176,38 @@ describe("capture-manual", () => {
     expect(calls).toBe(-7);
   });
 
-  test("articleOf keeps nested card articles", () => {
-    const html = "<main><article><h1>Index</h1><article>card</article><article>card</article></article></main>";
+  test("articleOf keeps nested card articles and stops at the matching close", () => {
+    const html = "<main><article><h1>Index</h1><article>card</article><article>card</article></article><article>related</article></main>";
     expect(articleOf(html, BASE)).toBe("<article><h1>Index</h1><article>card</article><article>card</article></article>\n");
   });
 
-  test("writeCapture replaces the last capture, and only inside a git checkout", () => {
+  test("writeCapture replaces the last capture", () => {
     const dir = checkout();
     writeFileSync(join(dir, "README.md"), "kept");
+    commit(dir);
     writeCapture(dir, new Map([["pages/docs/old.md", "old"]]));
+    commit(dir);
     writeCapture(dir, new Map([["pages/docs/new.md", "new"]]));
     expect(existsSync(join(dir, "pages/docs/old.md"))).toBe(false);
     expect(readFileSync(join(dir, "pages/docs/new.md"), "utf-8")).toBe("new");
     expect(readFileSync(join(dir, "README.md"), "utf-8")).toBe("kept");
 
+    commit(dir);
     expect(() => writeCapture(dir, new Map([["pages/../../escape.md", "x"]]))).toThrow("outside the output directories");
     expect(readFileSync(join(dir, "pages/docs/new.md"), "utf-8")).toBe("new");
+  });
 
-    const cache = mkdtempSync(join(tmpdir(), "rosetta-cache-"));
-    expect(() => writeCapture(cache, new Map([["pages/docs/new.md", "new"]]))).toThrow("not a git checkout");
+  test("only a clean manual-raw checkout is accepted", () => {
+    const plain = mkdtempSync(join(tmpdir(), "rosetta-cache-"));
+    expect(() => assertCaptureCheckout(plain)).toThrow("not a checkout of the manual-raw branch");
+
+    const dir = checkout();
+    assertCaptureCheckout(dir);
+    writeFileSync(join(dir, "untracked.txt"), "x");
+    expect(() => writeCapture(dir, new Map([["pages/docs/new.md", "new"]]))).toThrow("uncommitted changes");
+    expect(existsSync(join(dir, "untracked.txt"))).toBe(true);
+    commit(dir);
+    git(dir, "checkout", "-q", "-b", "other");
+    expect(() => assertCaptureCheckout(dir)).toThrow("not a checkout of the manual-raw branch");
   });
 });

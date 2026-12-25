@@ -44,14 +44,15 @@ jobs:
       - run: bun install
 
       - name: Capture the manual
+        id: capture
         run: bun run src/capture-manual.ts --out=manual-raw
 
       - name: Commit if anything changed
         working-directory: manual-raw
         run: |
           git add -A
-          # _tree.json holds the fetch time, so it differs on every run.
-          if git diff --cached --quiet -- . ':(exclude)cli-reference/*/_tree.json'; then
+          # _tree.json records the fetch time, so that line differs on every run.
+          if git diff --cached --quiet -I '"fetchedAt":'; then
             echo "No change since $(git log -1 --format=%s)" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -60,3 +61,11 @@ jobs:
           git commit -q -m "Capture $(date -u +%F)" -m "$(git diff --cached --stat | tail -1)"
           git push origin HEAD:manual-raw
           { echo '```text'; git show --stat=120,90,200 --format=%s HEAD; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      # The next run may find these pages already changed.
+      - name: Keep the capture if it could not be pushed
+        if: failure() && steps.capture.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: manual-capture
+          path: manual-raw

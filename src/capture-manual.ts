@@ -25,6 +25,7 @@ import { dirname, join, resolve, sep } from "node:path";
 import { deriveRosettaId, parseSitemapLocs } from "./rosetta-id.ts";
 
 const BASE = "https://manual.mikrotik.com";
+const BRANCH = "manual-raw";
 const OUTPUT_DIRS = ["pages", "html", "cli-reference"];
 const CONCURRENCY = 4;
 const ATTEMPTS = 3;
@@ -58,26 +59,31 @@ async function getFirst(urls: string[]): Promise<string> {
 
 async function getMarkdown(urls: string[]): Promise<string> {
   const md = await getFirst(urls);
-  if (/^\s*<!doctype html/i.test(md)) throw new Error(`${urls[0]} served an HTML page, not Markdown`);
+  if (/^\s*(?:$|<!doctype|<html)/i.test(md)) throw new Error(`${urls[0]} served an empty or HTML page, not Markdown`);
   return md;
 }
 
 /**
- * The page's `<article>`, from the first opening tag to the last closing one: section index
- * pages nest an `<article>` per card. The wrapper around it changes on every site deploy.
+ * The page's first `<article>`, up to its matching close: section index pages nest an
+ * `<article>` per card. The wrapper around it changes on every site deploy.
  */
 export function articleOf(html: string, url: string): string {
-  const start = html.indexOf("<article");
-  const end = html.lastIndexOf("</article>");
-  if (start === -1 || end < start) throw new Error(`no <article> in ${url}`);
-  return `${html.slice(start, end)}</article>\n`;
+  let depth = 0;
+  let start = 0;
+  for (const m of html.matchAll(/<article\b|<\/article>/g)) {
+    if (m[0] === "</article>") depth--;
+    else if (depth++ === 0) start = m.index;
+    if (depth === 0) return `${html.slice(start, m.index)}</article>\n`;
+    if (depth < 0) break;
+  }
+  throw new Error(`no complete <article> in ${url}`);
 }
 
 /** Fetch every file of one capture into memory, keyed by its path under the output directory. */
 export async function fetchCapture(): Promise<Map<string, string>> {
   // Imported here because both extractors open the DB at import; main() points it at :memory:.
   const { isInScopeDocsUrl, markdownUrlsFor } = await import("./extract-docusaurus.ts");
-  const { cacheName, cliRefSlug, parseLlmsToc, resolveTreesLive } = await import("./extract-cliref.ts");
+  const { cacheName, cliRefSlug, parseLlmsToc, reconcileTrailingDirs, resolveTreesLive } = await import("./extract-cliref.ts");
 
   const files = new Map<string, string>();
   const jobs: Array<() => Promise<void>> = [];
@@ -89,7 +95,7 @@ export async function fetchCapture(): Promise<Map<string, string>> {
 
   // Sitemap ∪ llms.txt, so a page missing from one list is still captured. The sitemap's
   // spelling wins: it keeps the trailing slash markdownUrlsFor() needs.
-  const llmsUrls = [...llmsTxt.matchAll(/\]\((https:\/\/[^)]+)\.md\)/g)].map((m) => m[1]);
+  const llmsUrls = [...llmsTxt.matchAll(/\]\((https:\/\/[^)]+)\.mdx?\)/g)].map((m) => m[1]);
   const docs = new Map<string, string>();
   for (const url of [...sitemapUrls, ...llmsUrls].filter(isInScopeDocsUrl)) {
     const id = deriveRosettaId(url);
@@ -106,16 +112,26 @@ export async function fetchCapture(): Promise<Map<string, string>> {
   }
 
   const { trees, compareText } = await resolveTreesLive(new Map());
-  if (compareText !== null) files.set("cli-reference/_cli-compare.json", compareText);
+  // It is the only list of older versions. The extractor can do without it because a release
+  // archive also names them; here a 404 would drop those trees.
+  if (compareText === null) throw new Error("cli-compare.json is missing, so the served versions are unknown");
+  files.set("cli-reference/_cli-compare.json", compareText);
+  // Every list the inventory came from, re-read at the end.
+  const lists = [
+    [`${BASE}/llms.txt`, llmsTxt],
+    [`${BASE}/sitemap.xml`, sitemapXml],
+    [`${BASE}/cli-compare.json`, compareText],
+  ];
   for (const tree of trees) {
     const dir = `cli-reference/${tree.label}`;
     const { llmsTxt: treeLlmsTxt, archiveDir: _archive, ...meta } = tree;
     files.set(`${dir}/_tree.json`, `${JSON.stringify(meta, null, 2)}\n`);
     files.set(`${dir}/_llms.txt`, treeLlmsTxt);
+    lists.push([tree.docsPrefix === "/docs/" ? `${BASE}/llms.txt` : `${BASE}${tree.docsPrefix}llms.txt`, treeLlmsTxt]);
 
     const cliPrefix = `${tree.docsPrefix}cli-reference/`;
     const { names, nonCliPages } = parseLlmsToc(treeLlmsTxt, cliPrefix);
-    const slugs = new Set([...names.keys(), ...nonCliPages]);
+    const slugs = new Set(names.keys());
     if (tree.isDefault) {
       files.set(`${dir}/_sitemap.txt`, sitemapXml);
       for (const url of sitemapUrls) {
@@ -124,6 +140,22 @@ export async function fetchCapture(): Promise<Map<string, string>> {
       }
     }
     if (slugs.size === 0) throw new Error(`no CLI Reference pages found for ${tree.label}`);
+    if (tree.isDefault) {
+      try {
+        reconcileTrailingDirs(sitemapUrls, slugs);
+      } catch (e) {
+        // extract-cliref refuses this inventory. Save what the site does list; don't lose the day.
+        console.log(`::warning::${tree.label}: ${(e as Error).message}`);
+      }
+    }
+    // Pages that document no CLI path. The extractor does without them, so a dead link is fine.
+    for (const slug of nonCliPages) {
+      jobs.push(async () => {
+        const md = await get(`${BASE}${cliPrefix}${slug}.md`);
+        if (md === null) console.log(`::warning::${tree.label}: ${slug} is listed but returned 404`);
+        else files.set(`${dir}/${cacheName(slug)}`, md);
+      });
+    }
     jobs.push(async () => {
       files.set(`${dir}/_landing.md`, await getMarkdown([`${BASE}${tree.docsPrefix}cli-reference.md`]));
     });
@@ -142,19 +174,33 @@ export async function fetchCapture(): Promise<Map<string, string>> {
   };
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 
-  // A deploy in the middle would mix two versions of the manual in one capture.
-  if ((await getFirst([`${BASE}/llms.txt`])) !== llmsTxt) {
-    throw new Error("llms.txt changed during the capture; run it again");
+  // A changed list means a deploy landed mid-capture, and the pages may mix two versions of the
+  // manual. An edit that changes no list isn't caught.
+  for (const [url, before] of lists) {
+    if ((await getFirst([url])) !== before) throw new Error(`${url} changed during the capture; run it again`);
   }
   return files;
 }
 
+/**
+ * A capture replaces whole directories, and the extractors' own caches use the same names. So
+ * only accept a clean checkout of the capture branch, where everything replaced is in history.
+ */
+export function assertCaptureCheckout(out: string): void {
+  const git = (...args: string[]) => {
+    const result = Bun.spawnSync(["git", "-C", out, ...args]);
+    return result.exitCode === 0 ? result.stdout.toString().trim() : null;
+  };
+  if (!existsSync(join(out, ".git")) || git("symbolic-ref", "--short", "HEAD") !== BRANCH) {
+    throw new Error(`${resolve(out)} is not a checkout of the ${BRANCH} branch`);
+  }
+  if (git("status", "--porcelain", "--ignored") !== "") throw new Error(`${resolve(out)} has uncommitted changes`);
+}
+
 /** Replace the output directories with `files`. Paths come from fetched URLs, so each is checked. */
 export function writeCapture(out: string, files: ReadonlyMap<string, string>): void {
+  assertCaptureCheckout(out);
   const root = resolve(out);
-  // The output directories are deleted first. The extractors' own caches use the same names, so
-  // only touch a git checkout, where the previous capture is in history.
-  if (!existsSync(join(root, ".git"))) throw new Error(`${root} is not a git checkout; expected the manual-raw branch`);
   const targets = [...files].map(([path, body]) => {
     const target = resolve(root, path);
     if (!OUTPUT_DIRS.some((d) => target.startsWith(join(root, d) + sep))) {
@@ -176,6 +222,7 @@ if (import.meta.main) {
     console.error("Usage: bun run src/capture-manual.ts --out=DIR   (DIR: a checkout of the manual-raw branch)");
     process.exit(1);
   }
+  assertCaptureCheckout(out);
   const files = await fetchCapture();
   writeCapture(out, files);
   console.log(`Wrote ${files.size} files to ${out}`);
