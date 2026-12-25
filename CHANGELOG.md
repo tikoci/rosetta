@@ -24,7 +24,7 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- **Raw copies of MikroTik's manual on the `manual-raw` branch.** A daily job saves every `/docs` page (Markdown and rendered HTML) and every CLI Reference tree, and commits when something changed. The history starts on 2026-12-20. Both extractors can rebuild a database from any capture with `--from-cache --cache-dir`.
+- **Raw copies of MikroTik's manual on the `manual-raw` branch.** A daily job saves every `/docs` page (Markdown and rendered HTML) and every CLI Reference tree, and commits when something changed. The history starts on 2026-12-20. Both extractors read a capture with `--from-cache --cache-dir`.
 
 ### Changed
 

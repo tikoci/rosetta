@@ -314,7 +314,7 @@ bun run src/extract-cliref.ts --from-cache --cache-dir=../manual-raw/cli-referen
 bun run src/capture-manual.ts --out=../manual-raw   # about 4 minutes, 4,000 requests
 ```
 
-`--out` must be a clean checkout of the `manual-raw` branch, not a detached older commit. One failed page fails the whole run and nothing is written or committed. If the push fails, the run keeps the capture as an artifact. The capture never parses a page, so a format change that breaks an extractor is still saved. The tip matches what the site served that day: pages and versions MikroTik removed are only in the branch's history.
+`--out` must be a clean checkout of the `manual-raw` branch, not a detached older commit. One failed page fails the whole run and nothing is written or committed. If the push fails, the run keeps the capture as an artifact. If writing itself is interrupted, `git restore . && git clean -fd` in that checkout brings back the last capture. The capture never parses a page, so a day when MikroTik's format or its own page lists would stop an extractor is still saved, with a warning when the lists disagree. The tip matches what the site served that day: pages and versions MikroTik removed are only in the branch's history.
 
 ### Refreshing the product matrix
 

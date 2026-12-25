@@ -36,6 +36,7 @@ export async function get(url: string, retryDelayMs = 2_000): Promise<string | n
     let failure: string;
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+      if (res.redirected && !res.url.startsWith(`${BASE}/`)) throw new Error(`redirected to ${res.url}`);
       if (res.ok) return await res.text();
       if (res.status === 404) return null;
       failure = `HTTP ${res.status}`;
@@ -91,6 +92,7 @@ export async function fetchCapture(): Promise<Map<string, string>> {
   const llmsTxt = await getFirst([`${BASE}/llms.txt`]);
   const sitemapXml = await getFirst([`${BASE}/sitemap.xml`]);
   const sitemapUrls = parseSitemapLocs(sitemapXml);
+  if (sitemapUrls.length === 0) throw new Error("sitemap.xml lists no pages");
   files.set("pages/_llms.txt", llmsTxt);
 
   // Sitemap ∪ llms.txt, so a page missing from one list is still captured. The sitemap's
@@ -138,7 +140,9 @@ export async function fetchCapture(): Promise<Map<string, string>> {
       files.set(`${dir}/_sitemap.txt`, sitemapXml);
       for (const url of sitemapUrls) {
         const slug = cliRefSlug(url);
-        if (slug !== null) slugs.add(slug);
+        if (slug === null || slugs.has(slug)) continue;
+        slugs.add(slug);
+        console.log(`::warning::${tree.label}: ${slug} is in the sitemap but not llms.txt; extract-cliref will refuse this capture`);
       }
     }
     if (slugs.size === 0) throw new Error(`no CLI Reference pages found for ${tree.label}`);
@@ -196,7 +200,7 @@ export function assertCaptureCheckout(out: string): void {
   if (!existsSync(join(out, ".git")) || git("symbolic-ref", "--short", "HEAD") !== BRANCH) {
     throw new Error(`${resolve(out)} is not a checkout of the ${BRANCH} branch`);
   }
-  if (git("status", "--porcelain", "--ignored") !== "") throw new Error(`${resolve(out)} has uncommitted changes`);
+  if (git("status", "--porcelain", "--untracked-files=all", "--ignored") !== "") throw new Error(`${resolve(out)} has uncommitted changes`);
 }
 
 /** Replace the output directories with `files`. Paths come from fetched URLs, so each is checked. */

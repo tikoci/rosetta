@@ -52,7 +52,8 @@ jobs:
         run: |
           git add -A
           # _tree.json records the fetch time, so that line differs on every run.
-          if git diff --cached --quiet -I '"fetchedAt":'; then
+          if git diff --cached --quiet -- . ':(exclude)cli-reference/*/_tree.json' &&
+            git diff --cached --quiet -I '"fetchedAt":' -- 'cli-reference/*/_tree.json'; then
             echo "No change since $(git log -1 --format=%s)" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi

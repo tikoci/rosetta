@@ -127,6 +127,7 @@ describe("capture-manual", () => {
     ["an HTML error page served in place of Markdown", `${BASE}/docs/routing/dhcp.md`, "<html><body>Unavailable</body></html>", "not Markdown"],
     ["an empty page", `${BASE}/docs/routing/dhcp.md`, "\n", "not Markdown"],
     ["a missing version list", `${BASE}/cli-compare.json`, null, "served versions are unknown"],
+    ["a sitemap with no pages", `${BASE}/sitemap.xml`, "<urlset></urlset>", "lists no pages"],
     ["a page with no article", `${BASE}/docs/routing/dhcp/`, "<html><main></main></html>", "no complete <article>"],
   ])("%s fails the capture", async (_name, url, body, message) => {
     // markdownUrlsFor() falls back to <slug>/index.md after a 404.
@@ -177,6 +178,11 @@ describe("capture-manual", () => {
     await expect(fetchCapture()).rejects.toThrow("changed during the capture");
   });
 
+  test("a redirect to another host is refused", async () => {
+    serve(() => Object.defineProperties(new Response("# Elsewhere"), { redirected: { value: true }, url: { value: "https://example.com/" } }));
+    await expect(get(BASE, 0)).rejects.toThrow("redirected to https://example.com/");
+  });
+
   test("get retries 5xx, then gives up", async () => {
     let calls = 0;
     serve(() => (++calls < 3 ? new Response("busy", { status: 503 }) : new Response("ok")));
@@ -214,6 +220,7 @@ describe("capture-manual", () => {
     const dir = checkout();
     assertCaptureCheckout(dir);
     writeFileSync(join(dir, "untracked.txt"), "x");
+    git(dir, "config", "status.showUntrackedFiles", "no");
     expect(() => writeCapture(dir, new Map([["pages/docs/new.md", "new"]]))).toThrow("uncommitted changes");
     expect(existsSync(join(dir, "untracked.txt"))).toBe(true);
     commit(dir);
