@@ -125,6 +125,7 @@ describe("capture-manual", () => {
     ["a CLI Reference page missing from an older tree", `${BASE}/docs/7.24/cli-reference/ip/address.md`, null, "HTTP 404"],
     ["HTML served in place of Markdown", `${BASE}/docs/routing/dhcp.md`, "<!DOCTYPE html><html></html>", "not Markdown"],
     ["an HTML error page served in place of Markdown", `${BASE}/docs/routing/dhcp.md`, "<html><body>Unavailable</body></html>", "not Markdown"],
+    ["an HTML error page for a page that documents no CLI path", `${BASE}/docs/cli-reference/compare-versions.md`, "<html></html>", "not Markdown"],
     ["an empty page", `${BASE}/docs/routing/dhcp.md`, "\n", "not Markdown"],
     ["a missing version list", `${BASE}/cli-compare.json`, null, "served versions are unknown"],
     ["a sitemap with no pages", `${BASE}/sitemap.xml`, "<urlset></urlset>", "lists no pages"],
@@ -172,6 +173,18 @@ describe("capture-manual", () => {
     let served = 0;
     serve((url) => {
       if (url === `${BASE}/${list}` && ++served > readsBefore) return new Response("changed");
+      const body = routes[url];
+      return typeof body === "string" ? new Response(body) : new Response("not found", { status: 404 });
+    });
+    await expect(fetchCapture()).rejects.toThrow("changed during the capture");
+  });
+
+  test("a default version that changes and changes back fails the capture", async () => {
+    const routes = site();
+    routes[`${BASE}/docs/7.26/llms.txt`] = llms("7.26", ["/docs/7.26/cli-reference/ip/address"]);
+    let served = 0;
+    serve((url) => {
+      if (url === `${BASE}/llms.txt` && ++served === 2) return new Response(String(routes[url]).replace("7.26", "7.24"));
       const body = routes[url];
       return typeof body === "string" ? new Response(body) : new Response("not found", { status: 404 });
     });

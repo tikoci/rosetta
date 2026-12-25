@@ -22,6 +22,7 @@
 
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
+import { parseManualVersion } from "./manual-version.ts";
 import { deriveRosettaId, parseSitemapLocs } from "./rosetta-id.ts";
 
 const BASE = "https://manual.mikrotik.com";
@@ -58,10 +59,13 @@ async function getFirst(urls: string[]): Promise<string> {
   throw new Error(`HTTP 404 fetching ${urls.join(" and ")}`);
 }
 
-async function getMarkdown(urls: string[]): Promise<string> {
-  const md = await getFirst(urls);
-  if (/^\s*(?:$|<!doctype|<html)/i.test(md)) throw new Error(`${urls[0]} served an empty or HTML page, not Markdown`);
+function checkMarkdown(md: string, url: string): string {
+  if (/^\s*(?:$|<!doctype|<html)/i.test(md)) throw new Error(`${url} served an empty or HTML page, not Markdown`);
   return md;
+}
+
+async function getMarkdown(urls: string[]): Promise<string> {
+  return checkMarkdown(await getFirst(urls), urls[0]);
 }
 
 /**
@@ -119,6 +123,9 @@ export async function fetchCapture(): Promise<Map<string, string>> {
   // It is the only list of older versions. The extractor can do without it because a release
   // archive also names them; here a 404 would drop those trees.
   if (compare === null || compareText === null) throw new Error("cli-compare.json is missing, so the served versions are unknown");
+  // resolveTreesLive() read llms.txt again; a deploy in between can give it another default version.
+  const version = parseManualVersion(llmsTxt);
+  if (!trees.some((t) => t.isDefault && t.label === version)) throw new Error(`${BASE}/llms.txt changed during the capture; run it again`);
   files.set("cli-reference/_cli-compare.json", compareText);
   // Every list the inventory came from, re-read at the end.
   const lists = [
@@ -167,7 +174,7 @@ export async function fetchCapture(): Promise<Map<string, string>> {
         if (md === null) {
           absent.push(url);
           console.log(`::warning::${tree.label}: ${slug} is listed but returned 404`);
-        } else files.set(`${dir}/${cacheName(slug)}`, md);
+        } else files.set(`${dir}/${cacheName(slug)}`, checkMarkdown(md, url));
       });
     }
     jobs.push(async () => {
