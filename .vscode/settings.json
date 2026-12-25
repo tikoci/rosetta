@@ -17,7 +17,6 @@
   },
   "biome.lsp.bin": "node_modules/@biomejs/biome/bin/biome",
   "markdown.validate.ignoredLinks": [
-    "../CLAUDE.md",
     "../DESIGN.md",
     "../BACKLOG.md"
   ],

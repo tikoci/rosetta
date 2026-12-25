@@ -1,6 +1,6 @@
 ---
 description: "MCP and browse are paired surfaces. Every MCP tool must remain reachable from the TUI, and dot-commands are the raw parity contract."
-applyTo: "src/mcp.ts, src/browse.ts, src/query.ts, src/browse-parity.test.ts, src/mcp-contract.test.ts, README.md, CLAUDE.md"
+applyTo: "src/mcp.ts, src/browse.ts, src/query.ts, src/browse-parity.test.ts, src/mcp-contract.test.ts, README.md, AGENTS.md"
 ---
 # TUI/MCP parity
 

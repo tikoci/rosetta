@@ -173,7 +173,7 @@ export function isDevInvocation(mode: InvocationMode): boolean {
 /**
  * Current product-matrix snapshot, relative to the project root.
  *
- * Snapshots are date-stamped and committed under `matrix/` (see `matrix/CLAUDE.md`).
+ * Snapshots are date-stamped and committed under `matrix/` (see `matrix/AGENTS.md`).
  * Five entry points read this file — extract-devices, extract-hardware-catalog,
  * build-device-map, assess-hardware, assess-www — and they must all read the *same*
  * snapshot, or the `devices` table and the hardware overlay silently describe

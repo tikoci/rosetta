@@ -16,19 +16,19 @@ gitignore: true
 
 ignores:
   # LLM instruction files (mirror .markdownlintignore)
-  - "CLAUDE.md"
-  - "AGENTS.md"
+  - "**/CLAUDE.md"
+  - "**/AGENTS.md"
   - ".github/copilot-instructions.md"
   - ".github/instructions/**"
-  # Repo-local Copilot prompt/skill workflows — also agent-facing, not rendered docs
+  # Copilot prompts and repo skills — also agent-facing, not rendered docs
   - ".github/prompts/**"
-  - ".github/skills/**"
-  # Repo-local symlinks to prompt/skill for Claude Code
+  - ".agents/skills/**"
+  # Claude Code symlink to .agents/skills
   - ".claude/prompts/**"
   - ".claude/skills/**"
   # Test fixtures — intentionally malformed Markdown that exercises the parser
   - "fixtures/**"
-  # Frozen archive of the pre-2026-07 task queue (CLAUDE.md) — grep-able history,
+  # Frozen archive of the pre-2026-07 task queue (AGENTS.md) — grep-able history,
   # not rendered docs; each T-*.md is frontmatter-then-body markdownlint reads as
   # multiple H1s. Not worth reflowing dead files.
   - "tasks/**"
