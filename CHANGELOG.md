@@ -22,6 +22,10 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Raw copies of MikroTik's manual on the `manual-raw` branch.** A daily job saves every `/docs` page (Markdown and rendered HTML) and every CLI Reference tree, and commits when something changed. The history starts on 2026-12-20. Both extractors can rebuild a database from any capture with `--from-cache --cache-dir`.
+
 ### Changed
 
 - **The database is about 80% smaller: 95 MB on disk instead of 492 MB, and a 23 MB download instead of 104 MB** (measured on v0.12.2 data). `command_versions` stored one row per command path per RouterOS version. Each distinct list of versions is now stored once, and `command_versions` is a view with the same rows, so no history is dropped and SQL that reads it still works. `routeros_command_version_check` and `routeros_command_diff` return the same answers faster. DB schema is now v13; direct writes to `command_versions` no longer work.

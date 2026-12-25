@@ -2,9 +2,9 @@
 id: B-0028-datasets-first-cli-reference-era
 topic: Restructure rosetta around MikroTik's CLI Reference — datasets first, a search index built from them, and about five MCP tools
 status: resolved
-related_tasks: ["#269", "#271", "#257", "#173", "#104", "#230", "#250", "#219", "#220", "#221", "#223", "#224", "#279", "tikoci/restraml#132"]
+related_tasks: ["#269", "#271", "#257", "#173", "#104", "#230", "#250", "#219", "#220", "#221", "#223", "#224", "#279", "#283", "tikoci/restraml#132"]
 created: 2026-12-23
-last_revisited: 2026-12-24
+last_revisited: 2026-12-25
 ---
 
 # Question
@@ -241,8 +241,7 @@ from MikroTik's edit, hold one side still:
 - **Same extractor, two inputs.** Run the new extractor on the saved pages and on today's. Any difference is
   MikroTik's.
 
-This needs saved raw copies of the manual, both `.md` and HTML. The CLI Reference already has a raw archive
-for retained versions; the manual pages don't.
+The saved pages are on the `manual-raw` branch, both `.md` and HTML (#283).
 
 | Question | Check | On failure |
 |---|---|---|
@@ -300,5 +299,6 @@ Steps 5 and 9 don't depend on the MCP change. They can move earlier, in that ord
   release has been tried. npm shows about 2,500 downloads a month, so some users will notice.
 - **Does centrs need inspect history too**, or only the CLI Reference? It decides how much of the
   command-history dataset becomes a contract.
-- **Where the raw copies live.** Pages change almost daily, so decide how often to save them and whether they
-  go in a release asset or a separate store. The rights check applies to anything public.
+- **Where the raw copies live.** Settled 2026-12-25: the public `manual-raw` branch, checked daily and committed
+  only on a change (#283). MikroTik knows about rosetta and the maintainer has no concern about cached manual pages
+  on GitHub. The rights check still applies to product documents and transcripts.

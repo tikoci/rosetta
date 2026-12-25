@@ -129,7 +129,7 @@ function cliRefPathSlug(urlOrPath: string, cliPrefix: string): string | null {
 }
 
 /** Cache filename for a slug: "interface/bridge" -> "interface__bridge.md". */
-function cacheName(slug: string): string {
+export function cacheName(slug: string): string {
   return `${slug.replace(/\//g, "__")}.md`;
 }
 
@@ -328,7 +328,7 @@ async function fetchText(url: string): Promise<{ status: number; text: string }>
  * cli-compare.json itself: 404 → warn and fall back to the default and archived trees; a 200
  * that does not parse → throw (parseCliCompare).
  */
-async function resolveTreesLive(
+export async function resolveTreesLive(
   archive: ReadonlyMap<string, ArchivedTree>,
 ): Promise<{ trees: CliRefTree[]; compare: CliCompare | null; compareText: string | null }> {
   const fetchedAt = new Date().toISOString();
