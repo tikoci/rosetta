@@ -18,7 +18,7 @@ applyTo: "src/db.ts"
 - `properties` + `properties_fts` — Docusaurus table/bullet properties plus historical Confluence properties (FK → pages; table-derived rows link to `page_table_rows`)
 - `commands` — command tree entries from inspect.json (FK → pages for linked dirs)
 - `ros_versions` — tracked RouterOS versions with channel metadata
-- `command_versions` — junction: command_path × ros_version (full extracted history)
+- `command_versions` — view: command_path × ros_version (full extracted history), stored in `command_path_sets` + `command_version_sets`; write through `replaceVersionPaths()`
 - `schema_nodes` + `schema_node_presence` — multi-arch deep-inspect schema; presence is pruned to active channel heads in release DBs
 - `devices` + `devices_fts` — MikroTik products with hardware specs (from product matrix CSV)
 - `device_test_results` — benchmark rows per device (ethernet/IPSec throughput)

@@ -14,7 +14,7 @@
  *   callouts         — note/warning/info callout blocks from pages
  *   callouts_fts     — FTS5 over callout content
  *   commands         — RouterOS command tree from inspect.json (latest version)
- *   command_versions — junction: which commands exist in which RouterOS versions
+ *   command_versions — view: which commands exist in which RouterOS versions (command-versions.ts)
  *   ros_versions     — metadata for each extracted RouterOS version
  *   schema_nodes     — structured command tree from deep-inspect.json (richer desc, arch, completion)
  *   schema_node_presence — junction: which schema_nodes exist in which versions
@@ -38,6 +38,7 @@
  */
 
 import { Database } from "bun:sqlite";
+import { createCommandVersionsSchema } from "./command-versions.ts";
 import { classifyDbGrounding, detectMode, isManagedDbPath, newerLocalVersions, resolveDbPath, resolveVersion, SCHEMA_VERSION } from "./paths.ts";
 import { compareVersions } from "./version-compare.ts";
 
@@ -78,18 +79,23 @@ export const DB_READONLY = isManagedDbPath(DB_PATH);
 
 export const db = DB_READONLY ? new Database(DB_PATH, { readonly: true }) : new Database(DB_PATH);
 
+/** Drop and recreate a view as one step, so another process running initDb() never sees it missing or half replaced. */
+function replaceView(name: string, createSql: string) {
+  db.transaction(() => {
+    db.run(`DROP VIEW IF EXISTS ${name};`);
+    db.run(createSql);
+  }).immediate();
+}
+
 export function initDb() {
   if (DB_READONLY) {
     db.run("PRAGMA foreign_keys=ON;");
     return;
   }
+  // Long enough to wait out another process converting this DB to schema v13 (about 13s).
+  db.run("PRAGMA busy_timeout=60000;");
   db.run("PRAGMA journal_mode=WAL;");
   db.run("PRAGMA foreign_keys=ON;");
-  // Stamp schema version unconditionally — initDb() is only called by extractors
-  // (which produce a current-schema DB) and by the MCP server after the version
-  // check in mcp.ts. If you ever need to open a DB read-only without touching
-  // user_version, call `db.run("PRAGMA foreign_keys=ON;")` directly and skip initDb().
-  db.run(`PRAGMA user_version = ${SCHEMA_VERSION};`);
   db.run(`CREATE TABLE IF NOT EXISTS schema_migrations (
     version TEXT PRIMARY KEY,
     applied_at TEXT NOT NULL
@@ -398,10 +404,8 @@ export function initDb() {
   // catch-all for forward-compat: anything restraml later emits lands here
   // first and gets promoted to a column once shape is stable.
   //
-  // command_versions intentionally has no FK to ros_versions — the composite
-  // PK on the parent makes a single-column FK invalid, and command_versions
-  // is slated for replacement by schema_node_presence in the upcoming
-  // schema_nodes refactor (BACKLOG.md "Multi-arch schema import").
+  // command_versions has no FK to ros_versions: the composite PK on the parent
+  // makes a single-column FK invalid.
 
   // Migration: legacy ros_versions had `version TEXT PRIMARY KEY` with no
   // arch column. Detect via PRAGMA table_info and rebuild both tables in
@@ -478,13 +482,7 @@ export function initDb() {
     }
   }
 
-  db.run(`CREATE TABLE IF NOT EXISTS command_versions (
-    command_path TEXT NOT NULL,
-    ros_version  TEXT NOT NULL,
-    PRIMARY KEY (command_path, ros_version)
-  );`);
-
-  db.run(`CREATE INDEX IF NOT EXISTS idx_cmdver_version ON command_versions(ros_version);`);
+  createCommandVersionsSchema(db);
 
   // -- Schema nodes (structured command tree from deep-inspect.json) --
   //
@@ -702,8 +700,7 @@ export function initDb() {
   // child command's arg nodes; Command entries match their direct arg children.
   // Definition + rationale live in the exported CLIREF_FIELD_VIEW_SQL constant so tests
   // exercise the shipped SQL rather than a hand-copied duplicate.
-  db.run(`DROP VIEW IF EXISTS cliref_field_inspect_links;`);
-  db.run(CLIREF_FIELD_VIEW_SQL);
+  replaceView("cliref_field_inspect_links", CLIREF_FIELD_VIEW_SQL);
 
   // -- Devices (MikroTik product matrix) --
 
@@ -859,8 +856,7 @@ export function initDb() {
   // always take effect. The join is on device_id (the FK captured fresh at build
   // time); extract-hardware-catalog.ts validates that FK against devices.product_name — the
   // UNIQUE, rename-stable key — on every write so a stale AUTOINCREMENT link fails loud.
-  db.run("DROP VIEW IF EXISTS device_overview;");
-  db.run(`CREATE VIEW device_overview AS
+  replaceView("device_overview", `CREATE VIEW device_overview AS
     SELECT
       hc.rosetta_device_id,
       hc.name,
@@ -1101,6 +1097,12 @@ export function initDb() {
   db.run(`CREATE INDEX IF NOT EXISTS idx_glossary_term ON glossary(term);`);
 
   seedGlossary();
+
+  // Stamped last, so a DB whose upgrade was interrupted keeps its old version. initDb() is only
+  // called by extractors (which produce a current-schema DB) and by the MCP server after the
+  // version check in mcp.ts. To open a DB read-only without touching user_version, call
+  // `db.run("PRAGMA foreign_keys=ON;")` directly and skip initDb().
+  db.run(`PRAGMA user_version = ${SCHEMA_VERSION};`);
 }
 
 /**
@@ -1239,7 +1241,7 @@ function versionRange(sql: string): [string | null, string | null] {
  * (7.9–7.23beta2 while the DB served 7.25rc1).
  */
 export function getCommandVersionRange(): { min: string | null; max: string | null } {
-  const [min, max] = versionRange("SELECT DISTINCT ros_version AS version FROM command_versions");
+  const [min, max] = versionRange("SELECT DISTINCT ros_version AS version FROM command_version_sets");
   return { min, max };
 }
 
@@ -1266,7 +1268,7 @@ export function getCommandVersionArches(): Map<string, string[]> {
   const rows = db
     .prepare(
       `SELECT version, arch FROM ros_versions
-       WHERE version IN (SELECT DISTINCT ros_version FROM command_versions)
+       WHERE version IN (SELECT ros_version FROM command_version_sets)
        ORDER BY arch`,
     )
     .all() as Array<{ version: string; arch: string }>;

@@ -14,6 +14,7 @@
 
 import { Database } from "bun:sqlite";
 import { beforeAll, describe, expect, test } from "bun:test";
+import { createCommandVersionsSchema } from "./command-versions.ts";
 import type { FlatNode } from "./extract-schema.ts";
 import { importSchemaNodes, mergeArchNodes, parseDesc, walk, writeCommandVersions } from "./extract-schema.ts";
 
@@ -74,10 +75,7 @@ function createTestDb(): Database {
     description TEXT, ros_version TEXT
   );`);
 
-  db.run(`CREATE TABLE command_versions (
-    command_path TEXT NOT NULL, ros_version TEXT NOT NULL,
-    PRIMARY KEY (command_path, ros_version)
-  );`);
+  createCommandVersionsSchema(db);
 
   db.run(`CREATE TABLE ros_versions (
     version TEXT NOT NULL, arch TEXT NOT NULL DEFAULT 'x86',

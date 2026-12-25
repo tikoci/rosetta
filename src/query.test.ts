@@ -14,6 +14,7 @@ import { writeCommandVersions } from "./extract-schema.ts";
 process.env.DB_PATH = ":memory:";
 
 // Dynamic imports so the env-var assignment above is visible to db.ts
+const { replaceVersionPaths } = await import("./command-versions.ts");
 const { db, initDb, getDbStats, getCommandVersionRange, checkSchemaVersion, SCHEMA_VERSION, DB_PATH } = await import("./db.ts");
 
 // Hard guard: if some other test file imported db.ts before us with a real
@@ -83,7 +84,8 @@ beforeAll(() => {
   db.run("DELETE FROM devices");
   db.run("DELETE FROM schema_node_presence");
   db.run("DELETE FROM schema_nodes");
-  db.run("DELETE FROM command_versions");
+  db.run("DELETE FROM command_path_sets");
+  db.run("DELETE FROM command_version_sets");
   db.run("DELETE FROM commands");
   db.run("DELETE FROM ros_versions");
   db.run("DELETE FROM callouts");
@@ -328,23 +330,11 @@ beforeAll(() => {
     VALUES (109, '/ip/firewall/nat', 'nat', 'dir', '/ip/firewall', NULL, 'NAT rules', '7.22'),
     (110, '/ip/firewall/nat/add/action', 'action', 'arg', '/ip/firewall/nat/add', NULL, NULL, '7.22')`);
 
-  db.run(`INSERT INTO command_versions (command_path, ros_version)
-    VALUES ('/ip/dhcp-server', '7.22')`);
-  db.run(`INSERT INTO command_versions (command_path, ros_version)
-    VALUES ('/ip/dhcp-server', '7.9')`);
-  db.run(`INSERT INTO command_versions (command_path, ros_version)
-    VALUES ('/ip/firewall/filter', '7.22')`);
-
-  // Extra command_versions entries to support diffCommandVersions tests
-  // /ip/dhcp-server/lease only in 7.22 (added)
-  db.run(`INSERT INTO command_versions (command_path, ros_version)
-    VALUES ('/ip/dhcp-server/lease', '7.22')`);
-  // /ip/old-feature only in 7.9 (removed by 7.22)
-  db.run(`INSERT INTO command_versions (command_path, ros_version)
-    VALUES ('/ip/old-feature', '7.9')`);
-  // /other/path only in 7.10.2 (outside /ip prefix for prefix-filter test)
-  db.run(`INSERT INTO command_versions (command_path, ros_version)
-    VALUES ('/other/path', '7.10.2')`);
+  // For diffCommandVersions: dhcp-server/lease is added in 7.22, old-feature is gone by 7.22, and
+  // /other/path sits outside the /ip prefix.
+  replaceVersionPaths(db, "7.9", ["/ip/dhcp-server", "/ip/old-feature"]);
+  replaceVersionPaths(db, "7.10.2", ["/other/path"]);
+  replaceVersionPaths(db, "7.22", ["/ip/dhcp-server", "/ip/firewall/filter", "/ip/dhcp-server/lease"]);
 
   // Device fixtures for searchDevices tests
   db.run(`INSERT INTO devices
@@ -1979,15 +1969,14 @@ describe("command-version arch coverage (#91)", () => {
       ('9.2', 'x86', 'stable', 0, 'now'), ('9.2', 'arm64', 'stable', 0, 'now'),
       ('9.3', 'x86', 'stable', 0, 'now'),
       ('9.4', 'x86', 'stable', 0, 'now'), ('9.4', 'arm64', 'stable', 0, 'now')`);
-    db.run(`INSERT INTO command_versions (command_path, ros_version) VALUES
-      ('/interface/ethernet/switch', '9.2'), ('/interface/ethernet/switch', '9.4'),
-      ('/system/gap-fixture', '9.2'), ('/system/gap-fixture', '9.4'),
-      ('/system/identity-fixture', '9.2'), ('/system/identity-fixture', '9.3'), ('/system/identity-fixture', '9.4')`);
+    replaceVersionPaths(db, "9.2", ["/interface/ethernet/switch", "/system/gap-fixture", "/system/identity-fixture"]);
+    replaceVersionPaths(db, "9.3", ["/system/identity-fixture"]);
+    replaceVersionPaths(db, "9.4", ["/interface/ethernet/switch", "/system/gap-fixture", "/system/identity-fixture"]);
     db.run(`INSERT INTO schema_nodes (path, name, type, parent_path, dir_role, _arch)
       VALUES ('/interface/ethernet/switch', 'switch', 'dir', '/interface/ethernet', 'list', 'arm64')`);
   });
   afterAll(() => {
-    db.run(`DELETE FROM command_versions WHERE ros_version IN ('9.2', '9.3', '9.4')`);
+    for (const v of ["9.2", "9.3", "9.4"]) replaceVersionPaths(db, v, []);
     db.run(`DELETE FROM ros_versions WHERE version IN ('9.2', '9.3', '9.4')`);
     db.run(`DELETE FROM schema_nodes WHERE path = '/interface/ethernet/switch'`);
   });
@@ -2894,7 +2883,7 @@ describe("schema", () => {
     const expected = [
       "pages", "properties", "callouts", "sections",
       "page_tables", "page_table_rows", "page_table_cells",
-      "commands", "command_versions", "ros_versions",
+      "commands", "command_path_sets", "command_version_sets", "ros_versions",
       "devices", "device_test_results", "changelogs", "schema_migrations",
       "videos", "video_segments",
       "skills", "skill_references",
@@ -3010,11 +2999,11 @@ describe("getCommandVersionRange", () => {
   // `9.1beta2` sorts after `9.1beta10` as text, so a comparator that drops the prerelease counter
   // ties them and reports whichever SQLite returned last: the older beta2.
   afterAll(() => {
-    db.run(`DELETE FROM command_versions WHERE ros_version IN ('9.1beta2', '9.1beta10')`);
+    for (const v of ["9.1beta2", "9.1beta10"]) replaceVersionPaths(db, v, []);
   });
 
   test("orders prerelease counters numerically, so the newest beta is the maximum", () => {
-    db.run(`INSERT INTO command_versions (command_path, ros_version) VALUES ('/ip', '9.1beta2'), ('/ip', '9.1beta10')`);
+    for (const v of ["9.1beta2", "9.1beta10"]) replaceVersionPaths(db, v, ["/ip"]);
     expect(getCommandVersionRange().max).toBe("9.1beta10");
   });
 });

@@ -228,8 +228,12 @@ export const MATRIX_CSV_RELATIVE_PATH = "matrix/2026-12-20/matrix.csv";
  *         into `cliref_standard` (#193), and records its `cli_compare_mismatches`. initDb()
  *         drops a pre-v12 overlay, including an unreleased v12 one without the landing
  *         page or that count; extract-cliref rebuilds it.
+ *   v13 — `command_versions` becomes a view over `command_version_sets` and
+ *         `command_path_sets` (command-versions.ts), about 380 MB smaller with the same
+ *         rows. Reads are unchanged; writes go through replaceVersionPaths(). initDb()
+ *         converts a v12 table in place.
  */
-export const SCHEMA_VERSION = 12;
+export const SCHEMA_VERSION = 13;
 
 /**
  * Resolve the version string.

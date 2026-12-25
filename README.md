@@ -63,7 +63,7 @@ The `/app` system cannot install anything until a storage disk is selected: with
 /app/settings/set disk=<disk-name>
 ```
 
-Allow at least 2 GB of free space on that disk — the extracted app is up to ~1 GB, and RouterOS copies the ~415 MB database aside when the container first writes to it. No LAN bridge is required: without one the app runs on an internal NAT network with automatic port redirects. (On CHR, attach a second disk first — the system disk cannot be used for `/app` storage.)
+Allow at least 2 GB of free space on that disk — the extracted app is up to ~1 GB, and RouterOS copies the database (up to ~500 MB) aside when the container first writes to it. No LAN bridge is required: without one the app runs on an internal NAT network with automatic port redirects. (On CHR, attach a second disk first — the system disk cannot be used for `/app` storage.)
 
 ### 3. Add the rosetta app
 
