@@ -15,6 +15,7 @@
 
 Drop one-line thoughts here. Promote later — to an issue if it gains shape, to a briefing if it needs thinking-first, or delete if it doesn't survive a re-read.
 
+- Manual links in property descriptions are broken: all 6 in v0.12.2 return 404. MikroTik's `.md` files write `./docs/…` meaning the site root, and `resolveLinkTarget()` in `extract-docusaurus.ts` resolves it against the page. Page text may carry the same links unresolved (3,524 in the 2026-12-25 capture). Also, a live run stores page URLs with a trailing slash and `--from-cache` stores them without one, so the two runs don't match exactly (#284 review).
 - Keep merging `actions/setup-node`, `actions/upload-artifact`, and Docker action Dependabot bumps before GitHub's forced runtime transitions turn warnings into failures.
 - Benchmark feedback loop: periodically compare retrieval/explain changes against [tikoci/bench-routeros-tools](https://github.com/tikoci/bench-routeros-tools); promote `route-blackhole`, version-new Wi-Fi `ssid=`, and skill-vs-raw-doc packaging into rosetta fixtures when the benchmark corpus stabilizes.
 - Session-start DB grounding hook for Claude Code: run `db-doctor` from a shared `.claude/settings.json`. Dropped from #266 because `probeDb()` opens the DB read-write and can checkpoint a WAL file a running server holds, a slow probe gives no verdict, and tracking that path silently replaces a contributor's ignored copy. Needs a read-only probe, its own deadline with a `NOT CHECKED` result, tests, and a path that isn't already in use.

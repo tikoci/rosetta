@@ -293,6 +293,29 @@ Before cutting a corpus release, check these inputs separately from CI:
 | Changelog patch probing | Runs the normal live changelog extractor. | `make extract-changelogs-extended` is exploratory unless the release workflow is changed to use it. |
 | RouterOS versions, product tests, skills | Fetched live in release CI. | No local cache refresh is required for normal release prep. |
 
+### Raw copies of the manual
+
+The [`manual-raw`](https://github.com/tikoci/rosetta/tree/manual-raw) branch holds copies of manual.mikrotik.com as served, one commit per capture that found a change (#283). It shares no history with `main` and is never merged. `.github/workflows/manual-capture.yml` runs `src/capture-manual.ts` daily and commits the result.
+
+| Path on the branch | What |
+| --- | --- |
+| `pages/` | `/docs` pages as Markdown, plus `llms.txt` |
+| `cli-reference/<version>/` | One CLI Reference tree per served manual version |
+| `html/docs/` | The same `/docs` pages as rendered HTML, `<article>` only, because the page wrapper changes on every site deploy |
+
+The first commit (2026-12-20) has no HTML. To rebuild from a capture, or run one by hand:
+
+```sh
+git fetch origin manual-raw
+git worktree add ../manual-raw manual-raw       # latest capture; add --detach and a commit for an older one
+export DB_PATH=/tmp/capture.db                  # not the repo's ros-help.db
+bun run src/extract-docusaurus.ts --from-cache --cache-dir=../manual-raw/pages
+bun run src/extract-cliref.ts --from-cache --cache-dir=../manual-raw/cli-reference --reconcile-report=/tmp/reconcile.tsv
+bun run src/capture-manual.ts --out=../manual-raw   # about 4 minutes, 4,000 requests
+```
+
+`--out` must be a clean checkout of the `manual-raw` branch, not a detached older commit. One failed page fails the whole run and nothing is written or committed. If the push fails, the run keeps the capture as an artifact. If writing itself is interrupted, `git restore . && git clean -fd` in that checkout brings back the last capture. The capture never parses a page, so a day when MikroTik's format or its own page lists would stop an extractor is still saved, with a warning when the lists disagree. A listed version, or a listed page that documents no CLI path, is left out with a warning if it returns 404 both during the run and at the end of it. The tip matches what the site served that day: pages and versions MikroTik removed are only in the branch's history.
+
 ### Refreshing the product matrix
 
 The five entry points that read the matrix (extract-devices, extract-hardware-catalog, build-device-map, assess-hardware, assess-www) all read `MATRIX_CSV_RELATIVE_PATH` in `src/paths.ts`. Committing a new `matrix/YYYY-MM-DD/` directory without bumping it changes nothing.

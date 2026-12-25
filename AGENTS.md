@@ -182,6 +182,8 @@ Where rosetta differs, House exceptions says how; adopt the rest as the work tou
 - **Trust the local DB** before grounding a claim: repo-root `ros-help.db` is untrusted until
   `make db-doctor` says OK; `make db-sync` fetches the latest CI release DB (stop clients holding
   the file first).
+- **What the manual said before**: MikroTik edits it almost daily. The `manual-raw` branch has daily raw
+  copies, readable with `--from-cache --cache-dir`; see `MANUAL.md` → "Raw copies of the manual".
 - **Current corpus counts** → `routeros_stats`, never numbers copied into docs.
 - **Current direction**: `briefings/B-0028-datasets-first-cli-reference-era.md` (#269): datasets
   first, the CLI Reference first for properties with prose filling gaps, and about five MCP tools
