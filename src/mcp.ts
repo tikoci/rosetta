@@ -933,7 +933,8 @@ Returns:
 - confidence: high/medium/low/none from the CLI canonicalizer
 - args: parsed key=value args with first property match, lookup confidence, and source
   (manual or cli-reference) when found; a read-only CLI Reference field is not a match
-- warnings: no-command, low-confidence, unknown-arg (rosetta matched nothing for this menu in the CLI
+- warnings: no-command, unknown-command (names the word that is neither a command nor a submenu;
+  canonical.path is then the longest known menu and verb is empty), low-confidence, unknown-arg (rosetta matched nothing for this menu in the CLI
   Reference or a menu-aligned manual page — a lookup gap, not proof the argument is invalid), no-description (listed for this menu, so it exists, but MikroTik has
   not described it — missing documentation, not an invalid argument), command-not-in-version, or
   model-context-unused signals
@@ -1298,6 +1299,7 @@ If the command exists in our earliest tracked version, a note warns that it like
 predates our data — check the documentation page for earlier version references.
 Most older versions were extracted for x86 only; absent_in_single_arch_versions lists the ones
 where a missing path proves nothing (e.g. arm64-only switch-chip menus), and the note says so.
+A path with no version data at all is judged by the nearest path above it that exists, and the note says which versions count.
 
 Useful for answering "is /container supported in 7.12?" or "when was /ip/firewall/raw added?".
 

@@ -8,6 +8,7 @@
  * ensure this env-var assignment wins over Bun's static-import hoisting.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { writeCommandVersions } from "./extract-schema.ts";
 
 // Set BEFORE any import that transitively loads db.ts
 process.env.DB_PATH = ":memory:";
@@ -1624,6 +1625,156 @@ describe("explainCommand", () => {
     expect(result.args).toEqual([]);
     expect(result.warnings.some((warning) => warning.kind === "no-command")).toBe(true);
   });
+
+  describe("unrecognized verb (#277)", () => {
+    const unknownCommand = (command: string) => {
+      const result = explainCommand(command);
+      const warning = result.warnings.find((w) => w.kind === "unknown-command");
+      expect(result.warnings.map((w) => w.kind)).not.toContain("no-command");
+      return { menu: result.canonical?.path, verb: result.canonical?.verb, token: warning?.command, args: result.canonical?.args };
+    };
+
+    test("reports the known menu, names the token, and looks everything up at that menu", () => {
+      const result = explainCommand("/interface/bridge/port/ad 192.0.2.1/24 pvid=10", "7.22");
+      expect(result.canonical).toEqual({
+        path: "/interface/bridge/port", verb: "", args: ["192.0.2.1/24", "pvid=10"], confidence: "medium",
+      });
+      expect(result.args[0].property).toMatchObject({ name: "pvid", confidence: "high" });
+      expect(result.version_check?.command_path).toBe("/interface/bridge/port");
+      const warning = result.warnings.find((w) => w.kind === "unknown-command");
+      expect(warning).toMatchObject({ command: "ad" });
+      expect(warning?.message).toContain('"ad" is not a command or submenu of /interface/bridge/port');
+      expect(warning?.suggestion).toContain('routeros_command_tree path="/interface/bridge/port"');
+      expect(result.warnings.map((w) => w.kind)).not.toContain("unknown-arg");
+      expect(JSON.stringify(result.warnings)).not.toContain("/interface/bridge/port/ad");
+    });
+
+    test("keeps the command when no argument has a key=value form", () => {
+      expect(unknownCommand("/interface/bridge/monit bridge1 once")).toEqual({
+        menu: "/interface/bridge", verb: "", token: "monit", args: ["bridge1", "once"],
+      });
+      expect(unknownCommand("/ip/firewall/filter/ad")).toEqual({
+        menu: "/ip/firewall/filter", verb: "", token: "ad", args: [],
+      });
+    });
+
+    test.each([
+      ["relative path", "ip firewall filter ad foo chain=input"],
+      ["path line, then command line", "/ip/firewall/filter\nad foo chain=input"],
+      ["block", "/ip/firewall/filter { ad foo chain=input }"],
+      ["subshell", ":put [/ip/firewall/filter/ad foo chain=input]"],
+      ["first of several commands", "/ip/firewall/filter/ad foo chain=input; /ip/firewall/nat/print"],
+    ])("%s", (_name, command) => {
+      expect(unknownCommand(command)).toEqual({
+        menu: "/ip/firewall/filter", verb: "", token: "ad", args: ["foo", "chain=input"],
+      });
+    });
+
+    test("a known verb in the argument's subshell does not hide the unknown one", () => {
+      expect(unknownCommand("/ip/firewall/filter/remove-x [find chain=input]")).toMatchObject({
+        menu: "/ip/firewall/filter", token: "remove-x",
+      });
+    });
+
+    test("a path whose first segment is unknown resolves to root, without a root version check", () => {
+      expect(unknownCommand("/zzz/foo bar x=1")).toEqual({ menu: "/", verb: "", token: "zzz", args: ["foo", "bar", "x=1"] });
+      const result = explainCommand("/zzz/foo bar x=1", "7.22");
+      expect(result.version_check).toBeUndefined();
+      expect(result.warnings.map((w) => w.kind)).not.toContain("command-not-in-version");
+      expect(result.warnings.find((w) => w.kind === "unknown-command")?.suggestion).toContain('path=""');
+    });
+
+    test("a menu that only older versions have is still a known menu", () => {
+      writeCommandVersions(db, "9.5", [], ["/ip/old-menu", "/ip/old-menu/print"]);
+      try {
+        expect(unknownCommand("/ip/old-menu/ad foo x=1")).toMatchObject({ menu: "/ip/old-menu", token: "ad" });
+      } finally {
+        writeCommandVersions(db, "9.5", [], []);
+      }
+    });
+
+    // Anchors: what the parser already resolved stays as it was.
+    test.each([
+      ["known verb", "/ip/firewall/filter add chain=forward", { path: "/ip/firewall/filter", verb: "add", args: ["chain=forward"], confidence: "high" }],
+      ["known verb, bare argument", "/ip/firewall/filter/enable foo", { path: "/ip/firewall/filter", verb: "enable", args: ["foo"], confidence: "high" }],
+      ["verb that only its menu has", "/ip/x86-feature foo", { path: "/ip", verb: "x86-feature", args: ["foo"], confidence: "high" }],
+      ["known verb under an unknown menu", "/ip/new-menu/add foo x=1", { path: "/ip/new-menu", verb: "add", args: ["foo", "x=1"], confidence: "high" }],
+      ["known verb after an unknown menu line", "/ip/new-menu\nadd x=1", { path: "/ip/new-menu", verb: "add", args: ["x=1"], confidence: "medium" }],
+      ["known verb in a subshell under an unknown menu", ":put [/ip/new-menu/get foo]", { path: "/ip/new-menu", verb: "get", args: ["foo"], confidence: "high" }],
+      ["menu with arguments but no verb", "/ip/firewall/filter chain=input", { path: "/ip/firewall/filter", verb: "", args: ["chain=input"], confidence: "medium" }],
+      ["bare menu", "/ip/firewall/filter", null],
+      ["bare word", "hello", null],
+    ])("unchanged: %s", (_name, command, canonical) => {
+      const result = explainCommand(command);
+      expect(result.canonical).toEqual(canonical as typeof result.canonical);
+      expect(result.warnings.map((w) => w.kind)).not.toContain("unknown-command");
+    });
+
+    // The parser missed these verbs, but rosetta's data has them: read them right, without a warning.
+    test("a command only an older version has is the verb, even with only key=value arguments", () => {
+      const result = explainCommand("/ip/old-feature x=1");
+      expect(result.canonical).toEqual({ path: "/ip", verb: "old-feature", args: ["x=1"], confidence: "medium" });
+      expect(result.warnings.map((w) => w.kind)).not.toContain("no-command");
+    });
+
+    test("a root command (stored without a parent path) keeps its argument and its own version check", () => {
+      db.run(`INSERT INTO commands (path, name, type, parent_path, ros_version) VALUES ('/ping-fix', 'ping-fix', 'cmd', NULL, '7.22')`);
+      writeCommandVersions(db, "9.5", [], ["/ping-fix"]);
+      try {
+        const result = explainCommand("/ping-fix 192.0.2.1 count=3", "9.5");
+        expect(result.canonical).toEqual({ path: "/", verb: "ping-fix", args: ["192.0.2.1", "count=3"], confidence: "medium" });
+        expect(result.version_check?.versions).toEqual(["9.5"]);
+        expect(result.warnings.map((w) => w.kind)).toEqual(["unknown-arg"]);
+      } finally {
+        db.run("DELETE FROM commands WHERE path = '/ping-fix'");
+        writeCommandVersions(db, "9.5", [], []);
+      }
+    });
+
+    test("a command only other tracked versions have is read as the verb", () => {
+      const result = explainCommand("/ip/old-feature foo x=1");
+      expect(result.canonical).toEqual({ path: "/ip", verb: "old-feature", args: ["foo", "x=1"], confidence: "medium" });
+      expect(result.warnings.map((w) => w.kind)).not.toContain("unknown-command");
+    });
+
+    test("a menu and command only the CLI Reference has are known (hardware menus a CHR tree lacks)", () => {
+      db.run("BEGIN");
+      try {
+        db.run(`INSERT INTO cliref_trees (manual_version, base_url, is_default, fetched_at, retained, llms_txt, llms_sha256, landing_markdown, landing_sha256)
+          VALUES ('9.77', 'https://example.invalid/277', 0, 'now', 1, '', '', '', '')`);
+        db.run(`INSERT INTO cliref_pages (id, manual_version, slug, url, toc_name, toc_group, source_markdown, source_sha256, source_order)
+          VALUES (27700, '9.77', 'interface', 'https://example.invalid/277/interface', 'interface', 'interface', '', '', 0)`);
+        db.run(`INSERT INTO cliref_entries (page_id, source_heading, source_path, source_type, heading_level, description_markdown, source_order, source_line, source_end_line)
+          VALUES (27700, 'w60g-fix', 'interface/w60g-fix', 'Directory', 2, '', 0, 1, 1), (27700, 'align', 'interface/w60g-fix/align', 'Command', 3, '', 1, 2, 2)`);
+        expect(explainCommand("/interface/w60g-fix/align radio1").canonical).toMatchObject({
+          path: "/interface/w60g-fix", verb: "align", args: ["radio1"],
+        });
+        const keyed = explainCommand("/interface/w60g-fix/align radio=1");
+        expect(keyed.canonical).toMatchObject({ path: "/interface/w60g-fix", verb: "align", args: ["radio=1"] });
+        expect(keyed.warnings.map((w) => w.kind)).not.toContain("no-command");
+        const result = explainCommand("/interface/w60g-fix/align-x radio1");
+        expect(result.canonical?.path).toBe("/interface/w60g-fix");
+        expect(result.warnings.find((w) => w.kind === "unknown-command")).toMatchObject({
+          command: "align-x", suggestion: expect.stringContaining("routeros_search"),
+        });
+      } finally {
+        db.run("ROLLBACK");
+      }
+    });
+
+    test("without a command tree there is no menu to resolve, so the parse stands", () => {
+      db.run("BEGIN");
+      try {
+        db.run("DELETE FROM commands");
+        const result = explainCommand("/ip/firewall/filter/ad foo chain=input");
+        expect(result.canonical?.path).toBe("/ip/firewall/filter/ad/foo");
+        expect(result.warnings.map((w) => w.kind)).toContain("no-command");
+        expect(result.warnings.map((w) => w.kind)).not.toContain("unknown-command");
+      } finally {
+        db.run("ROLLBACK");
+      }
+    });
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -1727,6 +1878,8 @@ describe("checkCommandVersions", () => {
     expect(res.first_seen).toBeNull();
     expect(res.last_seen).toBeNull();
     expect(res.note).toContain("No version data found");
+    // Every fixture version here is x86, so there is no arch the data could have missed.
+    expect(res.note).not.toContain("extracted for");
   });
 
   test("includes command_path in response", () => {
@@ -1859,6 +2012,49 @@ describe("command-version arch coverage (#91)", () => {
     const res = checkCommandVersions("/system/identity-fixture");
     expect(res.absent_in_single_arch_versions).toEqual([]);
     expect(res.note).toBeNull();
+  });
+
+  describe("path with no version data (#278)", () => {
+    test("under a one-arch command, not just a menu, absence still proves nothing", () => {
+      db.run("INSERT INTO schema_nodes (path, name, type, parent_path, _arch) VALUES ('/arm-only-cmd', 'arm-only-cmd', 'cmd', '/', 'arm64')");
+      try {
+        const res = checkCommandVersions("/arm-only-cmd/missing-arg");
+        expect(res.absent_in_single_arch_versions).toEqual(["7.9", "7.10.2", "7.22", "9.3"]);
+        expect(res.note).toContain("nearest known path, /arm-only-cmd, is on arm64 only");
+      } finally {
+        db.run("DELETE FROM schema_nodes WHERE path = '/arm-only-cmd'");
+      }
+    });
+
+    test("under a one-arch menu, lists the versions that could not have shown it", () => {
+      const res = checkCommandVersions("/interface/ethernet/switch/no-such/thing");
+      expect(res.versions).toEqual([]);
+      expect(res.absent_in_single_arch_versions).toEqual(["7.9", "7.10.2", "7.22", "9.3"]);
+      expect(res.note).toContain("No version data found");
+      expect(res.note).toContain("nearest known path, /interface/ethernet/switch, is on arm64 only");
+      expect(res.note).toContain("4 version(s) extracted for x86 only (7.9, 7.10.2, 7.22, 9.3)");
+      expect(res.note).toContain("absence there proves nothing");
+      expect(res.note).toContain("2 version(s) extracted with arm64, from 9.2");
+    });
+
+    test.each([
+      ["under a menu on every arch", "/ip/no-such-menu"],
+      ["with no known ancestor", "/unknown/cmd"],
+    ])("%s, names the x86-only versions in the note alone", (_name, path) => {
+      const res = checkCommandVersions(path);
+      expect(res.absent_in_single_arch_versions).toEqual([]);
+      expect(res.note).toContain("No version data found");
+      expect(res.note).toContain("4 version(s) were extracted for x86 only (7.9, 7.10.2, 7.22, 9.3)");
+      expect(res.note).toContain("a command that exists only on another arch");
+      expect(res.note).not.toContain("nearest known path");
+    });
+
+    test("explain carries the same caveat in version_check and command-not-in-version", () => {
+      const result = explainCommand("/interface/ethernet/switch/no-such/print", "9.3");
+      expect(result.version_check?.note).toContain("absence there proves nothing");
+      const warning = result.warnings.find((w) => w.kind === "command-not-in-version");
+      expect(warning?.suggestion).toContain(result.version_check?.note as string);
+    });
   });
 
   test("diff reports each side's arches and warns when they differ", () => {

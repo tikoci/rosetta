@@ -26,6 +26,11 @@ uses [Semantic Versioning](https://semver.org/).
 
 - **QA content floors follow the 2026-12-23 move of more property tables into the CLI Reference.** The GPS, Modbus, Bluetooth, W60G and Wiliot pages lost their property tables, and so did part of LCD Touchscreen. The floors now sit about 10% under the 2026-12-23 corpus (≥390 page tables, ≥3,900 data rows, ≥300 properties, all of them table-linked). The migrated-property check now requires ten moved menus, adding `interface/w60g`, `iot/modbus` and `iot/bluetooth/advertisers`, to answer from described CLI Reference fields.
 
+### Fixed
+
+- **`routeros_explain_command` names a verb it doesn't recognize instead of folding it into the menu path.** `/ip/address/ad 192.0.2.1/24 interface=ether1` now reports the menu as `/ip/address`, keeps `192.0.2.1/24` as an argument, and raises a new `unknown-command` warning with `command: "ad"`. Argument lookup, `version_check` and the suggested `routeros_command_tree` path all use the known menu. Before, they used `/ip/address/ad/192.0.2.1/24`, which never existed, and `/interface/ethernet/monit ether1 once` returned no command at all. A real command the parser missed, such as `/ping 192.0.2.1 count=3`, is now read as the verb too (#277).
+- **`routeros_command_version_check` keeps the x86-only caveat for a path no tracked version has.** `/zerotier/orbit-moon` now says that its nearest known path, `/zerotier`, is arm64-only, lists the 38 x86-only versions in `absent_in_single_arch_versions`, and names the 40 versions that really cover it, from 7.20.8. Where that path is on every arch, or there is none, the note still names the x86-only versions. `routeros_explain_command` carries the same note in `version_check` and in its `command-not-in-version` warning (#278).
+
 ## [0.12.2] — 2026-12-21
 
 ### Changed

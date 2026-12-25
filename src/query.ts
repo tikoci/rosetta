@@ -629,6 +629,7 @@ type ExplainCommandArg = {
 type ExplainCommandWarning = {
   kind:
     | "no-command"
+    | "unknown-command"
     | "low-confidence"
     | "unknown-arg"
     | "no-description"
@@ -636,6 +637,8 @@ type ExplainCommandWarning = {
     | "model-context-unused";
   message: string;
   arg?: string;
+  /** unknown-command only: the token that is neither a command nor a submenu of `canonical.path`. */
+  command?: string;
   suggestion?: string;
 };
 
@@ -670,6 +673,59 @@ function explainCommandSearchText(command: string, canonical: ExplainCommandCano
 }
 
 /**
+ * What rosetta knows a path to be, from any source: the current command tree, the CLI Reference
+ * (menus a CHR tree lacks, such as /interface/w60g), or another tracked version.
+ */
+function knownPathKind(path: string): "menu" | "command" | null {
+  if (path === "/") return "menu";
+  const node = db.prepare("SELECT type FROM commands WHERE path = ?").get(path) as { type: string } | null;
+  if (node) return node.type === "dir" ? "menu" : "command";
+  const entry = db.prepare("SELECT source_type FROM cliref_entries WHERE source_path = ? LIMIT 1").get(path.slice(1)) as
+    | { source_type: string }
+    | null;
+  if (entry) return entry.source_type === "Command" ? "command" : "menu";
+  // command_versions has no type column, but a menu has at least one of these under it.
+  const versioned = db.prepare("SELECT 1 FROM command_versions WHERE command_path IN (?, ?, ?, ?) LIMIT 1");
+  if (versioned.get(`${path}/print`, `${path}/get`, `${path}/set`, `${path}/export`)) return "menu";
+  return versioned.get(path, path, path, path) ? "command" : null;
+}
+
+/**
+ * Re-read a command whose verb the pure canonicalizer did not recognize (#277).
+ *
+ * The canonicalizer cannot tell `/ip/address/ad` from a deeper menu, so it folds the word and the
+ * bare arguments after it into the path. rosetta's data can: parse again, taking the first word
+ * under a known menu that is not itself a menu as the verb. `known` is false when no source has
+ * that command. Returns null when the first parse stands.
+ */
+function rereadUnrecognizedVerb(
+  command: string,
+  commands: CanonicalCommand[],
+): { menu: string; verb: string; args: string[]; known: boolean } | null {
+  const topLevel = commands.find((cmd) => !cmd.subshell);
+  if (topLevel?.verb) return null;
+  const primary = topLevel ?? commands[0];
+  if (primary && !primary.verb && knownPathKind(primary.path) === "menu") return null;
+  if (!db.prepare("SELECT 1 FROM commands WHERE type = 'dir' LIMIT 1").get()) return null;
+
+  const childPath = (menu: string, token: string) => (menu === "/" ? `/${token}` : `${menu}/${token}`);
+  const isVerb = getVerbResolver();
+  // The parser only looks for a verb once it has a path, so a relative input gets its leading slash.
+  const relative = /^\s*[a-z]/i.test(command);
+  const reading = canonicalize(relative ? `/${command.trimStart()}` : command, "/", {
+    isVerb: (token, menu) =>
+      isVerb(token, menu) || (knownPathKind(menu) === "menu" && knownPathKind(childPath(menu, token)) !== "menu"),
+  }).commands;
+
+  // A subshell only counts when the first parse found no verb at all.
+  const found = reading.find((cmd) => !cmd.subshell) ?? (primary?.verb ? undefined : reading[0]);
+  if (!found?.verb) return null;
+  // Prose: nothing in it matched a menu or looked like an argument.
+  if (relative && found.path === "/" && !primary) return null;
+  return { menu: found.path, verb: found.verb, args: found.args, known: knownPathKind(childPath(found.path, found.verb)) !== null };
+}
+
+/**
  * Explain a candidate RouterOS CLI command using only the local rosetta DB.
  *
  * This is read-only: it canonicalizes the command, annotates key=value args
@@ -679,9 +735,24 @@ function explainCommandSearchText(command: string, canonical: ExplainCommandCano
 export function explainCommand(command: string, rosVersion?: string, model?: string): ExplainCommandResult {
   const parsed = canonicalize(command, "/", { isVerb: getVerbResolver() });
   const primary = parsed.commands.find((cmd) => !cmd.subshell) ?? parsed.commands[0] ?? null;
+  const reread = rereadUnrecognizedVerb(command, parsed.commands);
   const warnings: ExplainCommandWarning[] = [];
 
-  if (!primary?.verb) {
+  if (reread && !reread.known) {
+    const { menu, verb } = reread;
+    let suggestion = `Use routeros_command_tree path="${menu}" to list what exists there.`;
+    if (menu === "/") {
+      suggestion = `Pass the full menu path, such as '/ip/address add ...'. Use routeros_command_tree path="" to list the top-level menus.`;
+    } else if (!db.prepare("SELECT 1 FROM commands WHERE path = ?").get(menu)) {
+      suggestion = `The current command tree does not have ${menu}, so use routeros_search for its documentation.`;
+    }
+    warnings.push({
+      kind: "unknown-command",
+      command: verb,
+      message: `"${verb}" is not a command or submenu of ${menu} in rosetta's data. It may be a typo, or a command that data does not cover. The words after it are read as its arguments.`,
+      suggestion,
+    });
+  } else if (!reread && !primary?.verb) {
     warnings.push({
       kind: "no-command",
       message: "No primary RouterOS command verb could be extracted from the input.",
@@ -689,14 +760,12 @@ export function explainCommand(command: string, rosVersion?: string, model?: str
     });
   }
 
-  const canonical = primary
-    ? {
-      path: primary.path,
-      verb: primary.verb,
-      args: primary.args,
-      confidence: primary.confidence,
-    }
-    : null;
+  let canonical: ExplainCommandCanonical | null = null;
+  if (reread) {
+    canonical = { path: reread.menu, verb: reread.known ? reread.verb : "", args: reread.args, confidence: "medium" };
+  } else if (primary) {
+    canonical = { path: primary.path, verb: primary.verb, args: primary.args, confidence: primary.confidence };
+  }
   const confidence: ExplainCommandConfidence = canonical?.confidence ?? "none";
 
   if (confidence === "low") {
@@ -777,15 +846,18 @@ export function explainCommand(command: string, rosVersion?: string, model?: str
   }
 
   let version_check: ReturnType<typeof checkCommandVersions> | undefined;
-  if (canonical) {
-    version_check = checkCommandVersions(canonical.path);
+  // The root menu has no version rows: check a re-read root command itself, or nothing if unknown.
+  let versionPath = canonical?.path;
+  if (reread && reread.menu === "/") versionPath = reread.known ? `/${reread.verb}` : undefined;
+  if (versionPath) {
+    version_check = checkCommandVersions(versionPath);
     if (rosVersion && !version_check.versions.includes(rosVersion)) {
       warnings.push({
         kind: "command-not-in-version",
-        message: `${canonical.path} is not present in tracked command data for RouterOS ${rosVersion}.`,
+        message: `${versionPath} is not present in tracked command data for RouterOS ${rosVersion}.`,
         suggestion: version_check.versions.length > 0
           ? `Tracked range for this path: ${version_check.first_seen}–${version_check.last_seen}. Use routeros_command_diff for upgrade changes.`
-          : "Use routeros_command_tree/routeros_search to confirm the path, or check routeros_stats for tracked version coverage.",
+          : `${version_check.note} Use routeros_command_tree/routeros_search to confirm the path, or check routeros_stats for tracked version coverage.`,
       });
     }
   }
@@ -1703,6 +1775,27 @@ export function diffCommandVersions(
   };
 }
 
+/** A sorted version list shortened for a note: the first three and last two once it passes six. */
+function shortVersionList(list: string[]): string {
+  return list.length <= 6 ? list.join(", ") : `${list.slice(0, 3).join(", ")} … ${list.slice(-2).join(", ")}`;
+}
+
+/** Arches the current tree marks a path with; null means every arch. Empty when the path is not in the tree. */
+function schemaPathArches(path: string): Array<string | null> {
+  return (db.prepare("SELECT DISTINCT _arch FROM schema_nodes WHERE path = ?").all(path) as Array<{ _arch: string | null }>)
+    .map((r) => r._arch);
+}
+
+/** The nearest path at or above `path` in the current tree, when that path is on one arch only. */
+function singleArchAncestor(path: string): { path: string; arch: string } | null {
+  // The tree is six levels deep. Cap the walk so a caller can't buy one query per level of a huge path.
+  for (let p = path.split("/", 32).join("/"); p.length > 1; p = p.slice(0, Math.max(0, p.lastIndexOf("/")))) {
+    const arches = schemaPathArches(p);
+    if (arches.length > 0) return arches.length === 1 && arches[0] ? { path: p, arch: arches[0] } : null;
+  }
+  return null;
+}
+
 /** Check which RouterOS versions include a given command path. */
 export function checkCommandVersions(
   commandPath: string,
@@ -1711,7 +1804,7 @@ export function checkCommandVersions(
   versions: string[];
   first_seen: string | null;
   last_seen: string | null;
-  /** Versions extracted for fewer arches than the corpus that lack this path, where that absence proves nothing (#91). */
+  /** Versions extracted for fewer arches than the corpus that lack this path, where that absence proves nothing (#91, #278). */
   absent_in_single_arch_versions: string[];
   note: string | null;
 } {
@@ -1744,8 +1837,7 @@ export function checkCommandVersions(
   if (versions.length > 0) {
     const versionArches = getCommandVersionArches();
     const allArches = new Set([...versionArches.values()].flat());
-    const pathArches = (db.prepare("SELECT DISTINCT _arch FROM schema_nodes WHERE path = ?").all(commandPath) as Array<{ _arch: string | null }>)
-      .map((r) => r._arch);
+    const pathArches = schemaPathArches(commandPath);
     const onlyArch = pathArches.length === 1 ? pathArches[0] : null;
     const present = new Set(versions);
     const byArches = new Map<string, string[]>();
@@ -1762,8 +1854,29 @@ export function checkCommandVersions(
     }
     for (const [arches, list] of byArches) {
       list.sort(compareVersions);
-      const shown = list.length <= 6 ? list.join(", ") : `${list.slice(0, 3).join(", ")} … ${list.slice(-2).join(", ")}`;
-      notes.push(`Absent from ${list.length} version(s) extracted for ${arches} only (${shown}): that absence is not evidence the command was missing on other arches.`);
+      notes.push(`Absent from ${list.length} version(s) extracted for ${arches} only (${shortVersionList(list)}): that absence is not evidence the command was missing on other arches.`);
+    }
+  } else {
+    // No version has the path, so its own arch is unknown: judge by the nearest path the tree does
+    // have (#278). Without a one-arch answer there, only the note names the versions, not the list.
+    const versionArches = [...getCommandVersionArches()].sort(([a], [b]) => compareVersions(a, b));
+    const ancestor = singleArchAncestor(commandPath);
+    const allArches = new Set(versionArches.flatMap(([, arches]) => arches));
+    const byArches = new Map<string, string[]>();
+    for (const [version, arches] of versionArches) {
+      if (ancestor ? arches.includes(ancestor.arch) : arches.length >= allArches.size) continue;
+      if (ancestor) absentInSingleArch.push(version);
+      byArches.set(arches.join("+"), [...(byArches.get(arches.join("+")) ?? []), version]);
+    }
+    const gaps = [...byArches].map(([arches, list]) => ({ arches, count: list.length, shown: shortVersionList(list) }));
+    if (ancestor && gaps.length > 0) {
+      const covered = versionArches.filter(([, arches]) => arches.includes(ancestor.arch)).map(([version]) => version);
+      const missed = gaps.map((g) => `${g.count} version(s) extracted for ${g.arches} only (${g.shown})`).join(" and ");
+      notes.push(`The nearest known path, ${ancestor.path}, is on ${ancestor.arch} only in the current command tree, so the ${missed} could not have shown this path: absence there proves nothing. ${covered.length > 0 ? `Real coverage is the ${covered.length} version(s) extracted with ${ancestor.arch}, from ${covered[0]}.` : `No version was extracted with ${ancestor.arch}.`}`);
+    } else {
+      for (const g of gaps) {
+        notes.push(`${g.count} version(s) were extracted for ${g.arches} only (${g.shown}): they cannot show a command that exists only on another arch.`);
+      }
     }
   }
 
