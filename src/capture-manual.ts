@@ -97,7 +97,9 @@ export async function fetchCapture(): Promise<Map<string, string>> {
   // spelling wins: it keeps the trailing slash markdownUrlsFor() needs.
   const llmsUrls = [...llmsTxt.matchAll(/\]\((https:\/\/[^)]+)\.mdx?\)/g)].map((m) => m[1]);
   const docs = new Map<string, string>();
-  for (const url of [...sitemapUrls, ...llmsUrls].filter(isInScopeDocsUrl)) {
+  for (const url of [...sitemapUrls, ...llmsUrls]) {
+    // isInScopeDocsUrl() looks only at the path; never fetch another host a list happens to link.
+    if (!url.startsWith(`${BASE}/`) || !isInScopeDocsUrl(url)) continue;
     const id = deriveRosettaId(url);
     if (!docs.has(id)) docs.set(id, url);
   }

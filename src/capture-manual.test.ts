@@ -141,6 +141,14 @@ describe("capture-manual", () => {
     expect((await fetchCapture()).has("pages/docs/only-in-llms.md")).toBe(true);
   });
 
+  test("links to other hosts are not fetched", async () => {
+    const routes = site();
+    routes[`${BASE}/llms.txt`] += "- [Elsewhere](https://example.com/docs/elsewhere.md)\n";
+    routes[`${BASE}/sitemap.xml`] = String(routes[`${BASE}/sitemap.xml`]).replace("</urlset>", "<url><loc>https://example.com/docs/other/</loc></url></urlset>");
+    serveSite(routes); // throws on a URL with no route
+    expect([...(await fetchCapture()).keys()].filter((f) => /elsewhere|other/.test(f))).toEqual([]);
+  });
+
   test("lists the extractor would refuse are still captured", async () => {
     const routes = site();
     routes[`${BASE}/docs/cli-reference/compare-versions.md`] = null;

@@ -307,14 +307,14 @@ The first commit (2026-12-20) has no HTML. To rebuild from a capture, or run one
 
 ```sh
 git fetch origin manual-raw
-git worktree add ../manual-raw manual-raw       # then check out any commit in it
+git worktree add ../manual-raw manual-raw       # latest capture; add --detach and a commit for an older one
 export DB_PATH=/tmp/capture.db                  # not the repo's ros-help.db
 bun run src/extract-docusaurus.ts --from-cache --cache-dir=../manual-raw/pages
 bun run src/extract-cliref.ts --from-cache --cache-dir=../manual-raw/cli-reference
 bun run src/capture-manual.ts --out=../manual-raw   # about 4 minutes, 4,000 requests
 ```
 
-`--out` must be a clean checkout of `manual-raw`. One failed page fails the whole run and nothing is written or committed. If the push fails, the run keeps the capture as an artifact. The capture never parses a page, so a format change that breaks an extractor is still saved. The tip matches what the site served that day: pages and versions MikroTik removed are only in the branch's history.
+`--out` must be a clean checkout of the `manual-raw` branch, not a detached older commit. One failed page fails the whole run and nothing is written or committed. If the push fails, the run keeps the capture as an artifact. The capture never parses a page, so a format change that breaks an extractor is still saved. The tip matches what the site served that day: pages and versions MikroTik removed are only in the branch's history.
 
 ### Refreshing the product matrix
 
