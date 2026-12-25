@@ -12,12 +12,12 @@ In earlier RouterOS versions, this app is named **`ha-otbr-matter`**. Select the
 
 ## Before you begin
 
-Out of the box, hAP be³ Media has Apps configured, the required packages installed, and container support enabled in device-mode. You can proceed directly to the Home Assistant app installation.
+Out of the box, hAP be³ Media has the required packages installed and container support enabled in device-mode. You can proceed directly to the Home Assistant app installation; app storage on the USB drive is selected there.
 
 Prepare the following:
 
 - A hAP be³ Media with internet access.
-- A USB drive connected to the router for app storage. If the drive is not ready for use in RouterOS, follow the [disk setup instructions](./docs/storage/).
+- A USB drive connected to the router for app storage, with several gigabytes of free space for the container images. If the drive is not ready for use in RouterOS, follow the [disk setup instructions](./docs/storage/).
 - A powered Claire or Claire Lite within range of the router.
 - A phone with the Home Assistant Companion app installed, Bluetooth enabled, and access to the router's Wi-Fi network.
 
@@ -36,8 +36,10 @@ If you have reinstalled RouterOS or reset the unit, check that the `container` p
 
    ![WinBox app catalog showing homeassistant-thread with Home Assistant, OpenThread Border Router, and Matter server.](./img/claire-homeassistant-app.webp)
 
-4. Wait for the app to download, extract, and start. The app contains several container images, so installation can take several minutes.
-5. Open the app's **UI URL** link to access Home Assistant.
+4. Wait for the app to download, extract, and start. The app contains several container images, so installation can take several minutes. On the first installation, the app status is `wait for reverse proxy` until the router has obtained the app certificate.
+5. Open the app's **UI URL** link to access Home Assistant. The link appears when the app is running.
+
+The **UI URL** is an HTTPS address under the router's cloud hostname. It resolves to the router's LAN IP address, so it opens only from devices in the router's local network. See [Install and run an app](./docs/containers/apps/#install-and-run-an-app) for the app status values and the URL format.
 
 The Apps system configures the containers and their networking automatically.
 
@@ -65,7 +67,7 @@ Claire returns to its main screen after 30 seconds without button input. If the 
 
 ## View sensor readings
 
-In Home Assistant, open **Settings → Devices & services → Matter** and select Claire. Its device page shows the available sensor readings. The sensors shown depend on your Claire model.
+In Home Assistant, open **Settings → Devices & services → Matter** and select the device you paired. If you did not name it during pairing, Home Assistant lists it under the name the device reports. Its device page shows the available sensor readings. Claire provides carbon dioxide, volatile organic compounds, PM2.5, PM10, temperature, humidity, and air quality readings. The sensors shown depend on your Claire model.
 
 You can add the readings to a dashboard or create automations, such as a notification when CO₂ rises above a threshold you choose. Keep Claire powered and within Thread coverage so Home Assistant can receive updates.
 

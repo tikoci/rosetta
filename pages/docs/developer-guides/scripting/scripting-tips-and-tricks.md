@@ -395,7 +395,7 @@ B - blackhole, U - unreachable, P - prohibit
 
 ## Get values from looped interactive commands like "monitor"
 
-A frequently asked question is how to fetch values returned by interactive commands such as `monitor` in a script. The first problem is that these commands run indefinitely until a user intervenes, which a script cannot do. Instead run them with the `once` parameter, which executes the command a single time and then stops. Another issue is retrieving the returned variables: there is no `as-value` and no `get`, but there is `do`. It allows you to access variables returned by the command. For example:
+A frequently asked question is how to fetch values returned by interactive commands such as `monitor` in a script. The first problem is that these commands run indefinitely until a user intervenes, which a script cannot do. Instead run them with the `once` parameter, which executes the command a single time and then stops. Another issue is retrieving the returned variables. `once as-value` returns them as an array, for example `([/interface/monitor-traffic ether1 once as-value]->"rx-bits-per-second")`. With `do`, you can access the variables directly:
 
 ```ros
 [admin@1p_DUT_wAP ac] /interface> monitor-traffic ether1 once do={:global myBps $"rx-bits-per-second" }

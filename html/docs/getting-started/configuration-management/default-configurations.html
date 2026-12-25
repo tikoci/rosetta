@@ -1,0 +1,250 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/configuration-management/><span>Configuration Management</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Default configurations</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Default configurations</h1></header>
+<p class=cli-reference-links><span class=cli-reference-links__label>CLI reference:</span><a href=/docs/cli-reference/system/default-configuration/><code>/system/default-configuration</code></a></p>
+<p>All MikroTik devices come with a default configuration. Each device uses one of these configuration types, depending on the board type:</p>
+<ul>
+<li class="">CPE Router</li>
+<li class="">LTE CPE AP router</li>
+<li class="">AP Router (single or dual-band)</li>
+<li class="">PTP Bridge, W60G Bridge (AP or CPE)</li>
+<li class="">WISP Bridge (AP in ap_bridge mode)</li>
+<li class="">Switch</li>
+<li class="">IP Only</li>
+<li class="">CAP</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=read-the-default-configuration-of-your-device>Read the default configuration of your device<a href=#read-the-default-configuration-of-your-device class=hash-link aria-label="Direct link to Read the default configuration of your device" title="Direct link to Read the default configuration of your device" translate=no>​</a></h2>
+<p>The default configuration is a script stored on the device. RouterOS runs it after an installation and
+after a <a class="" href=/docs/getting-started/configuration-management/routeros-configuration-reset/>configuration reset</a>, unless the reset uses <code>no-defaults=yes</code>
+or <code>run-after-reset</code>. To
+see the script, run:</p>
+<div class="language-routeros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-routeros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/system/default-configuration/print</span><br/></div></code></pre></div></div>
+<p>The output shows these fields:</p>
+<ul>
+<li class="">
+<p><code>script</code> is the default configuration of the device. Its first lines, marked <code>#|</code>, summarise what it
+sets up, for example:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">#| Switch mode:</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">#|  * all interfaces switched;</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">#| LAN Configuration:</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">#| Login</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">#|     admin user protected by password</span><br/></div></code></pre></div></div>
+<p>The commands under <code>:if ($action = "apply")</code> create the configuration. The commands under
+<code>:if ($action = "revert")</code> remove it again when you choose to remove the default configuration.</p>
+</li>
+<li class="">
+<p><code>caps-mode-script</code> is the CAP configuration, used instead of <code>script</code> when the device starts in CAP
+mode (see the CAP section of this page).</p>
+</li>
+<li class="">
+<p><code>custom-script</code> is a custom default configuration script installed with
+<a class="" href=/docs/getting-started/installation-and-upgrade/netinstall/>Netinstall</a> or <a class="" href=/docs/management-tools/tr-069/>TR-069</a>.
+It replaces the script supplied with RouterOS and is empty when none is installed.
+<code>/system/default-configuration/custom-script/print</code> shows it on its own.</p>
+</li>
+</ul>
+<p>The sections of this page describe each configuration type. The configuration previews linked from
+them are examples, and the script on a device can differ from them in details. The <code>script</code> field
+that <code>/system/default-configuration/print</code> shows is what the device runs, unless a custom script is
+installed.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=cpe-router>CPE router<a href=#cpe-router class=hash-link aria-label="Direct link to CPE router" title="Direct link to CPE router" translate=no>​</a></h2>
+<p>In this type of configuration, the router is set up as a wireless client device. The WAN interface is a <strong>Wireless</strong> interface. The WAN port has a DHCP client configured, is protected by an IP firewall, and MAC discovery and connection are disabled.</p>
+<p>List of routers using this type of configuration:</p>
+<ul>
+<li class="">RB 711,911,912,921,922 - with level3 license</li>
+<li class="">SXT</li>
+<li class="">QRT</li>
+<li class="">SEXTANT</li>
+<li class="">LHG</li>
+<li class="">LDF</li>
+<li class="">DISC</li>
+<li class="">Groove</li>
+<li class="">Metal</li>
+</ul>
+<p><strong>CPE Router Mode</strong></p>
+<ul>
+<li class="">wireless interface is connected to the provider's network (WAN port);</li>
+<li class="">WAN port is protected by a firewall and has DHCP client enabled</li>
+</ul>
+<p><strong>wlan1 Configuration</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>mode</em><td style=text-align:left>station<tr><td style=text-align:left><em>band</em><td style=text-align:left>2ghz-b/g/n<tr><td style=text-align:left><em>tx-chains</em><td style=text-align:left>0;1<tr><td style=text-align:left><em>rx-chains</em><td style=text-align:left>0;1<tr><td style=text-align:left><em>installation</em><td style=text-align:left>outdoor<tr><td style=text-align:left><em>wpa2</em><td style=text-align:left>no<tr><td style=text-align:left><em>ht-extension</em><td style=text-align:left>20/40mhz-XX</table>
+<p><strong>LAN Configuration:</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>IP address</em><td style=text-align:left>192.168.88.1/24 is set on ether1 (LAN port)<tr><td style=text-align:left><em>DHCP Server</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>DNS</em><td style=text-align:left>enabled</table>
+<p><strong>WAN (gateway) Configuration</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>gateway</em><td style=text-align:left>wlan1<tr><td style=text-align:left><em>ip4 firewall</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>ip6 firewall</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>NAT</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>DHCP Client</em><td style=text-align:left>enabled</table>
+<p><strong>Login</strong></p>
+<ul>
+<li class="">admin user is protected by a password</li>
+</ul>
+<p><strong>Configuration preview</strong>:<br/>
+<a href=pathname:///assets/167706794_CPE_Router.txt>CPE_Router.txt</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=lte-cpe-ap-router>LTE CPE AP router<a href=#lte-cpe-ap-router class=hash-link aria-label="Direct link to LTE CPE AP router" title="Direct link to LTE CPE AP router" translate=no>​</a></h2>
+<p>This configuration type is applied to routers that have both LTE and wireless interfaces. The LTE interface is the WAN port, protected by a firewall and with MAC discovery and connection disabled. The IP address on the WAN port is acquired automatically. The wireless interface is configured as an access point and bridged with all available Ethernet ports.</p>
+<p>List of routers using this type of configuration:</p>
+<ul>
+<li class="">wAP LTE Kit</li>
+<li class="">SXT LTE</li>
+<li class="">LtAP 4G kit</li>
+<li class="">LtAP LTE kit</li>
+<li class="">Chateau</li>
+</ul>
+<p><strong>LTE CPE AP Router Mode</strong></p>
+<ul>
+<li class="">LTE interface is connected to the provider's network (WAN)</li>
+<li class="">WAN port is protected by the firewall and has DHCP client enabled</li>
+</ul>
+<p><strong>LAN Configuration</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>IP address</em><td style=text-align:left>192.168.188.1/24 is set on the bridge (LAN port)<tr><td style=text-align:left><em>DHCP Server</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>DNS</em><td style=text-align:left>enabled</table>
+<p><strong>WAN (gateway) Configuration</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>gateway</em><td style=text-align:left>lte1<tr><td style=text-align:left><em>ip4 firewall</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>ip6 firewall</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>NAT</em><td style=text-align:left>enabled</table>
+<p><strong>Login</strong></p>
+<ul>
+<li class="">admin user is protected by a password</li>
+</ul>
+<p><strong>Configuration preview</strong> :<br/>
+<a href=pathname:///assets/167706791_LTE_CPE_AP_router.txt>LTE_CPE_AP_router.txt</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=ap-router>AP router<a href=#ap-router class=hash-link aria-label="Direct link to AP router" title="Direct link to AP router" translate=no>​</a></h2>
+<p>This configuration type is applied to home access point routers to be used without additional configuration (except router passwords and wireless keys).</p>
+<p>The first Ethernet interface is configured as a WAN port (protected by a firewall, DHCP client enabled, and MAC connection and discovery disabled). Other Ethernet ports and wireless interfaces are added to the LAN bridge with IP address 192.168.88.1/24 set and a DHCP server configured. In the case of dual-band routers, one wireless interface is configured as a 5 GHz access point and the other as a 2.4 GHz access point.</p>
+<p>List of routers using this type of configuration:</p>
+<ul>
+<li class="">RB 450,751,850,951,953,2011,3011,4011</li>
+<li class="">hEX, PowerBox</li>
+<li class="">mAP</li>
+<li class="">wAP, wAP R (without LTE card)</li>
+<li class="">hAP</li>
+<li class="">cAP</li>
+<li class="">OmniTIK</li>
+<li class="">CRS series with wireless interface</li>
+<li class="">L009 series</li>
+<li class="">Audience</li>
+<li class="">Knot</li>
+<li class="">PWR</li>
+</ul>
+<p><strong>AP Router Mode</strong></p>
+<ul>
+<li class="">WAN port is protected by a firewall and has DHCP client enabled</li>
+<li class="">Wireless and Ethernet interfaces (except WAN port/s) are part of the LAN bridge</li>
+</ul>
+<p><strong>LAN Configuration:</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>IP address</em><td style=text-align:left>192.168.88.1/24 is set on the bridge (LAN port)<tr><td style=text-align:left><em>DHCP Server</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>DNS</em><td style=text-align:left>enabled</table>
+<p><strong>wlan1 Configuration</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>mode</em><td style=text-align:left>ap-bridge<tr><td style=text-align:left><em>band</em><td style=text-align:left>2ghz-b/g/n<tr><td style=text-align:left><em>tx-chains</em><td style=text-align:left>0;1<tr><td style=text-align:left><em>rx-chains</em><td style=text-align:left>0;1<tr><td style=text-align:left><em>installation</em><td style=text-align:left>indoor<tr><td style=text-align:left><em>wpa2</em><td style=text-align:left>no<tr><td style=text-align:left><em>ht-extension</em><td style=text-align:left>20/40mhz-XX</table>
+<p><strong>WAN (gateway) Configuration</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>ip4 firewall</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>ip6 firewall</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>NAT</em><td style=text-align:left>enabled<tr><td style=text-align:left><em>DHCP Client</em><td style=text-align:left>enabled</table>
+<p><strong>Login</strong></p>
+<ul>
+<li class="">admin user is protected by a password</li>
+</ul>
+<p><strong>Configuration preview</strong>:<br/>
+<a href=pathname:///assets/167706790_RouterMode.txt>RouterMode.txt</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=ptp-bridge>PTP bridge<a href=#ptp-bridge class=hash-link aria-label="Direct link to PTP bridge" title="Direct link to PTP bridge" translate=no>​</a></h2>
+<p>Ethernet is bridged with a wireless interface. IP address 192.168.88.1/24 is set on the bridge interface. It has two options, CPE and AP. For CPE, the wireless interface uses "station-bridge" mode, and for AP, it uses "bridge" mode.</p>
+<p>List of routers using this type of configuration:</p>
+<ul>
+<li class="">DynaDish - as CPE</li>
+</ul>
+<p><strong>PTP Bridge Mode</strong></p>
+<ul>
+<li class="">Wireless and LAN interfaces are bridged;</li>
+</ul>
+<p><strong>Login</strong></p>
+<ul>
+<li class="">admin user is protected by a password</li>
+</ul>
+<p><strong>Configuration preview</strong>:<br/>
+<a href=pathname:///assets/167706792_PTP_Bridge.txt>PTP_Bridge.txt</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=w60g-bridge>W60G bridge<a href=#w60g-bridge class=hash-link aria-label="Direct link to W60G bridge" title="Direct link to W60G bridge" translate=no>​</a></h2>
+<p>This configuration type is applied to routers that have a 60 GHz point-to-point link.</p>
+<p>List of routers using this type of configuration:</p>
+<ul>
+<li class="">Cube, Cube Pro</li>
+<li class="">nRAY, Dish</li>
+<li class="">Wireless Wire kit</li>
+<li class="">wAP 60G - with level3 license</li>
+</ul>
+<p><strong>W60G Bridge Mode</strong></p>
+<ul>
+<li class="">W60G and LAN interfaces are bridged;</li>
+</ul>
+<p><strong>wlan60-1 Configuration</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>SSID</em><td style=text-align:left>MikroTik<tr><td style=text-align:left><em>mode</em><td style=text-align:left>station-bridge<tr><td style=text-align:left><em>password</em><td style=text-align:left>no<tr><td style=text-align:left><em>IP address</em><td style=text-align:left>192.168.88.1/24 is set on the bridge</table>
+<p><strong>Login</strong></p>
+<ul>
+<li class="">admin user is protected by a password</li>
+</ul>
+<p><strong>Configuration preview</strong>:<br/>
+<a href=pathname:///assets/167706793_W60G_Bridge.txt>W60G_Bridge.txt</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=wisp-bridge>WISP bridge<a href=#wisp-bridge class=hash-link aria-label="Direct link to WISP bridge" title="Direct link to WISP bridge" translate=no>​</a></h2>
+<p>The configuration matches PTP Bridge in AP mode, except that wireless mode is set to ap_bridge for PTMP setups. You can access the router directly by using a MAC address. If the device is connected to a network with an enabled DHCP server, a DHCP client configured on the bridge interface gets an IP address that you can use to access the router.</p>
+<p>List of routers using this type of configuration:</p>
+<ul>
+<li class="">RB 911,912,921,922 - with Level4 license.</li>
+<li class="">Groove A, RB 711 A</li>
+<li class="">BaseBox, NetBox</li>
+<li class="">mANTBox, NetMetal</li>
+<li class="">wAP 60G AP - with level4 license.</li>
+<li class="">LtAP</li>
+<li class="">CME</li>
+</ul>
+<p><strong>WISP Bridge Mode</strong></p>
+<ul>
+<li class="">wireless and LAN interfaces are bridged;</li>
+</ul>
+<p><strong>wlan1 Configuration</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>mode</em><td style=text-align:left>ap-bridge<tr><td style=text-align:left><em>band</em><td style=text-align:left>2ghz-b/g/n<tr><td style=text-align:left><em>tx-chains</em><td style=text-align:left>0;1<tr><td style=text-align:left><em>rx-chains</em><td style=text-align:left>0;1<tr><td style=text-align:left><em>installation</em><td style=text-align:left>outdoor<tr><td style=text-align:left><em>wpa2</em><td style=text-align:left>no<tr><td style=text-align:left><em>ht-extension</em><td style=text-align:left>20/40mhz-XX</table>
+<p><strong>wlan2 Configuration</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>mode</em><td style=text-align:left>ap-bridge<tr><td style=text-align:left><em>band</em><td style=text-align:left>5ghz-a/n/ac<tr><td style=text-align:left><em>tx-chains</em><td style=text-align:left>0;1<tr><td style=text-align:left><em>rx-chains</em><td style=text-align:left>0;1<tr><td style=text-align:left><em>installation</em><td style=text-align:left>outdoor<tr><td style=text-align:left><em>wpa2</em><td style=text-align:left>no<tr><td style=text-align:left><em>ht-extension</em><td style=text-align:left>20/40/80mhz-XXXX</table>
+<p><strong>LAN Configuration:</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>DHCP Client</em><td style=text-align:left>enabled on bridge (LAN port)</table>
+<p><strong>Login</strong></p>
+<ul>
+<li class="">admin user is protected by a password</li>
+</ul>
+<p><strong>Configuration preview</strong>:<br/>
+<a href=pathname:///assets/167706789_WISP_Bridge.txt>WISP_Bridge.txt</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=switch>Switch<a href=#switch class=hash-link aria-label="Direct link to Switch" title="Direct link to Switch" translate=no>​</a></h2>
+<p>This configuration sets up a basic switch. On CRS switches, the script creates a bridge named <code>bridge</code> with RSTP, adds
+all interfaces to it (except PPP and LTE interfaces), and sets IP address 192.168.88.1/24 on the
+bridge. It also disables the FTP and Telnet services. It configures no DHCP server, DHCP client or
+firewall.</p>
+<p>The switch uses the same address, 192.168.88.1, as the LAN of a router with the AP router
+configuration. Before you connect a switch with the default configuration to such a network, change
+the address of one of them.</p>
+<p>List of routers using this type of configuration:</p>
+<ul>
+<li class="">FiberBox</li>
+<li class="">CRS without wireless interface</li>
+</ul>
+<p><strong>Switch Mode</strong></p>
+<ul>
+<li class="">All interfaces are bridged.</li>
+</ul>
+<p><strong>Login</strong></p>
+<ul>
+<li class="">The <code>admin</code> user is protected by the password printed on the device. The script marks this password
+as expired, so RouterOS asks for a new password at the first login.</li>
+</ul>
+<p><strong>Configuration preview</strong>:<br/>
+<a href=pathname:///assets/234914118_switch.txt>switch.txt</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=ip-only>IP only<a href=#ip-only class=hash-link aria-label="Direct link to IP only" title="Direct link to IP only" translate=no>​</a></h2>
+<p>When no specific configuration is found, IP address 192.168.88.1/24 is set on ether1, or combo1, or sfp1.</p>
+<p>List of routers using this type of configuration:</p>
+<ul>
+<li class="">RB 411,433,435,493,800,M11,M33,1100</li>
+<li class="">CCR, ROSE Data server</li>
+</ul>
+<p><strong>LAN</strong></p>
+<table><thead><tr><th style=text-align:left>Setting<th style=text-align:left>Value<tbody><tr><td style=text-align:left><em>IP on etherx</em><td style=text-align:left>192.168.88.1/24</table>
+<p><strong>Login</strong></p>
+<ul>
+<li class="">admin user has no password.</li>
+</ul>
+<p><strong>Configuration preview</strong>:<br/>
+<a href=pathname:///assets/234914117_ccr.txt>ccr.txt</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=cap>CAP<a href=#cap class=hash-link aria-label="Direct link to CAP" title="Direct link to CAP" translate=no>​</a></h2>
+<p>This configuration type is used when a device needs to operate as an access point controlled by
+CAPsMAN: <a class="" href=/docs/wireless/wifi/capsman/>WiFi CAPsMAN</a> for devices with a WiFi package
+(<code>wifi-qcom</code>, <code>wifi-qcom-ac</code>), <a class="" href=/docs/wireless/abgn/capsman/>CAPsMAN</a> for devices with the
+<code>wireless</code> package. The CAP script supports both packages. Devices such as cAP start with the AP router
+configuration. They get the CAP configuration only after a reset into CAPs mode.</p>
+<p>When the CAP default configuration is loaded, all Ethernet interfaces are added to the bridge
+<code>bridgeLocal</code>, the wireless interfaces managed by CAPsMAN are bridged with them, and a DHCP client runs
+on the bridge. The wireless interfaces are
+set to be managed by CAPsMAN, and the CAP looks for CAPsMAN on the bridge. If the device has a default
+password printed on it, the <code>admin</code> user is protected by that password.</p>
+<p>To load the CAP configuration, see <a class="" href=/docs/getting-started/configuration-management/routeros-configuration-reset/>RouterOS configuration reset</a>.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/cpe-router/>cpe-router</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/ap-router/>ap-router</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/ltcpe/>ltcpe</a></ul></div></div></footer></article>

@@ -25,6 +25,7 @@ There are two kinds of balancing:
 | You want to | See |
 | :-- | :-- |
 | Use the second internet link only when the first fails | [Failover (WAN Backup)](./docs/high-availability-solutions/load-balancing/failover-wan-backup/) |
+| Connect your own IP prefix to two providers | [Connect to two providers with BGP](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/) |
 | Use two internet links at the same time | [Per connection classifier](./docs/high-availability-solutions/load-balancing/per-connection-classifier/) |
 | Join several links between two of your own devices | [Bonding](./docs/high-availability-solutions/bonding/) |
 | Check how a recursive route picks its next hop | [Routing decision](./docs/user-guides/routing-and-networking-protocols/routing-decision/) |

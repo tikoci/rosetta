@@ -10,7 +10,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ## Overview
 
-- [Introduction](https://manual.mikrotik.com/docs/introduction.md): MikroTik RouterOS is a powerful network operating system for MikroTik devices, offering routing, firewalling, VPN, wireless management, QoS, automation, and monitoring tools in one platform for network building and...
+- [Introduction](https://manual.mikrotik.com/docs/introduction.md): How the MikroTik RouterOS manual is organized, how to find information and look up commands in the CLI Reference, where to read about changes, how to get support, and how AI tools can read the manual.
 
 ## Getting Started
 
@@ -93,7 +93,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ## Management Tools
 
-- [Management Tools](https://manual.mikrotik.com/docs/management-tools.md): Management tools documentation provides access to RouterOS administration interfaces and utilities including WinBox, WebFig, SSH, RoMON, Dude, Quick Set, FlashFig, branding options, and mobile apps for device...
+- [Management Tools](https://manual.mikrotik.com/docs/management-tools.md): RouterOS management tools: the WinBox, WebFig and mobile app interfaces, the console over SSH and serial ports, Quick Set, FlashFig and the MAC server, RoMON, TR-069, CMR and Dude for central management, and the...
 - [WebFig](https://manual.mikrotik.com/docs/management-tools/webfig.md): WebFig is a web-based RouterOS utility enabling monitoring, configuration, and troubleshooting without additional software. It supports HTTPS with certificate management, including wildcard certificates, and provides...
 - [WinBox](https://manual.mikrotik.com/docs/management-tools/winbox.md): WinBox v4 is a native cross-platform GUI utility for administering MikroTik RouterOS on Windows, Linux, and macOS. It replaces the legacy Wine-based WinBox v3 with a native application, providing secure connections...
 - [WinBox v3 (Legacy)](https://manual.mikrotik.com/docs/management-tools/winbox-legacy.md): WinBox v3 is the legacy GUI utility for administering MikroTik RouterOS: a native Windows program that runs on Linux and macOS with Wine. Use WinBox v4 for a native cross-platform application.
@@ -116,7 +116,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ## System Information and Utilities
 
-- [System Information and Utilities](https://manual.mikrotik.com/docs/system-information-and-utilities.md): This page provides an overview of system information and utilities in RouterOS, covering device identity management, clock synchronization via NTP, scheduler tasks, interface lists, and tools for file operations and...
+- [System Information and Utilities](https://manual.mikrotik.com/docs/system-information-and-utilities.md): Device-level settings and tools of RouterOS: identity and note, clock, NTP and PTP time synchronization, device mode, files, partitions, scheduler, services, fetch, email, TFTP, neighbor discovery, IP packing, UPS...
 - [Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock.md): The RouterOS system clock: time sources (NTP client, MikroTik cloud service, GPS), time zone selection and automatic detection, manual GMT offset and daylight saving rules, and clock behavior at startup.
 - [Device mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode.md): Device-mode restricts RouterOS features to protect the router from misuse; changing it requires physical confirmation. Covers the modes, per-feature switches, allowed versions and the flagged state.
 - [Email](https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail.md): Send email from RouterOS through an SMTP server: TLS modes and ports, certificate verification, Gmail app passwords, attachments, a scheduled configuration export and what the error messages mean.
@@ -127,7 +127,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [Neighbor Discovery](https://manual.mikrotik.com/docs/system-information-and-utilities/neighbor-discovery.md): Neighbor discovery finds MikroTik and third-party devices on the Layer 2 network using MNDP, CDP and LLDP: the neighbor list, per-protocol settings, interface participation, LLDP TLVs and the LLDP-MED voice VLAN example.
 - [Note](https://manual.mikrotik.com/docs/system-information-and-utilities/note.md): The system note is a text that RouterOS shows to administrators at login: the router's purpose, contacts or a warning. Set it in the CLI, in WinBox or from a sys-note.txt file, and show it before the Telnet login prompt.
 - [NTP](https://manual.mikrotik.com/docs/system-information-and-utilities/ntp.md): RouterOS includes an NTP client and server in the main package: synchronize the router's clock with NTP servers, serve time to other devices, use symmetric key authentication, and monitor synchronization status.
-- [Partitions](https://manual.mikrotik.com/docs/system-information-and-utilities/partitions.md): RouterOS allows repartitioning NAND flash on compatible devices to enable multiple OS installations with automatic fallback, ensuring system reliability during upgrades. The feature supports up to 8 partitions,...
+- [Partitions](https://manual.mikrotik.com/docs/system-information-and-utilities/partitions.md): Split the NAND flash of a RouterBOARD into up to 8 partitions, each with its own RouterOS installation, and fall back to another partition when the active one fails to boot. Covers checking the partitions, the...
 - [Precision Time Protocol](https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol.md): Precision Time Protocol (PTP, IEEE 1588-2008) clock synchronization on RouterOS: supported hardware, profiles (802.1AS, AES67, G.8275.1, SMPTE 2059), ports, hardware timestamping and synchronization monitoring.
 - [Scheduler](https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler.md): The RouterOS scheduler runs commands or scripts at a set time, at an interval, at startup or on selected weekdays: nightly backups, time-of-day changes, update checks and notifications.
 - [Services](https://manual.mikrotik.com/docs/system-information-and-utilities/services.md): The /ip/service menu lists the RouterOS management services (WinBox, SSH, Telnet, FTP, web server, API) and the ports other features and containers listen on. The page shows how to see what the router listens on,...
@@ -180,21 +180,21 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [S.M.A.R.T. info](https://manual.mikrotik.com/docs/hardware/disks/smart.md): S.M.A.R.T. drive health monitoring in RouterOS: read drive health, temperature, use and error counters with the /disk smart-info command, and what the reported attributes mean.
 - [Grounding](https://manual.mikrotik.com/docs/hardware/grounding.md): Grounding requirements for MikroTik RouterOS devices emphasize proper installation of shielded cables, lightning arresters, and reliable grounding infrastructure using 2.5-4 mm² Cu wire with corrosion-resistant...
 - [LCD Touchscreen](https://manual.mikrotik.com/docs/hardware/lcd-touchscreen.md): The page documents the LCD touchscreen functionality on MikroTik RouterOS, covering configuration options like backlight timeout, color schemes, and screen defaults. It explains calibration procedures, screenshot...
-- [LEDs](https://manual.mikrotik.com/docs/hardware/leds.md): RouterOS allows customizing LED behavior for wireless strength, interface traffic activity, and other status indicators across supported devices. Users can configure individual LEDs for specific functions like...
-- [MTU in RouterOS](https://manual.mikrotik.com/docs/hardware/mtu-in-routeros.md): This page introduces Maximum Transmission Unit (MTU) configuration in MikroTik RouterOS, explaining its importance for network efficiency and compatibility. It covers different MTU types, including Layer-2/L3 MTU and...
-- [Peripherals](https://manual.mikrotik.com/docs/hardware/peripherals.md): This article describes supported add-on peripherals for RouterBOARD hardware devices.
-- [PoE](https://manual.mikrotik.com/docs/hardware/poe-out.md): This page documents PoE (Power over Ethernet) on MikroTik devices: supported standards and power classes, configuring and monitoring PoE out (PSE) and PoE in (PD) ports in RouterOS and SwOS, logging, warnings,...
-- [Ports](https://manual.mikrotik.com/docs/hardware/ports.md): This page documents MikroTik RouterOS port configuration options, covering serial and USB ports for initial setup, 3G modem connections, remote access via RFC 2217, and detailed port properties like baud rate, flow...
-- [Product Naming](https://manual.mikrotik.com/docs/hardware/product-naming.md): MikroTik product naming follows a structured convention for RouterBOARD models, detailing board series, wired/wireless interfaces, CPU cores, and wireless features like bands and power levels to help users identify...
-- [RouterBOARD](https://manual.mikrotik.com/docs/hardware/routerboard.md): This page documents the /system/routerboard menu in MikroTik RouterOS, providing hardware and firmware information such as model, serial number, and current/upgrade firmware versions. It includes upgrade instructions...
-- [S+RJ10 general guidance](https://manual.mikrotik.com/docs/hardware/s-plus-rj10-general-guidance.md): S+RJ10 is a MikroTik 6-speed RJ45 SFP+ module offering 10 Gbps speeds via copper cables, with guidance on its use in MikroTik devices, including recommended placement to prevent overheating when used alongside...
-- [Try Before RMA](https://manual.mikrotik.com/docs/hardware/try-before-rma.md): A pre-RMA diagnostic checklist for MikroTik hardware. Rule out common power, boot, connectivity, and LTE issues before submitting a warranty request.
-- [USB Features](https://manual.mikrotik.com/docs/hardware/usb-features.md): This page documents USB features in MikroTik RouterOS, including USB power reset functionality with configurable duration and bus selection, USB port type routing options (auto/USB-type-A/mini-PCIe), and micro USB...
+- [LEDs](https://manual.mikrotik.com/docs/hardware/leds.md): Configure what the LEDs of a MikroTik device show in RouterOS: interface activity, speed or status, wireless signal strength, modem signal and technology, PoE out, CAPsMAN status, or a fixed on/off state for scripts;...
+- [MTU in RouterOS](https://manual.mikrotik.com/docs/hardware/mtu-in-routeros.md): MTU in RouterOS: the IP (L3), MPLS (L2.5), L2 and full frame MTU, how to read and change MTU and L2MTU, test a path with ping, the maximum L2MTU of MikroTik devices, MPLS and VPLS MTU behaviour, and MTU examples for...
+- [Peripherals](https://manual.mikrotik.com/docs/hardware/peripherals.md): Add-on peripherals that work with MikroTik RouterBOARD devices: supported cellular modems (USB, mini-PCIe and M.2), tested SFP and SFP+ modules, and verified U.2 disks for the RDS.
+- [PoE](https://manual.mikrotik.com/docs/hardware/poe-out.md): PoE (Power over Ethernet) on MikroTik devices: supported standards and power classes, configuring and monitoring PoE out (PSE) and PoE in (PD) ports in RouterOS and SwOS, logging, warnings, examples and troubleshooting.
+- [Ports](https://manual.mikrotik.com/docs/hardware/ports.md): Serial and USB ports in RouterOS: the /port list, releasing the serial console, serial line settings (baud rate, data bits, parity, flow control), and remote access to a serial device over TCP with RFC 2217, as a TCP...
+- [Product naming](https://manual.mikrotik.com/docs/hardware/product-naming.md): MikroTik product naming follows a structured convention for RouterBOARD models, detailing board series, wired/wireless interfaces, CPU cores, and wireless features like bands and power levels to help users identify...
+- [RouterBOARD](https://manual.mikrotik.com/docs/hardware/routerboard.md): The /system/routerboard menu in RouterOS: hardware and RouterBOOT firmware information, RouterBOOT upgrade, RouterBOOT settings and device mode, preboot etherboot for remote reinstallation, Protected RouterBOOT, and...
+- [S+RJ10 general guidance](https://manual.mikrotik.com/docs/hardware/s-plus-rj10-general-guidance.md): S+RJ10 is a MikroTik 6-speed RJ45 SFP+ module offering 10 Gbps speeds over copper cables, with guidance on its use in MikroTik devices, including recommended placement to prevent overheating when used alongside...
+- [Try before RMA](https://manual.mikrotik.com/docs/hardware/try-before-rma.md): A pre-RMA diagnostic checklist for MikroTik hardware. Rule out common power, boot, connectivity, and LTE issues before submitting a warranty request.
+- [USB features](https://manual.mikrotik.com/docs/hardware/usb-features.md): USB features of RouterBOARD devices in RouterOS: USB power reset to restart a 3G/LTE modem remotely (with bus selection on boards with several USB buses), USB port type routing between the USB Type-A port and a...
 
 ## Wired Connections
 
 - [Wired Connections](https://manual.mikrotik.com/docs/wired-connections.md): Wired connection documentation provides guidance on configuring and troubleshooting Ethernet, PWR-Line, and MikroTik wired interfaces for reliable physical connectivity.
-- [Ethernet](https://manual.mikrotik.com/docs/wired-connections/ethernet.md): MikroTik RouterOS supports diverse Ethernet interfaces from 10Mbps to 100Gbps, including copper and fiber options with combo interfaces. It enables control over link speed, duplex mode, auto-negotiation, and SFP/QSFP...
+- [Ethernet](https://manual.mikrotik.com/docs/wired-connections/ethernet.md): MikroTik RouterOS supports diverse Ethernet interfaces from 10Mbps to 400Gbps, including copper and fiber options with combo interfaces. It enables control over link speed, duplex mode, auto-negotiation, and SFP/QSFP...
 - [MikroTik wired interface compatibility](https://manual.mikrotik.com/docs/wired-connections/mikrotik-wired-interface-compatibility.md): This article shows the compatibility of MikroTik devices with SFP, SFP+, SFP28, QSFP+, QSFP28 and QSFP56-DD transceivers. It features detailed compatibility tables that provide valuable insights into which...
 - [PWR Line](https://manual.mikrotik.com/docs/wired-connections/pwr-line.md): The PWR-Line page describes MikroTik RouterOS devices that enable Ethernet-like connectivity over power lines using the HomePlug AV standard, detailing interface properties like ARP modes and bandwidth limits, along...
 
@@ -248,13 +248,11 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ### 60 GHz (W60G)
 
-- [W60G](https://manual.mikrotik.com/docs/wireless/w60g.md): This page documents MikroTik RouterOS W60G wireless interface configuration, covering setup for 60GHz point-to-point/multipoint links, ARP/MAC settings, encryption, and station management with detailed stats monitoring.
+- [W60G](https://manual.mikrotik.com/docs/wireless/w60g.md): Configure 60 GHz (W60G) wireless links in RouterOS: point-to-point and point-to-multipoint setup, link monitoring and alignment, regions, device characteristics and SNMP OIDs.
 - [Distance guide](https://manual.mikrotik.com/docs/wireless/w60g/distance-guide.md): This page provides a distance guide for Point To Multi Point applications using MikroTik devices, specifying required license levels and listing compatible products such as Cube-60ad, LHG-60ad, and wAPG-60ad-A.
-- [Fail-over PtMP CLI example](https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptmp-cli-example.md): This page provides a step-by-step CLI guide for configuring automatic failover between 60Ghz and 5Ghz wireless links using MikroTik RouterOS, including bridge setup, interface bonding, and W60G device connection...
-- [Fail-over PtP CLI example](https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example.md): This page provides a step-by-step CLI example for configuring automatic failover between 60Ghz and 5Ghz wireless links using bonding, including bridge setup and W60G interface configuration for both bridge and...
-- [Fail-over PtP GUI example](https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-gui-example.md): This guide demonstrates configuring automatic failover between a 60GHz wireless bridge and a bonded 5GHz interface using MikroTik RouterOS GUI, including bridge setup, wireless mode selection, and security profile...
-- [PtP CLI example](https://manual.mikrotik.com/docs/wireless/w60g/ptp-cli-example.md): This page provides a step-by-step CLI example for configuring a transparent wireless bridge between two MikroTik W60G devices, including connecting via MAC-Telnet, setting up a bridge with interface members, and...
-- [PtP GUI example](https://manual.mikrotik.com/docs/wireless/w60g/ptp-gui-example.md): This guide demonstrates configuring a transparent wireless bridge between two MikroTik W60G devices using WinBox, covering interface setup, bridge creation, wireless mode configuration for both bridge and station...
+- [Fail-over PtMP CLI example](https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptmp-cli-example.md): Configure automatic failover from 60 GHz to 5 GHz for several stations of one access point with bonding and bridging from the RouterOS command line.
+- [Fail-over PtP CLI example](https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example.md): Configure automatic failover from a 60 GHz point-to-point link to a 5 GHz link with active-backup bonding from the RouterOS command line.
+- [PtP CLI example](https://manual.mikrotik.com/docs/wireless/w60g/ptp-cli-example.md): Configure a transparent point-to-point bridge between two MikroTik 60 GHz devices from the command line.
 
 ### User Guides
 
@@ -287,15 +285,15 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ## Bridging and Switching
 
-- [Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching.md): Ethernet-like networks (Ethernet, Ethernet over IP, IEEE 802.11 in ap-bridge or bridge mode, WDS, VLAN) can be connected together using MAC bridges. The bridge feature allows the interconnection of hosts connected to...
-- [Marvell Prestera switch chip features](https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features.md): MikroTik devices with Marvell Prestera switch chip offer high-performance Layer 2 and Layer 3 features including advanced forwarding, routing offloading, VLAN support, QoS, mirroring, and PTP synchronization for...
-- [L3 Hardware Offloading](https://manual.mikrotik.com/docs/bridging-and-switching/l3-hardware-offloading.md): L3 Hardware Offloading enables routing at wire speed by offloading CPU-intensive tasks to the switch chip. This page details how to configure L3HW for entire switches, individual ports, and global settings like IPv6...
-- [Quality of Service](https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service.md): This documentation introduces Quality of Service (QoS) features in MikroTik RouterOS for devices with Marvell Prestera switch chips, detailing QoS prioritization, traffic shaping, and congestion management. It covers...
+- [Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching.md): The RouterOS bridge joins Ethernet-like interfaces into one Layer 2 network. This page covers bridge and port setup, spanning tree, the host and multicast tables, hardware offloading, VLAN filtering, Fast Forward,...
+- [Marvell Prestera switch chip features](https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features.md): MikroTik devices with a Marvell Prestera switch chip: Layer 2 and Layer 3 hardware offloading, VLANs, bonding, port isolation, mirroring, traffic shaping, storm control, switch rules (ACL), port security and SwOS...
+- [L3 Hardware Offloading](https://manual.mikrotik.com/docs/bridging-and-switching/l3-hardware-offloading.md): L3 hardware offloading (L3HW) routes packets at wire speed in the switch chip of Marvell Prestera devices. This page covers enabling it per switch, port and VLAN, route suppression, FastTrack and VRF offloading,...
+- [Quality of Service](https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service.md): Switch chip Quality of Service (QoS) on MikroTik devices with Marvell Prestera switch chips: QoS profiles, DSCP and PCP trust, maps, switch rule marking, Tx queues and scheduling, CPU queues, WRED, ECN, PFC and...
 - [MACsec](https://manual.mikrotik.com/docs/bridging-and-switching/macsec.md): Configure MACsec on RouterOS with manual CAK/CKN keys, direct and bridged links, cipher selection, MTU planning, monitoring, and troubleshooting.
 - [MACVLAN](https://manual.mikrotik.com/docs/bridging-and-switching/macvlan.md): MACVLAN creates additional virtual interfaces with their own MAC addresses on one parent interface, for several DHCP or PPPoE sessions on a single port. The page covers parent requirements, VLAN precedence, private...
 - [VXLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vxlan.md): Configure VXLAN interfaces and static VTEPs, bridge Layer 2 networks and VLANs over IPv4 or IPv6, check the forwarding database, plan MTU, and understand hardware-offload restrictions.
-- [Switch Chip Features](https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features.md): This page introduces MikroTik RouterOS switch chip features, detailing supported functionalities like Port Switching and Mirroring across various models, along with limitations in bandwidth controls and VLAN...
-- [VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan.md): This page introduces VLAN functionality in MikroTik RouterOS, explaining how to create and manage Virtual LANs using IEEE 802.1Q standards for efficient network segmentation, with details on VLAN interfaces,...
+- [Switch Chip Features](https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features.md): Switch chip features of MikroTik devices without a Marvell Prestera switch: which chip each device has, port switching, mirroring, the switch VLAN, host and rule tables, port isolation, CPU flow control, statistics...
+- [VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan.md): VLAN interfaces in RouterOS: IEEE 802.1Q tagging on a parent interface, routing between VLANs, /32 point-to-point links over a VLAN, and Q-in-Q with IEEE 802.1Q or IEEE 802.1ad outer tags.
 
 ### Introduction to SwitchOS (SwOS)
 
@@ -304,17 +302,17 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [CSS106 (RB260) series Manual](https://manual.mikrotik.com/docs/bridging-and-switching/swos/css106.md): SwOS configuration manual for the MikroTik CSS106 (RB260) series switch: port and link settings, VLANs, SFP, statistics, and system management.
 - [CSS610 series Manual](https://manual.mikrotik.com/docs/bridging-and-switching/swos/css610.md): SwOS Lite is an operating system designed specifically for the administration of MikroTik CSS610 series switch products. CSS610 series switches support only SwOS Lite operating system.
 - [GPEN21 series Manual](https://manual.mikrotik.com/docs/bridging-and-switching/swos/gpen21.md): SwOS Lite manual for the MikroTik GPEN21 smart PoE power injector and repeater: features, port settings, VLANs, and switch management.
-- [Cannot upgrade SwOS](https://manual.mikrotik.com/docs/bridging-and-switching/swos/troubleshooting.md): MikroTik switches that support SwOS store two separate firmware images in flash memory: a primary (active) image and a backup image. Under normal operation, the device boots from the primary image. When a firmware...
+- [Cannot upgrade SwOS](https://manual.mikrotik.com/docs/bridging-and-switching/swos/troubleshooting.md): MikroTik switches that support SwOS store two separate firmware images in flash memory: a main (active) image and a backup image. The boot menu calls the backup image primary SwOS, and its version number ends with...
 
 ### User Guides
 
-- [Bridging and Switching Case Studies](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides.md): This page presents practical case studies for RouterOS bridging and switching, covering VLAN configurations, IGMP/MLD snooping, spanning tree protocols, loop prevention, and switch-chip behavior to aid Layer 2...
-- [Basic VLAN switching](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching.md): This page provides an overview of basic VLAN switching configuration on MikroTik RouterOS, covering setup for devices with Marvell Prestera and RTL8367/CRS series switch chips, including hardware-offloaded VLAN...
-- [Bridge IGMP/MLD snooping](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md): This page documents MikroTik RouterOS bridge features for IGMP/MLD snooping, enabling efficient multicast traffic forwarding by filtering streams to subscribed ports. It covers configuration options for IGMP/MLD...
-- [Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table.md): This page introduces MikroTik RouterOS's Bridge VLAN Table feature, explaining how to configure VLAN filtering in bridges using tagged/untagged ports, PVIDs, and ingress/egress rules. It includes setup examples for...
+- [Bridging and Switching Case Studies](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides.md): Practical case studies for RouterOS bridging and switching: VLAN switching and the bridge VLAN table, IGMP and MLD snooping, spanning tree, loop protection, Layer 2 misconfigurations, CRS1xx/2xx switch examples,...
+- [Basic VLAN switching](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching.md): Basic VLAN switching in RouterOS: one trunk port, two access ports and a management VLAN, configured with bridge VLAN filtering or with the switch chip menus, depending on the device.
+- [Bridge IGMP/MLD snooping](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md): IGMP and MLD snooping on the RouterOS bridge forward each multicast stream only to the ports with subscribed receivers. This page shows how to configure snooping with and without VLANs, create static multicast...
+- [Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table.md): In-depth guide to the RouterOS bridge VLAN table: tagged and untagged ports, PVID, dynamic entries, management access, frame-types and ingress filtering, VLAN tunnelling with IEEE 802.1ad and tag stacking.
 - [CRS1xx/2xx series switch examples](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md): This page provides configuration examples and use cases for Cloud Router Switch features on CRS1xx/2xx series switches, covering port switching, management access setup with VLAN filtering, and security...
-- [Layer2 misconfiguration](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration.md): This page addresses Layer2 misconfigurations in MikroTik RouterOS, focusing on issues like improper bridge setups with hardware offloading and port isolation. It explains symptoms such as low throughput, high CPU...
-- [Loop Protect](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect.md): Loop Protect prevents Layer2 loops by detecting and disabling interfaces receiving their own loop-protect packets, with configurable intervals and disable times. It supports Ethernet, VLAN, EoIP, and VxLAN...
+- [Layer2 misconfiguration](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration.md): Known Layer 2 misconfigurations in RouterOS: bridges and switch chips, VLAN interfaces on bridge ports and in bridges, MTU, reserved MAC addresses, bonding over indirect links, split horizon and SFP modules, with...
+- [Loop Protect](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect.md): Loop protect detects Layer 2 loops by sending loop protect packets and disables an interface that receives a packet sent by the router itself. It works on Ethernet, VLAN, EoIP, VXLAN and MACVLAN interfaces, bridged...
 
 ### User Guides / NVIDIA DGX Spark clusters
 
@@ -324,13 +322,13 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ### User Guides
 
-- [Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol.md): This page explains the Spanning Tree Protocol (STP) in MikroTik RouterOS, detailing how it prevents network loops by selecting a root bridge and optimizing port usage through Bridge Protocol Data Units (BPDUs). It...
-- [Wireless VLAN Trunk](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wireless-vlan-trunk.md): This page explains how to configure Wireless VLAN Trunking on MikroTik RouterOS using bridge VLAN filtering, allowing selective forwarding of specific VLANs over a wireless PtP link while blocking others. It covers...
-- [WMM and VLAN priority](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority.md): This page explains how MikroTik RouterOS implements WMM (Wi-Fi MultiMedia) and VLAN priority for QoS, detailing how traffic is categorized into access categories (background, best effort, video, voice), VLAN priority...
+- [Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol.md): How the Spanning Tree Protocol (STP, RSTP and MSTP) works on RouterOS bridges: root bridge and root port election, port roles and states, path costs and priorities, MSTP regions and instances, with monitoring...
+- [Wireless VLAN Trunk](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wireless-vlan-trunk.md): Forward selected VLANs over a wireless point-to-point link with bridge VLAN filtering: bridge and VLAN table setup on both ends, management VLAN access, the wireless link with the WiFi (station-bridge) or the older...
+- [WMM and VLAN priority](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority.md): How RouterOS uses packet priority for WMM access categories and VLAN priority (PCP): set the priority with IP mangle or bridge filter rules, take it from the received VLAN or WMM header, map it from and to the IP...
 
 ## Network Services
 
-- [Network Services](https://manual.mikrotik.com/docs/network-management.md): Network Services documentation provides configuration guides for essential network services including DHCP, DNS, ARP, Cloud services, proxy features, SOCKS, and OpenFlow to support network-facing operations.
+- [Network Services](https://manual.mikrotik.com/docs/network-management.md): Network services in RouterOS: DHCP and DHCPv6 client, server and relay, the DNS resolver, MikroTik cloud services, the web proxy and reverse proxy, the SOCKS proxy and Socksify, and OpenFlow.
 
 ### Cloud
 
@@ -384,6 +382,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [Nexthop selection](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md): How RouterOS BGP handles the next hop: what it checks on received routes, how it resolves them, and how it chooses the next hop it sends to each peer with nexthop-choice, route reflection and routing filters.
 - [Route leak prevention](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md): Prevent route leaks with BGP roles (RFC 9234) in RouterOS: the roles of local.role, role negotiation in the OPEN message, the Only to Customer (OTC) attribute, and examples for a transit provider, a customer, a...
 - [FAQ](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/faq.md): Answers to common BGP questions in RouterOS: eBGP to a loopback address, network synchronization, hiding or removing AS numbers from the path, best-path selection across instances, routes that are not advertised, and...
+- [Connect to two providers with BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers.md): Connect a network with its own AS number and IPv4 prefix to two internet providers with BGP: filters that keep the router from passing traffic between the providers, a main and a backup link, and what happens when a...
 
 ### Unicast
 
@@ -497,7 +496,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 ### L2TP
 
 - [L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp.md): L2TP in RouterOS: set up an L2TP server and client, protect the tunnel with IPsec, open the firewall for it, carry large packets and bridge Ethernet over the PPP link, use L2TPv3, and connect two sites at layer 2...
-- [LAC and LNS setup with Cisco as LAC](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md): This page explains how to configure a MikroTik RouterOS device as an L2TP Network Server (LNS) to establish VPDN connections with a Cisco router acting as an LAC. It includes basic configuration examples for PPPoE...
+- [LAC and LNS setup with Cisco as LAC](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md): Set up a MikroTik RouterOS router as the L2TP Network Server (LNS) of a Virtual Private Dial-up Network, with a Cisco router as the L2TP Access Concentrator (LAC): the client's PPPoE configuration, the Cisco LAC...
 - [OpenVPN](https://manual.mikrotik.com/docs/virtual-private-networks/openvpn.md): OpenVPN in RouterOS: set up an OpenVPN server with a certificate, connect a RouterOS client, choose the cipher and the transport, require client certificates, push routes, export and import .ovpn files, open the...
 
 ### PPPoE
@@ -509,7 +508,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [SSTP](https://manual.mikrotik.com/docs/virtual-private-networks/sstp.md): SSTP in RouterOS: set up an SSTP server and client, secure the tunnel with a server certificate, require client certificates, choose the TLS settings, open the firewall, and find why a client does not connect.
 - [WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard.md): WireGuard is a modern VPN solution offering fast, secure encryption across platforms with detailed configuration options including private/public keys, VRF routing, and peer management for establishing encrypted...
 - [Self-hosted ZeroTier controller on a hAP ax³](https://manual.mikrotik.com/docs/virtual-private-networks/zerotier-controller.md): Host your own private ZeroTier network on a hAP ax³ with the controller built into RouterOS: turn ZeroTier on in device mode, install the zerotier package, create the network, authorize the hAP and an office router...
-- [ZeroTier](https://manual.mikrotik.com/docs/virtual-private-networks/zerotier.md): ZeroTier is a network virtualization engine for MikroTik RouterOS that enables secure, cross-network device connectivity via Ethernet virtualization and cryptographic peer-to-peer networks. It supports gaming, LAN...
+- [ZeroTier](https://manual.mikrotik.com/docs/virtual-private-networks/zerotier.md): Join a RouterOS router to a ZeroTier network: install the zerotier package, turn on the ZeroTier instance, join a network by its ID, let the members through the firewall, check the connection and read the interface...
 
 ## AAA and User Management
 
@@ -550,7 +549,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ### Bluetooth
 
-- [Bluetooth](https://manual.mikrotik.com/docs/internet-of-things/bluetooth.md): This page documents MikroTik RouterOS's Bluetooth IoT functionality, covering Bluetooth channel structure, advertising packet formats, and configuration via the /iot/bluetooth submenu. It explains PDU types, antenna...
+- [Bluetooth](https://manual.mikrotik.com/docs/internet-of-things/bluetooth.md): Bluetooth Low Energy in RouterOS: scan for nearby devices and tags, read decoded MikroTik, iBeacon and Eddystone payloads, limit the scanner with a whitelist, filter duplicate reports, advertise from the router and...
 
 ### Bluetooth / MikroTik Beacon Manager
 
@@ -591,7 +590,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ### MQTT
 
-- [MQTT](https://manual.mikrotik.com/docs/internet-of-things/mqtt.md): This page documents MQTT integration in MikroTik RouterOS, covering publisher/subscriber workflows for IoT platforms like Kaa and ThingsBoard. It explains MQTT protocol basics, RouterOS capabilities as an MQTT...
+- [MQTT](https://manual.mikrotik.com/docs/internet-of-things/mqtt.md): RouterOS as an MQTT client: connect to a broker with a password or TLS, publish messages and router statistics, subscribe to topics, run a script when a message arrives, and set a last will. Links to the AWS, Azure,...
 - [Kaa IoT setup](https://manual.mikrotik.com/docs/internet-of-things/mqtt/kaa-iot-setup.md): This page introduces Kaa IoT setup for MikroTik RouterOS, covering MQTT and HTTP protocol support, system resource monitoring via scripting, and Kaa IoT portal configuration steps including application/device...
 - [MQTT and ThingsBoard configuration](https://manual.mikrotik.com/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md): This page guides MikroTik RouterOS users through configuring MQTT data publishing to ThingsBoard, covering device setup, authentication scenarios (access tokens, basic credentials, SSL/TLS), and certificate...
 - [Wiliot](https://manual.mikrotik.com/docs/internet-of-things/wiliot.md): Wiliot is an IoT company offering battery-free Bluetooth tags that broadcast telemetry data, requiring MikroTik RouterOS devices with Bluetooth support for gateway and bridge modes. The documentation guides users...
@@ -714,30 +713,30 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 - [/certificate](https://manual.mikrotik.com/docs/cli-reference/certificate.md): RouterOS directory reference for /certificate.
 - [/certificate/acme-renew](https://manual.mikrotik.com/docs/cli-reference/certificate/acme-renew.md): Renew an existing ACME certificate.
-- [/certificate/add-acme](https://manual.mikrotik.com/docs/cli-reference/certificate/add-acme.md): RouterOS command reference for /certificate/add-acme.
-- [/certificate/add-scep](https://manual.mikrotik.com/docs/cli-reference/certificate/add-scep.md): RouterOS command reference for /certificate/add-scep.
-- [/certificate/builtin](https://manual.mikrotik.com/docs/cli-reference/certificate/builtin.md): RouterOS directory reference for /certificate/builtin.
+- [/certificate/add-acme](https://manual.mikrotik.com/docs/cli-reference/certificate/add-acme.md): Gets a certificate from an ACME authority, such as Let's Encrypt.
+- [/certificate/add-scep](https://manual.mikrotik.com/docs/cli-reference/certificate/add-scep.md): Gets a certificate from a SCEP server. Without a valid challenge-password, the request waits on the server until the administrator grants it.
+- [/certificate/builtin](https://manual.mikrotik.com/docs/cli-reference/certificate/builtin.md): Certificates of public authorities that come with RouterOS. builtin-trust-store selects the services that trust them.
 - [/certificate/card-reinstall](https://manual.mikrotik.com/docs/cli-reference/certificate/card-reinstall.md): RouterOS command reference for /certificate/card-reinstall.
 - [/certificate/card-verify](https://manual.mikrotik.com/docs/cli-reference/certificate/card-verify.md): RouterOS command reference for /certificate/card-verify.
 - [/certificate/create-certificate-request](https://manual.mikrotik.com/docs/cli-reference/certificate/create-certificate-request.md): Create a certificate request and a private key from a template. Writes the files certificate-request.pem and certificate-requestkey.pem.
-- [/certificate/crl](https://manual.mikrotik.com/docs/cli-reference/certificate/crl.md): RouterOS directory reference for /certificate/crl.
+- [/certificate/crl](https://manual.mikrotik.com/docs/cli-reference/certificate/crl.md): Certificate revocation lists (CRL). A list from the CRL URL of a certificate in the store is added automatically (D flag). Set crl-use and crl-download in settings to use them.
 - [/certificate/crl/download](https://manual.mikrotik.com/docs/cli-reference/certificate/crl/download.md): Download the revocation lists immediately.
 - [/certificate/crl/flush](https://manual.mikrotik.com/docs/cli-reference/certificate/crl/flush.md): RouterOS command reference for /certificate/crl/flush.
 - [/certificate/enable-ssl-certificate](https://manual.mikrotik.com/docs/cli-reference/certificate/enable-ssl-certificate.md): Obsolete. The command ends with an error that points to /certificate/add-acme.
-- [/certificate/export-certificate](https://manual.mikrotik.com/docs/cli-reference/certificate/export-certificate.md): RouterOS command reference for /certificate/export-certificate.
-- [/certificate/import](https://manual.mikrotik.com/docs/cli-reference/certificate/import.md): RouterOS command reference for /certificate/import.
+- [/certificate/export-certificate](https://manual.mikrotik.com/docs/cli-reference/certificate/export-certificate.md): Exports a certificate, and its private key if export-passphrase is set, to files on the router.
+- [/certificate/import](https://manual.mikrotik.com/docs/cli-reference/certificate/import.md): Imports certificates and private keys from a file or a pasted PEM string.
 - [/certificate/issued-revoke](https://manual.mikrotik.com/docs/cli-reference/certificate/issued-revoke.md): Revoke a certificate issued by an authority on this router. The certificate is added to the revocation list of the authority.
 - [/certificate/scep-renew](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-renew.md): RouterOS command reference for /certificate/scep-renew.
-- [/certificate/scep-server](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server.md): RouterOS directory reference for /certificate/scep-server.
-- [/certificate/scep-server/otp](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/otp.md): RouterOS directory reference for /certificate/scep-server/otp.
-- [/certificate/scep-server/otp/generate](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/otp/generate.md): RouterOS command reference for /certificate/scep-server/otp/generate.
-- [/certificate/scep-server/ra](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/ra.md): RouterOS directory reference for /certificate/scep-server/ra.
+- [/certificate/scep-server](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server.md): SCEP server, which issues certificates to SCEP clients. A request with a one-time password from otp is accepted at once, other requests wait in requests. The www service must be enabled.
+- [/certificate/scep-server/otp](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/otp.md): One-time passwords for SCEP clients.
+- [/certificate/scep-server/otp/generate](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/otp/generate.md): Generates a one-time password for a SCEP client.
+- [/certificate/scep-server/ra](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/ra.md): SCEP registration authority: takes requests from SCEP clients and sends them to another SCEP server, so that the clients do not need access to it.
 - [/certificate/scep-server/ra/renew](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/ra/renew.md): RouterOS command reference for /certificate/scep-server/ra/renew.
-- [/certificate/scep-server/requests](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/requests.md): RouterOS directory reference for /certificate/scep-server/requests.
+- [/certificate/scep-server/requests](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/requests.md): Requests that the SCEP server received. Use grant or deny to answer the pending ones.
 - [/certificate/scep-server/requests/grant](https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/requests/grant.md): Approve a pending request.
-- [/certificate/settings](https://manual.mikrotik.com/docs/cli-reference/certificate/settings.md): RouterOS settings reference for /certificate/settings.
-- [/certificate/sign-certificate-request](https://manual.mikrotik.com/docs/cli-reference/certificate/sign-certificate-request.md): RouterOS command reference for /certificate/sign-certificate-request.
-- [/certificate/sign](https://manual.mikrotik.com/docs/cli-reference/certificate/sign.md): RouterOS command reference for /certificate/sign.
+- [/certificate/settings](https://manual.mikrotik.com/docs/cli-reference/certificate/settings.md): Settings for the built-in authorities and for certificate revocation lists (CRL).
+- [/certificate/sign-certificate-request](https://manual.mikrotik.com/docs/cli-reference/certificate/sign-certificate-request.md): Signs a certificate request file with an authority on this router and adds the certificate to the store.
+- [/certificate/sign](https://manual.mikrotik.com/docs/cli-reference/certificate/sign.md): Signs a certificate template. Without ca, the certificate is self-signed.
 
 ### cmr
 
@@ -877,7 +876,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/interface/bonding/monitor-slaves](https://manual.mikrotik.com/docs/cli-reference/interface/bonding/monitor-slaves.md): Command is used to monitor individual bonding ports.
 - [/interface/bonding/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/bonding/monitor.md): Command is used to monitor the bonding interface and bonding ports.
 - [/interface/bridge](https://manual.mikrotik.com/docs/cli-reference/interface/bridge.md): Changing certain properties restarts the bridge spanning tree, so non-edge ports can be blocked for a while until the topology is recalculated and packets are dropped in the meantime. Take this into account on...
-- [/interface/bridge/calea](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/calea.md): RouterOS directory reference for /interface/bridge/calea.
+- [/interface/bridge/calea](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/calea.md): Bridge CALEA rules sniff bridged traffic that matches the rule and send it to a capture target. The matchers are the same as in the bridge filter menu.
 - [/interface/bridge/calea/reset-counters-all](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/calea/reset-counters-all.md): RouterOS command reference for /interface/bridge/calea/reset-counters-all.
 - [/interface/bridge/calea/reset-counters](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/calea/reset-counters.md): RouterOS command reference for /interface/bridge/calea/reset-counters.
 - [/interface/bridge/filter](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/filter.md): RouterOS directory reference for /interface/bridge/filter.
@@ -886,17 +885,17 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/interface/bridge/host](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/host.md): RouterOS directory reference for /interface/bridge/host.
 - [/interface/bridge/mdb](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/mdb.md): RouterOS directory reference for /interface/bridge/mdb.
 - [/interface/bridge/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/monitor.md): RouterOS command reference for /interface/bridge/monitor.
-- [/interface/bridge/msti](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/msti.md): RouterOS directory reference for /interface/bridge/msti.
-- [/interface/bridge/msti/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/msti/monitor.md): RouterOS command reference for /interface/bridge/msti/monitor.
+- [/interface/bridge/msti](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/msti.md): MST instances of a bridge that runs MSTP. Each instance groups VLAN IDs, so that each VLAN group inside an MSTP region can have its own regional root bridge and its own path. See Spanning Tree Protocol for how MSTP...
+- [/interface/bridge/msti/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/msti/monitor.md): Shows the state of an MST instance: its regional root bridge and the root port of the instance on this bridge. See Spanning Tree Protocol.
 - [/interface/bridge/nat](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/nat.md): RouterOS directory reference for /interface/bridge/nat.
 - [/interface/bridge/nat/reset-counters-all](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/nat/reset-counters-all.md): RouterOS command reference for /interface/bridge/nat/reset-counters-all.
 - [/interface/bridge/nat/reset-counters](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/nat/reset-counters.md): RouterOS command reference for /interface/bridge/nat/reset-counters.
 - [/interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port.md): RouterOS directory reference for /interface/bridge/port.
 - [/interface/bridge/port/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/monitor.md): RouterOS command reference for /interface/bridge/port/monitor.
-- [/interface/bridge/port/mst-override](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/mst-override.md): RouterOS directory reference for /interface/bridge/port/mst-override.
-- [/interface/bridge/port/mst-override/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/mst-override/monitor.md): RouterOS command reference for /interface/bridge/port/mst-override/monitor.
+- [/interface/bridge/port/mst-override](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/mst-override.md): Port priority and path cost of bridge ports per MST instance, which select the path of each VLAN group inside an MSTP region. You can add an entry only when the bridge runs MSTP. See Spanning Tree Protocol.
+- [/interface/bridge/port/mst-override/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/mst-override/monitor.md): Shows the role and state of a bridge port for one MST instance. See Spanning Tree Protocol.
 - [/interface/bridge/settings](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/settings.md): RouterOS settings reference for /interface/bridge/settings.
-- [/interface/bridge/vlan](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan.md): RouterOS directory reference for /interface/bridge/vlan.
+- [/interface/bridge/vlan](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan.md): The bridge VLAN table: which VLAN IDs each bridge port, including the bridge interface itself, may carry, and whether frames leave the port tagged or untagged. It takes effect when the bridge has vlan-filtering=yes....
 - [/interface/bridge/vlan/mvrp](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan/mvrp.md): RouterOS directory reference for /interface/bridge/vlan/mvrp.
 - [/interface/detect-internet](https://manual.mikrotik.com/docs/cli-reference/interface/detect-internet.md): Settings of Detect Internet, which gives each interface of detect-interface-list a state (see state) from its link, the routes through it and whether cloud.mikrotik.com answers on UDP port 30000 through it, and adds...
 - [/interface/detect-internet/state](https://manual.mikrotik.com/docs/cli-reference/interface/detect-internet/state.md): Read-only state of each interface that Detect Internet watches (the interfaces of detect-interface-list in /interface/detect-internet). See Detect Internet.
@@ -907,18 +906,18 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/interface/dot1x/server/state](https://manual.mikrotik.com/docs/cli-reference/interface/dot1x/server/state.md): State of each Dot1X server port.
 - [/interface/eoip](https://manual.mikrotik.com/docs/cli-reference/interface/eoip.md): Ethernet over IP (EoIP) Tunneling is a MikroTik RouterOS protocol designed to create an Ethernet tunnel between two routers over an IP network.
 - [/interface/eoipv6](https://manual.mikrotik.com/docs/cli-reference/interface/eoipv6.md): Ethernet over IP (EoIP) Tunneling is a MikroTik RouterOS protocol designed to create an Ethernet tunnel between two routers over an IP network.
-- [/interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet.md): RouterOS directory reference for /interface/ethernet.
-- [/interface/ethernet/blink](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/blink.md): RouterOS command reference for /interface/ethernet/blink.
-- [/interface/ethernet/cable-test](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/cable-test.md): RouterOS command reference for /interface/ethernet/cable-test.
-- [/interface/ethernet/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/monitor.md): RouterOS command reference for /interface/ethernet/monitor.
-- [/interface/ethernet/poe](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe.md): RouterOS directory reference for /interface/ethernet/poe.
-- [/interface/ethernet/poe/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/monitor.md): RouterOS command reference for /interface/ethernet/poe/monitor.
-- [/interface/ethernet/poe/power-cycle](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/power-cycle.md): RouterOS command reference for /interface/ethernet/poe/power-cycle.
-- [/interface/ethernet/poe/settings](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/settings.md): RouterOS settings reference for /interface/ethernet/poe/settings.
+- [/interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet.md): Ethernet interfaces: link modes, flow control, SFP settings, PoE out, ARP and loop protect. Guide: Ethernet.
+- [/interface/ethernet/blink](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/blink.md): Blinks the LEDs of the Ethernet port.
+- [/interface/ethernet/cable-test](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/cable-test.md): Detects broken and short-circuited cable pairs and the distance to the problem. Only on some devices, see Detect cable problems.
+- [/interface/ethernet/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/monitor.md): Shows the link status of Ethernet interfaces and, for SFP and QSFP interfaces, the module information and diagnostics. See Monitor.
+- [/interface/ethernet/poe](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe.md): PoE settings of each PoE port. Each port is controlled independently. Changed settings are exported in the /interface ethernet poe section. See PoE.
+- [/interface/ethernet/poe/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/monitor.md): Shows the PoE status of the given ports; monitor [find] shows all ports. The voltage, current, power and power pair fields appear while the port powers a PD. See PoE.
+- [/interface/ethernet/poe/power-cycle](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/power-cycle.md): Turns off PoE out power on the given PoE out port for duration, then turns it on again. During the power cycle, the monitor shows poe-out-status: power-cycle and the log a powerreset warning. See PoE.
+- [/interface/ethernet/poe/settings](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/settings.md): Global PoE settings. Only some PoE devices have this menu (it does not exist on a CRS328-24P-4S+ or a hAP ac³); the properties depend on the device's power sources. See PoE.
 - [/interface/ethernet/pon](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/pon.md): RouterOS directory reference for /interface/ethernet/pon.
 - [/interface/ethernet/pon/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/pon/monitor.md): RouterOS command reference for /interface/ethernet/pon/monitor.
-- [/interface/ethernet/reset-counters](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/reset-counters.md): RouterOS command reference for /interface/ethernet/reset-counters.
-- [/interface/ethernet/reset-mac-address](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/reset-mac-address.md): RouterOS command reference for /interface/ethernet/reset-mac-address.
+- [/interface/ethernet/reset-counters](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/reset-counters.md): Resets the statistics counters of the interface.
+- [/interface/ethernet/reset-mac-address](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/reset-mac-address.md): Sets mac-address of the interface back to orig-mac-address.
 - [/interface/ethernet/switch](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch.md): Global parameters for CRS1xx and 2xx series switches.
 - [/interface/ethernet/switch/acl](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/acl.md): Access Control List consists of ingress policy and egress policy engines and allows configuration of up to 128 policy rules (limited by RouterOS). It is an advanced tool for wire-speed packet filtering, forwarding,...
 - [/interface/ethernet/switch/acl/policer](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/acl/policer.md): RouterOS directory reference for /interface/ethernet/switch/acl/policer.
@@ -926,7 +925,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/interface/ethernet/switch/dscp-to-dscp](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md): The global DSCP to DSCP mapping table is used for mapping from the packet's original DSCP to the new DSCP value configured in the table.
 - [/interface/ethernet/switch/egress-vlan-tag](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md): Egress packets can be assigned different VLAN tag formats. The VLAN tags can be removed, added, or left as is when the packet is sent to the egress port (destination port). Each port has dedicated control of the...
 - [/interface/ethernet/switch/egress-vlan-translation](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md): RouterOS directory reference for /interface/ethernet/switch/egress-vlan-translation.
-- [/interface/ethernet/switch/host](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/host.md): RouterOS directory reference for /interface/ethernet/switch/host.
+- [/interface/ethernet/switch/host](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/host.md): Static entries of the switch chip host table (MAC address to port mapping), with actions for matching frames. The menu exists on switch chips with their own host table, not on Marvell Prestera switch chips, which use...
 - [/interface/ethernet/switch/ingress-port-policer](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md): RouterOS directory reference for /interface/ethernet/switch/ingress-port-policer.
 - [/interface/ethernet/switch/ingress-vlan-translation](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md): The Ingress VLAN Translation table allows for up to 15 entries for each port. One or multiple fields can be selected from the packet header for lookup in the Ingress VLAN Translation table. The S-VLAN or C-VLAN or...
 - [/interface/ethernet/switch/l3hw-settings](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/l3hw-settings.md): The L3HW Settings menu allows configuring global parameters for the Layer 3 Hardware Offloading driver.
@@ -937,18 +936,18 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/interface/ethernet/switch/multicast-fdb](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/multicast-fdb.md): CRS125 switch-chip supports up to 1024 entries in the MFDB for multicast forwarding. For each multicast packet, destination MAC or destination IP lookup is performed in the MFDB. MFDB entries are not automatically...
 - [/interface/ethernet/switch/one2one-vlan-switching](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md): 1:1 VLAN switching can be used to replace the regular L2 bridging for matched packets. When a packet hits a 1:1 VLAN switching table entry, the destination port information in the entry is assigned to the packet. The...
 - [/interface/ethernet/switch/policer-qos-map](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/policer-qos-map.md): RouterOS directory reference for /interface/ethernet/switch/policer-qos-map.
-- [/interface/ethernet/switch/port](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port.md): RouterOS directory reference for /interface/ethernet/switch/port.
+- [/interface/ethernet/switch/port](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port.md): The ports of the switch chips. Which properties a port has depends on the switch chip model, see Switch chip features and Marvell Prestera switch chip features.
 - [/interface/ethernet/switch/port/reset-counters](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port/reset-counters.md): RouterOS command reference for /interface/ethernet/switch/port/reset-counters.
 - [/interface/ethernet/switch/port-isolation](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port-isolation.md): The CRS switches support flexible multi-level isolation features, which can be used for user access control, traffic engineering and advanced security and network management. The isolation features provide an...
 - [/interface/ethernet/switch/port-leakage](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port-leakage.md): Port leakage allows bypassing egress VLAN filtering on the port. A leaky port is allowed to access other ports for various applications such as security, network control, and management. Note: When both isolation and...
 - [/interface/ethernet/switch/protocol-based-vlan](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md): The Protocol Based VLAN table is used to assign VID and QoS attributes to related protocol packets per port.
 - [/interface/ethernet/switch/qos](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos.md): The entire QoS hardware configuration is located under /in/eth/sw/qos. This centralized approach allows you to store all QoS-related configuration items in one place, making it easy to monitor and export settings...
-- [/interface/ethernet/switch/qos/map](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map.md): Priority-to-profile mapping table(-s) for trusted packets. All switch chips have one built-in map - default. In addition, some models allow the user to define custom mapping tables and assign different maps to...
-- [/interface/ethernet/switch/qos/map/ip](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/ip.md): Matches DSCP values to QoS profiles.
-- [/interface/ethernet/switch/qos/map/vlan](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md): Matches VLAN priorities (802.1p PCP/DEI fields) to QoS profiles. By default, all values are matched to the default QoS profile.
+- [/interface/ethernet/switch/qos/map](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map.md): Priority-to-profile mapping tables for trusted packets. All switch chips have one built-in map, default. Some models also allow user-defined maps, assigned to switch ports with the map property of QoS port:
+- [/interface/ethernet/switch/qos/map/ip](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/ip.md): Matches DSCP values to QoS profiles. A profile with automap=yes adds a dynamic entry (D flag) for its DSCP value; a static entry for the same value replaces it.
+- [/interface/ethernet/switch/qos/map/vlan](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md): Matches VLAN priorities (802.1p PCP/DEI fields) to QoS profiles. By default, all values are matched to the default QoS profile. A profile with automap=yes adds a dynamic entry (D flag) for its PCP value; a static...
 - [/interface/ethernet/switch/qos/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/monitor.md): Monitors hardware QoS resources.
 - [/interface/ethernet/switch/qos/port](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port.md): This sub-menu configures QoS settings for individual switch ports. It allows you to assign a QoS profile to ingress packets arriving on a specific port. If the port is configured as trusted, the assigned profile can...
-- [/interface/ethernet/switch/qos/port/reset-counters](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md): RouterOS command reference for /interface/ethernet/switch/qos/port/reset-counters.
+- [/interface/ethernet/switch/qos/port/reset-counters](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md): Resets the stats counters (packets, bytes and drops per transmit queue) of the given QoS ports, for example /interface/ethernet/switch/qos/port/reset-counters [find].
 - [/interface/ethernet/switch/qos/priority-flow-control](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md): PFC configuration is organized in profiles. Different switch ports can be assigned to different PFC profiles. The maximum number of hardware Tx managers depends on the switch chip model. The builtin profile named...
 - [/interface/ethernet/switch/qos/profile](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/profile.md): QoS profiles determine priority field values (PCP, DSCP) for the forwarded/routed packets. Congestion avoidance/resolution is based on QoS profiles. Each packet gets a QoS profile assigned based on the ingress switch...
 - [/interface/ethernet/switch/qos/reset-counters](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/reset-counters.md): RouterOS command reference for /interface/ethernet/switch/qos/reset-counters.
@@ -958,7 +957,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/interface/ethernet/switch/qos-group](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos-group.md): The global QoS group table is used for VLAN-based, Protocol-based, and MAC-based QoS group assignment configuration.
 - [/interface/ethernet/switch/reserved-fdb](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/reserved-fdb.md): Cloud Router Switch supports 256 RFDB entries. Each RFDB entry can store either a Layer2 unicast or multicast MAC address with specific commands.
 - [/interface/ethernet/switch/reset-counters](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/reset-counters.md): RouterOS command reference for /interface/ethernet/switch/reset-counters.
-- [/interface/ethernet/switch/rule](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/rule.md): RouterOS directory reference for /interface/ethernet/switch/rule.
+- [/interface/ethernet/switch/rule](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/rule.md): The switch rule table (ACL): an ordered list of rules that the switch chip checks for each received packet until one matches. Only the first matching rule acts on a packet, and a rule without action parameters...
 - [/interface/ethernet/switch/rule/reset-counters-all](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md): Clears the byte and packet counters of all switch rules. On switches without ACL counters the command is not available.
 - [/interface/ethernet/switch/rule/reset-counters](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/rule/reset-counters.md): Clears the byte and packet counters of the specified switch rules. Pass the rule numbers as arguments, for example reset-counters 0. On switches without ACL counters the command is not available.
 - [/interface/ethernet/switch/shaper](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/shaper.md): Traffic shaping restricts the rate and burst size of the flow which is transmitted out from the interface. The shaper is implemented by a token bucket. If the packet exceeds the maximum rate or the burst size, which...
@@ -966,7 +965,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/interface/ethernet/switch/trunk](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/trunk.md): Trunking in the Cloud Router Switches provides static link aggregation groups with hardware automatic failover and load balancing. IEEE802.3ad and IEEE802.1ax compatible Link Aggregation Control Protocol is not...
 - [/interface/ethernet/switch/unicast-fdb](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/unicast-fdb.md): The unicast forwarding database supports up to 16K MAC entries.
 - [/interface/ethernet/switch/unicast-fdb/flush](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/unicast-fdb/flush.md): RouterOS command reference for /interface/ethernet/switch/unicast-fdb/flush.
-- [/interface/ethernet/switch/vlan](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/vlan.md): RouterOS directory reference for /interface/ethernet/switch/vlan.
+- [/interface/ethernet/switch/vlan](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/vlan.md): The VLAN table of switch chips that keep it in this menu (QCA8337, Atheros8327, Atheros8316, Atheros8227, Atheros7240). Each entry maps a VLAN ID to the ports that may carry it. The vlan-mode and vlan-header...
 - [/interface/gre](https://manual.mikrotik.com/docs/cli-reference/interface/gre.md): Generic Routing Encapsulation (GRE) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network.
 - [/interface/gre6](https://manual.mikrotik.com/docs/cli-reference/interface/gre6.md): Generic Routing Encapsulation (GRE) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network.
 - [/interface/ipip](https://manual.mikrotik.com/docs/cli-reference/interface/ipip.md): IPIP (IP-in-IP) is a tunneling protocol defined in RFC 2003 that carries IPv4 packets inside an outer IPv4 header. The outer header uses IP protocol 4, which the firewall matches as protocol=ipencap.
@@ -1051,20 +1050,20 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/interface/sstp-server/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/sstp-server/monitor.md): RouterOS command reference for /interface/sstp-server/monitor.
 - [/interface/sstp-server/server](https://manual.mikrotik.com/docs/cli-reference/interface/sstp-server/server.md): RouterOS settings reference for /interface/sstp-server/server.
 - [/interface/veth](https://manual.mikrotik.com/docs/cli-reference/interface/veth.md): Virtual Ethernet interfaces that connect containers to RouterOS. One end of a veth is this RouterOS interface; the other end is the network interface of the container that uses it, with the veth's name and...
-- [/interface/vlan](https://manual.mikrotik.com/docs/cli-reference/interface/vlan.md): RouterOS directory reference for /interface/vlan.
+- [/interface/vlan](https://manual.mikrotik.com/docs/cli-reference/interface/vlan.md): VLAN interfaces send and receive IEEE 802.1Q tagged frames (or IEEE 802.1ad frames with use-service-tag=yes) on a parent interface. Each VLAN interface is a separate interface for addresses, routing and the firewall....
 - [/interface/vpls](https://manual.mikrotik.com/docs/cli-reference/interface/vpls.md): List of all VPLS interfaces. This menu also shows the dynamic interfaces that BGP-based VPLS creates. See VPLS.
 - [/interface/vpls/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/vpls/monitor.md): Command displays the current VPLS interface status.
 - [/interface/vrrp](https://manual.mikrotik.com/docs/cli-reference/interface/vrrp.md): RouterOS directory reference for /interface/vrrp.
 - [/interface/vxlan](https://manual.mikrotik.com/docs/cli-reference/interface/vxlan.md): Create and configure Virtual eXtensible Local Area Network (VXLAN) interfaces for Layer 2 overlays over routed IPv4 or IPv6 underlays. Interfaces can carry a comment. See the VXLAN guide for forwarding, configuration...
 - [/interface/vxlan/fdb](https://manual.mikrotik.com/docs/cli-reference/interface/vxlan/fdb.md): Inspect the VXLAN forwarding database (FDB), which maps learned inner MAC addresses to remote VTEP addresses for unicast forwarding. See the VXLAN guide for learning and forwarding details.
 - [/interface/vxlan/vteps](https://manual.mikrotik.com/docs/cli-reference/interface/vxlan/vteps.md): View and configure remote VXLAN tunnel endpoints (VTEPs). Static entries provide head-end replication for broadcast, unknown-unicast, and multicast traffic and can carry a comment; dynamic entries can be supplied by...
-- [/interface/w60g](https://manual.mikrotik.com/docs/cli-reference/interface/w60g.md): RouterOS directory reference for /interface/w60g.
-- [/interface/w60g/align](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/align.md): RouterOS command reference for /interface/w60g/align.
-- [/interface/w60g/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/monitor.md): RouterOS command reference for /interface/w60g/monitor.
-- [/interface/w60g/reset-configuration](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/reset-configuration.md): RouterOS command reference for /interface/w60g/reset-configuration.
-- [/interface/w60g/scan](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/scan.md): RouterOS command reference for /interface/w60g/scan.
-- [/interface/w60g/station](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/station.md): RouterOS directory reference for /interface/w60g/station.
-- [/interface/w60g/station/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/station/monitor.md): RouterOS command reference for /interface/w60g/station/monitor.
+- [/interface/w60g](https://manual.mikrotik.com/docs/cli-reference/interface/w60g.md): Settings of the 60 GHz (802.11ad and 802.11ay) interfaces. For link examples, see W60G.
+- [/interface/w60g/align](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/align.md): Shows the state of the link while you align the devices. The devices exchange frames more often than in normal operation, and the values are refreshed faster. The link is lost for a few seconds when the devices enter...
+- [/interface/w60g/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/monitor.md): Shows the current state of the link.
+- [/interface/w60g/reset-configuration](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/reset-configuration.md): Resets the settings of the interface to the default values and disables the interface.
+- [/interface/w60g/scan](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/scan.md): Searches for access points on the frequencies that the interface supports. The link of the interface is down during the scan.
+- [/interface/w60g/station](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/station.md): Interfaces of the stations that connect to this device in the bridge or ap-bridge mode. RouterOS adds an interface when a station connects for the first time and keeps it after the station disconnects.
+- [/interface/w60g/station/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/w60g/station/monitor.md): Shows the current state of the link to one station.
 - [/interface/wifi](https://manual.mikrotik.com/docs/cli-reference/interface/wifi.md): Wi-Fi interfaces: one interface per radio (the master) and virtual interfaces on top of it. Settings come from the profiles the interface uses (configuration, security, channel and others) or from inline parameters...
 - [/interface/wifi/aaa](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/aaa.md): AAA profiles: how an access point talks to RADIUS servers for MAC address authentication and accounting. Assign a profile with aaa= on an interface or a configuration profile, or set its parameters inline as aaa.. In...
 - [/interface/wifi/access-list](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/access-list.md): Access list rules: which clients may connect, and with which settings. RouterOS checks each new connection against the rules in list order, and applies the actions of the first rule that matches. Accepted connections...
@@ -1077,9 +1076,9 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/interface/wifi/channel](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/channel.md): Channel profiles: the band, channel width and frequencies an interface uses. Assign a profile with channel= on an interface or a configuration profile, or set its parameters inline as channel.. See WiFi.
 - [/interface/wifi/configuration](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/configuration.md): Configuration profiles: the operating settings of an interface, such as mode, SSID, country and transmit power, and the other profiles it uses. Assign a profile with configuration= on an interface. A value set on the...
 - [/interface/wifi/dashboard/settings](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/settings.md): RouterOS settings reference for /interface/wifi/dashboard/settings.
-- [/interface/wifi/dashboard/show-clients](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show-clients.md): RouterOS command reference for /interface/wifi/dashboard/show-clients.
-- [/interface/wifi/dashboard/show-logs](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show-logs.md): RouterOS command reference for /interface/wifi/dashboard/show-logs.
-- [/interface/wifi/dashboard/show](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show.md): RouterOS command reference for /interface/wifi/dashboard/show.
+- [/interface/wifi/dashboard/show-clients](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show-clients.md): Shows one line for each client in the connection log, with the number of times it connected, disconnected and failed to connect. show-logs lists the events.
+- [/interface/wifi/dashboard/show-logs](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show-logs.md): Shows the log of client connections: when each client connected, disconnected or failed to connect, on which AP and with which signal. The newest event is first.
+- [/interface/wifi/dashboard/show](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show.md): Shows a summary of the Wi-Fi interfaces of the router and their clients: the number of APs and clients by band, standard and security, the total traffic and the used frequencies. Values that do not apply are left out.
 - [/interface/wifi/datapath](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/datapath.md): Datapath profiles: where the traffic of a Wi-Fi interface goes (bridge, VLAN, interface list) and, with CAPsMAN, where it is processed. See WiFi.
 - [/interface/wifi/devel](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/devel.md): RouterOS command reference for /interface/wifi/devel.
 - [/interface/wifi/easymesh](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/easymesh.md): RouterOS settings reference for /interface/wifi/easymesh.
@@ -1092,8 +1091,8 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/interface/wifi/frequency-scan](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/frequency-scan.md): Measures RF conditions on the channels of an interface: the number of networks, the load, the noise floor and the signal range per channel, to find less crowded frequencies. Takes the interface as the first argument,...
 - [/interface/wifi/interworking](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/interworking.md): Interworking profiles: IEEE 802.11u Interworking and Hotspot 2.0 (Release 1) information that the AP advertises. Beacons and probe responses carry the Interworking element (network-type, internet, esr, uesa, venue,...
 - [/interface/wifi/liberate](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/liberate.md): RouterOS command reference for /interface/wifi/liberate.
-- [/interface/wifi/meshpoint-paths](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/meshpoint-paths.md): RouterOS command reference for /interface/wifi/meshpoint-paths.
-- [/interface/wifi/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/monitor.md): RouterOS command reference for /interface/wifi/monitor.
+- [/interface/wifi/meshpoint-paths](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/meshpoint-paths.md): Shows the HWMP path table of a MeshPoint interface: the next hop and the metric for each mesh node. See Configuring MeshPoint.
+- [/interface/wifi/monitor](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/monitor.md): Shows the current state of Wi-Fi interfaces: the channel, the transmit power, the number of clients on an AP, and the AP that a station is connected to.
 - [/interface/wifi/network](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network.md): Networks: one SSID with its settings, which RouterOS turns into dynamic interfaces on every radio that matches labels, plus an MLD interface where Multi-Link Operation applies. Changes apply to the interfaces at...
 - [/interface/wifi/network/radio](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network/radio.md): Per-radio settings for networks: country, chains, power and channel settings for the radios that match labels, and extra labels for those radios. See WiFi.
 - [/interface/wifi/provisioning](https://manual.mikrotik.com/docs/cli-reference/interface/wifi/provisioning.md): Rules that give the radios of CAPs their interfaces. CAPsMAN uses the first rule that matches a radio. See Provisioning in WiFi CAPsMAN.
@@ -1165,57 +1164,57 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ### iot
 
-- [/iot/bluetooth](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth.md): RouterOS directory reference for /iot/bluetooth.
-- [/iot/bluetooth/advertisers](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/advertisers.md): RouterOS directory reference for /iot/bluetooth/advertisers.
-- [/iot/bluetooth/advertisers/ad-structures](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/advertisers/ad-structures.md): RouterOS directory reference for /iot/bluetooth/advertisers/ad-structures.
-- [/iot/bluetooth/connections](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections.md): RouterOS directory reference for /iot/bluetooth/connections.
-- [/iot/bluetooth/connections/async-data](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/async-data.md): RouterOS directory reference for /iot/bluetooth/connections/async-data.
-- [/iot/bluetooth/connections/async-data/clear](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/async-data/clear.md): RouterOS command reference for /iot/bluetooth/connections/async-data/clear.
-- [/iot/bluetooth/connections/characteristics](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/characteristics.md): RouterOS directory reference for /iot/bluetooth/connections/characteristics.
-- [/iot/bluetooth/connections/connect](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/connect.md): RouterOS command reference for /iot/bluetooth/connections/connect.
-- [/iot/bluetooth/connections/disconnect](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/disconnect.md): RouterOS command reference for /iot/bluetooth/connections/disconnect.
-- [/iot/bluetooth/connections/read](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/read.md): RouterOS command reference for /iot/bluetooth/connections/read.
-- [/iot/bluetooth/connections/subscribe](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/subscribe.md): RouterOS command reference for /iot/bluetooth/connections/subscribe.
-- [/iot/bluetooth/connections/unsubscribe](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/unsubscribe.md): RouterOS command reference for /iot/bluetooth/connections/unsubscribe.
-- [/iot/bluetooth/connections/write-no-resp](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/write-no-resp.md): RouterOS command reference for /iot/bluetooth/connections/write-no-resp.
-- [/iot/bluetooth/connections/write](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/write.md): RouterOS command reference for /iot/bluetooth/connections/write.
-- [/iot/bluetooth/decode-ad](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/decode-ad.md): RouterOS command reference for /iot/bluetooth/decode-ad.
-- [/iot/bluetooth/peripheral-devices](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/peripheral-devices.md): RouterOS directory reference for /iot/bluetooth/peripheral-devices.
-- [/iot/bluetooth/reset-counters](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/reset-counters.md): RouterOS command reference for /iot/bluetooth/reset-counters.
-- [/iot/bluetooth/scanners](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners.md): RouterOS directory reference for /iot/bluetooth/scanners.
-- [/iot/bluetooth/scanners/advertisements](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners/advertisements.md): RouterOS directory reference for /iot/bluetooth/scanners/advertisements.
-- [/iot/bluetooth/scanners/advertisements/clear](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners/advertisements/clear.md): RouterOS command reference for /iot/bluetooth/scanners/advertisements/clear.
-- [/iot/bluetooth/whitelist](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/whitelist.md): RouterOS directory reference for /iot/bluetooth/whitelist.
-- [/iot/gpio](https://manual.mikrotik.com/docs/cli-reference/iot/gpio.md): RouterOS directory reference for /iot/gpio.
-- [/iot/gpio/analog](https://manual.mikrotik.com/docs/cli-reference/iot/gpio/analog.md): RouterOS directory reference for /iot/gpio/analog.
-- [/iot/gpio/digital](https://manual.mikrotik.com/docs/cli-reference/iot/gpio/digital.md): RouterOS directory reference for /iot/gpio/digital.
-- [/iot/lora](https://manual.mikrotik.com/docs/cli-reference/iot/lora.md): RouterOS directory reference for /iot/lora.
-- [/iot/lora/channels](https://manual.mikrotik.com/docs/cli-reference/iot/lora/channels.md): RouterOS directory reference for /iot/lora/channels.
-- [/iot/lora/joineui](https://manual.mikrotik.com/docs/cli-reference/iot/lora/joineui.md): RouterOS directory reference for /iot/lora/joineui.
-- [/iot/lora/netid](https://manual.mikrotik.com/docs/cli-reference/iot/lora/netid.md): RouterOS directory reference for /iot/lora/netid.
-- [/iot/lora/radios](https://manual.mikrotik.com/docs/cli-reference/iot/lora/radios.md): RouterOS directory reference for /iot/lora/radios.
+- [/iot/bluetooth](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth.md): Bluetooth devices (chips) of the router, with their addresses, antenna and traffic counters. print stats shows the counters and reset-counters clears them. The scanner, advertiser and whitelist settings of a device...
+- [/iot/bluetooth/advertisers](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/advertisers.md): Advertiser settings of each Bluetooth device. An enabled advertiser broadcasts advertising packets whose payload is built from the selected ad-structures. The menu has one entry per Bluetooth device. See Bluetooth.
+- [/iot/bluetooth/advertisers/ad-structures](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/advertisers/ad-structures.md): AD structures: the pieces of payload that an advertiser broadcasts. Create the structures here, then list their names in the ad-structures property of the advertiser. Removing a structure also removes it from the...
+- [/iot/bluetooth/connections](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections.md): Bluetooth connections of the router. The router connects to other devices in the central role: the peripheral role, pairing and encryption are not supported. Open a connection with connect and close it with...
+- [/iot/bluetooth/connections/async-data](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/async-data.md): Data received from the characteristics that the router is subscribed to with subscribe. clear empties the list. See Bluetooth.
+- [/iot/bluetooth/connections/async-data/clear](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/async-data/clear.md): Removes all entries from the async-data list. See Bluetooth.
+- [/iot/bluetooth/connections/characteristics](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/characteristics.md): Characteristics that the connected devices support. See Bluetooth.
+- [/iot/bluetooth/connections/connect](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/connect.md): Connects to a Bluetooth device that is in the connectable state. If the connection cannot be established, the command ends with Connection failed. See Bluetooth.
+- [/iot/bluetooth/connections/disconnect](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/disconnect.md): Disconnects from a connected Bluetooth device. See Bluetooth.
+- [/iot/bluetooth/connections/read](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/read.md): Reads the value of a characteristic of a connected device. See Bluetooth.
+- [/iot/bluetooth/connections/subscribe](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/subscribe.md): Subscribes to the value of a characteristic of a connected device. The values that the device then sends are listed in async-data. See Bluetooth.
+- [/iot/bluetooth/connections/unsubscribe](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/unsubscribe.md): Unsubscribes from the value of a characteristic of a connected device. See Bluetooth.
+- [/iot/bluetooth/connections/write-no-resp](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/write-no-resp.md): Writes the value of a characteristic of a connected device with a write that the device does not confirm. See Bluetooth.
+- [/iot/bluetooth/connections/write](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/write.md): Writes the value of a characteristic of a connected device. See Bluetooth.
+- [/iot/bluetooth/decode-ad](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/decode-ad.md): Decodes one advertisement payload given in hex format and prints its content. MikroTik, iBeacon, Eddystone-UID and Eddystone-TLM payloads are decoded. Other data is refused with No viable ad structure in raw data....
+- [/iot/bluetooth/peripheral-devices](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/peripheral-devices.md): Bluetooth devices whose advertisements the scanner has received, with the decoded content of MikroTik, iBeacon and Eddystone payloads. The entries are created by the scanner, so the list follows its filter-policy:...
+- [/iot/bluetooth/reset-counters](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/reset-counters.md): Sets the counters that /iot/bluetooth/print stats shows back to zero. The command needs the Bluetooth device, for example /iot/bluetooth/reset-counters bt1. See Bluetooth.
+- [/iot/bluetooth/scanners](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners.md): Scanner settings of each Bluetooth device. An enabled scanner receives the advertising reports of nearby devices: the reports are listed in advertisements, and the devices that sent them in peripheral-devices. The...
+- [/iot/bluetooth/scanners/advertisements](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners/advertisements.md): Advertising reports that the scanner has received. The list holds 1024 reports: when it is full, each new report replaces the oldest one. Every property can be used to filter the list with print where. clear empties...
+- [/iot/bluetooth/scanners/advertisements/clear](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners/advertisements/clear.md): Removes all advertising reports from the advertisements list. See Bluetooth.
+- [/iot/bluetooth/whitelist](https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/whitelist.md): Advertiser addresses that the scanner accepts when its filter-policy is whitelist (see scanners). An entry can have a comment, and the comment is shown as filter-comment in the advertising reports that the entry...
+- [/iot/gpio](https://manual.mikrotik.com/docs/cli-reference/iot/gpio.md): Settings of the general-purpose input and output pins. See GPIO.
+- [/iot/gpio/analog](https://manual.mikrotik.com/docs/cli-reference/iot/gpio/analog.md): Analog input pins and their measured voltage. See GPIO.
+- [/iot/gpio/digital](https://manual.mikrotik.com/docs/cli-reference/iot/gpio/digital.md): Digital input and output pins. See GPIO.
+- [/iot/lora](https://manual.mikrotik.com/docs/cli-reference/iot/lora.md): LoRaWAN gateways of the router. See LoRa general properties.
+- [/iot/lora/channels](https://manual.mikrotik.com/docs/cli-reference/iot/lora/channels.md): Channels of the LoRa gateways. To change them, set channel-plan=custom on the gateway.
+- [/iot/lora/joineui](https://manual.mikrotik.com/docs/cli-reference/iot/lora/joineui.md): Filters for join requests by Join EUI. Set the filter in joineui of a server.
+- [/iot/lora/netid](https://manual.mikrotik.com/docs/cli-reference/iot/lora/netid.md): Filters for packets by NetID, the network that the device address belongs to. Set the filter in netid of a server.
+- [/iot/lora/radios](https://manual.mikrotik.com/docs/cli-reference/iot/lora/radios.md): Radios of the LoRa gateways.
 - [/iot/lora/reset-devices](https://manual.mikrotik.com/docs/cli-reference/iot/lora/reset-devices.md): RouterOS command reference for /iot/lora/reset-devices.
-- [/iot/lora/servers](https://manual.mikrotik.com/docs/cli-reference/iot/lora/servers.md): RouterOS directory reference for /iot/lora/servers.
-- [/iot/lora/servers/reset-servers](https://manual.mikrotik.com/docs/cli-reference/iot/lora/servers/reset-servers.md): RouterOS command reference for /iot/lora/servers/reset-servers.
-- [/iot/lora/traffic](https://manual.mikrotik.com/docs/cli-reference/iot/lora/traffic.md): RouterOS directory reference for /iot/lora/traffic.
-- [/iot/lora/traffic/clear](https://manual.mikrotik.com/docs/cli-reference/iot/lora/traffic/clear.md): RouterOS command reference for /iot/lora/traffic/clear.
+- [/iot/lora/servers](https://manual.mikrotik.com/docs/cli-reference/iot/lora/servers.md): LoRaWAN servers that the gateways can forward packets to. The Things servers are predefined. See LoRa general properties.
+- [/iot/lora/servers/reset-servers](https://manual.mikrotik.com/docs/cli-reference/iot/lora/servers/reset-servers.md): Restores the predefined servers and deletes all other servers.
+- [/iot/lora/traffic](https://manual.mikrotik.com/docs/cli-reference/iot/lora/traffic.md): LoRa packets that the gateways received and transmitted.
+- [/iot/lora/traffic/clear](https://manual.mikrotik.com/docs/cli-reference/iot/lora/traffic/clear.md): Clears the list of packets.
 - [/iot/lora/traffic/options](https://manual.mikrotik.com/docs/cli-reference/iot/lora/traffic/options.md): RouterOS settings reference for /iot/lora/traffic/options.
-- [/iot/modbus](https://manual.mikrotik.com/docs/cli-reference/iot/modbus.md): RouterOS settings reference for /iot/modbus.
+- [/iot/modbus](https://manual.mikrotik.com/docs/cli-reference/iot/modbus.md): Settings of the Modbus service. See Modbus.
 - [/iot/modbus/read-holding-registers](https://manual.mikrotik.com/docs/cli-reference/iot/modbus/read-holding-registers.md): RouterOS command reference for /iot/modbus/read-holding-registers.
-- [/iot/modbus/security-rules](https://manual.mikrotik.com/docs/cli-reference/iot/modbus/security-rules.md): RouterOS directory reference for /iot/modbus/security-rules.
-- [/iot/modbus/transceive](https://manual.mikrotik.com/docs/cli-reference/iot/modbus/transceive.md): RouterOS command reference for /iot/modbus/transceive.
-- [/iot/mqtt](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt.md): RouterOS settings reference for /iot/mqtt.
-- [/iot/mqtt/brokers](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/brokers.md): RouterOS directory reference for /iot/mqtt/brokers.
-- [/iot/mqtt/connect](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/connect.md): RouterOS command reference for /iot/mqtt/connect.
-- [/iot/mqtt/disconnect](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/disconnect.md): RouterOS command reference for /iot/mqtt/disconnect.
-- [/iot/mqtt/publish](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/publish.md): RouterOS command reference for /iot/mqtt/publish.
-- [/iot/mqtt/subscribe](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscribe.md): RouterOS command reference for /iot/mqtt/subscribe.
-- [/iot/mqtt/subscriptions](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions.md): RouterOS directory reference for /iot/mqtt/subscriptions.
-- [/iot/mqtt/subscriptions/monitor-data](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions/monitor-data.md): RouterOS command reference for /iot/mqtt/subscriptions/monitor-data.
-- [/iot/mqtt/subscriptions/recv](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions/recv.md): RouterOS directory reference for /iot/mqtt/subscriptions/recv.
-- [/iot/mqtt/subscriptions/recv/clear](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions/recv/clear.md): RouterOS command reference for /iot/mqtt/subscriptions/recv/clear.
-- [/iot/mqtt/unsubscribe](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/unsubscribe.md): RouterOS command reference for /iot/mqtt/unsubscribe.
-- [/iot/wiliot](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot.md): RouterOS settings reference for /iot/wiliot.
+- [/iot/modbus/security-rules](https://manual.mikrotik.com/docs/cli-reference/iot/modbus/security-rules.md): Rules that limit which addresses can send which function codes over Modbus TCP. See Modbus.
+- [/iot/modbus/transceive](https://manual.mikrotik.com/docs/cli-reference/iot/modbus/transceive.md): Sends a function code command to a device over Modbus RTU and shows the reply. Without a reply the command ends with failure: Timeout. See Modbus.
+- [/iot/mqtt](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt.md): The MQTT client of RouterOS (iot package): broker entries, the commands that connect, publish and subscribe, and the list of subscriptions and received messages. See MQTT for examples.
+- [/iot/mqtt/brokers](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/brokers.md): MQTT brokers (servers) the router connects to as a client. Connect with connect, or let auto-connect keep the connection up. A connected broker cannot be removed: disconnect it first. See MQTT for examples.
+- [/iot/mqtt/connect](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/connect.md): Connect to a broker one time. To reconnect after a lost connection, set auto-connect=yes on the broker. After the command, check connected in the broker list: when the broker refuses the login, the log shows...
+- [/iot/mqtt/disconnect](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/disconnect.md): Close the connection to a broker with an MQTT DISCONNECT packet. The broker does not publish the last will. With auto-connect=yes, the router does not reconnect after this command. See MQTT.
+- [/iot/mqtt/publish](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/publish.md): Publish a message to a topic on a broker. See MQTT for examples.
+- [/iot/mqtt/subscribe](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscribe.md): Subscribe to a topic on a broker and save the subscription in /iot/mqtt/subscriptions. Over an open connection, the router subscribes at once. The router subscribes to every saved topic each time it connects. See MQTT.
+- [/iot/mqtt/subscriptions](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions.md): Saved subscriptions. The router subscribes to every topic of this list each time it connects to the broker. The subscribe command adds an entry and subscribes at once. An entry added here with add reaches the broker...
+- [/iot/mqtt/subscriptions/monitor-data](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions/monitor-data.md): Show the last message received on the subscriptions, refreshed when a new message arrives.
+- [/iot/mqtt/subscriptions/recv](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions/recv.md): Messages received on the subscriptions. The list keeps about the last 1024 messages: new messages push out the oldest ones. A message is added even when its on-message script does not start.
+- [/iot/mqtt/subscriptions/recv/clear](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions/recv/clear.md): Delete all messages from the received list.
+- [/iot/mqtt/unsubscribe](https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/unsubscribe.md): Unsubscribe from a topic: the router sends an MQTT UNSUBSCRIBE to the broker and removes the entry from /iot/mqtt/subscriptions. See MQTT.
+- [/iot/wiliot](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot.md): General settings and status of the Wiliot gateway. Change the settings while Wiliot is disabled. See Wiliot.
 - [/iot/wiliot/bluetooth-traffic](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/bluetooth-traffic.md): RouterOS directory reference for /iot/wiliot/bluetooth-traffic.
 - [/iot/wiliot/bluetooth-traffic/clear](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/bluetooth-traffic/clear.md): RouterOS command reference for /iot/wiliot/bluetooth-traffic/clear.
 - [/iot/wiliot/clear](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/clear.md): RouterOS command reference for /iot/wiliot/clear.
@@ -1223,8 +1222,8 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/iot/wiliot/enable](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/enable.md): RouterOS command reference for /iot/wiliot/enable.
 - [/iot/wiliot/mqtt-traffic](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/mqtt-traffic.md): RouterOS directory reference for /iot/wiliot/mqtt-traffic.
 - [/iot/wiliot/mqtt-traffic/clear](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/mqtt-traffic/clear.md): RouterOS command reference for /iot/wiliot/mqtt-traffic/clear.
-- [/iot/wiliot/options](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/options.md): RouterOS settings reference for /iot/wiliot/options.
-- [/iot/wiliot/servers](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/servers.md): RouterOS directory reference for /iot/wiliot/servers.
+- [/iot/wiliot/options](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/options.md): Token refresh and MQTT log limits of the Wiliot gateway. See Wiliot.
+- [/iot/wiliot/servers](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/servers.md): MQTT servers that the Wiliot gateway can connect to. See Wiliot.
 - [/iot/wiliot/servers/defaults](https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/servers/defaults.md): RouterOS command reference for /iot/wiliot/servers/defaults.
 
 ### ip
@@ -1433,17 +1432,17 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ### lcd
 
-- [/lcd](https://manual.mikrotik.com/docs/cli-reference/lcd.md): RouterOS settings reference for /lcd.
-- [/lcd/backlight](https://manual.mikrotik.com/docs/cli-reference/lcd/backlight.md): RouterOS command reference for /lcd/backlight.
-- [/lcd/interface](https://manual.mikrotik.com/docs/cli-reference/lcd/interface.md): RouterOS directory reference for /lcd/interface.
-- [/lcd/interface/default-wireless](https://manual.mikrotik.com/docs/cli-reference/lcd/interface/default-wireless.md): RouterOS command reference for /lcd/interface/default-wireless.
-- [/lcd/interface/display](https://manual.mikrotik.com/docs/cli-reference/lcd/interface/display.md): RouterOS command reference for /lcd/interface/display.
-- [/lcd/interface/pages](https://manual.mikrotik.com/docs/cli-reference/lcd/interface/pages.md): RouterOS directory reference for /lcd/interface/pages.
-- [/lcd/pin](https://manual.mikrotik.com/docs/cli-reference/lcd/pin.md): RouterOS settings reference for /lcd/pin.
-- [/lcd/recalibrate](https://manual.mikrotik.com/docs/cli-reference/lcd/recalibrate.md): RouterOS command reference for /lcd/recalibrate.
-- [/lcd/screen](https://manual.mikrotik.com/docs/cli-reference/lcd/screen.md): RouterOS directory reference for /lcd/screen.
-- [/lcd/show](https://manual.mikrotik.com/docs/cli-reference/lcd/show.md): RouterOS command reference for /lcd/show.
-- [/lcd/take-screenshot](https://manual.mikrotik.com/docs/cli-reference/lcd/take-screenshot.md): RouterOS command reference for /lcd/take-screenshot.
+- [/lcd](https://manual.mikrotik.com/docs/cli-reference/lcd.md): Settings of the LCD touchscreen: whether it is enabled, the backlight, the colour scheme, the screen shown after startup, and read-only mode. The LCD touchscreen page describes the settings and the screens.
+- [/lcd/backlight](https://manual.mikrotik.com/docs/cli-reference/lcd/backlight.md): Turns the LCD backlight on or off. Fails with lcd is disabled when the LCD is disabled in /lcd. See LCD touchscreen.
+- [/lcd/interface](https://manual.mikrotik.com/docs/cli-reference/lcd/interface.md): Interfaces that the LCD screens show, with their slideshow time and graph scale. See LCD touchscreen.
+- [/lcd/interface/default-wireless](https://manual.mikrotik.com/docs/cli-reference/lcd/interface/default-wireless.md): Marks a wireless interface as the default wireless interface; the entry gets the W flag. Refused for an interface that is not wireless. See LCD touchscreen.
+- [/lcd/interface/display](https://manual.mikrotik.com/docs/cli-reference/lcd/interface/display.md): Selects the interface that the Stats screen shows; the entry gets the D flag. See LCD touchscreen.
+- [/lcd/interface/pages](https://manual.mikrotik.com/docs/cli-reference/lcd/interface/pages.md): Pages of the All Interface Graph screen. Up to 5 pages. See LCD touchscreen.
+- [/lcd/pin](https://manual.mikrotik.com/docs/cli-reference/lcd/pin.md): PIN that protects the LCD menus that change the router. See LCD touchscreen.
+- [/lcd/recalibrate](https://manual.mikrotik.com/docs/cli-reference/lcd/recalibrate.md): Starts the touchscreen calibration on the LCD. Fails with lcd is disabled when the LCD is disabled in /lcd. See LCD touchscreen.
+- [/lcd/screen](https://manual.mikrotik.com/docs/cli-reference/lcd/screen.md): Slides of the Informative Slideshow and how long each is shown. See LCD touchscreen.
+- [/lcd/show](https://manual.mikrotik.com/docs/cli-reference/lcd/show.md): Switches the LCD to the given screen. Fails with lcd is disabled when the LCD is disabled in /lcd. See LCD touchscreen.
+- [/lcd/take-screenshot](https://manual.mikrotik.com/docs/cli-reference/lcd/take-screenshot.md): Saves the current LCD picture as a BMP image in the router's file list. Fails with lcd is disabled when the LCD is disabled in /lcd. See LCD touchscreen.
 - [/log](https://manual.mikrotik.com/docs/cli-reference/log.md): Log entries the router keeps in memory: the default memory buffer, the buffers of other memory actions and the newest entries of disk actions. /log/print lists the entries of every buffer; where buffer= limits the...
 
 ### mpls
@@ -1478,18 +1477,18 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ### partitions
 
-- [/partitions](https://manual.mikrotik.com/docs/cli-reference/partitions.md): RouterOS directory reference for /partitions.
-- [/partitions/activate](https://manual.mikrotik.com/docs/cli-reference/partitions/activate.md): RouterOS command reference for /partitions/activate.
-- [/partitions/copy-to](https://manual.mikrotik.com/docs/cli-reference/partitions/copy-to.md): RouterOS command reference for /partitions/copy-to.
-- [/partitions/repartition](https://manual.mikrotik.com/docs/cli-reference/partitions/repartition.md): RouterOS command reference for /partitions/repartition.
-- [/partitions/restore-config-from](https://manual.mikrotik.com/docs/cli-reference/partitions/restore-config-from.md): RouterOS command reference for /partitions/restore-config-from.
-- [/partitions/save-config-to](https://manual.mikrotik.com/docs/cli-reference/partitions/save-config-to.md): RouterOS command reference for /partitions/save-config-to.
+- [/partitions](https://manual.mikrotik.com/docs/cli-reference/partitions.md): Partitions of the NAND flash on RouterBOARD devices that support partitioning, each with its own RouterOS installation. See Partitions for the requirements and the device-mode setting.
+- [/partitions/activate](https://manual.mikrotik.com/docs/cli-reference/partitions/activate.md): Make another partition the active one, which the router boots from. Available when partitions is enabled in device mode. See Partitions.
+- [/partitions/copy-to](https://manual.mikrotik.com/docs/cli-reference/partitions/copy-to.md): Copy the running RouterOS with its configuration to the given partition. Data stored on that partition before is deleted. See Partitions.
+- [/partitions/repartition](https://manual.mikrotik.com/docs/cli-reference/partitions/repartition.md): Reboot the router and reformat the NAND into the given number of partitions, leaving only the active partition. See Partitions for the size limits.
+- [/partitions/restore-config-from](https://manual.mikrotik.com/docs/cli-reference/partitions/restore-config-from.md): Copy the configuration from the given partition to the running partition. See Partitions.
+- [/partitions/save-config-to](https://manual.mikrotik.com/docs/cli-reference/partitions/save-config-to.md): Copy the running configuration to the given partition. Everything else on that partition stays as it was. See Partitions.
 - [/password](https://manual.mikrotik.com/docs/cli-reference/password.md): RouterOS command reference for /password.
 
 ### port
 
-- [/port](https://manual.mikrotik.com/docs/cli-reference/port.md): RouterOS directory reference for /port.
-- [/port/remote-access](https://manual.mikrotik.com/docs/cli-reference/port/remote-access.md): RouterOS directory reference for /port/remote-access.
+- [/port](https://manual.mikrotik.com/docs/cli-reference/port.md): Serial and USB serial ports of the router. RouterOS maintains the list automatically; you can change the settings of a port only while no service uses it. See Ports.
+- [/port/remote-access](https://manual.mikrotik.com/docs/cli-reference/port/remote-access.md): Remote access to a serial device over the network: RouterOS connects a port from the /port list with a peer in the network. The port must be free; release serial0 from the serial console first. See Ports.
 
 ### ppp
 
@@ -1643,8 +1642,8 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/system/default-configuration/wps-sync-mode-script](https://manual.mikrotik.com/docs/cli-reference/system/default-configuration/wps-sync-mode-script.md): RouterOS settings reference for /system/default-configuration/wps-sync-mode-script.
 - [/system/device-mode](https://manual.mikrotik.com/docs/cli-reference/system/device-mode.md): Current device-mode settings. The mode and the per-feature switches apply at startup and can be changed only with update, which requires physical confirmation. See the Device mode guide.
 - [/system/device-mode/update](https://manual.mikrotik.com/docs/cli-reference/system/device-mode/update.md): Starts a device-mode configuration change. The change activates after a button press or power cycle and reboots the device; if it is not confirmed within activation-timeout, it is canceled. A regular reboot also...
-- [/system/gps](https://manual.mikrotik.com/docs/cli-reference/system/gps.md): RouterOS settings reference for /system/gps.
-- [/system/gps/monitor](https://manual.mikrotik.com/docs/cli-reference/system/gps/monitor.md): RouterOS command reference for /system/gps/monitor.
+- [/system/gps](https://manual.mikrotik.com/docs/cli-reference/system/gps.md): Settings of the GPS receiver. See GPS.
+- [/system/gps/monitor](https://manual.mikrotik.com/docs/cli-reference/system/gps/monitor.md): Shows the data received from the GPS receiver. See GPS.
 - [/system/health](https://manual.mikrotik.com/docs/cli-reference/system/health.md): Hardware health monitoring on x86 (i386) based devices. Use /system/health/print to read the sensor values.
 - [/system/health/settings](https://manual.mikrotik.com/docs/cli-reference/system/health/settings.md): Configures the fan and temperature monitoring behavior of the device.
 - [/system/health/settings/detect-fans](https://manual.mikrotik.com/docs/cli-reference/system/health/settings/detect-fans.md): Detects the fans connected to the device, for example after installing or replacing a fan.
@@ -1654,8 +1653,8 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/system/keymat-provider/qkd-get-key-with-ids](https://manual.mikrotik.com/docs/cli-reference/system/keymat-provider/qkd-get-key-with-ids.md): RouterOS command reference for /system/keymat-provider/qkd-get-key-with-ids.
 - [/system/keymat-provider/qkd-get-key](https://manual.mikrotik.com/docs/cli-reference/system/keymat-provider/qkd-get-key.md): RouterOS command reference for /system/keymat-provider/qkd-get-key.
 - [/system/keymat-provider/qkd-get-status](https://manual.mikrotik.com/docs/cli-reference/system/keymat-provider/qkd-get-status.md): RouterOS command reference for /system/keymat-provider/qkd-get-status.
-- [/system/leds](https://manual.mikrotik.com/docs/cli-reference/system/leds.md): RouterOS directory reference for /system/leds.
-- [/system/leds/settings](https://manual.mikrotik.com/docs/cli-reference/system/leds/settings.md): RouterOS settings reference for /system/leds/settings.
+- [/system/leds](https://manual.mikrotik.com/docs/cli-reference/system/leds.md): What each LED of the device shows. Every LED belongs to at most one entry; the device's default entries have the flag, and reset returns an entry to its default. See LEDs.
+- [/system/leds/settings](https://manual.mikrotik.com/docs/cli-reference/system/leds/settings.md): Global LED settings. See LED dark mode.
 - [/system/license](https://manual.mikrotik.com/docs/cli-reference/system/license.md): RouterOS settings reference for /system/license.
 - [/system/license/generate-new-id](https://manual.mikrotik.com/docs/cli-reference/system/license/generate-new-id.md): Generates a new unique system ID for a CHR instance. Use after the first boot and before requesting a trial license when deploying multiple CHR instances from the same disk image to avoid identical system IDs.
 - [/system/license/output](https://manual.mikrotik.com/docs/cli-reference/system/license/output.md): Outputs license information in a format suitable for support requests.
@@ -1709,13 +1708,13 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/system/resource/irq/rps](https://manual.mikrotik.com/docs/cli-reference/system/resource/irq/rps.md): RouterOS directory reference for /system/resource/irq/rps.
 - [/system/resource/monitor](https://manual.mikrotik.com/docs/cli-reference/system/resource/monitor.md): RouterOS command reference for /system/resource/monitor.
 - [/system/routerboard](https://manual.mikrotik.com/docs/cli-reference/system/routerboard.md): This menu allows you to view basic hardware and firmware information on RouterBOARD devices.
-- [/system/routerboard/mode-button](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/mode-button.md): RouterOS settings reference for /system/routerboard/mode-button.
-- [/system/routerboard/reset-button](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/reset-button.md): RouterOS settings reference for /system/routerboard/reset-button.
+- [/system/routerboard/mode-button](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/mode-button.md): Runs a script when the Mode button is pressed. On a device without a Mode button, print shows no settings. See Mode and reset buttons.
+- [/system/routerboard/reset-button](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/reset-button.md): Runs a script when the Reset button is pressed. See Mode and reset buttons.
 - [/system/routerboard/settings](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/settings.md): This sub-menu configures RouterBOOT firmware settings. These settings control how the device starts and operates at the hardware level.
-- [/system/routerboard/upgrade](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/upgrade.md): RouterOS command reference for /system/routerboard/upgrade.
-- [/system/routerboard/usb](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/usb.md): RouterOS settings reference for /system/routerboard/usb.
-- [/system/routerboard/usb/power-reset](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/usb/power-reset.md): RouterOS command reference for /system/routerboard/usb/power-reset.
-- [/system/routerboard/wps-button](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/wps-button.md): RouterOS settings reference for /system/routerboard/wps-button.
+- [/system/routerboard/upgrade](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/upgrade.md): Writes the RouterBOOT version shown in upgrade-firmware to the device after a confirmation. Reboot to start the new RouterBOOT, then check that current-firmware matches upgrade-firmware. See Upgrading RouterBOOT.
+- [/system/routerboard/usb](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/usb.md): USB settings of RouterBOARD devices. The settings appear only on boards with the matching hardware (switchable USB routing, a micro USB port); on other boards print shows nothing. See USB features.
+- [/system/routerboard/usb/power-reset](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/usb/power-reset.md): Turns off the power of the USB port for duration, for example to restart a 3G/LTE modem without physical access. The command prints nothing. Some boards do not support USB power reset; see USB features.
+- [/system/routerboard/wps-button](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/wps-button.md): Runs a script when the WPS button is pressed (D53, C53, S53 and H53 series). On a device without a WPS button, print shows no settings. See Mode and reset buttons.
 - [/system/rtrace](https://manual.mikrotik.com/docs/cli-reference/system/rtrace.md): RouterOS settings reference for /system/rtrace.
 - [/system/rtrace/start](https://manual.mikrotik.com/docs/cli-reference/system/rtrace/start.md): RouterOS command reference for /system/rtrace/start.
 - [/system/rtrace/stop](https://manual.mikrotik.com/docs/cli-reference/system/rtrace/stop.md): RouterOS command reference for /system/rtrace/stop.
@@ -1728,7 +1727,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/system/ssh-exec](https://manual.mikrotik.com/docs/cli-reference/system/ssh-exec.md): The ssh-exec command is a non-interactive SSH command, allowing you to execute commands remotely on a device through scripts and scheduler.
 - [/system/ssh](https://manual.mikrotik.com/docs/cli-reference/system/ssh.md): SSH client to connect to remote hosts.
 - [/system/sup-output](https://manual.mikrotik.com/docs/cli-reference/system/sup-output.md): Creates a support output file (supout.rif), a diagnostic snapshot of the router for MikroTik support, and shows its progress in created. The file is encoded and is opened with the Supout.rif viewer in your MikroTik...
-- [/system/swos](https://manual.mikrotik.com/docs/cli-reference/system/swos.md): RouterOS settings reference for /system/swos.
+- [/system/swos](https://manual.mikrotik.com/docs/cli-reference/system/swos.md): SwOS settings of a dual-boot switch, managed from RouterOS: the address, identity and access settings that SwOS uses after the next boot into SwOS. See Marvell Prestera switch chip features.
 - [/system/swos/load-config](https://manual.mikrotik.com/docs/cli-reference/system/swos/load-config.md): RouterOS command reference for /system/swos/load-config.
 - [/system/swos/password](https://manual.mikrotik.com/docs/cli-reference/system/swos/password.md): RouterOS command reference for /system/swos/password.
 - [/system/swos/reset-config](https://manual.mikrotik.com/docs/cli-reference/system/swos/reset-config.md): RouterOS command reference for /system/swos/reset-config.
@@ -1867,8 +1866,8 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [/zerotier](https://manual.mikrotik.com/docs/cli-reference/zerotier.md): The ZeroTier network hypervisor is a self-contained network virtualization engine that implements an Ethernet virtualization layer on top of a peer-to-peer network. To host your own network, see Self-hosted ZeroTier...
 - [/zerotier/controller](https://manual.mikrotik.com/docs/cli-reference/zerotier/controller.md): Networks that the router's own ZeroTier controller hosts. For a configuration example, see Self-hosted ZeroTier controller on a hAP ax³.
 - [/zerotier/controller/member](https://manual.mikrotik.com/docs/cli-reference/zerotier/controller/member.md): RouterOS directory reference for /zerotier/controller/member.
-- [/zerotier/interface](https://manual.mikrotik.com/docs/cli-reference/zerotier/interface.md): RouterOS directory reference for /zerotier/interface.
-- [/zerotier/peer](https://manual.mikrotik.com/docs/cli-reference/zerotier/peer.md): ZeroTier's peer is an informative section with a list of nodes that your node knows about. Nodes can not talk to each other unless they are joined and authorized on the same network.
+- [/zerotier/interface](https://manual.mikrotik.com/docs/cli-reference/zerotier/interface.md): ZeroTier interfaces: one interface for each ZeroTier network the router joins. See ZeroTier for an example.
+- [/zerotier/peer](https://manual.mikrotik.com/docs/cli-reference/zerotier/peer.md): ZeroTier's peer is an informative section with a list of nodes that your node knows about. ZeroTier's root servers have the role PLANET. Nodes cannot talk to each other unless they are joined and authorized on the...
 - [/zerotier/peer/hint](https://manual.mikrotik.com/docs/cli-reference/zerotier/peer/hint.md): RouterOS directory reference for /zerotier/peer/hint.
 
 ## Hardware Guides
@@ -2096,6 +2095,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [RB5009UG+S+IN](https://manual.mikrotik.com/hardware/rb5009ug-plus-s-plus-in.md): User manual for the MikroTik RB5009UG+S+IN: first-time setup, powering, ports, mounting, LEDs, configuration, reset button, accessories, specifications and safety warnings. The ultimate heavy-duty home lab router...
 - [RB5009UPr+S+IN](https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-in.md): User manual for the MikroTik RB5009UPr+S+IN: first-time setup, powering, ports, mounting, LEDs, configuration, reset button, accessories, specifications and safety warnings. A new version of our popular heavy-duty...
 - [RB5009UPr+S+OUT](https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-out.md): User manual for the MikroTik RB5009UPr+S+OUT: first-time setup, powering, ports, mounting, LEDs, configuration, reset button, accessories, specifications and safety warnings. An outdoor version of our best-selling...
+- [RB6011UiG+S+RM](https://manual.mikrotik.com/hardware/rb6011uig-plus-s-plus-rm.md): User manual for the MikroTik RB6011UiG+S+RM: first-time setup, powering, ports, mounting, M.2 SSD installation, configuration, reset button, LEDs, accessories, specifications and safety warnings. A quad-core...
 - [ROSE Data Server](https://manual.mikrotik.com/hardware/rose-data-server.md): User manual for the MikroTik ROSE Data Server (RDS2216-2XG-4S+4XS-2XQ): first-time setup, powering, ports, mounting, LEDs, configuration, buttons, accessories, specifications and safety warnings. RDS is a...
 
 ### Indoor wireless
@@ -2238,6 +2238,7 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 - [CRS125-24G-1S-series](https://manual.mikrotik.com/hardware/crs125-24g-1s-series.md): User manual for the MikroTik CRS125-24G-1S-series: powering, ports, configuration, reset button and safety.
 - [CRS304-4XG-IN](https://manual.mikrotik.com/hardware/crs304-4xg-in.md): User manual for the MikroTik CRS304-4XG-IN: first-time setup, powering, ports, mounting, configuration, reset button, accessories, specifications and safety warnings. This is a compact and powerful device designed to...
 - [CRS305-1G-4S+IN](https://manual.mikrotik.com/hardware/crs305-1g-4s-plus-in.md): User manual for the MikroTik CRS305-1G-4S+IN: first-time setup, powering, ports, mounting, configuration, reset button, accessories, specifications and safety warnings. This device is a 10 Gigabit SFP+ switch,...
+- [CRS306-6S](https://manual.mikrotik.com/hardware/crs306-6s.md): User manual for the MikroTik CRS306-6S: first-time setup, powering, ports, mounting, configuration, reset button, LEDs, accessories, specifications and safety warnings. A compact fiber switch with six 2.5G SFP ports,...
 - [CRS309-1G-8S+IN](https://manual.mikrotik.com/hardware/crs309-1g-8s-plus-in.md): User manual for the MikroTik CRS309-1G-8S+IN: first-time setup, powering, mounting, LEDs, configuration, reset button, accessories, specifications and safety warnings. This device is a network switch with eight SFP+...
 - [CRS310-1G-5S-4S+IN](https://manual.mikrotik.com/hardware/crs310-1g-5s-4s-plus-in.md): User manual for the MikroTik CRS310-1G-5S-4S+IN: first-time setup, powering, mounting, LEDs, configuration, reset button, accessories, specifications and safety warnings. 10 Gigabit fibre connectivity way over a 100...
 - [CRS310-8G+2S+IN](https://manual.mikrotik.com/hardware/crs310-8g-plus-2s-plus-in.md): User manual for the MikroTik CRS310-8G+2S+IN: first-time setup, powering, mounting, LEDs, configuration, reset button, accessories, specifications and safety warnings. Take advantage of the blazing fast 2.5/10...
@@ -2315,4 +2316,5 @@ Index of the RouterOS 7.26 manual, in documentation menu order. Links open Markd
 
 ## Additional documentation
 
-- [User Guides](https://manual.mikrotik.com/docs/user-guides.md): User guides offer detailed RouterOS configuration and design guidance, with specific sections available for routing and networking protocols.
+- [Internet is slow or down](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down.md): Find out why the internet is slow or down on a MikroTik router: check the link, the address, the default route, DNS and the firewall in order, then find a full link, a busy router, Wi-Fi or cable problems.
+- [User Guides](https://manual.mikrotik.com/docs/user-guides.md): User guides offer detailed RouterOS configuration and design guidance. This page links the routing and networking protocol guides and the user guides in the other sections of the manual.

@@ -139,7 +139,7 @@ add chain=prerouting action=notrack \
 
 ## Allow IPsec in the firewall
 
-The default firewall drops connections that come from the internet. A router that starts the IKE connection gets the answers, but a router that waits for it does not get the first packet. Accept IKE (UDP port 500, and 4500 when there is NAT between the routers) and ESP from the other router, before the default drop rule, on both routers:
+The default firewall drops connections that come from the internet. A router that starts the IKE connection gets the answers, but a router that waits for it does not get the first packet. Accept IKE (UDP port 500, and 4500 when there is NAT between the routers) and ESP from the other router, before the default drop rule. On the Office 1 router:
 
 ```ros
 /ip/firewall/filter
@@ -150,6 +150,8 @@ add chain=input action=accept protocol=ipsec-esp \
     src-address=203.0.113.2 comment="accept IPsec ESP" \
     place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
+
+On the Office 2 router, use the address of Office 1 in both rules: `src-address=203.0.113.1`.
 
 The default configuration already accepts forwarded traffic that comes out of or goes into an IPsec tunnel (the rules with `ipsec-policy`).
 

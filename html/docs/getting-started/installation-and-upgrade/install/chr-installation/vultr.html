@@ -1,0 +1,79 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/><span>Installation and Upgrade</span></a><li class=breadcrumbs__item><span class=breadcrumbs__link>Install</span><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/install/chr-installation/><span>CHR: Installation</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>CHR: Vultr Installation</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">CHR: Vultr Installation</h1></header>
+<p>Vultr has more than <a href=https://www.vultr.com/features/datacenter-locations/ target=_blank rel="noopener noreferrer" class="">two dozen data center locations</a>
+where you can deploy MikroTik CHR. To install CHR, deploy a server that starts from the
+SystemRescue ISO, write the CHR raw disk image to its disk, and start the server from the disk.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=step-1-deploy-a-server-in-rescue-mode>Step 1: Deploy a server in rescue mode<a href=#step-1-deploy-a-server-in-rescue-mode class=hash-link aria-label="Direct link to Step 1: Deploy a server in rescue mode" title="Direct link to Step 1: Deploy a server in rescue mode" translate=no>​</a></h2>
+<p>Deploy a new server at Vultr with SystemRescue, a bootable Linux ISO:</p>
+<ol>
+<li class=""><a href=https://my.vultr.com/deploy/ target=_blank rel="noopener noreferrer" class="">Deploy</a> a new
+<a href=https://www.vultr.com/products/cloud-compute/ target=_blank rel="noopener noreferrer" class="">Cloud Compute</a> instance.</li>
+<li class="">Choose the location with the best performance for your needs. Vultr's
+<a href=https://nj-us-ping.vultr.com/ target=_blank rel="noopener noreferrer" class="">network looking glass</a> tests the throughput and latency of each
+location.</li>
+<li class="">Select the <strong>ISO Library</strong> tab in the <strong>Server Image</strong> section.</li>
+<li class="">Choose <strong>SystemRescue x64</strong>.</li>
+<li class="">Choose a server size with
+<a href="https://www.vultr.com/resources/faq/?query=bandwidth#bandwidthcalculation" target=_blank rel="noopener noreferrer" class="">enough bandwidth allowance</a>
+for your needs.</li>
+<li class="">Give the server a host name and a label, then select <strong>Deploy Now</strong>.</li>
+</ol>
+<p>When the server has finished deploying, continue with the next step.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=step-2-write-the-chr-image-to-the-disk>Step 2: Write the CHR image to the disk<a href=#step-2-write-the-chr-image-to-the-disk class=hash-link aria-label="Direct link to Step 2: Write the CHR image to the disk" title="Direct link to Step 2: Write the CHR image to the disk" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Open the server's information page in the <a href=https://my.vultr.com/ target=_blank rel="noopener noreferrer" class="">Vultr customer portal</a>.</p>
+</li>
+<li class="">
+<p>Connect to the <a href=https://docs.vultr.com/vultr-web-console-faq target=_blank rel="noopener noreferrer" class="">web console</a>.</p>
+<p><img decoding=async loading=lazy alt="The View Console button among the server controls in the Vultr customer portal" src="data:image/webp;base64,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" width=327 height=122 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>In the web console, download the CHR raw disk image to the server with <code>wget</code>. Set <code>VERSION</code> to
+the RouterOS version you want (see the <a href=https://mikrotik.com/download/chr target=_blank rel="noopener noreferrer" class="">MikroTik download page</a>).
+To paste the commands, use the clipboard function of the web console.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">VERSION</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token number" style="color:hsl(35, 99%, 36%)">7</span><span class="token plain">.x.y</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"></span><span class="token function" style="color:hsl(221, 87%, 60%)">wget</span><span class="token plain"> https://download.mikrotik.com/routeros/</span><span class="token variable" style="color:hsl(221, 87%, 60%)">$VERSION</span><span class="token plain">/chr-</span><span class="token variable" style="color:hsl(221, 87%, 60%)">$VERSION</span><span class="token plain">.img.zip</span><br/></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Extract the downloaded file:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token function" style="color:hsl(221, 87%, 60%)">unzip</span><span class="token plain"> chr-</span><span class="token variable" style="color:hsl(221, 87%, 60%)">$VERSION</span><span class="token plain">.img.zip</span><br/></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Write the CHR image to the server's disk, <code>/dev/vda</code>, with <code>dd</code>:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token function" style="color:hsl(221, 87%, 60%)">dd</span><span class="token plain"> </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">if</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">chr-</span><span class="token variable" style="color:hsl(221, 87%, 60%)">$VERSION</span><span class="token plain">.img </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">of</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">/dev/vda </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">bs</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">1M</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"></span><span class="token function" style="color:hsl(221, 87%, 60%)">sync</span><br/></div></code></pre></div></div>
+<p><code>if</code> is the image that you extracted in the previous step, and <code>of</code> is the server's disk.</p>
+</li>
+</ol>
+<p>Writing the image takes a few minutes. Continue when <code>dd</code> has finished.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=step-3-connect-to-chr>Step 3: Connect to CHR<a href=#step-3-connect-to-chr class=hash-link aria-label="Direct link to Step 3: Connect to CHR" title="Direct link to Step 3: Connect to CHR" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Open the server's <a href=https://my.vultr.com/ target=_blank rel="noopener noreferrer" class="">settings page</a>.</p>
+</li>
+<li class="">
+<p>Choose the <strong>Custom ISO</strong> menu, then select <strong>Remove ISO</strong>. The server reboots and starts CHR.</p>
+</li>
+<li class="">
+<p>Connect to the web console.</p>
+</li>
+<li class="">
+<p>Log in as <code>admin</code>. There is no password: press <kbd>Enter</kbd> at the password prompt.</p>
+</li>
+<li class="">
+<p>View the software license if you want to, then set a new, strong password when RouterOS asks
+for one.</p>
+</li>
+<li class="">
+<p>Close the web console, and open a terminal on your computer.</p>
+</li>
+<li class="">
+<p>Connect by SSH as <code>admin</code> to the IP address of the server, for example:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token function" style="color:hsl(221, 87%, 60%)">ssh</span><span class="token plain"> admin@192.0.2.2</span><br/></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Enter the password that you set in step 5.</p>
+</li>
+</ol>
+<p>The basic installation is complete. <a class="" href=/docs/getting-started/securing-your-router/>Secure your router</a>, and see
+<a class="" href=/docs/getting-started/first-time-configuration/>First Time Configuration</a> to configure it for production use.
+Vultr also offers <a href=https://docs.vultr.com/products/network/vpc-networks target=_blank rel="noopener noreferrer" class="">VPC networks</a> and
+<a href=https://docs.vultr.com/products/network/firewall-groups target=_blank rel="noopener noreferrer" class="">firewall groups</a>.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/chr/>chr</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/vultr/>vultr</a></ul></div></div></footer></article>

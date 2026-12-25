@@ -11,9 +11,9 @@
 The Ingress VLAN Translation table allows for up to 15 entries for each port. One or multiple fields can be selected from the packet header for lookup in the Ingress VLAN Translation table. The S-VLAN or C-VLAN or both configured in the first matched entry are assigned to the packet.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the entry is not used by the switch chip.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">The entry was created automatically.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

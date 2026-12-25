@@ -1,0 +1,80 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/><span>Installation and Upgrade</span></a><li class=breadcrumbs__item><span class=breadcrumbs__link>Install</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>CHR: Installation</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">CHR: Installation</h1></header>
+<p>Cloud Hosted Router (CHR) is the edition of RouterOS that runs as a virtual machine or a cloud
+instance. It has the same routing, firewall, VPN and management features as RouterOS on MikroTik
+devices. A new CHR runs on the free license level, which limits the upload speed of each interface
+to 1 Mbit/s. See <a class="" href=/docs/getting-started/routeros-licensing/chr/chr-licensing/>CHR licensing</a> for the paid levels
+and the 60-day trial.</p>
+<p>To install CHR, download a disk image, attach it to a new virtual machine as its system disk and
+start the virtual machine. There is no installer: the disk image already contains RouterOS.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=choose-a-platform>Choose a platform<a href=#choose-a-platform class=hash-link aria-label="Direct link to Choose a platform" title="Direct link to Choose a platform" translate=no>​</a></h2>
+<p>The following pages describe the steps for one platform:</p>
+<ul>
+<li class="">Virtual machines: <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/esxi/>VMware ESXi</a>, <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/proxmox/>Proxmox VE (KVM/QEMU)</a>, <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/hyperv/>Hyper-V</a>
+and <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/virtualbox/>VirtualBox</a>.</li>
+<li class="">Cloud: <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/aws/>Amazon Web Services (AWS)</a>, <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/hetzner/>Hetzner Cloud</a> and <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/vultr/>Vultr</a>.</li>
+<li class=""><a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting/>CHR: Troubleshooting</a> covers traffic that does not leave the virtual machine,
+VLANs, jumbo frames and the hypervisor tools.</li>
+</ul>
+<p>CHR also runs on VMware Fusion and Xen Server, and on Google Cloud Platform, Linode and Microsoft
+Azure, which have no page of their own. On Hyper-V, only Generation 1 virtual machines are
+supported. CHR cannot run on the bhyve hypervisor. Paravirtualized virtual machines are not supported on
+any hypervisor. Paravirtual devices, such as
+the virtio-net or vmxnet3 network adapter, work.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=system-requirements>System requirements<a href=#system-requirements class=hash-link aria-label="Direct link to System requirements" title="Direct link to System requirements" translate=no>​</a></h2>
+<ul>
+<li class=""><strong>CPU</strong>: a 64-bit processor with virtualization support.</li>
+<li class=""><strong>RAM</strong>: 256 MB minimum, 512 MB recommended.</li>
+<li class=""><strong>Disk</strong>: 128 MB or more. The disk image is 128 MiB. When the virtual disk is larger than the
+image before the first start, CHR uses the whole disk.</li>
+</ul>
+<p>The RAM that a CHR in use needs grows with the number of CPUs and interfaces. Use this formula for
+an approximate value in MiB:</p>
+<p><code>RAM = 512 + [ 8 × (CPU_COUNT) × (INTERFACE_COUNT - 1) ]</code></p>
+<p>With one CPU and one interface, the formula gives the recommended 512 MiB. The largest RAM and disk
+sizes depend on the Linux kernel of RouterOS and on the hardware.</p>
+<p>RouterOS v6 CHR has its own limits: the formula is
+<code>RAM = 128 + [ 8 × (CPU_COUNT) × (INTERFACE_COUNT - 1) ]</code>, and the largest virtual disk is 16 GB.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=download-the-disk-image>Download the disk image<a href=#download-the-disk-image class=hash-link aria-label="Direct link to Download the disk image" title="Direct link to Download the disk image" translate=no>​</a></h2>
+<p>Download the image from the Cloud Hosted Router section of the
+<a href=https://mikrotik.com/download/chr target=_blank rel="noopener noreferrer" class="">MikroTik download page</a>. Choose the release channel (see
+<a class="" href=/docs/getting-started/installation-and-upgrade/upgrade/>Upgrade</a> for the channels), then the format that your hypervisor uses:</p>
+<table><thead><tr><th style=text-align:left>Image<th style=text-align:left>File<th style=text-align:left>Format for<tbody><tr><td style=text-align:left>RAW disk<td style=text-align:left><code>chr-&lt;version>.img.zip</code><td style=text-align:left>KVM/QEMU and Proxmox VE, and for writing to the disk of a cloud server<tr><td style=text-align:left>VDI<td style=text-align:left><code>chr-&lt;version>.vdi.zip</code><td style=text-align:left>VirtualBox<tr><td style=text-align:left>VMDK<td style=text-align:left><code>chr-&lt;version>.vmdk.zip</code><td style=text-align:left>VMware<tr><td style=text-align:left>VHDX<td style=text-align:left><code>chr-&lt;version>.vhdx.zip</code><td style=text-align:left>Hyper-V<tr><td style=text-align:left>VirtualPC<td style=text-align:left><code>chr-&lt;version>.vhd.zip</code><td style=text-align:left>Virtual PC (VHD format)<tr><td style=text-align:left>OVA<td style=text-align:left><code>chr-&lt;version>.ova</code><td style=text-align:left>Hypervisors that import OVA appliances</table>
+<p>The RAW, VDI, VMDK, VHDX and VHD images are ZIP archives: extract the image before you attach it.
+The OVA appliance is a plain <code>.ova</code> file. The page also has a RAW disk and a VDI image for 64-bit
+ARM hosts (<code>chr-&lt;version>-arm64.img.zip</code> and <code>chr-&lt;version>-arm64.vdi.zip</code>).</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></span>note</div><div class=admonitionContent_BuS1><p>The images are disk images, not installers or programs. Attach the image to a virtual machine as
+its system disk.</div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=create-the-virtual-machine>Create the virtual machine<a href=#create-the-virtual-machine class=hash-link aria-label="Direct link to Create the virtual machine" title="Direct link to Create the virtual machine" translate=no>​</a></h2>
+<ol>
+<li class="">Create a new virtual machine in your hypervisor, without an operating system.</li>
+<li class="">Give it the CPUs and the RAM from the system requirements.</li>
+<li class="">Attach the extracted CHR image as the system disk. To give CHR more disk space, enlarge the
+virtual disk before the first start.</li>
+<li class="">Add the network adapters.</li>
+<li class="">Start the virtual machine.</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=virtual-network-adapters-and-disk-controllers>Virtual network adapters and disk controllers<a href=#virtual-network-adapters-and-disk-controllers class=hash-link aria-label="Direct link to Virtual network adapters and disk controllers" title="Direct link to Virtual network adapters and disk controllers" translate=no>​</a></h3>
+<p>The platform pages list the network adapters and disk controllers that CHR supports on each
+hypervisor. Avoid the emulated E1000 adapter when the hypervisor offers a paravirtual or synthetic
+one (virtio-net on KVM, vmxnet3 on VMware, the synthetic adapter on Hyper-V): those adapters
+perform better.</p>
+<p>In RouterOS v7, <a class="" href=/docs/firewall-and-quality-of-service/packet-flow-in-routeros/>Fast Path</a>
+is supported with the vmxnet3 and virtio-net adapters. RouterOS v6 CHR does not support Fast Path.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=first-login>First login<a href=#first-login class=hash-link aria-label="Direct link to First login" title="Direct link to First login" translate=no>​</a></h2>
+<p>Connect to the console of the virtual machine, or by SSH, WinBox or WebFig to the address that
+<code>ether1</code> gets. On first start, CHR runs a DHCP client on <code>ether1</code>.</p>
+<ul>
+<li class="">User name: <code>admin</code></li>
+<li class="">Password: none</li>
+</ul>
+<p>At the first interactive login, RouterOS asks you to set a new password for <code>admin</code>
+(<code>Change your password (Ctrl-C to skip)</code>). On the console, it first asks whether to show the
+software license. Set a strong password, then follow <a class="" href=/docs/getting-started/securing-your-router/>Securing your router</a>. A cloud image can differ:
+on the AWS Marketplace image, for example, you log in with the instance key pair (see
+<a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/aws/>CHR: AWS Installation</a>).</p>
+<p>Check the license level with <code>/system/license/print</code>. A new CHR shows <code>level: free</code>:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/system/license/print</span><br/></div></code></pre></div></div>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">  system-id: BtolBavES8B</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">      level: free</span><br/></div></code></pre></div></div>
+<p>To start a 60-day trial of a paid level or to activate a purchased license, run
+<a class="" href=/docs/cli-reference/system/license/renew/><code>/system/license/renew</code></a> with your MikroTik
+account (see <a class="" href=/docs/getting-started/routeros-licensing/chr/chr-licensing/>CHR licensing</a>).</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/chr/>chr</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/virtualization/>virtualization</a></ul></div></div></footer></article>

@@ -1,0 +1,169 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/wireless/><span>Wireless</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/wireless/abgn/><span>802.11 a/b/g/n</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Nv2</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Nv2</h1></header>
+<p class=cli-reference-links><span class=cli-reference-links__label>CLI reference:</span><a href=/docs/cli-reference/interface/wireless/><code>/interface/wireless</code></a></p>
+<p><strong>Package:</strong> <code>wireless</code></p>
+<p>Nv2 is a MikroTik wireless protocol for Atheros 802.11 wireless chips. It uses TDMA (Time Division Multiple Access) media access instead of the CSMA (Carrier Sense Multiple Access) of regular 802.11 devices. TDMA solves the hidden node problem and uses the medium better, which gives better throughput and latency, especially in point-to-multipoint networks.</p>
+<p>Nv2 works on Atheros 802.11n chips and on 802.11a/b/g chips from AR5212 on. It does not work on the older AR5211 and AR5210 chips. 802.11n and older devices can be in the same Nv2 network.</p>
+<p>The Nv2 access point controls the media access. It divides time into fixed-size periods. Each period is split dynamically into a downlink part (from the access point to the clients) and an uplink part (from the clients to the access point), depending on the queue state on the access point and the clients. The uplink time is divided between the connected clients according to their bandwidth needs. At the beginning of each period, the access point broadcasts a schedule that tells each client when to transmit and for how long.</p>
+<p>To let new clients connect, the access point regularly assigns uplink time to an "unspecified" client. A new client uses this time to start registration. The access point then estimates the propagation delay to the client and starts to schedule uplink time for it, to complete the registration and to receive data.</p>
+<p>Nv2 selects the data rate for each client separately, and uses ARQ for data transmissions.</p>
+<p>For QoS, Nv2 has a configurable number of priority queues with a built-in default QoS policy. Firewall rules, or priority information carried across the network in VLAN priority or MPLS EXP bits, can refine it.</p>
+<p>An Nv2 interface accepts up to 511 clients.</p>
+<p>Nv2 supports:</p>
+<ul>
+<li class="">TDMA media access.</li>
+<li class="">WDS.</li>
+<li class="">QoS with a configurable number of priority queues.</li>
+<li class="">Data encryption.</li>
+<li class="">RADIUS authentication.</li>
+<li class="">Statistics fields.</li>
+<li class="">A fixed downlink mode and a configurable downlink/uplink ratio.</li>
+<li class="">Access point synchronization (experimental).</li>
+</ul>
+<p>Nv2 does not support virtual access points. With <code>wireless-protocol=nv2</code> on the master interface, its virtual interfaces stay disabled, with the comment <code>virtual interfaces not supported in nv2</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=compatibility-with-other-wireless-protocols>Compatibility with other wireless protocols<a href=#compatibility-with-other-wireless-protocols class=hash-link aria-label="Direct link to Compatibility with other wireless protocols" title="Direct link to Compatibility with other wireless protocols" translate=no>​</a></h2>
+<p>Nv2 is not compatible with any other wireless protocol, TDMA-based or not, and is not based on one. Only devices with Nv2 enabled take part in an Nv2 network.</p>
+<p>Regular 802.11 devices do not see an Nv2 access point and cannot connect to it. A RouterOS device with the <code>wireless</code> package sees Nv2 access points in its scan results, and connects to one only if its <code>wireless-protocol</code> setting allows it.</p>
+<p>Nv2 does not use CSMA, so it can disturb other networks on the same channel. Other networks can disturb an Nv2 network as well, because Nv2 treats every signal that is not Nv2 as noise.</p>
+<p>In short:</p>
+<ul>
+<li class="">Only RouterOS devices take part in an Nv2 network.</li>
+<li class="">Only RouterOS devices see an Nv2 access point when they scan.</li>
+<li class="">An Nv2 network disturbs other networks on the same channel.</li>
+<li class="">Any other network on the same channel, Nv2 or not, can disturb an Nv2 network.</li>
+<li class="">An Nv2 device does not connect to any other TDMA-based network.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=how-nv2-compares-with-nstreme-and-80211>How Nv2 compares with Nstreme and 802.11<a href=#how-nv2-compares-with-nstreme-and-80211 class=hash-link aria-label="Direct link to How Nv2 compares with Nstreme and 802.11" title="Direct link to How Nv2 compares with Nstreme and 802.11" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=nv2-and-80211>Nv2 and 802.11<a href=#nv2-and-80211 class=hash-link aria-label="Direct link to Nv2 and 802.11" title="Direct link to Nv2 and 802.11" translate=no>​</a></h3>
+<ul>
+<li class="">The access point schedules the media access. This removes the hidden node problem and allows a central media access policy: the access point controls how much time each client uses, and can assign time by a policy instead of letting every device contend for the medium.</li>
+<li class="">Less propagation delay overhead. Nv2 has no per-frame ACKs. This improves throughput a lot, especially on long links, where the propagation delay of the data frame and of the ACK frame that follows it takes a large part of the medium time.</li>
+<li class="">Less per-frame overhead. Nv2 aggregates and fragments frames to fill the assigned time and to reduce the per-frame overhead (interframe spaces, preambles).</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=nv2-and-nstreme>Nv2 and Nstreme<a href=#nv2-and-nstreme class=hash-link aria-label="Direct link to Nv2 and Nstreme" title="Direct link to Nv2 and Nstreme" translate=no>​</a></h3>
+<ul>
+<li class="">Less polling overhead. Instead of polling each client, the Nv2 access point broadcasts an uplink schedule that assigns time to many clients at once ("group polling"). No time is spent polling clients one by one, which leaves more time for data. This improves throughput, especially in point-to-multipoint networks.</li>
+<li class="">Less propagation delay overhead. As the access point does not poll each client, it can build the uplink schedule from the estimated distance (propagation delay) to each client, so that the medium is used best. This improves throughput, especially in point-to-multipoint networks.</li>
+<li class="">More control over latency. The lower overhead, the adjustable period size and the QoS features give more control over the latency in the network.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=configuring-nv2>Configuring Nv2<a href=#configuring-nv2 class=hash-link aria-label="Direct link to Configuring Nv2" title="Direct link to Configuring Nv2" translate=no>​</a></h2>
+<p>The <code>wireless-protocol</code> setting selects the wireless protocol. Its meaning depends on whether the interface is an access point or a client, which the interface <code>mode</code> decides:</p>
+<table><thead><tr><th style=text-align:left>Value<th style=text-align:left>Access point<th style=text-align:left>Client<tbody><tr><td style=text-align:left><code>unspecified</code><td style=text-align:left>Nstreme or 802.11 network, depending on the <code>nstreme</code> setting<td style=text-align:left>Connects to an Nstreme or 802.11 network, depending on the <code>nstreme</code> setting<tr><td style=text-align:left><code>any</code> (default)<td style=text-align:left>Same as <code>unspecified</code><td style=text-align:left>Scans for all matching networks of any protocol, and connects with the protocol of the chosen network<tr><td style=text-align:left><code>802.11</code><td style=text-align:left>802.11 network<td style=text-align:left>Connects only to 802.11 networks<tr><td style=text-align:left><code>nstreme</code><td style=text-align:left>Nstreme network<td style=text-align:left>Connects only to Nstreme networks<tr><td style=text-align:left><code>nv2</code><td style=text-align:left>Nv2 network<td style=text-align:left>Connects only to Nv2 networks<tr><td style=text-align:left><code>nv2-nstreme-802.11</code><td style=text-align:left>Nv2 network<td style=text-align:left>Scans for Nv2 networks and connects if a suitable one is found. Otherwise scans for Nstreme networks, then for 802.11 networks<tr><td style=text-align:left><code>nv2-nstreme</code><td style=text-align:left>Nv2 network<td style=text-align:left>Scans for Nv2 networks and connects if a suitable one is found. Otherwise scans for Nstreme networks</table>
+<p>The values <code>nv2-nstreme-802.11</code> and <code>nv2-nstreme</code> are not a hybrid or a special protocol. They make the client configuration simpler when the protocol of the network the client connects to can change, for example while a network moves to Nv2.</p>
+<p>Most Nv2 settings matter only on the access point. The client takes them from the access point. These settings matter on the access point:</p>
+<ul>
+<li class="">
+<p><code>nv2-queue-count</code> - how many priority queues the Nv2 network uses. See QoS in an Nv2 network.</p>
+</li>
+<li class="">
+<p><code>nv2-qos</code> - how frames are mapped to the priority queues. See QoS in an Nv2 network.</p>
+</li>
+<li class="">
+<p><code>nv2-cell-radius</code> - the distance to the farthest client of the network, in km. It sets the size of the contention time slot that the access point gives to clients to start a connection, and the size of the time slots used to estimate the distance to a client. If it is too small, distant clients can have trouble connecting, or disconnect with a "ranging timeout" error. During normal operation its effect is small. For the best performance, do not set it higher than necessary: the access point then reserves time that no client uses instead of using it for data.</p>
+</li>
+<li class="">
+<p><code>tdma-period-size</code> - the size of the period that the access point uses to schedule the media access, in ms. A smaller period can lower the latency (the access point can give time to a client sooner), but increases the protocol overhead and lowers the throughput. A larger period increases the throughput and the latency.</p>
+<p>Long links can need a larger period to get acceptable throughput. Between the downlink and the uplink data there is a gap without data transfer. The client receives the last frame from the access point one propagation delay after the access point sent it, and only then transmits. The frame from the client reaches the access point after another propagation delay, so the gap is twice the propagation delay. The longer the link, the longer the gap in every period. If the gap takes a large part of the period, the throughput drops, and a larger period helps at the cost of latency. Choose the value that gives the best throughput with acceptable latency.</p>
+</li>
+<li class="">
+<p><code>nv2-mode</code> - dynamic or fixed downlink/uplink ratio. The default is <code>dynamic-downlink</code>. <code>fixed-downlink</code> uses <code>nv2-downlink-ratio</code>. <code>sync-master</code> works like <code>fixed-downlink</code>, and lets other access points synchronize to this one. <code>sync-slave</code> synchronizes to the master (or to an access point that is already synchronized) and takes the period size and the downlink ratio from it.</p>
+</li>
+<li class="">
+<p><code>nv2-downlink-ratio</code> - the downlink part of the period, in percent. The uplink part is calculated from it. In <code>dynamic-downlink</code> mode, this ratio is used when the link is fully loaded. The range is 20 to 80. Default: <code>50</code>.</p>
+</li>
+</ul>
+<p>These settings matter on both the access point and the client:</p>
+<ul>
+<li class=""><code>nv2-security</code> - enables or disables security in the Nv2 network. See Security in an Nv2 network.</li>
+<li class=""><code>nv2-preshared-key</code> - the pre-shared key. See Security in an Nv2 network.</li>
+<li class=""><code>nv2-sync-secret</code> - the secret for Nv2 synchronization. The master and the slave access points need the same secret to synchronize.</li>
+</ul>
+<p>All Nv2 settings and their defaults are in the <a class="" href=/docs/cli-reference/interface/wireless/><code>/interface/wireless</code> CLI reference</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=migrating-to-nv2>Migrating to Nv2<a href=#migrating-to-nv2 class=hash-link aria-label="Direct link to Migrating to Nv2" title="Direct link to Migrating to Nv2" translate=no>​</a></h2>
+<p>With the <code>wireless-protocol</code> setting, a network moves to Nv2 with little downtime:</p>
+<ol>
+<li class="">Configure all clients with <code>wireless-protocol=nv2-nstreme-802.11</code>. The clients still connect to the access point with the old protocol, because the access point does not use Nv2 yet.</li>
+<li class="">Configure the Nv2 settings on the access point.</li>
+<li class="">For data encryption and authentication, configure the Nv2 security settings on the access point and the clients (see Security in an Nv2 network).</li>
+<li class="">Set <code>wireless-protocol=nv2</code> on the access point. The access point changes to Nv2, and the clients connect with Nv2.</li>
+<li class="">If there is a problem, set the access point back to the protocol it used before.</li>
+<li class="">Tune the Nv2 settings for acceptable latency and throughput.</li>
+<li class="">Set up a QoS policy.</li>
+</ol>
+<p>Basic troubleshooting:</p>
+<ul>
+<li class="">Clients have trouble connecting, or disconnect with a "ranging timeout" error: check that <code>nv2-cell-radius</code> is large enough.</li>
+<li class="">The throughput of a long link is low, although the signal and the rate are good: increase <code>tdma-period-size</code>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=nv2-access-point-synchronization>Nv2 access point synchronization<a href=#nv2-access-point-synchronization class=hash-link aria-label="Direct link to Nv2 access point synchronization" title="Direct link to Nv2 access point synchronization" translate=no>​</a></h2>
+<p>Synchronization lets several Nv2 access points at one location work better together, with less interference between them. The synchronized access points use the same frequency and transmit and receive at the same time. This allows one frequency to be reused for several access points at the location, which makes the frequency planning more flexible.</p>
+<p>To synchronize access points:</p>
+<ul>
+<li class="">Choose a master access point, and set <code>nv2-mode=sync-master</code> and <code>nv2-sync-secret</code> on it.</li>
+<li class="">On each slave access point, use the frequency of the master, and set <code>nv2-mode=sync-slave</code> with the same <code>nv2-sync-secret</code>.</li>
+<li class="">When the master access point is enabled, the slave access points search for it by the <code>nv2-sync-secret</code>.</li>
+<li class="">When a slave finds the master, it calculates the distance to it, as the master can be at another location.</li>
+<li class="">The slave then starts to work as an access point, with the period size and the downlink ratio of the master.</li>
+<li class="">Other slaves can synchronize to a slave that is already working.</li>
+<li class="">A slave regularly listens for the master, checks that the <code>nv2-sync-secret</code> still matches, and takes over changed parameters. If the master interface is disabled and enabled again, all slaves are disabled too and start synchronizing from the beginning.</li>
+<li class="">If the master stops working, the slaves stop working as well, as they have no synchronization information.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=configuration-example>Configuration example<a href=#configuration-example class=hash-link aria-label="Direct link to Configuration example" title="Direct link to Configuration example" translate=no>​</a></h3>
+<p>Master access point:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/interface/wireless</span><span class="token plain"></span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"></span><span class="token keyword" style="color:hsl(301, 63%, 40%)">set</span><span class="token plain"> wlan1 </span><span class="token property" style="color:hsl(5, 74%, 59%)">mode</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">ap</span><span class="token operator" style="color:hsl(221, 87%, 60%)">-</span><span class="token menu-name builtin" style="color:hsl(119, 34%, 47%)">bridge</span><span class="token plain"> </span><span class="token property" style="color:hsl(5, 74%, 59%)">ssid</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">Sector1 </span><span class="token property" style="color:hsl(5, 74%, 59%)">frequency</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token number" style="color:hsl(35, 99%, 36%)">5220</span><span class="token plain"> \</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">    </span><span class="token property" style="color:hsl(5, 74%, 59%)">wireless-protocol</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">nv2 </span><span class="token property" style="color:hsl(5, 74%, 59%)">nv2-mode</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">sync</span><span class="token operator" style="color:hsl(221, 87%, 60%)">-</span><span class="token plain">master </span><span class="token property" style="color:hsl(5, 74%, 59%)">nv2-security</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">enabled \</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">    </span><span class="token property" style="color:hsl(5, 74%, 59%)">nv2-preshared-key</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">clients1 </span><span class="token property" style="color:hsl(5, 74%, 59%)">nv2-sync-secret</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">Tower1</span><br/></div></code></pre></div></div>
+<p>Slave access point:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/interface/wireless</span><span class="token plain"></span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"></span><span class="token keyword" style="color:hsl(301, 63%, 40%)">set</span><span class="token plain"> wlan1 </span><span class="token property" style="color:hsl(5, 74%, 59%)">mode</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">ap</span><span class="token operator" style="color:hsl(221, 87%, 60%)">-</span><span class="token menu-name builtin" style="color:hsl(119, 34%, 47%)">bridge</span><span class="token plain"> </span><span class="token property" style="color:hsl(5, 74%, 59%)">ssid</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">Sector2 </span><span class="token property" style="color:hsl(5, 74%, 59%)">frequency</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token number" style="color:hsl(35, 99%, 36%)">5220</span><span class="token plain"> \</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">    </span><span class="token property" style="color:hsl(5, 74%, 59%)">wireless-protocol</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">nv2 </span><span class="token property" style="color:hsl(5, 74%, 59%)">nv2-mode</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">sync</span><span class="token operator" style="color:hsl(221, 87%, 60%)">-</span><span class="token plain">slave </span><span class="token property" style="color:hsl(5, 74%, 59%)">nv2-security</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">enabled \</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">    </span><span class="token property" style="color:hsl(5, 74%, 59%)">nv2-preshared-key</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">clients2 </span><span class="token property" style="color:hsl(5, 74%, 59%)">nv2-sync-secret</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">Tower1</span><br/></div></code></pre></div></div>
+<p>Check the synchronization state on the slave access point:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/interface/wireless/monitor</span><span class="token plain"> wlan1</span><br/></div></code></pre></div></div>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">                   status: running-ap</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">                  channel: 5220/20/an</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">        wireless-protocol: nv2</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">              noise-floor: -110dBm</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">       registered-clients: 1</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">    authenticated-clients: 1</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">           nv2-sync-state: synced</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">          nv2-sync-master: 02:00:00:00:84:38</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">        nv2-sync-distance: 1</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">     nv2-sync-period-size: 2</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">  nv2-sync-downlink-ratio: 50</span><br/></div></code></pre></div></div>
+<p>With the <code>wireless,debug</code> log topics, the master access point logs:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"> 09:22:08 wireless,debug wlan1: 02:00:00:00:85:BE attempts to sync</span><br/></div></code></pre></div></div>
+<p>The slave access point logs:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">09:22:08 wireless,debug wlan1: attempting to sync to 02:00:00:00:84:38</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">09:22:09 wireless,debug wlan1: synced to 02:00:00:00:84:38</span><br/></div></code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=qos-in-an-nv2-network>QoS in an Nv2 network<a href=#qos-in-an-nv2-network class=hash-link aria-label="Direct link to QoS in an Nv2 network" title="Direct link to QoS in an Nv2 network" translate=no>​</a></h2>
+<p>Nv2 implements QoS with a configurable number of priority queues. A queue is considered for transmission only if all queues with higher priority are empty, as 802.1D-2004 recommends. All frames from the higher priority queue are sent first, and only then the next queue is considered. Design the QoS policy so that the higher priority queues do not starve the lower priority queues.</p>
+<p>The access point controls the QoS policy of the network, and the clients take it from the access point. On the access point, <code>nv2-queue-count</code> sets the number of priority queues, and <code>nv2-qos</code> sets how frames are mapped to the queues.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=nv2-qosdefault>nv2-qos=default<a href=#nv2-qosdefault class=hash-link aria-label="Direct link to nv2-qos=default" title="Direct link to nv2-qos=default" translate=no>​</a></h3>
+<p>The built-in QoS policy inspects each outgoing frame and selects the queue by the packet type and size. If no built-in rule matches, the queue is selected by the frame priority, as with <code>nv2-qos=frame-priority</code>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=nv2-qosframe-priority>nv2-qos=frame-priority<a href=#nv2-qosframe-priority class=hash-link aria-label="Direct link to nv2-qos=frame-priority" title="Direct link to nv2-qos=frame-priority" translate=no>​</a></h3>
+<p>The queue is selected by the frame priority. The frame priority is not a header field: it is valid only while the packet is processed on this device. Firewall rules set it explicitly, or the forwarding process sets it from the ingress priority, for example from MPLS EXP bits. More about the frame priority:</p>
+<ul>
+<li class=""><a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/>EXP bit and MPLS queuing</a></li>
+<li class=""><a class="" href=/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority/>WMM and VLAN priority</a></li>
+</ul>
+<p>The queue is selected by the 802.1D user priority to traffic class mapping, which depends on the number of queues (<code>nv2-queue-count</code>). With 4 queues, the mapping is similar to the one WMM uses:</p>
+<ul>
+<li class="">Priority 0, 3 - queue 0.</li>
+<li class="">Priority 1, 2 - queue 1.</li>
+<li class="">Priority 4, 5 - queue 2.</li>
+<li class="">Priority 6, 7 - queue 3.</li>
+</ul>
+<p>With 2 queues (the default):</p>
+<ul>
+<li class="">Priority 0, 1, 2, 3 - queue 0.</li>
+<li class="">Priority 4, 5, 6, 7 - queue 1.</li>
+</ul>
+<p>With 8 queues (the maximum):</p>
+<ul>
+<li class="">Priority 1 - queue 0.</li>
+<li class="">Priority 2 - queue 1.</li>
+<li class="">Priority 0 - queue 2.</li>
+<li class="">Priority 3 - queue 3.</li>
+<li class="">Priority 4 - queue 4.</li>
+<li class="">Priority 5 - queue 5.</li>
+<li class="">Priority 6 - queue 6.</li>
+<li class="">Priority 7 - queue 7.</li>
+</ul>
+<p>802.1D-2004 has the other mappings, the reasons behind them and the recommended practices.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=security-in-an-nv2-network>Security in an Nv2 network<a href=#security-in-an-nv2-network class=hash-link aria-label="Direct link to Security in an Nv2 network" title="Direct link to Security in an Nv2 network" translate=no>​</a></h2>
+<p>Nv2 security has:</p>
+<ul>
+<li class="">Hardware-accelerated data encryption with AES-CCM and 128-bit keys.</li>
+<li class="">A 4-way handshake for key management, similar to the one of 802.11i.</li>
+<li class="">Pre-shared key authentication, similar to the one of 802.11i.</li>
+<li class="">Regularly updated group keys (used for broadcast and multicast data).</li>
+</ul>
+<p>Nv2 does not use the security mechanisms of 802.11, so its security is configured differently. An Nv2 interface ignores the <code>security-profile</code> setting and uses these interface settings:</p>
+<ul>
+<li class=""><code>nv2-security</code> - enables or disables security in the Nv2 network. An access point with security enabled does not accept clients with security disabled, and a client with security enabled does not connect to an access point without security.</li>
+<li class=""><code>nv2-preshared-key</code> - the pre-shared key for authentication. The data encryption keys are derived from it during the 4-way handshake. Two devices need the same pre-shared key to connect. If the keys differ, the connection times out, because the other side cannot read the key exchange messages.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/nv-2/>nv2</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/tdma/>tdma</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/qos/>qos</a></ul></div></div></footer></article>

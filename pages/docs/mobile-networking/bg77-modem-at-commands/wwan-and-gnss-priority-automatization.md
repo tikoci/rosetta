@@ -52,7 +52,7 @@ And confirm that it was applied (`profile=BG77`):
 /interface ppp-client print
 Flags: X - disabled; R - running 
 0 R name="ppp-out1" max-mtu=1500 max-mru=1500 mrru=disabled port=modem data-channel=2 info-channel=2 
-apn="internet" pin="" user="" password="" profile=BG77 phone="" dial-command="ATDT" 
+apn="internet" pin="" user="" password="" profile=BG77 phone="" dial-command="ATDT" 
 modem-init="AT+QGPSCFG="priority",1" null-modem=no dial-on-demand=yes add-default-route=yes 
 default-route-distance=1 use-peer-dns=yes keepalive-timeout=30 allow=pap,chap,mschap1,mschap2 
 ```
@@ -94,13 +94,13 @@ delay 5000ms
 log info ("posting coordinates via fetch")
 /tool fetch http-method=post output=user http-header-field="content-type:application/json" http-data="[\
 {\
-                \"payload\":{\
-                             \"lat\":$lat,\
-                              \"lng\":$lon,\
-                               \"speed\":$spd,\
-                                \"altitude\":$alt\
-                                    }\
-    }\
+                \"payload\":{\
+                             \"lat\":$lat,\
+                              \"lng\":$lon,\
+                               \"speed\":$spd,\
+                                \"altitude\":$alt\
+                                    }\
+    }\
 ]" url="https://change-this-URL-accordingly"}\
 else={
 log info ("could not read GPS coordinates...enabling back WWAN")
@@ -123,13 +123,13 @@ You can also use MQTT instead of HTTP post. In order to do that, change the "/to
 ```ros
 /tool fetch http-method=post output=user http-header-field="content-type:application/json" http-data="[\
 {\
-                \"payload\":{\
-                             \"lat\":$lat,\
-                              \"lng\":$lon,\
-                               \"speed\":$spd,\
-                                \"altitude\":$alt\
-                                    }\
-    }\
+                \"payload\":{\
+                             \"lat\":$lat,\
+                              \"lng\":$lon,\
+                               \"speed\":$spd,\
+                                \"altitude\":$alt\
+                                    }\
+    }\
 ]" url="https://change-this-URL-accordingly"}\
 ```
 
@@ -137,11 +137,11 @@ To MQTT:
 
 ```ros
 /iot mqtt publish broker="AWS" topic="my/test/topic" message="{\
-                                 \"lat\":$lat,\
-                                  \"lng\":$lon,\
-                                   \"speed\":$spd,\
-                                    \"altitude\":$alt \                                
-  }"}\
+                                 \"lat\":$lat,\
+                                  \"lng\":$lon,\
+                                   \"speed\":$spd,\
+                                    \"altitude\":$alt \                                
+  }"}\
 ```
 
 Alter the broker, topic, and message as you see fit. You can find more information on how to configure MQTT following the link.
@@ -163,74 +163,74 @@ This script below will automatically create a scheduler:
 ```ros
 /system scheduler
 add name="GPS/WWAN enabler" on-event=":delay 30s\r\
-    \n\r\
-    \n:local pppName ppp-out1\r\
-    \n:local pppModemInitInit \"AT+QGPSCFG=\\\"priority\\\",1\"\r\
-    \n:local gpsCmd \"AT+QGPSCFG=\\\"priority\\\",0\"\r\
-    \n:local idleCount 5\r\
-    \n\r\
-    \n\r\
-    \n:local pppStats\r\
-    \n:local pppStatsPrev\r\
-    \n:local pppStatsReset\r\
-    \n:local idleCounter\r\
-    \n\r\
-    \n:while (true) do={\r\
-    \n\r\
-    \n:if ( \\\r\
-    \n  [/interface ppp-client get \$pppName running] \\\r\
-    \n  && [/system gps get enabled] \\\r\
-    \n  && [/interface ppp-client get \$pppName dial-on-demand] \\\r\
-    \n  && \$pppModemInitInit=[/interface ppp-client get \$pppName modem-init]\
-    \_) \\\r\
-    \n  do={\r\
-    \n    :set pppStats [:toarray ([/interface print stats as-value where name\
-    =ppp-out1]->0)] \r\
-    \n    :if ( \\\r\
-    \n      \$pppStats->\"rx-packet\"=\$pppStatsPrev->\"rx-packet\" \\\r\
-    \n      && \$pppStats->\"tx-packet\"=\$pppStatsPrev->\"tx-packet\" ) \\\r\
-    \n      do={\r\
-    \n        :set idleCounter (\$idleCounter+1)\r\
-    \n:put (\"debug: idle \".\$idleCounter)\r\
-    \n        :if ( \\\r\
-    \n          \$idleCounter>=\$idleCount \\\r\
-    \n          && \$pppStats->\"rx-packet\"!=\$pppStatsReset->\"rx-packet\" \
-    \\\r\
-    \n          && \$pppStats->\"tx-packet\"!=\$pppStatsReset->\"tx-packet\" )\
-    \_\\\r\
-    \n          do={\r\
-    \n            :set pppStatsReset \$pppStats\r\
-    \n            :set idleCounter 0\r\
-    \n            :log info (\$pppName.\" idling - reseting dial-on-demand, pr\
-    ioritizing GPS\")\r\
-    \n            /interface ppp-client set \$pppName disabled=yes\r\
-    \n            :do { /interface ppp-client at-chat \$pppName input=\$gpsCmd\
-    \_} \\\r\
-    \n                on-error={\r\
-    \n:put (\"debug: GPS at-chat error\")                \r\
-    \n                  :set idleCounter 0\r\
-    \n                  :set pppStatsReset ({})\r\
-    \n                  }\r\
-    \n            /interface ppp-client set \$pppName disabled=no\r\
-    \n            }\r\
-    \n          :delay 1s\r\
-    \n        } \\\r\
-    \n      else={\r\
-    \n:put (\"debug: no idle\")      \r\
-    \n        :set idleCounter 0\r\
-    \n        :set pppStatsPrev \$pppStats\r\
-    \n        :delay 1s \r\
-    \n        }\r\
-    \n    } \\\r\
-    \n  else={\r\
-    \n:put (\"debug: unsupported config\")\r\
-    \n    :set idleCounter 0\r\
-    \n    :set pppStatsReset ({})\r\
-    \n    :delay 1s\r\
-    \n    }\r\
-    \n}" policy=\
-    ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon \
-    start-time=startup
+    \n\r\
+    \n:local pppName ppp-out1\r\
+    \n:local pppModemInitInit \"AT+QGPSCFG=\\\"priority\\\",1\"\r\
+    \n:local gpsCmd \"AT+QGPSCFG=\\\"priority\\\",0\"\r\
+    \n:local idleCount 5\r\
+    \n\r\
+    \n\r\
+    \n:local pppStats\r\
+    \n:local pppStatsPrev\r\
+    \n:local pppStatsReset\r\
+    \n:local idleCounter\r\
+    \n\r\
+    \n:while (true) do={\r\
+    \n\r\
+    \n:if ( \\\r\
+    \n  [/interface ppp-client get \$pppName running] \\\r\
+    \n  && [/system gps get enabled] \\\r\
+    \n  && [/interface ppp-client get \$pppName dial-on-demand] \\\r\
+    \n  && \$pppModemInitInit=[/interface ppp-client get \$pppName modem-init]\
+    \_) \\\r\
+    \n  do={\r\
+    \n    :set pppStats [:toarray ([/interface print stats as-value where name\
+    =ppp-out1]->0)] \r\
+    \n    :if ( \\\r\
+    \n      \$pppStats->\"rx-packet\"=\$pppStatsPrev->\"rx-packet\" \\\r\
+    \n      && \$pppStats->\"tx-packet\"=\$pppStatsPrev->\"tx-packet\" ) \\\r\
+    \n      do={\r\
+    \n        :set idleCounter (\$idleCounter+1)\r\
+    \n:put (\"debug: idle \".\$idleCounter)\r\
+    \n        :if ( \\\r\
+    \n          \$idleCounter>=\$idleCount \\\r\
+    \n          && \$pppStats->\"rx-packet\"!=\$pppStatsReset->\"rx-packet\" \
+    \\\r\
+    \n          && \$pppStats->\"tx-packet\"!=\$pppStatsReset->\"tx-packet\" )\
+    \_\\\r\
+    \n          do={\r\
+    \n            :set pppStatsReset \$pppStats\r\
+    \n            :set idleCounter 0\r\
+    \n            :log info (\$pppName.\" idling - reseting dial-on-demand, pr\
+    ioritizing GPS\")\r\
+    \n            /interface ppp-client set \$pppName disabled=yes\r\
+    \n            :do { /interface ppp-client at-chat \$pppName input=\$gpsCmd\
+    \_} \\\r\
+    \n                on-error={\r\
+    \n:put (\"debug: GPS at-chat error\")                \r\
+    \n                  :set idleCounter 0\r\
+    \n                  :set pppStatsReset ({})\r\
+    \n                  }\r\
+    \n            /interface ppp-client set \$pppName disabled=no\r\
+    \n            }\r\
+    \n          :delay 1s\r\
+    \n        } \\\r\
+    \n      else={\r\
+    \n:put (\"debug: no idle\")      \r\
+    \n        :set idleCounter 0\r\
+    \n        :set pppStatsPrev \$pppStats\r\
+    \n        :delay 1s \r\
+    \n        }\r\
+    \n    } \\\r\
+    \n  else={\r\
+    \n:put (\"debug: unsupported config\")\r\
+    \n    :set idleCounter 0\r\
+    \n    :set pppStatsReset ({})\r\
+    \n    :delay 1s\r\
+    \n    }\r\
+    \n}" policy=\
+    ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon \
+    start-time=startup
 ```
 
 Copy all the lines above and paste them into a new script. Run the script and you will create a "scheduler". You can check the "scheduler" under System>Scheduler>"GPS/WWAN enabler".
@@ -248,50 +248,50 @@ The raw script looks like this:
 :local idleCounter
 :while (true) do={
 :if ( \
-  [/interface ppp-client get $pppName running] \
-  && [/system gps get enabled] \
-  && [/interface ppp-client get $pppName dial-on-demand] \
-  && $pppModemInitInit=[/interface ppp-client get $pppName modem-init] ) \
-  do={
-    :set pppStats [:toarray ([/interface print stats as-value where name=ppp-out1]->0)] 
-    :if ( \
-      $pppStats->"rx-packet"=$pppStatsPrev->"rx-packet" \
-      && $pppStats->"tx-packet"=$pppStatsPrev->"tx-packet" ) \
-      do={
-        :set idleCounter ($idleCounter+1)
+  [/interface ppp-client get $pppName running] \
+  && [/system gps get enabled] \
+  && [/interface ppp-client get $pppName dial-on-demand] \
+  && $pppModemInitInit=[/interface ppp-client get $pppName modem-init] ) \
+  do={
+    :set pppStats [:toarray ([/interface print stats as-value where name=ppp-out1]->0)] 
+    :if ( \
+      $pppStats->"rx-packet"=$pppStatsPrev->"rx-packet" \
+      && $pppStats->"tx-packet"=$pppStatsPrev->"tx-packet" ) \
+      do={
+        :set idleCounter ($idleCounter+1)
 :put ("debug: idle ".$idleCounter)
-        :if ( \
-          $idleCounter>=$idleCount \
-          && $pppStats->"rx-packet"!=$pppStatsReset->"rx-packet" \
-          && $pppStats->"tx-packet"!=$pppStatsReset->"tx-packet" ) \
-          do={
-            :set pppStatsReset $pppStats
-            :set idleCounter 0
-            :log info ($pppName." idling - reseting dial-on-demand, prioritizing GPS")
-            /interface ppp-client set $pppName disabled=yes
-            :do { /interface ppp-client at-chat $pppName input=$gpsCmd } \
-                on-error={
-:put ("debug: GPS at-chat error")                
-                  :set idleCounter 0
-                  :set pppStatsReset ({})
-                  }
-            /interface ppp-client set $pppName disabled=no
-            }
-          :delay 1s
-        } \
-      else={
-:put ("debug: no idle")      
-        :set idleCounter 0
-        :set pppStatsPrev $pppStats
-        :delay 1s 
-        }
-    } \
-  else={
+        :if ( \
+          $idleCounter>=$idleCount \
+          && $pppStats->"rx-packet"!=$pppStatsReset->"rx-packet" \
+          && $pppStats->"tx-packet"!=$pppStatsReset->"tx-packet" ) \
+          do={
+            :set pppStatsReset $pppStats
+            :set idleCounter 0
+            :log info ($pppName." idling - reseting dial-on-demand, prioritizing GPS")
+            /interface ppp-client set $pppName disabled=yes
+            :do { /interface ppp-client at-chat $pppName input=$gpsCmd } \
+                on-error={
+:put ("debug: GPS at-chat error")                
+                  :set idleCounter 0
+                  :set pppStatsReset ({})
+                  }
+            /interface ppp-client set $pppName disabled=no
+            }
+          :delay 1s
+        } \
+      else={
+:put ("debug: no idle")      
+        :set idleCounter 0
+        :set pppStatsPrev $pppStats
+        :delay 1s 
+        }
+    } \
+  else={
 :put ("debug: unsupported config")
-    :set idleCounter 0
-    :set pppStatsReset ({})
-    :delay 1s
-    }
+    :set idleCounter 0
+    :set pppStatsReset ({})
+    :delay 1s
+    }
 }
 ```
 
@@ -339,13 +339,13 @@ The second script is used to collect GPS coordinates and send them further to th
 :delay 3000ms;
 /tool fetch http-method=post output=user http-header-field="content-type:application/json" http-data="[\
 {\
-                \"payload\":{\
-                             \"lat\":$lat,\
-                              \"lng\":$lon,\
-                               \"speed\":$spd,\
-                                \"altitude\":$alt\
-                                    }\
-    }\
+                \"payload\":{\
+                             \"lat\":$lat,\
+                              \"lng\":$lon,\
+                               \"speed\":$spd,\
+                                \"altitude\":$alt\
+                                    }\
+    }\
 ]" url="https://change-this-URL"}\
 else={log info ("could not read GPS coordinates")}
 ```
@@ -363,13 +363,13 @@ You can also use MQTT instead of HTTP post. If you wish to do that, change the "
 ```ros
 /tool fetch http-method=post output=user http-header-field="content-type:application/json" http-data="[\
 {\
-                \"payload\":{\
-                             \"lat\":$lat,\
-                              \"lng\":$lon,\
-                               \"speed\":$spd,\
-                                \"altitude\":$alt\
-                                    }\
-    }\
+                \"payload\":{\
+                             \"lat\":$lat,\
+                              \"lng\":$lon,\
+                               \"speed\":$spd,\
+                                \"altitude\":$alt\
+                                    }\
+    }\
 ]" url="https://change-this-URL-accordingly"}\
 ```
 
@@ -377,11 +377,11 @@ To:
 
 ```ros
 /iot mqtt publish broker="AWS" topic="my/test/topic" message="{\
-                                 \"lat\":$lat,\
-                                  \"lng\":$lon,\
-                                   \"speed\":$spd,\
-                                    \"altitude\":$alt \                                  
-  }"}\
+                                 \"lat\":$lat,\
+                                  \"lng\":$lon,\
+                                   \"speed\":$spd,\
+                                    \"altitude\":$alt \                                  
+  }"}\
 ```
 
 Do not forget to alter the broker, topic, and message as you see fit. You can find more information on how to configure MQTT following the link.

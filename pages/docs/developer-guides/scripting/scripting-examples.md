@@ -4,11 +4,12 @@
 
 # Scripting examples
 
-It is not possible to create a file directly; however, you can use the following workaround:
+## Create a file
+
+Create a file with the text that it must contain, or with empty `contents`:
 
 ```ros
-/file print file=myFile
-/file set myFile.txt contents=""
+/file/add name=myFile.txt contents=""
 ```
 
 ## Append text to a file in a new line
@@ -31,7 +32,7 @@ Some providers assign dynamic IP addresses. This script compares the new address
 
 :local newIP [/ip address get [find interface="ether1"] address];
 
-:if ($newIP != $currentIP) do={
+:if ($newIP != $currentIP) do={
     :put "ip address $currentIP changed to $newIP";
     :set currentIP $newIP;
 }
@@ -80,7 +81,7 @@ The following script resolves the server's IP address, compares the result with 
 :local radiusID [/radius find comment="myRad"];
 :local currentIP [/radius get $radiusID address];
 
-:if ($resolvedIP != $currentIP) do={
+:if ($resolvedIP != $currentIP) do={
    /radius set $radiusID address=$resolvedIP;
    /log info "radius ip updated";
 }
@@ -104,9 +105,9 @@ Assume queue names use the format `some text.1` so you can search by the number 
 :local queuesInFile 0;
 :local fileContent "";
 #determine needed file count
-:local numQueues [/queue simple print count-only] ;
+:local numQueues [/queue simple print count-only] ;
 :local fileCount ($numQueues / $entriesPerFile);
-:if ( ($fileCount * $entriesPerFile) != $numQueues) do={
+:if ( ($fileCount * $entriesPerFile) != $numQueues) do={
    :set fileCount ($fileCount + 1);
 }
 
@@ -117,18 +118,16 @@ Assume queue names use the format `some text.1` so you can search by the number 
 
 :for i from=1 to=$fileCount do={
 #create file
-   /file print file="stats$i.txt";
-#clear content
-   /file set [find name="stats$i.txt"] contents="";
+   /file/add name="stats$i.txt" contents="";
 
    :while ($queuesInFile < $entriesPerFile) do={
      :if ($currentQueue < $numQueues) do={
          :set currentQueue ($currentQueue +1);
-         :put $currentQueue ;
+         :put $currentQueue ;
          /queue simple
          :local internalID [find name~"\\.$currentQueue\$"];
          :put "internalID=$internalID";
-         :set fileContent ($fileContent . [get $internalID target-address] . \
+         :set fileContent ($fileContent . [get $internalID target] . \
            " " . [get $internalID total-bytes] . "\r\n");
      }
      :set queuesInFile ($queuesInFile +1);
@@ -167,23 +166,42 @@ $printA
 
 ## Check bandwidth and add limitations
 
-This script checks whether download on an interface exceeds 512 kbps; if it does, the script adds a queue limiting speed to 256 kbps.
+This script limits the guest network when the internet connection is busy. It reads the download rate of the interface `ether1`. Above 80 Mbps it enables a queue that limits the network `192.168.89.0/24` to 20 Mbps, and below 10 Mbps it disables the queue again.
+
+Simple queues do not limit FastTracked connections, and the default configuration FastTracks established connections. Do the FastTrack step in [Simple queue](./docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack) first.
+
+Create the queue in the disabled state. Change the limit and the thresholds of the script to suit the speed of your connection:
 
 ```ros
-:foreach i in=[/interface find] do={
-    /interface monitor-traffic $i once do={
-        :if ($"received-bits-per-second" > 0 ) do={
-            :local tmpIP [/ip address get [/ip address find interface=$i] address] ;
-#            :log warning $tmpIP ;
-            :for j from=( [:len $tmpIP] - 1) to=0 do={
-                :if ( [:pick $tmpIP $j] = "/") do={
-                    /queue simple add name=$i max-limit=256000/256000 dst-address=[:pick $tmpIP 0 $j] ;
-                }
-            }
-        }
+/queue/simple/add name=guest-limit target=192.168.89.0/24 \
+    max-limit=20M/20M disabled=yes
+```
+
+Save the script and run it every minute:
+
+```ros
+/system/script/add name=guest-limit source={
+    :local traffic [/interface/monitor-traffic ether1 once as-value]
+    :local rate ($traffic->"rx-bits-per-second")
+    :if ($rate > 80000000) do={
+        /queue/simple/enable guest-limit
+    }
+    :if ($rate < 10000000) do={
+        /queue/simple/disable guest-limit
     }
 }
+/system/scheduler/add name=guest-limit interval=1m on-event=guest-limit
 ```
+
+The lower threshold must be below the limit of the queue. Otherwise the queue itself brings the rate under the threshold, and the script disables it while the guests still use the connection.
+
+To check the result, look at the queue. The flag `X` shows that the limit is off:
+
+```ros
+/queue/simple/print where name=guest-limit
+```
+
+New home routers have the device mode `home`, which blocks the scheduler. To allow it, see [Device mode](./docs/system-information-and-utilities/device-mode/).
 
 ## Block access to specific websites
 
@@ -211,12 +229,12 @@ Script code:
 ```ros
 :foreach i in=[/ip dns cache find] do={
     :local bNew "true";
-    :local cacheName [/ip dns cache all get $i name] ;
+    :local cacheName [/ip dns cache all get $i name] ;
 #    :put $cacheName;
 
     :if (([:find $cacheName "rapidshare"] >= 0) || ([:find $cacheName "youtube"] >= 0)) do={
 
-        :local tmpAddress [/ip dns cache get $i address] ;
+        :local tmpAddress [/ip dns cache get $i address] ;
 #	:put $tmpAddress;
 
 # if address list is empty do not check
@@ -277,20 +295,20 @@ aija,678,1.1.1.1,2.2.2.3,ppp_profile,myService
 ```
 
 ```ros
-:global content [/file get [/file find name=test.txt] contents] ;
-:global contentLen [ :len $content ] ;
+:global content [/file get [/file find name=test.txt] contents] ;
+:global contentLen [ :len $content ] ;
 
 :global lineEnd 0;
 :global line "";
 :global lastEnd 0;
 
 :do {
-       :set lineEnd [:find $content "\r\n" $lastEnd ] ;
-       :set line [:pick $content $lastEnd $lineEnd] ;
-       :set lastEnd ( $lineEnd + 2 ) ;
+       :set lineEnd [:find $content "\r\n" $lastEnd ] ;
+       :set line [:pick $content $lastEnd $lineEnd] ;
+       :set lastEnd ( $lineEnd + 2 ) ;
 
-       :local tmpArray [:toarray $line] ;
-	:if ( [:pick $tmpArray 0] != "" ) do={
+       :local tmpArray [:toarray $line] ;
+	:if ( [:pick $tmpArray 0] != "" ) do={
 	:put $tmpArray;
          /ppp secret add name=[:pick $tmpArray 0] password=[:pick $tmpArray 1] \
              local-address=[:pick $tmpArray 2] remote-address=[:pick $tmpArray 3] \
@@ -324,19 +342,19 @@ The following script detects when a new entry is added.
 ```ros
 :global lastTime;
 
-:global currentBuf [ :toarray [ /log find buffer=pppoe  ] ] ;
-:global currentLineCount [ :len $currentBuf ] ;
+:global currentBuf [ :toarray [ /log find buffer=pppoe  ] ] ;
+:global currentLineCount [ :len $currentBuf ] ;
 :global currentTime [ :totime [/log get [ :pick $currentBuf ($currentLineCount -1) ] time   ] ];
 
 :global message "";
 
 :if ( $lastTime = "" ) do={
-	:set lastTime $currentTime ;
+	:set lastTime $currentTime ;
 	:set message [/log get [ :pick $currentBuf ($currentLineCount-1) ] message];
 
 } else={
 	:if ( $lastTime < $currentTime ) do={
-		:set lastTime $currentTime ;
+		:set lastTime $currentTime ;
 		:set message [/log get [ :pick $currentBuf ($currentLineCount-1) ] message];
 	}
 }
@@ -344,92 +362,13 @@ The following script detects when a new entry is added.
 
 After detection, the new entry is saved in the `message` variable; you can later parse this variable for details such as a PPPoE client's MAC address.
 
-## Allow use of [ntp.org](http://ntp.org) pool service for NTP
+## Use the ntp.org pool servers
 
-This script resolves the hostnames of two NTP servers, compares the result with the current NTP settings, and changes the addresses if they're different. This script is required as RouterOS does not allow hostnames to be used in the NTP configuration. Two scripts are used. The first defines system variables for use by the second script, which performs the work:
-
-```ros
-# System configuration script - "GlobalVars"
-
-:put "Setting system globals";
-
-# System name
-:global SYSname [/system identity get name];
-
-# E-mail address to send notifications to
-:global SYSsendemail "mail@my.address";
-
-# E-mail address to send notifications from
-:global SYSmyemail "routeros@my.address";
-
-# Mail server to use
-:global SYSemailserver "1.2.3.4";
-
-# NTP pools to use (check www.pool.ntp.org)
-:global SYSntpa "0.uk.pool.ntp.org";
-:global SYSntpb "1.uk.pool.ntp.org";
-```
+The NTP client accepts host names, so no script is needed to resolve them:
 
 ```ros
-# Check and set NTP servers - "setntppool"
-
-# We need to use the following globals which must be defined here even
-# though they are also defined in the script we call to set them.
-:global SYSname;
-:global SYSsendemail;
-:global SYSmyemail;
-:global SYSemailserver;
-:global SYSntpa;
-:global SYSntpb;
-
-# Load the global variables with the system defaults
-/system script run GlobalVars
-
-# Resolve the two ntp pool hostnames
-:local ntpipa [:resolve $SYSntpa];
-:local ntpipb [:resolve $SYSntpb];
-
-# Get the current settings
-:local ntpcura [:pick [/system/ntp/client/get servers] 0];
-:local ntpcurb [:pick [/system/ntp/client/get servers] 1];
-
-# Define a variable so we know if anything's changed.
-:local bChange 0;
-
-# Debug output
-:put ("Old: " . $ntpcura . " New: " . $ntpipa);
-:put ("Old: " . $ntpcurb . " New: " . $ntpipb);
-
-# Change servers if required
-:if ($ntpipa != $ntpcura || $ntpipb != $ntpcurb) do={
-    :put "Changing NTP servers";
-    /system/ntp/client/set servers="$ntpipa,$ntpipb";
-    :set bChange 1;
-    }
-
-# If we've made a change, send an e-mail to say so.
-:if (($bChange = 1)) do={
-    :put "Sending e-mail.";
-    /tool e-mail send \
-        to=$SYSsendemail \
-        subject=($SYSname . " NTP change") \
-        from=$SYSmyemail \
-        server=$SYSemailserver \
-        body=("Your NTP servers have just been changed:\n\nPrimary:\nOld: " . $ntpcura . "\nNew: " \
-          . $ntpipa . "\n\nSecondary\nOld: " . $ntpcurb . "\nNew: " . $ntpipb);
-    }
+/system/ntp/client/set enabled=yes \
+    servers=0.pool.ntp.org,1.pool.ntp.org
 ```
 
-Scheduler entry:
-
-```ros
-/system scheduler add \
-  comment="Check and set NTP servers" \
-  disabled=no \
-  interval=12h \
-  name=CheckNTPServers \
-  on-event=setntppool \
-  policy=read,write,test \
-  start-date=1970-01-01 \
-  start-time=16:00:00
-```
+See [NTP](./docs/system-information-and-utilities/ntp/).

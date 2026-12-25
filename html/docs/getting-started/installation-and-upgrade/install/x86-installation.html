@@ -1,0 +1,132 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/><span>Installation and Upgrade</span></a><li class=breadcrumbs__item><span class=breadcrumbs__link>Install</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>x86 Installation</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">x86 Installation</h1></header>
+<p>RouterOS runs on x86 computers (PCs and servers) as well as on MikroTik hardware. There are two ways
+to install it:</p>
+<ul>
+<li class="">From the <strong>CD image</strong> (an ISO file) on a USB drive or a CD. The computer starts the installer from
+the drive, and you choose the target disk and the packages on its screen.</li>
+<li class="">Over the network with <a class="" href=/docs/getting-started/installation-and-upgrade/netinstall/>Netinstall</a>. The computer starts from the network, and
+Netinstall on another computer installs the packages you give it.</li>
+</ul>
+<p>Both methods format the target disk.</p>
+<p>An x86 installation needs a license key. Without one, RouterOS runs in trial mode for 24 hours.
+See <a class="" href=/docs/getting-started/routeros-licensing/x86/>x86 licensing</a> for the Software ID, the trial and the license
+levels. To run RouterOS in a virtual machine, use <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/>Cloud Hosted Router</a>
+instead.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=firmware-settings>Firmware settings<a href=#firmware-settings class=hash-link aria-label="Direct link to Firmware settings" title="Direct link to Firmware settings" translate=no>​</a></h2>
+<p>Set the boot order in the BIOS or UEFI setup of the computer, so that it starts from the
+installation drive (or from the network for Netinstall), and after the installation from the disk.</p>
+<p>To install on an NVMe drive, the computer must start the installer in UEFI mode. In legacy BIOS
+mode, the installer skips NVMe drives:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Looking for harddrives......</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">WARN: skip NVME disk 'NVME0001(1024 MB)', it can't boot in BIOS Legacy(current)</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">mode</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain" style=display:inline-block></span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">ERROR: no valid harddrives found</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Press ENTER to reboot</span><br/></div></code></pre></div></div>
+<p>Make sure that CSM (Compatibility Support Module) is disabled in the boot settings, so that the
+computer does not start the installer in legacy BIOS mode.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=install-from-a-usb-drive>Install from a USB drive<a href=#install-from-a-usb-drive class=hash-link aria-label="Direct link to Install from a USB drive" title="Direct link to Install from a USB drive" translate=no>​</a></h2>
+<ol>
+<li class="">Download the x86 <strong>CD image</strong> (<code>mikrotik-&lt;version>.iso</code>) from the
+<a href=https://mikrotik.com/download target=_blank rel="noopener noreferrer" class="">MikroTik download page</a>.</li>
+<li class="">Write the image to a USB drive (see the next sections). Everything on the USB drive is lost.</li>
+<li class="">Connect the USB drive to the x86 computer and start the computer from it.</li>
+<li class="">Install RouterOS with the installer (see the section "Run the installer" below).</li>
+</ol>
+<p>A USB drive written with <code>dd</code> has no legacy BIOS boot code, so the computer must start it in UEFI
+mode. A CD burned from the image starts in both modes.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=write-the-image-on-windows>Write the image on Windows<a href=#write-the-image-on-windows class=hash-link aria-label="Direct link to Write the image on Windows" title="Direct link to Write the image on Windows" translate=no>​</a></h3>
+<ol>
+<li class="">Download <a href=https://github.com/pbatard/rufus/releases target=_blank rel="noopener noreferrer" class="">Rufus</a> (use the latest version).</li>
+<li class="">Connect your USB drive and open Rufus.</li>
+<li class="">Select the downloaded ISO image and click <strong>START</strong>.</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=write-the-image-on-linux-or-macos>Write the image on Linux or macOS<a href=#write-the-image-on-linux-or-macos class=hash-link aria-label="Direct link to Write the image on Linux or macOS" title="Direct link to Write the image on Linux or macOS" translate=no>​</a></h3>
+<div class="theme-admonition theme-admonition-danger admonition_xJq3 alert alert--danger"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 12 16"><path fill-rule=evenodd d="M5.05.31c.81 2.17.41 3.38-.52 4.31C3.55 5.67 1.98 6.45.9 7.98c-1.45 2.05-1.7 6.53 3.53 7.7-2.2-1.16-2.67-4.52-.3-6.61-.61 2.03.53 3.33 1.94 2.86 1.39-.47 2.3.53 2.27 1.67-.02.78-.31 1.44-1.13 1.81 3.42-.59 4.78-3.42 4.78-5.56 0-2.84-2.53-3.22-1.25-5.61-1.52.13-2.03 1.13-1.89 2.75.09 1.08-1.02 1.8-1.86 1.33-.67-.41-.66-1.19-.06-1.78C8.18 5.31 8.68 2.45 5.05.32L5.03.3l.02.01z"/></svg></span>danger</div><div class=admonitionContent_BuS1><p>Double-check the device name. <code>dd</code> overwrites the device you give it without asking, and the data on
+it cannot be recovered.</div></div>
+<ol>
+<li class="">
+<p>Connect the USB drive and find its device name, for example <code>/dev/sdb</code> on Linux or <code>/dev/disk4</code>
+on macOS.</p>
+<p>On macOS:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">diskutil list</span><br/></div></code></pre></div></div>
+<p>On Linux:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token function" style="color:hsl(221, 87%, 60%)">sudo</span><span class="token plain"> </span><span class="token function" style="color:hsl(221, 87%, 60%)">fdisk</span><span class="token plain"> </span><span class="token parameter variable" style="color:hsl(221, 87%, 60%)">-l</span><br/></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Write the image to the whole drive (not to a partition such as <code>/dev/sdb1</code>).</p>
+<p>On Linux:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token function" style="color:hsl(221, 87%, 60%)">sudo</span><span class="token plain"> </span><span class="token function" style="color:hsl(221, 87%, 60%)">dd</span><span class="token plain"> </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">if</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">mikrotik-</span><span class="token operator" style="color:hsl(221, 87%, 60%)">&lt;</span><span class="token plain">version</span><span class="token operator" style="color:hsl(221, 87%, 60%)">></span><span class="token plain">.iso </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">of</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">/dev/sdb </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">bs</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">1M </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">status</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">progress</span><br/></div></code></pre></div></div>
+<p>On macOS:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token function" style="color:hsl(221, 87%, 60%)">sudo</span><span class="token plain"> </span><span class="token function" style="color:hsl(221, 87%, 60%)">dd</span><span class="token plain"> </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">if</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">mikrotik-</span><span class="token operator" style="color:hsl(221, 87%, 60%)">&lt;</span><span class="token plain">version</span><span class="token operator" style="color:hsl(221, 87%, 60%)">></span><span class="token plain">.iso </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">of</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">/dev/disk4 </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">bs</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">1m </span><span class="token assign-left variable" style="color:hsl(221, 87%, 60%)">status</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">progress</span><br/></div></code></pre></div></div>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=run-the-installer>Run the installer<a href=#run-the-installer class=hash-link aria-label="Direct link to Run the installer" title="Direct link to Run the installer" translate=no>​</a></h2>
+<p>In UEFI mode, the computer first shows a boot menu with the entry <strong>Boot Install RouterOS from
+ROUTEROS</strong>. Press <kbd>Enter</kbd> to start the installer. In BIOS mode, the installer starts
+directly.</p>
+<ol>
+<li class="">
+<p>If the computer has more than one disk, the installer first asks for the target disk:
+<strong>Select 'Output Disk' using arrow keys. Press ENTER to confirm.</strong> Select the disk and press
+<kbd>Enter</kbd>.</p>
+</li>
+<li class="">
+<p>Select the packages. The <code>system</code> package (RouterOS) is selected. Move with the arrow keys
+or <kbd>P</kbd> and <kbd>N</kbd>, select a package with <kbd>Space</kbd>, select all packages with
+<kbd>A</kbd> or only the minimum with <kbd>M</kbd>. <kbd>Q</kbd> cancels the installation and
+reboots the computer.</p>
+<p><img decoding=async loading=lazy alt="RouterOS installer with the list of packages and the system package selected" src=/assets/images/x86-installer-packages-36031a3f79dc876306e3c106251ab5c9.webp width=720 height=400 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Press <kbd>I</kbd> to install. The installer warns that all data on the disk will be erased:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Warning: all data on the disk '/dev/sda' will be erased!</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain" style=display:inline-block></span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Continue? [y/n]:</span><br/></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Press <kbd>Y</kbd>. When the installation is done, the installer shows:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Software installed.</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Press ENTER to reboot</span><br/></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Remove the USB drive (or set the disk first in the boot order) and press <kbd>Enter</kbd>.</p>
+</li>
+</ol>
+<p>The installer does not ask to keep anything from an earlier installation: the configuration and the
+files on the disk are erased. Extra packages that are not on the CD image can be installed later from
+the router; see <a class="" href=/docs/getting-started/installation-and-upgrade/packages/>Packages</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=first-login>First login<a href=#first-login class=hash-link aria-label="Direct link to First login" title="Direct link to First login" translate=no>​</a></h2>
+<p>Log in on the console (keyboard and screen) with the user <code>admin</code> and an empty password:</p>
+<ol>
+<li class="">
+<p>RouterOS asks whether to show the software license.</p>
+</li>
+<li class="">
+<p>Because the installation has no license key, RouterOS shows the time left in the trial and the
+Software ID of the installation:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">ROUTER HAS NO SOFTWARE KEY</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">----------------------------</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">You have 23h47m to configure the router to be remotely accessible,</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">and to enter the key by pasting it in a Telnet window or in Winbox.</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Turn off the device to stop the timer.</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">See www.mikrotik.com/key for more details.</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain" style=display:inline-block></span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Current installation "software ID": G353-EXPG</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Please press "Enter" to continue!</span><br/></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Set a new password for <code>admin</code>.</p>
+</li>
+</ol>
+<p>An installation from the CD image starts with an empty configuration: no interface has an IP
+address. To reach the router over the network, add an address to the interface that is connected to
+your network, for example:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/ip/address/add</span><span class="token plain"> </span><span class="token property" style="color:hsl(5, 74%, 59%)">address</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token ip-address">192.168.88.1/24</span><span class="token plain"> </span><span class="token property" style="color:hsl(5, 74%, 59%)">interface</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">ether1</span><br/></div></code></pre></div></div>
+<p>Check the address with <code>/ip/address/print</code>:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Columns: ADDRESS, NETWORK, INTERFACE, VRF</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"># ADDRESS          NETWORK       INTERFACE  VRF</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">0 192.168.88.1/24  192.168.88.0  ether1     main</span><br/></div></code></pre></div></div>
+<p>Then connect to the router with <a class="" href=/docs/management-tools/winbox/>WinBox</a>, SSH or WebFig and
+continue with the <a class="" href=/docs/getting-started/first-time-configuration/>first-time configuration</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=install-with-netinstall>Install with Netinstall<a href=#install-with-netinstall class=hash-link aria-label="Direct link to Install with Netinstall" title="Direct link to Install with Netinstall" translate=no>​</a></h2>
+<p><a class="" href=/docs/getting-started/installation-and-upgrade/netinstall/>Netinstall</a> installs RouterOS on an x86 computer that starts from the network.
+The x86 computer must start the network boot (PXE over IPv4) in <strong>UEFI mode</strong>: Netinstall does not
+answer a network boot request from legacy BIOS.</p>
+<ol>
+<li class="">Connect the x86 computer to the computer that runs Netinstall, directly or through a switch. Use
+a network card that the firmware can start from.</li>
+<li class="">Download Netinstall for your operating system and the x86 <code>routeros-&lt;version>.npk</code> package (and
+any extra packages) from the <a href=https://mikrotik.com/download target=_blank rel="noopener noreferrer" class="">MikroTik download page</a>.</li>
+<li class="">Start Netinstall with the packages. See <a class="" href=/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux/>Netinstall for Linux</a>
+or <a class="" href=/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows/>Netinstall for Windows</a>.</li>
+<li class="">In the firmware setup of the x86 computer, enable network boot (PXE) for IPv4, and start the
+computer from the network: with network boot first in the boot order, or once from the boot
+menu.</li>
+<li class="">Netinstall installs the packages and reboots the computer. After the installation, set the disk
+first in the boot order. While network boot stays first, every start waits until the network boot
+attempts time out.</li>
+</ol>
+<p>Netinstall keeps the Software ID of an existing installation.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/usb/>usb</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/installation/>installation</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/boot-priority/>boot-priority</a></ul></div></div></footer></article>

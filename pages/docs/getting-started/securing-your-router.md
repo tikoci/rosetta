@@ -123,7 +123,7 @@ add chain=input action=accept \
 :::warning
 If the public interface is PPPoE, LTE, or another interface type, `in-interface` should be set accordingly. If you select the wrong interface, you may lose access to the device.
 
-Before you change firewall rules or service addresses over a remote connection, enable Safe Mode with <kbd>Control</kbd>+<kbd>X</kbd>. If the connection drops, the router reverts the changes.
+Before you change firewall rules or service addresses over a remote connection, enable Safe Mode with <kbd>Control</kbd>+<kbd>X</kbd>. If the connection drops, the router reverts the changes when it detects that the session is gone. This can take about 15 minutes, so wait before you reset the router. See [Work safely with safe mode](./docs/getting-started/configuration-management/#work-safely-with-safe-mode).
 :::
 
 :::danger[Additional hardening required]
@@ -226,10 +226,25 @@ The default configuration of some routers shares disks and media automatically. 
 /ip/service/disable telnet,ftp,www,api
 ```
 
-For web access and the API, use only the TLS variants `www-ssl` (443) and `api-ssl` (8729). Never enable `www` (80) or `api` (8728) next to them, otherwise the same login also travels unencrypted. The TLS variants are disabled and have no certificate, so browsers cannot connect, and the connection does not prove the router identity. Import a certificate, set it with `certificate=`, enable the service, and allow only TLS 1.2 and later:
+:::warning
+The `www` service is WebFig in the browser. If you manage the router with WebFig, set up `www-ssl` first or connect with WinBox, and only then disable `www`.
+:::
+
+If nothing uses the API, disable `api-ssl` as well:
+
+```ros
+/ip/service/disable api-ssl
+```
+
+For web access and the API, use only the TLS variants `www-ssl` (443) and `api-ssl` (8729). Never enable `www` (80) or `api` (8728) next to them, otherwise the same login also travels unencrypted. By default, `www-ssl` is disabled, `api-ssl` is enabled, and neither has a certificate, so browsers cannot connect, and the connection does not prove the router identity. Create or import a certificate, see [Enable HTTPS](./docs/management-tools/webfig/#enable-https). Set it with `certificate=`, enable the service, and allow only TLS 1.2 and later:
 
 ```ros
 /ip/service/set www-ssl certificate=mycert tls-version=min-1.2 disabled=no
+```
+
+Only if you use the API, do the same for `api-ssl`:
+
+```ros
 /ip/service/set api-ssl certificate=mycert tls-version=min-1.2 disabled=no
 ```
 

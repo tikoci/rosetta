@@ -20,15 +20,15 @@ Interface list with counters and state. Each interface row counts its own packet
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the interface</ArgTableRow>
-<ArgTableRow arg="mtu" typ="num">Configured MTU</ArgTableRow>
-<ArgTableRow arg="l2mtu" typ="num">Configured layer-2 MTU</ArgTableRow>
+<ArgTableRow arg="mtu" typ="num">Configured MTU: the IP (Layer-3) MTU, the largest IP packet the interface sends without fragmentation. See [MTU in RouterOS](./docs/hardware/mtu-in-routeros.md).</ArgTableRow>
+<ArgTableRow arg="l2mtu" typ="num">Configured layer-2 MTU: the largest frame without the MAC header that the interface sends. A VLAN interface has an L2MTU 4 bytes lower than its parent interface.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="default-name" typ="string">The factory-set name of the interface</ArgTableRow>
 <ArgTableRow arg="type" typ="string">Interface type</ArgTableRow>
 <ArgTableRow arg="actual-mtu" typ="num">MTU in effect (hardware/driver negotiated)</ArgTableRow>
-<ArgTableRow arg="max-l2mtu" typ="num">Maximum layer-2 MTU the hardware/driver supports</ArgTableRow>
+<ArgTableRow arg="max-l2mtu" typ="num">Maximum layer-2 MTU the hardware/driver supports. Can differ between the ports of one device (on a CCR2116, ether13 supports 9586 and the other ports 9570).</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum">VRF the interface is bound to (blank for the main routing table)</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">MAC address of the interface</ArgTableRow>
 <ArgTableRow arg="last-link-down-time" typ="date">Time the link last went down</ArgTableRow>

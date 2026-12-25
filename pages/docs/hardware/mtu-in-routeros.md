@@ -1,12 +1,12 @@
 # MTU in RouterOS
 
-> This page introduces Maximum Transmission Unit (MTU) configuration in MikroTik RouterOS, explaining its importance for network efficiency and compatibility. It covers different MTU types, including Layer-2/L3 MTU and...
+> MTU in RouterOS: the IP (L3), MPLS (L2.5), L2 and full frame MTU, how to read and change MTU and L2MTU, test a path with ping, the maximum L2MTU of MikroTik devices, MPLS and VPLS MTU behaviour, and MTU examples for...
 
 # MTU in RouterOS
 
 ## Introduction
 
-The Maximum Transmission Unit (MTU) must be configured by the administrator to ensure that intended services and applications can be successfully deployed in the network. In other words, administrators are responsible for configuring MTU values such that packet sizes do not exceed the capabilities of network equipment.
+The administrator configures the Maximum Transmission Unit (MTU) so that the intended services and applications work in the network: the MTU values must keep packet sizes within the capabilities of the network equipment.
 
 Originally, MTU was introduced due to high error rates and low communication speeds. Fragmentation of the data stream allows correction of corruption errors by resending only the corrupted fragments, rather than the entire stream. Additionally, on low-speed connections such as modems, transmitting a large fragment can take excessive time, making communication possible only with smaller fragments.
 
@@ -15,13 +15,29 @@ In the present day, error rates are much lower and communication speeds are sign
 - **Giant** or **Jumbo** frames — frames that exceed the standard (IEEE) Ethernet MTU.
 - **Baby Giant** or **Baby Jumbo** frames — frames that are slightly larger than the standard (IEEE) Ethernet MTU.
 
-It is now common for Ethernet interfaces to support physical MTU values above the standard, but this cannot be taken for granted. The capabilities of other network equipment must also be considered. For example, if two routers boards with Ethernet interfaces supporting physical MTU 1526 are connected through an Ethernet switch, the switch must also support forwarding these large Ethernet frames in order for the application to function properly.
+Many Ethernet interfaces support physical MTU values above the standard, but this cannot be taken for granted. Consider the capabilities of the other network equipment too. For example, if two routers with Ethernet interfaces that support a physical MTU of 1526 are connected through an Ethernet switch, the switch must also forward these large Ethernet frames for the application to work.
 
 ## Maximum Transmission Unit
 
-|  |  |
-| :-- | :-- |
-| ![Diagram of full frame MTU: Ethernet, VLAN, MPLS and IP headers with data, showing L2, MPLS and IP MTU spans](./img/mtu-in-routeros-01.webp)  |  Mikrotik RouterOS recognizes several types of MTU: IP/Layer-3/L3 MTUMPLS/Layer-2.5/L2.5 MTUMAC/Layer-2/L2 MTUFull frame MTU |
+RouterOS recognizes several types of MTU:
+
+- IP/Layer-3/L3 MTU.
+- MPLS/Layer-2.5/L2.5 MTU.
+- MAC/Layer-2/L2 MTU.
+- Full frame MTU.
+
+![Diagram of full frame MTU: Ethernet, VLAN, MPLS and IP headers with data, showing L2, MPLS and IP MTU spans](./img/mtu-in-routeros-01.webp)
+
+### IP/Layer-3/L3 MTU
+
+The IP MTU is the `mtu` property of an interface: the largest IP packet the interface sends without fragmentation. `actual-mtu` in `/interface/print` shows the value in effect. The router fragments a larger packet that it sends, unless the packet's Don't Fragment bit is set.
+
+To test which packet size passes, ping with `do-not-fragment` and a `size` (the IP packet size). A size above the MTU of the outgoing interface fails at once with the status `packet too large and cannot be fragmented`:
+
+```ros
+/ping 192.168.99.2 size=1500 do-not-fragment count=2
+/ping 192.168.99.2 size=1501 do-not-fragment count=2
+```
 
 ### Full frame MTU
 
@@ -31,15 +47,38 @@ Full frame MTU represents the actual size of the frame that is transmitted by a 
 
 L2MTU indicates the maximum size of the frame without the MAC header that can be sent by this interface.
 
-In RouterOS L2MTU values can be seen in the "/interface" menu. L2MTU support is added for all Routerboard-related Ethernet interfaces, VLANs, Bridge, VPLS, and wireless interfaces. Some of them support the configuration of the L2MTU value. All other Ethernet interfaces might indicate L2MTU only if the chipset is the same as Routerboard Ethernets.
+In RouterOS, the L2MTU values are shown in the `/interface` menu: `L2MTU` is the configured value and `MAX-L2MTU` the largest value the interface supports. L2MTU support is added for all RouterBOARD-related Ethernet interfaces, VLANs, Bridge, VPLS, and wireless interfaces. Some of them support the configuration of the L2MTU value. All other Ethernet interfaces might indicate L2MTU only if the chipset is the same as RouterBOARD Ethernets. For example, on a CCR2116:
 
-This will allow users to check if the desired setup is possible. Users will be able to utilize additional bytes for VLAN and MPLS tags, or simply increase interface MTU to get rid of some unnecessary fragmentation.
+```ros
+[admin@MikroTik] > /interface/print where name=ether1 or name=ether13 or name=sfp-sfpplus1
+Flags: R - RUNNING; S - SLAVE
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#    NAME          TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 RS ether1        ether        1500   1584       9570  48:A9:8A:A4:34:5E
+1    ether13       ether        1500   1600       9586  48:A9:8A:A4:34:6A
+2 R  sfp-sfpplus1  ether        1500   1584       9570  48:A9:8A:A4:34:5A
+```
 
-This table shows the *max-l2mtu* supported by Mikrotik RouterBoards (available in the `/interface/print` menu as the value of the read-only "max-l2mtu" option):
+With these values you can check whether the desired setup is possible: use the additional bytes for VLAN and MPLS tags, or increase the interface MTU to avoid unnecessary fragmentation. To raise the MTU of an Ethernet interface above its L2MTU, raise the L2MTU first. An MTU set above the L2MTU is lowered to the L2MTU and stays there when the L2MTU is raised later:
 
-|  |  |
+```ros
+/interface/ethernet/set ether2 l2mtu=9000
+/interface/ethernet/set ether2 mtu=9000
+```
+
+:::danger
+L2MTU configuration changes trigger all interface reloads (link down/link up) due to necessary internal processes. Configure L2MTU with caution: the change can cause a short interruption to connected devices.
+
+A larger L2MTU also increases the memory each received frame reserves. On low-memory boards such as the hAP ac² and cAP ac, setting the L2MTU to 9000 or above on the interfaces can take tens of megabytes and end in an out-of-memory reboot. Size the L2MTU to the frames the network carries, and check free memory with `/system/resource/print` after the change on low-memory devices.
+
+:::
+
+A VLAN interface has an L2MTU 4 bytes lower than its parent interface, the size of the VLAN tag. RouterOS refuses a VLAN MTU above that value with `cannot set mtu bigger than l2mtu`.
+
+This table shows the maximum L2MTU (`max-l2mtu` in `/interface/print`) of MikroTik devices:
+
+| Model name | MTU description |
 | :-- | :-- |
-| **Model name** | **MTU description** |
 | **RB SXT series, RB LHG, RB LDF, PL6411-2nD, PL7411-2nD, RB711 series, wAP R-2nD, RB912R-2nD-LTm (LtAP mini), RB Metal series, RB SXT Lite series, RB Groove series, Cube Lite60, LHG Lite60** | ether1:2028 |
 | **RB SXT G series, RB DynaDish, wAP ac, RB QRT series, RB711G series, RB911G, RB912UAG** | ether1:4076 |
 | **RB OmniTik series, RB750, RB750UP, RB751U-2HnD, RB951-2n** | ether1:4076; ether2-ether5:2028 |
@@ -68,7 +107,7 @@ This table shows the *max-l2mtu* supported by Mikrotik RouterBoards (available i
 | **CRS210-8G-2S+** | ether1-ether8:9204; sfp-sfpplus1:9204; sfpplus2:9204 |
 | **CRS212-1G-10S-1S+** | ether1:9204; sfp1-sfp10:9204; sfpplus1:9204 |
 | **CRS226-24G-2S+** | ether1-ether24:9204; sfp-sfpplus1:9204; sfpplus2:9204 |
-| **CRS326-24G-2S+, CSS326-24G-2S+** | ether1-ether24:10218; sfp-sfpplus1:10218; sfpplus2:10218 |
+| **CRS326-24G-2S+, CSS326-24G-2S+** | ether1-ether24:10218; sfp-sfpplus1:10218; sfp-sfpplus2:10218 |
 | **CRS317-1G-16S+** | ether1:10218; sfp-sfpplus1-sfp-sfpplus16:10218 |
 | **CRS328-24P-4S+** | ether1-ether24:10218; sfp-sfpplus1-sfp-sfpplus4:10218 |
 | **CRS328-4C-20S-4S+** | combo1-combo4:10218; sfp1-sfp20:10218; sfp-sfpplus1-sfp-sfpplus4:10218 |
@@ -90,6 +129,7 @@ This table shows the *max-l2mtu* supported by Mikrotik RouterBoards (available i
 | **CRS812-8DS-2DQ-2DDQ-RM** | ether1-ether2:9586; qsfp56-1-1 - qsfp56-2-4:9570; qsfp56-dd-1-1 - qsfp56-dd-2-8:9570; sfp56-1 - sfp56-8:9570 |
 | **CSS610-8G-2S+, CSS610-8P-2S+** | ether1-ether8:10218; sfp-sfpplus1-sfp-sfpplus2:10218 |
 | **D52G-5HacD2HnD (hAP ac²)** | ether1-ether5:9214 |
+| **RBD53iG-5HacD2HnD (hAP ac³)** | ether1-ether5:9214 |
 | **C52iG-5HaxD2HaxD (hAP ax[^2])** | ether1-ether5:9214 |
 | **C53UiG+5HPaxD2HPaxD (hAP ax[^3])** | ether1-ether5:9214 |
 | **L41G-2axD (hAP ax lite)** | ether1-ether4:2026 |
@@ -119,29 +159,21 @@ This table shows the *max-l2mtu* supported by Mikrotik RouterBoards (available i
 | **L009 series** | ether1: 8158; ether2-ether8: 8154; sfp1: 8154 |
 | **RB44Ge** | ether1-ether4:9116 |
 
-All wireless interfaces in RouterOS (including Nstreme2) support 2290 byte L2MTU.
-
-:::danger
-L2MTU configuration changes trigger all interface reloads (link down/link up) due to necessary internal processes.  
-It is recommended to configure L2MTU with caution by keeping in mind that it can cause short interruption to connected devices.
-
-A larger L2MTU also increases the memory each received frame reserves. On low-memory boards such as the hAP ac² and cAP ac, setting the L2MTU to 9000 or above on the interfaces can take tens of megabytes and end in an out-of-memory reboot. Size the L2MTU to the frames the network carries, and check free memory with `/system/resource/print` after the change on low-memory devices.
-
-:::
+All interfaces of the `wireless` package (including Nstreme2) support 2290 byte L2MTU. On a hAP ac³, a `wifi` interface shows `max-l2mtu` 1560.
 
 ### MPLS/Layer-2.5/L2.5 MTU
 
 The MPLS MTU is configured in the `/mpls/interface` menu and specifies the maximum packet size, including MPLS labels, that can be sent out through a particular interface.
 
-Ensure that the MPLS MTU value is smaller than or equal to the L2MTU. The MPLS MTU affects packets differently depending on the action the MPLS router is performing. It is strongly recommended that the same MPLS MTU value is configured on all routers forming the MPLS cloud, due to the effects MPLS MTU has on MPLS-switched packets. This requirement means that all interfaces participating in the MPLS cloud must be configured with the smallest MPLS MTU value among the participating interfaces; therefore, careful consideration must be taken when selecting the hardware to be used.
+Keep the MPLS MTU smaller than or equal to the L2MTU. The MPLS MTU affects packets differently depending on the action the MPLS router is performing. It is strongly recommended that the same MPLS MTU value is configured on all routers forming the MPLS cloud, due to the effects MPLS MTU has on MPLS-switched packets. This requirement means that all interfaces participating in the MPLS cloud must be configured with the smallest MPLS MTU value among the participating interfaces; therefore, careful consideration must be taken when selecting the hardware to be used.
 
-### MPLS Switching
+### MPLS switching
 
-When a packet that includes MPLS labels(s) exceeds the configured MPLS MTU, the router attempts to determine the protocol type carried inside the MPLS frame:
+When a packet that includes MPLS labels exceeds the configured MPLS MTU, the router attempts to determine the protocol type carried inside the MPLS frame:
 
-- **IP packets**: If the encapsulated packet is an IP packet, MPLS generates an ICMP "Need Fragmentation" error message. This behavior mirrors standard IP protocol handling. Note that this ICMP error is not routed directly back to the packet originator; instead, it is switched toward the end of the Label Switched Path (LSP), allowing the egress router to route it back to the source.
+- **IP packets**: If the encapsulated packet is an IP packet, MPLS generates an ICMP "Need Fragmentation" error message. This behavior mirrors standard IP protocol handling. This ICMP error is not routed directly back to the packet originator; instead, it is switched toward the end of the Label Switched Path (LSP), allowing the egress router to route it back to the source.
 
-- **Non-IP packets**: If the encapsulated packet is not an IP packet, MPLS simply discards it because the router cannot interpret the packet contents. This behavior is particularly important for MPLS applications such as VPLS, where frames passing through the MPLS network are not IP packets but rather encapsulated Ethernet frames. If the MPLS MTU configured on any interface along the LSP is smaller than the packet size prepared by the ingress router, the frames will be dropped silently.
+- **Non-IP packets**: If the encapsulated packet is not an IP packet, MPLS discards it because the router cannot interpret the packet contents. This behavior is particularly important for MPLS applications such as VPLS, where frames passing through the MPLS network are not IP packets but rather encapsulated Ethernet frames. If the MPLS MTU configured on any interface along the LSP is smaller than the packet size prepared by the ingress router, the frames will be dropped silently.
 
 #### IP ingress
 
@@ -151,44 +183,42 @@ When a router initially pushes a label onto an IP packet, and the resulting pack
 
 When the router encapsulates an Ethernet frame for forwarding over a VPLS pseudowire, it checks whether the packet size, including the VPLS Control Word (4 bytes) and any necessary label (typically 2 labels, which adds 8 bytes), exceeds the MPLS MTU of the outgoing interface. If it does, VPLS fragments packets so that they honor the MPLS MTU of the outgoing interface. The packet is reassembled at the egress point of the VPLS pseudowire.
 
-## Setup Examples
+## Setup examples
 
-In these examples, we will take a look at frames entering and leaving the router via Ethernet interfaces.
+These examples show frames that enter and leave the router through Ethernet interfaces.
 
-### Simple Routing
+### Simple routing
 
-The image shows the packet MTU size for simple routing, packet size is not modified.
+The image shows the packet MTU size for simple routing; the packet size is not modified.
 
 ![Diagram of MTU sizes for simple routing, packet size is not modified by the router](./img/mtu-in-routeros-02.webp)
 
-### Routing with VLAN Encap
+### Routing with VLAN encapsulation
 
-Each VLAN tag is 4 bytes long. The VLAN tag is added by a router. L2-MTU is increased by 4 bytes.
+Each VLAN tag is 4 bytes long. The router adds the VLAN tag, so the L2MTU must be 4 bytes larger.
 
 ![Diagram of MTU sizes when a router adds a VLAN tag, L2 MTU increased by 4 bytes](./img/mtu-in-routeros-03.webp)
 
-### Simple MPLS with Tags
+### Simple MPLS with tags
 
-When MPLS is used as a plain replacement for IP routing, only one label is attached to every packet, therefore packet size increases by 4 bytes. We have the situation with two MPLS labels. In order to be able to forward standard size (1500 bytes) IP packets without fragmentation, MPLS MTU must be set to at least 1508 for two MPLS labels.
+When MPLS is used as a plain replacement for IP routing, only one label is attached to every packet, so the packet size increases by 4 bytes. This example has two MPLS labels: to forward standard size (1500 bytes) IP packets without fragmentation, set the MPLS MTU to at least 1508.
 
 ![Diagram of MPLS labeling with 2 tags and the resulting IP, MPLS and L2 MTU](./img/mtu-in-routeros-04.webp)
 
-### VPLS Tunnel
+### VPLS tunnel
 
 Two MPLS labels are present when a remote endpoint is not directly attached. One MPLS label is used to get to a remote endpoint; the second label is used to identify the VPLS tunnel.
 
 ![Diagram of a VPLS tunnel with two MPLS labels and the resulting MTU spans](./img/mtu-in-routeros-05.webp)
 
-## Advanced Setup Examples
+## Advanced setup example
 
-In this example, we will take a closer look at the required L2MTU of all Ethernet-like interfaces including Bridge, VLAN, and VPLS interfaces.
+This example shows the required L2MTU of all Ethernet-like interfaces, including bridge, VLAN and VPLS interfaces. The setup has three routers:
 
-In this setup we will have 3 routers:
-
-- Q-in-Q router - this router will receive a standard 1500 byte Ethernet frame and will add two VLAN tags to the packet. Then the packet will be sent out via an Ethernet network to the second router.
-
-- VPLS router - this router will remove the outer VLAN tag and will bridge the packet with the remaining VLAN tag with the VPLS tunnel. The VPLS tunnel will take a packet through the MPLS network to the third router.
-
-- MPLS Edge router - will remove VPLS and VLAN tags and bridge the packet to the client Ethernet network.
+- Q-in-Q router - Receives a standard 1500 byte Ethernet frame and adds two VLAN tags to the packet. Then it sends the packet through an Ethernet network to the second router.
+- VPLS router - Removes the outer VLAN tag and bridges the packet with the remaining VLAN tag to the VPLS tunnel. The VPLS tunnel takes the packet through the MPLS network to the third router.
+- MPLS edge router - Removes the VPLS and VLAN tags and bridges the packet to the client Ethernet network.
 
 ![Diagram of an advanced setup: Q-in-Q router, VPLS router and MPLS edge router linking Ethernet networks with MTU values](./img/mtu-in-routeros-06.webp)
+
+The MTU properties are described in the CLI reference: [`/interface`](./docs/cli-reference/interface/), [`/interface/ethernet`](./docs/cli-reference/interface/ethernet/) and [`/mpls/interface`](./docs/cli-reference/mpls/interface/).

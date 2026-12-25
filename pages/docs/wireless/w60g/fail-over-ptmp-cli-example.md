@@ -1,169 +1,147 @@
 # Fail-over PtMP CLI example
 
-> This page provides a step-by-step CLI guide for configuring automatic failover between 60Ghz and 5Ghz wireless links using MikroTik RouterOS, including bridge setup, interface bonding, and W60G device connection...
+> Configure automatic failover from 60 GHz to 5 GHz for several stations of one access point with bonding and bridging from the RouterOS command line.
 
 # Fail-over PtMP CLI example
 
-## Summary
+In this example, one access point connects two stations over 60 GHz, with a 5 GHz link as a backup for each station. You can connect up to 8 stations to one access point.
 
-This example shows how to configure an automatic fail-over (bonding) 5Ghz link in combination with 60Ghz devices in the CLI.  
-When a connection between 60Ghz wireless is lost, it will automatically use the bonded interface.  
-The example is done from an empty configuration state with the [[WinBox](https://mikrotik.com/download)] utility
+Replace the SSIDs and passwords with your own values, and set `region` to the region where you use the devices. The access point needs a level 4 [license](./docs/getting-started/routeros-licensing/x86/#routeros-license-key-levels).
 
-## Connect to the device step by step
+## Connect to the device
 
-- After configuration reset - only mac-telnet is possible.
-   Connect to the device by connecting to its MAC address or use WinBox New terminal to find the device MAC address of the W60G device by issuing command:
+The example starts from an empty configuration. To remove the current configuration, use this command:
 
 ```ros
-/ip/neighbor/print
+/system/reset-configuration no-defaults=yes
 ```
 
-- To connect to the W60G device, issue a command:
+:::warning
+This command erases the configuration of the device. Make a [backup](./docs/getting-started/configuration-management/backup/) first if you need it.
+:::
+
+After this reset, the device has no IP address. Connect to it by its MAC address with WinBox, or with MAC Telnet from another RouterOS device in the same network:
+
+1. Find the MAC address of the device:
+
+   ```ros
+   /ip/neighbor/print
+   ```
+
+2. Connect to this address and log in:
+
+   ```ros
+   /tool/mac-telnet C4:AD:34:84:EE:5D
+   ```
+
+The default user name is `admin`. If the device has a password on its label, use that password. Otherwise, the password is empty. To check that you are connected to the correct device, compare the model and serial number in the output of `/system/routerboard/print`.
+
+## Configure the 60 GHz network
+
+On the access point:
 
 ```ros
-/tool/mac-telnet/mac-address
+/interface/bridge/add name=bridge priority=0x1000
+/interface/w60g/set wlan60-1 mode=ap-bridge region=eu \
+    ssid=MySSID password=choosepassword \
+    isolate-stations=no disabled=no
 ```
 
-- Enter the username and password. By default the username is **admin** and the password is either blank or printed on the device sticker.
+The low `priority` value makes the access point the root bridge of the Rapid Spanning Tree Protocol (RSTP). If a station becomes the root bridge, other stations can lose traffic for several seconds when the 60 GHz link fails.
+
+`isolate-stations=no` allows traffic between the stations.
+
+On each station:
 
 ```ros
-[admin@KD_GW] > /tool/mac-telnet C4:AD:34:84:EE:5D
- Login: admin
- Password:  
- Trying C4:AD:34:84:EE:5D...
- Connected to C4:AD:34:84:EE:5D 
+/interface/bridge/add name=bridge
+/interface/w60g/set wlan60-1 mode=station-bridge region=eu \
+    ssid=MySSID password=choosepassword disabled=no
 ```
 
-## Configure bridge
+## Configure the 5 GHz network
 
-- Add a new bridge and assign bridge members to it by issuing the following command:
+On the access point:
 
 ```ros
-/interface/bridge/add name=bridge 
+/interface/wireless/security-profiles/set [find default=yes] \
+    mode=dynamic-keys authentication-types=wpa2-psk \
+    wpa2-pre-shared-key=choosepassword
+/interface/wireless/set wlan1 mode=ap-bridge ssid=MikroTik1 \
+    band=5ghz-a/n/ac channel-width=20/40/80mhz-Ceee \
+    frequency=auto installation=outdoor country=latvia \
+    disabled=no
 ```
 
-To check if the bridge has been created, issue a command:
+On each station:
 
 ```ros
-admin@MikroTik] > /interface/bridge/print
-Flags: X - disabled, R - running
- 0 R name="bridge" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled arp-timeout=auto mac-address=1A:7F:BB:41:B0:94 protocol-mode=rstp  fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6  vlan-filtering=no dhcp-snooping=no
+/interface/wireless/security-profiles/set [find default=yes] \
+    mode=dynamic-keys authentication-types=wpa2-psk \
+    wpa2-pre-shared-key=choosepassword
+/interface/wireless/set wlan1 mode=station-bridge ssid=MikroTik1 \
+    band=5ghz-a/n/ac channel-width=20/40/80mhz-Ceee \
+    frequency=auto installation=outdoor country=latvia \
+    disabled=no
 ```
 
-## Set up 60Ghz wireless connection
+Set `country` to the country where you use the devices.
 
-All previously explained steps are identical to Bridge and Station devices. When configuring the wireless interface different modes need to be used.  
-  
-### For ap-bridge device
+:::note
+Outdoor 5 GHz channels can require a radar check. During the check, `/interface/wireless/monitor wlan1` shows the status `radar-detecting` on the access point, and the backup link is not available. Wait until the status is `running-ap`.
+:::
 
-- Choose SSID, Password, frequency and choose the bridge mode option that will act as **ap-bridge** for the setup, please see the example.
-- Enable W60G interface after required parameters have been set.
+## Configure the bridge on the access point
+
+The bridge ports of the access point use the interface names of the stations. Check the names when the stations are connected:
 
 ```ros
-[admin@MikroTik] > /interface/w60g/set wlan60-1 mode=ap-bridge frequency=auto ssid=MySSID password=choosepassword isolate-stations=no
-[admin@MikroTik] > /interface/w60g/print
-Flags: X - disabled, R - running
-0 X name="wlan60-1" mtu=1500 l2mtu=1600 mac-address=C4:AD:34:84:EE:5E arp=enabled arp-timeout=auto region=no-region-set mode=ap-bridge ssid="MySSID"  frequency=auto default-scan-list=58320,60480,62640,64800 password="choosepassword" tx-sector=auto put-stations-in-bridge=none isolate-stations=no
-[admin@MikroTik] > /interface/w60g/enable wlan60-1 
+/interface/w60g/station/print
 ```
 
-### For station devices
+The first station of a new configuration gets the name `wlan60-station-1`. If other stations were connected before, the number can be higher.
 
-- Choose the same SSID, Password, and frequency as the bridge device and choose the station-bridge mode option that will act as a **station** for the setup, please see the example.
-- It is possible to connect up to 8 station devices to a single AP to act as a fail-over.
-- Enable the W60G interface after required parameters have been set.
+Add the Ethernet interface, the 5 GHz interface and all station interfaces to the bridge:
 
 ```ros
-[admin@MikroTik] > /interface/w60g/set wlan60-1 mode=station-bridge frequency=auto ssid=MySSID password=choosepassword isolate-stations=no
-[admin@MikroTik] > /interface/w60g/print
-Flags: X - disabled, R - running
-0 X name="wlan60-1" mtu=1500 l2mtu=1600 mac-address=C4:AD:34:84:EE:5E arp=enabled arp-timeout=auto region=no-region-set mode=station-bridge ssid="MySSID" frequency=auto default-scan-list=58320,60480,62640,64800password="choosepassword" tx-sector=auto put-stations-in-bridge=bridge isolate-stations=no
-[admin@MikroTik] > /interface/w60g/enable wlan60-1
+/interface/bridge/port/add bridge=bridge interface=wlan1
+/interface/bridge/port/add bridge=bridge interface=wlan60-station-1
+/interface/bridge/port/add bridge=bridge interface=wlan60-station-2
+/interface/bridge/port/add bridge=bridge interface=ether1
 ```
 
-## Set up 5Ghz wireless connection
+## Configure bonding on the stations
 
-### For ap-bridge device
-
-- Choose SSID, Password, frequency and choose bridge mode option that will act as a **bridge** for the setup, please see the example.
-- Enable 5GHz interface after required parameters have been set.
+On each station, add `wlan60-1` and `wlan1` to a bonding interface, and bridge it with the Ethernet interface:
 
 ```ros
-[admin@MikroTik] > /interface/wireless/security-profiles/set [ find default=yes ] supplicant-identity=MikroTik authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key=choosepassword
-[admin@MikroTik] > /interface/wireless/set wlan1 frequency=auto scan-list=default installation=outdoor mode=ap-bridge ssid=MikroTik1 channel-width=20/40/80mhz-Ceee wireless-protocol=any security-profile=default band=5ghz-a/n/ac
-[admin@MikroTik] > /interface/wireless/enable wlan1 
+/interface/bonding/add name=bond1 mode=active-backup \
+    primary=wlan60-1 slaves=wlan60-1,wlan1
+/interface/bridge/port/add bridge=bridge interface=bond1
+/interface/bridge/port/add bridge=bridge interface=ether1
 ```
 
-### For station devices
+The backup interface can also be an Ethernet interface.
 
-- Choose the same SSID, Password, frequency as the bridge device and choose the station-bridge mode option that will act as a **station** for the setup. Please see the example.
-- It is possible to connect up to 8 station devices to a single AP to act as a fail-over.
-- Enable the W60G interface after required parameters have been set.
+The last command of each block bridges `ether1`. Your session can disconnect at this point. Connect to the device again if this happens.
+
+:::warning
+Do not leave the Ethernet ports of the devices in the same network when the wireless link is up. The Ethernet network and the wireless link form a loop, and a ping can pass through the cable instead of the wireless link.
+:::
+
+## Check the failover
+
+On a station, `active-ports` shows the interface that carries the traffic. This is the output when the 60 GHz link is lost:
 
 ```ros
-[admin@MikroTik] > /interface/wireless/security-profiles/set [ find default=yes ] supplicant-identity=MikroTik authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key=choosepassword
-[admin@MikroTik] > /interface/wireless/set wlan1 frequency=auto scan-list=default installation=outdoor mode=station-bridge ssid=MikroTik1 channel-width=20/40/80mhz-Ceee wireless-protocol=any security-profile=default band=5ghz-a/n/ac
-[admin@MikroTik] > /interface/wireless/enable wlan1
+[admin@MikroTik] > /interface/bonding/monitor bond1 once
+            mode: active-backup
+    active-ports: wlan1        
+  inactive-ports: wlan60-1     
 ```
 
-## Configure bridge for Access Point
+When the 60 GHz link returns, the station uses it again. Traffic can stop for about 10 seconds while the bridge of the access point starts to forward on the 60 GHz ports.
 
-- Configure the bridge for the AP to ensure that 5ghz is working as fail-over. It is required to bridge **wlan1**, **ether1**, and all 60ghz **station interfaces**.
-   *In the example it shows only 2 station devices but it is possible to add up to 8 devices.*  
+Set an administrator password on all devices.
 
-   For the ap-bridge device please set **configuration** as follows:
-
-```ros
-[admin@MikroTik] > /interface/bridge/port/
-add bridge=bridge hw=no interface=ether1
-add bridge=bridge interface=wlan1
-add bridge=bridge interface=wlan60-station-1
-add bridge=bridge interface=wlan60-station-2
-[admin@MikroTik] > interface/bridge/port/pr
-# INTERFACE         BRIDGE  HW  PVID  PRIORITY  PATH-COST  INTERNAL-PATH-COST  HORIZON
-0 ether1            bridge      no     1  0x80             10                  10  none
-1 wlan1             bridge             1  0x80             10                  10  none
-2 wlan60-station-1  bridge             1  0x80             10                  10  none
-3 wlan60-station-2  bridge             1  0x80             10                  10  none 
-```
-
-## Configure bridge and bonding for station devices
-
-- Configure bonding and assign slave interfaces. In this setup it is selected as the built-in wlan1 interface, but it can be also an ether interface in other kinds of setups.
-
-   For station-bridge devices, please set **bonding** as:
-
-```ros
-[admin@MikroTik] > /interface/bonding/add mode=active-backup name=bond1 primary=wlan60-1 slaves=wlan60-1,wlan1
-```
-
-- Add interface members (ether1 and bond1) to the newly created bridge.
-
-```ros
-[admin@MikroTik] > /interface/bridge/port/add interface=ether1 bridge=bridge
-[admin@MikroTik] > /interface/bridge/port/add interface=bond1  bridge=bridge
-[admin@MikroTik] > /interface/bridge/port/print
-Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
-#     INTERFACE                              BRIDGE                              HW   PVID PRIORITY  PATH-COST INTERNAL-PATH-COST    HORIZON
-0     ether1                                 bridge                             yes     1     0x80         10                 10       none
-1     bond1                                  bridge                             yes     1     0x80         10                 10       none
-```
-
-## Additional configuration
-
-The link should be established after all previously explained steps are done. It's recommended to set up an administrator password on both devices.
-
-## Troubleshooting
-
-Ensure the connection is established to the correct device by checking the device settings like serial number and model name by issuing a command:
-
-```ros
-[admin@MikroTik] > /system/routerboard/print
-```
-
-If the bridge wlan60-1 interface in bridge settings is inactive and configuration is done properly  to enable the interface on a device - issue a command:
-
-```ros
-[admin@MikroTik] > /interface/w60g/enable wlan60-1
-```
+If the link does not work, see the [troubleshooting section](./docs/wireless/w60g/#troubleshoot) of the W60G page.

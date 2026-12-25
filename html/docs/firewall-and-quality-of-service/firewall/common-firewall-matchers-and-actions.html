@@ -1,0 +1,108 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/firewall-and-quality-of-service/><span>Firewall and Quality of Service</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/firewall-and-quality-of-service/firewall/><span>Firewall</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Common Firewall Matchers and Actions</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Common Firewall Matchers and Actions</h1></header>
+<p class=cli-reference-links><span class=cli-reference-links__label>CLI reference:</span><a href=/docs/cli-reference/ip/firewall/filter/><code>/ip/firewall/filter</code></a><a href=/docs/cli-reference/ip/firewall/nat/><code>/ip/firewall/nat</code></a><a href=/docs/cli-reference/ip/firewall/mangle/><code>/ip/firewall/mangle</code></a><a href=/docs/cli-reference/ip/firewall/raw/><code>/ip/firewall/raw</code></a><a href=/docs/cli-reference/ipv6/firewall/filter/><code>/ipv6/firewall/filter</code></a><a href=/docs/cli-reference/ipv6/firewall/nat/><code>/ipv6/firewall/nat</code></a><a href=/docs/cli-reference/ipv6/firewall/mangle/><code>/ipv6/firewall/mangle</code></a><a href=/docs/cli-reference/ipv6/firewall/raw/><code>/ipv6/firewall/raw</code></a></p>
+<p>The firewall tables <a class="" href=/docs/firewall-and-quality-of-service/firewall/filter/>filter</a>, <a class="" href=/docs/firewall-and-quality-of-service/firewall/nat/>NAT</a>, <a class="" href=/docs/firewall-and-quality-of-service/firewall/mangle/>mangle</a> and <a class="" href=/docs/firewall-and-quality-of-service/firewall/raw/>RAW</a> have several things in common. Each rule counts the packets that it matches. The same commands show and reset these counters. The router checks the matchers of a rule in a fixed order.</p>
+<p>The examples on this page use the IPv4 filter table. The counter commands are the same in the other tables and in the IPv6 firewall, for example <code>/ip/firewall/nat/print stats</code> or <code>/ipv6/firewall/filter/print stats</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=view-the-rule-counters>View the rule counters<a href=#view-the-rule-counters class=hash-link aria-label="Direct link to View the rule counters" title="Direct link to View the rule counters" translate=no>​</a></h2>
+<p>Each firewall rule counts the packets and the bytes that it has matched. To see the counters, use <code>print stats</code>. This command shows the static rules of the <code>forward</code> chain:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/ip/firewall/filter/print</span><span class="token plain"> stats static where </span><span class="token property" style="color:hsl(5, 74%, 59%)">chain</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">forward</span><br/></div></code></pre></div></div>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Columns: CHAIN, ACTION, BYTES, PACKETS</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"># CHAIN    ACTION                BYTES  PACKETS</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">;;; defconf: accept in ipsec policy</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">0 forward  accept                    0        0</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">;;; defconf: accept out ipsec policy</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">1 forward  accept                    0        0</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">;;; defconf: fasttrack</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">2 forward  fasttrack-connection  2 457       15</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">;;; defconf: accept established,related, untracked</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">3 forward  accept                2 457       15</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">;;; defconf: drop invalid</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">4 forward  drop                      0        0</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">;;; defconf: drop all from WAN not DSTNATed</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">5 forward  drop                    112        2</span><br/></div></code></pre></div></div>
+<p><code>PACKETS</code> is the number of packets that the rule has matched, and <code>BYTES</code> is their total size. The line above each rule is its comment.</p>
+<p>To see the counters of particular rules, select them by their comment. This command shows the rules whose comment contains "drop invalid":</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/ip/firewall/filter/print</span><span class="token plain"> stats where comment</span><span class="token operator" style="color:hsl(221, 87%, 60%)">~</span><span class="token string" style="color:hsl(119, 34%, 47%)">"drop invalid"</span><br/></div></code></pre></div></div>
+<p>Use the counters to check that a new rule works: send traffic that the rule has to match, and look at its counters. If they do not grow, the rule does not match the traffic, or the packets do not reach the rule: an earlier rule of the chain has accepted or dropped them, or <a class="" href=/docs/firewall-and-quality-of-service/connection-tracking/#fasttrack>FastTrack</a> handles the connection. In the default configuration, established connections are FastTracked and accepted at the start of the <code>forward</code> chain, so the rules after that do not see most of their packets.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=reset-the-counters>Reset the counters<a href=#reset-the-counters class=hash-link aria-label="Direct link to Reset the counters" title="Direct link to Reset the counters" translate=no>​</a></h2>
+<p>To set the counters of one rule or of several rules back to zero, use <code>reset-counters</code> with the rules that <code>find</code> selects. This command resets the rules whose comment contains "WAN":</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/ip/firewall/filter/reset-counters</span><span class="token plain"> </span><span class="token punctuation" style="color:hsl(119, 34%, 47%)">[</span><span class="token keyword" style="color:hsl(301, 63%, 40%)">find</span><span class="token plain"> comment</span><span class="token operator" style="color:hsl(221, 87%, 60%)">~</span><span class="token string" style="color:hsl(119, 34%, 47%)">"WAN"</span><span class="token punctuation" style="color:hsl(119, 34%, 47%)">]</span><br/></div></code></pre></div></div>
+<p>To reset the counters of all rules of the table, use <code>reset-counters-all</code>:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/ip/firewall/filter/reset-counters-all</span><br/></div></code></pre></div></div>
+<p>Both commands work on one table: <code>/ip/firewall/filter/reset-counters-all</code> does not change the counters of the NAT, mangle and RAW rules. Each table has its own commands, for example for the NAT table:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/ip/firewall/nat/reset-counters-all</span><br/></div></code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=show-or-hide-dynamic-rules>Show or hide dynamic rules<a href=#show-or-hide-dynamic-rules class=hash-link aria-label="Direct link to Show or hide dynamic rules" title="Direct link to Show or hide dynamic rules" translate=no>​</a></h2>
+<p>A table can contain dynamic rules, marked with the <code>D</code> flag. These are rules that the router adds itself. An example is the rule with the comment "special dummy rule to show fasttrack counters": it processes no packets, and its counters show the traffic that FastTrack handles. You cannot change or remove that rule.</p>
+<p>In the IPv4 tables, <code>print</code> lists the static and the dynamic rules, and <code>print all</code> does the same. To list only one kind, add <code>static</code> or <code>dynamic</code>:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/ip/firewall/filter/print</span><span class="token plain"> dynamic</span><br/></div></code></pre></div></div>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Flags: D - DYNAMIC</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">0 D ;;; special dummy rule to show fasttrack counters</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">    chain=forward action=passthrough</span><br/></div></code></pre></div></div>
+<p><code>/ip/firewall/filter/print static</code> lists only the rules of the configuration. The rule numbers in the output belong to the list that the command printed, so they differ between <code>print</code> and <code>print static</code>. In the IPv6 firewall, only the NAT table has the <code>static</code> and <code>dynamic</code> switches. The IPv6 filter, mangle and RAW tables do not have these switches.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=order-of-the-matchers>Order of the matchers<a href=#order-of-the-matchers class=hash-link aria-label="Direct link to Order of the matchers" title="Direct link to Order of the matchers" translate=no>​</a></h2>
+<p>A rule matches a packet only when all its matchers match. The router checks the matchers of a rule in a fixed order, which does not depend on the order in which you write them.</p>
+<p>The order matters for the matchers that keep a count or a state of their own, such as <code>nth</code>, <code>limit</code> and <code>dst-limit</code>: they see only the packets that have passed all matchers before them. For example, in a rule with <code>protocol=icmp</code> and <code>limit</code>, only ICMP packets use up the limit: the <code>protocol</code> matcher is not in the lists, and the router checks it before <code>limit</code>. In a rule with <code>nth</code> and <code>limit</code>, the limit counts only the packets that <code>nth</code> has selected. A packet over the limit does not match the rule, and the next rule of the chain processes it. <code>log</code> comes last: the rule writes a log entry only for a packet that all its matchers have matched.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=for-ipv4>For IPv4<a href=#for-ipv4 class=hash-link aria-label="Direct link to For IPv4" title="Direct link to For IPv4" translate=no>​</a></h3>
+<ol>
+<li class="">Source MAC address</li>
+<li class="">In and out interfaces</li>
+<li class="">In and out interface lists</li>
+<li class="">IP range</li>
+<li class="">Address type</li>
+<li class="">Address list</li>
+<li class="">TTL</li>
+<li class="">DSCP</li>
+<li class="">Length</li>
+<li class="">TLS</li>
+<li class="">IPv4 options</li>
+<li class="">Destination port</li>
+<li class="">Source port</li>
+<li class="">Any port</li>
+<li class="">TCP options</li>
+<li class="">TCP MSS</li>
+<li class="">ICMP codes</li>
+<li class="">Ingress priority</li>
+<li class="">Priority</li>
+<li class="">Packet mark</li>
+<li class="">Realm (routing table)</li>
+<li class="">HotSpot</li>
+<li class="">Connection mark</li>
+<li class="">Connection state</li>
+<li class="">Connection NAT state</li>
+<li class="">Connection bytes</li>
+<li class="">Connection limit</li>
+<li class="">Connection rate</li>
+<li class="">IPsec policy</li>
+<li class="">Helper</li>
+<li class="">String (content)</li>
+<li class="">PSD</li>
+<li class="">Layer7</li>
+<li class="">Random</li>
+<li class="">Nth</li>
+<li class="">PCC</li>
+<li class="">Limit</li>
+<li class="">Destination limit</li>
+<li class="">Log</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=for-ipv6>For IPv6<a href=#for-ipv6 class=hash-link aria-label="Direct link to For IPv6" title="Direct link to For IPv6" translate=no>​</a></h3>
+<ol>
+<li class="">Address type</li>
+<li class="">Address list</li>
+<li class="">Source MAC address</li>
+<li class="">In and out interfaces</li>
+<li class="">In and out interface lists</li>
+<li class="">Hop limit</li>
+<li class="">DSCP</li>
+<li class="">Length</li>
+<li class="">TLS</li>
+<li class="">IPv6 header</li>
+<li class="">Destination port</li>
+<li class="">Source port</li>
+<li class="">Any port</li>
+<li class="">TCP options</li>
+<li class="">TCP MSS</li>
+<li class="">ICMPv6 codes</li>
+<li class="">Ingress priority</li>
+<li class="">Priority</li>
+<li class="">Packet mark</li>
+<li class="">Connection mark</li>
+<li class="">Connection state</li>
+<li class="">Connection NAT state</li>
+<li class="">Connection bytes</li>
+<li class="">Connection limit</li>
+<li class="">Connection rate</li>
+<li class="">IPsec policy</li>
+<li class="">Helper</li>
+<li class="">String (content)</li>
+<li class="">Random</li>
+<li class="">Nth</li>
+<li class="">PCC</li>
+<li class="">Limit</li>
+<li class="">Destination limit</li>
+<li class="">Log</li>
+</ol>
+<p>The properties of the matchers are described in the CLI reference of each table, for example <a class="" href=/docs/cli-reference/ip/firewall/filter/><code>/ip/firewall/filter</code></a> and <a class="" href=/docs/cli-reference/ipv6/firewall/filter/><code>/ipv6/firewall/filter</code></a>.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/firewall/>firewall</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/ipv-6/>ipv6</a></ul></div></div></footer></article>

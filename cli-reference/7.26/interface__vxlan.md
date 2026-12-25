@@ -83,13 +83,7 @@ Default: `enabled`.
 , arp-timeout: time
  }">How long an ARP entry is kept after no packets are received from the address. `auto` uses the `arp-timeout` value from `/ip/settings`, which is 30s by default. Default: `auto`.</ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">Whether to accept gratuitous ARP replies and create new ARP entries for addresses not already present in `/ip/arp`. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">
-Loop protection mode on the interface:
-- `default` (default) - Operate as `off`.
-- `off` - Disable loop protection.
-- `on` - Enable loop protection.
-Default: `default`.
-</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](./docs/bridging-and-switching/user-guides/loop-protect.md) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time">How often loop protect packets are sent on the interface. Default: `5s`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time">How long the interface is disabled when a loop is detected. `0` disables it forever. Default: `5m`.</ArgTableRow>
 </ArgTable>
@@ -97,9 +91,9 @@ Default: `default`.
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="l2mtu" typ="num">Read-only Layer 2 maximum transmission unit. Without an associated multicast `interface`, the value is `65535`. When the associated interface exposes its own L2MTU, VXLAN subtracts 50 bytes for an IPv4 underlay or 70 bytes for IPv6. Reduce `mtu` if it does not fit the associated interface.</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">
-Current loop protection state:
-- `off` - Loop protection is disabled.
-- `on` - Loop protection is enabled, and the interface sends and listens for loop protect packets.
-- `disabled` - Loop protection is enabled, and the interface disabled itself after receiving a loop protect packet to prevent a loop.
+Loop protect state of the interface.
+- `on` - Loop protect is on: the interface sends and listens for loop protect packets.
+- `off` - Loop protect is off.
+- `disabled` - Loop protect is on, and the interface has received a loop protect packet and disabled itself to prevent a loop.
 </ArgTableRow>
 </ArgTable>

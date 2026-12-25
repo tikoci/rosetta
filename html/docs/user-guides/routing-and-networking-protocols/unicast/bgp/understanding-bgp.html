@@ -1,0 +1,153 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/><span>Routing and Networking Protocols</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/unicast/><span>Unicast</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/unicast/bgp/><span>BGP</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Understanding BGP</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Understanding BGP</h1></header>
+<p>The Border Gateway Protocol (BGP) is an exterior gateway protocol (EGP). It exchanges reachability
+information between autonomous systems: which prefixes can be reached through which sequence of
+autonomous systems. BGP is a path-vector protocol. It does not describe the network topology, so it suits
+routing between autonomous systems, routing policy, and special cases such as route servers and
+informational feeds. Inside one network, an interior gateway protocol (IGP) such as
+<a class="" href=/docs/user-guides/routing-and-networking-protocols/unicast/ospf/>OSPF</a> finds the paths between the routers, and BGP often runs on top of it.</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></span>note</div><div class=admonitionContent_BuS1><p>BGP is not available on SMIPS devices (hAP lite, hAP lite TC and hAP mini).</div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=terminology>Terminology<a href=#terminology class=hash-link aria-label="Direct link to Terminology" title="Direct link to Terminology" translate=no>​</a></h2>
+<ul>
+<li class=""><strong>AS</strong> (autonomous system): a set of routers under one technical administration with a common
+routing policy.</li>
+<li class=""><strong>ASN</strong> (AS number): the identifier of an AS. Public ASNs are unique worldwide and are assigned by the
+regional Internet registries, for example RIPE NCC. Private ASNs (<a href=https://www.rfc-editor.org/rfc/rfc6996.html>RFC 6996</a>)
+are for internal use.</li>
+<li class=""><strong>AS path</strong>: the sequence of autonomous systems a route has passed through.</li>
+<li class=""><strong>Path attributes</strong>: information carried with a route (AS path, next hop, origin, local preference,
+MED, communities and others). Routing policy reads and changes them.</li>
+<li class=""><strong>Routing policy</strong>: the rules that decide which routes a router accepts and advertises, and which of
+several paths it prefers. In RouterOS, <a class="" href=/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/>routing filters</a> hold the
+policy.</li>
+<li class=""><strong>NLRI</strong> (Network Layer Reachability Information): the prefixes carried in a BGP update.</li>
+<li class=""><strong>IGP</strong> (interior gateway protocol): a routing protocol inside an AS, such as OSPF or IS-IS.</li>
+<li class=""><strong>EGP</strong> (exterior gateway protocol): a routing protocol between autonomous systems, such as BGP.</li>
+<li class=""><strong>eBGP</strong>: a session between peers in different autonomous systems.</li>
+<li class=""><strong>iBGP</strong>: a session between peers in the same autonomous system.</li>
+<li class=""><strong>Route reflector</strong> (RR): an iBGP router that passes routes between its iBGP clients, so they do not need
+a full mesh of sessions.</li>
+<li class=""><strong>Route server</strong>: a BGP router, typically at an Internet exchange point, that passes routes between its
+clients without being in the forwarding path itself.</li>
+<li class=""><strong>Loopback address</strong>: a /32 (IPv4) or /128 (IPv6) address that does not belong to one link, configured
+on the <code>lo</code> interface or on a bridge without ports.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=protocol-basics>Protocol basics<a href=#protocol-basics class=hash-link aria-label="Direct link to Protocol basics" title="Direct link to Protocol basics" translate=no>​</a></h2>
+<p>BGP runs over TCP, port 179. After the TCP connection is up, the peers exchange OPEN messages, which carry
+the AS number, the BGP identifier (router ID), the hold time and the capabilities each side supports
+(multiprotocol extensions, route refresh, four-octet AS numbers, graceful restart and others). When both
+peers accept the OPEN message, the session is established.</p>
+<p>The peers then send their routes in UPDATE messages. An UPDATE message carries the prefixes (NLRI) and their
+path attributes, or withdraws prefixes that are no longer reachable. After the first full exchange, BGP
+sends only changes, so it does not refresh the whole table periodically.</p>
+<p>KEEPALIVE messages show that the peer is alive. When no message arrives within the hold time, the router
+closes the session. The peers use the lower of the two hold times from their OPEN messages, and RouterOS
+sends a KEEPALIVE every third of the hold time unless <code>keepalive-time</code> is set. With the default hold time of
+3 minutes, a KEEPALIVE goes out every minute.</p>
+<p>A NOTIFICATION message reports an error (for example a role mismatch in the OPEN message) or an
+administrative reason to close the session (Cease, for example when the received prefixes exceed a
+limit). The session closes after a NOTIFICATION.</p>
+<p>An AS that has several BGP routers needs a consistent view of the routes inside it. The BGP routers of the
+AS either all run iBGP with each other (a full mesh), or they peer with route reflectors. Some attributes are
+handled differently on eBGP and iBGP sessions: for example, LOCAL_PREF is sent only to iBGP peers.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=bgp-menus-in-routeros>BGP menus in RouterOS<a href=#bgp-menus-in-routeros class=hash-link aria-label="Direct link to BGP menus in RouterOS" title="Direct link to BGP menus in RouterOS" translate=no>​</a></h2>
+<table><thead><tr><th style=text-align:left>Menu<th style=text-align:left>What it holds<tbody><tr><td style=text-align:left><a class="" href=/docs/cli-reference/routing/bgp/instance/><code>/routing/bgp/instance</code></a><td style=text-align:left>The BGP speaker: AS number, router ID, best-path settings.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/routing/bgp/connection/><code>/routing/bgp/connection</code></a><td style=text-align:left>The peers: address, role, address families, filters, what to advertise.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/routing/bgp/template/><code>/routing/bgp/template</code></a><td style=text-align:left>Parameters that several connections share.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/routing/bgp/session/><code>/routing/bgp/session</code></a><td style=text-align:left>Read-only state of each session, and commands to stop, clear and refresh sessions.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/routing/bgp/advertisements/><code>/routing/bgp/advertisements</code></a><td style=text-align:left>Read-only list of the routes the router sends to each peer.</table>
+<p>The <a class="" href=/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/>Peering sessions</a> page shows how to configure them. BGP-based VPN services have
+their own menus: <a class="" href=/docs/user-guides/routing-and-networking-protocols/vrf/>L3VPN</a> in <code>/routing/bgp/vpn</code>, <a class="" href=/docs/user-guides/routing-and-networking-protocols/unicast/evpn/>EVPN</a> in <code>/routing/bgp/evpn</code>
+and <a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/vpls/>VPLS</a> in <code>/routing/bgp/vpls</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=route-origin>Route origin<a href=#route-origin class=hash-link aria-label="Direct link to Route origin" title="Direct link to Route origin" translate=no>​</a></h2>
+<p>The router that first advertises a route into BGP sets its ORIGIN attribute. There are three values:</p>
+<ul>
+<li class=""><code>igp</code> (0): the route came from inside the AS. RouterOS sets it on networks advertised with the
+connection's <a class="" href=/docs/cli-reference/routing/bgp/connection/#output.network><code>output.network</code></a>
+address list.</li>
+<li class=""><code>egp</code> (1): the route came from the historic EGP protocol.</li>
+<li class=""><code>incomplete</code> (2): the origin is unknown. RouterOS sets it on routes advertised with
+<a class="" href=/docs/cli-reference/routing/bgp/connection/#output.redistribute><code>output.redistribute</code></a>, for
+example redistributed connected routes.</li>
+</ul>
+<p>A routing filter can change the value with <code>set bgp-origin</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=best-path-selection>Best-path selection<a href=#best-path-selection class=hash-link aria-label="Direct link to Best-path selection" title="Direct link to Best-path selection" translate=no>​</a></h2>
+<p>A router can receive several paths for the same prefix, for example from two upstream providers. BGP
+chooses one best path for each prefix and offers it to the routing table, which installs it when no route with a
+lower distance exists. By default, BGP advertises the active route to its peers.</p>
+<p>Only valid routes take part. A route is not used when:</p>
+<ul>
+<li class="">Its next hop is not reachable (the route shows the <code>U</code> unreachable flag). See
+<a class="" href=/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/>Nexthop selection</a>.</li>
+<li class="">Its AS path contains the AS number of the receiving router, unless
+<a class="" href=/docs/cli-reference/routing/bgp/connection/#input.allow-as><code>input.allow-as</code></a> allows it.</li>
+<li class="">An input <a class="" href=/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/>routing filter</a> rejects it.</li>
+</ul>
+<p>BGP compares the valid paths of one BGP instance step by step. The first step where the paths differ
+decides:</p>
+<ol>
+<li class="">Prefer the path with the highest WEIGHT. WEIGHT is a RouterOS value that is local to the router: an input
+routing filter sets it (<code>set bgp-weight</code>), and it is never advertised. A path without a weight has weight 0.</li>
+<li class="">Prefer the path with the highest LOCAL_PREF. LOCAL_PREF is used only within an AS. A path without
+LOCAL_PREF counts as 100.</li>
+<li class="">Prefer the path with the shortest AS_PATH. This step is skipped when
+<a class="" href=/docs/cli-reference/routing/bgp/instance/#ignore-as-path-len><code>ignore-as-path-len</code></a> is set to
+<code>yes</code> on the instance. Each AS_SET counts as 1, whatever its size. AS_CONFED_SEQUENCE and AS_CONFED_SET
+are not counted.</li>
+<li class="">Prefer the path with the lowest ORIGIN: <code>igp</code> before <code>egp</code>, <code>egp</code> before <code>incomplete</code>.</li>
+<li class="">Prefer the path with the lowest multi-exit discriminator (MED). By default the router compares MED only
+between paths from the same neighboring AS (the leftmost AS in the path). With
+<a class="" href=/docs/cli-reference/routing/bgp/instance/#always-compare-med><code>always-compare-med</code></a> set to
+<code>yes</code>, it compares the MED of all paths. Confederations are not considered when determining the
+neighboring AS. A path without MED counts as MED 0.</li>
+<li class="">Prefer eBGP paths over iBGP paths.</li>
+<li class="">When <a class="" href=/docs/cli-reference/routing/bgp/instance/#multipath><code>multipath</code></a> is set on the instance,
+stop here: the paths that are still equal are all installed as
+<a class="" href=/docs/user-guides/routing-and-networking-protocols/routing-decision/#multipath-ecmp-routes>ECMP</a> routes, up to the configured number.</li>
+<li class="">Prefer the path with the lowest IGP metric to the next hop.</li>
+<li class="">Prefer the path from the BGP router with the lowest
+<a class="" href=/docs/cli-reference/routing/bgp/instance/#router-id>router ID</a>. When a route carries the
+ORIGINATOR_ID attribute, ORIGINATOR_ID is used instead of the router ID.</li>
+<li class="">Prefer the path with the shortest route reflection CLUSTER_LIST. A route without a cluster list counts as
+length 0.</li>
+<li class="">Prefer the path from the lowest neighbor address.</li>
+</ol>
+<p>The installed path has the <code>A</code> (active) flag in the routing table; the other paths are candidates.
+<code>/routing/route/print detail where dst-address=&lt;prefix></code> shows the attributes the steps compare
+(<code>bgp.weight</code>, <code>.local-pref</code>, <code>.as-path</code>, <code>.origin</code>, <code>.med</code>). The
+<a class="" href=/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/>Route selection and filtering</a> page shows how to change the
+attributes with input filters and how to advertise other paths than the best one.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=multiple-instances>Multiple instances<a href=#multiple-instances class=hash-link aria-label="Direct link to Multiple instances" title="Direct link to Multiple instances" translate=no>​</a></h2>
+<p>A router can run more than one BGP instance in <a class="" href=/docs/cli-reference/routing/bgp/instance/><code>/routing/bgp/instance</code></a>,
+for example a separate instance for a VPN service. Two things work per instance:</p>
+<ul>
+<li class="">Best-path selection compares only the paths of one instance. Paths for the same prefix from two instances
+are compared by the general <a class="" href=/docs/user-guides/routing-and-networking-protocols/routing-decision/#route-selection>route selection</a>: the lower distance
+wins, and with equal distances both are installed as ECMP routes.</li>
+<li class="">A connection advertises the routes of its own instance. BGP routes received by another instance are not
+sent, unless the connection has <a class="" href=/docs/cli-reference/routing/bgp/connection/#output.redistribute><code>output.redistribute</code></a>
+set to <code>bgp</code>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=supported-standards>Supported standards<a href=#supported-standards class=hash-link aria-label="Direct link to Supported standards" title="Direct link to Supported standards" translate=no>​</a></h2>
+<ul>
+<li class=""><a href=https://tools.ietf.org/html/rfc4271 target=_blank rel="noopener noreferrer" class="">RFC 4271</a> Border Gateway Protocol 4</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc4456 target=_blank rel="noopener noreferrer" class="">RFC 4456</a> BGP Route Reflection</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc5065 target=_blank rel="noopener noreferrer" class="">RFC 5065</a> Autonomous System Confederations for BGP</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc1997 target=_blank rel="noopener noreferrer" class="">RFC 1997</a> BGP Communities Attribute</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc8092 target=_blank rel="noopener noreferrer" class="">RFC 8092</a> BGP Large Communities</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc4360 target=_blank rel="noopener noreferrer" class="">RFC 4360</a>, <a href=https://tools.ietf.org/html/rfc5668 target=_blank rel="noopener noreferrer" class="">5668</a> BGP Extended Communities</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc2385 target=_blank rel="noopener noreferrer" class="">RFC 2385</a> TCP MD5 Authentication for BGPv4</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc5492 target=_blank rel="noopener noreferrer" class="">RFC 5492</a> Capabilities Advertisement with BGP-4</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc2918 target=_blank rel="noopener noreferrer" class="">RFC 2918</a> Route Refresh Capability</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc4760 target=_blank rel="noopener noreferrer" class="">RFC 4760</a> Multiprotocol Extensions for BGP-4</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc2545 target=_blank rel="noopener noreferrer" class="">RFC 2545</a> Use of BGP-4 Multiprotocol Extensions for IPv6 Inter-Domain Routing</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc4893 target=_blank rel="noopener noreferrer" class="">RFC 4893</a> BGP Support for Four-octet AS Number Space</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc4364 target=_blank rel="noopener noreferrer" class="">RFC 4364</a> BGP/MPLS IP Virtual Private Networks (VPNs)</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc4761 target=_blank rel="noopener noreferrer" class="">RFC 4761</a> Virtual Private LAN Service (VPLS) Using BGP for Auto-Discovery and Signalling</li>
+<li class="">draft-ietf-l2vpn-signaling-08 Cisco VPLS BGP-based auto-discovery</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc6286 target=_blank rel="noopener noreferrer" class="">RFC 6286</a> AS-wide Unique BGP Identifier for BGP-4</li>
+<li class=""><a href=https://tools.ietf.org/html/rfc4273 target=_blank rel="noopener noreferrer" class="">RFC 4273</a> SNMP peer table monitoring (OID 1.3.6.1.2.1.15.3.1) (IPv4 only)</li>
+<li class=""><a href=https://www.rfc-editor.org/rfc/rfc6793 target=_blank rel="noopener noreferrer" class="">RFC 6793</a> 4-byte ASN support and Aggregator attribute</li>
+<li class=""><a href=https://datatracker.ietf.org/doc/html/rfc4486 target=_blank rel="noopener noreferrer" class="">RFC 4486</a> Subcodes for BGP Cease Notification Message</li>
+<li class=""><a href=https://datatracker.ietf.org/doc/html/rfc4659 target=_blank rel="noopener noreferrer" class="">RFC 4659</a> MPLS VPN Extension for IPv6</li>
+<li class=""><a href=https://datatracker.ietf.org/doc/html/rfc8950 target=_blank rel="noopener noreferrer" class="">RFC 8950</a> Advertising IPv4 Network Layer Reachability Information (NLRI) with an IPv6 Next Hop</li>
+<li class=""><a href=https://datatracker.ietf.org/doc/html/rfc6811 target=_blank rel="noopener noreferrer" class="">RFC 6811</a> BGP Prefix Origin Validation</li>
+<li class=""><a href=https://www.rfc-editor.org/rfc/rfc6996.html>RFC 6996</a> Autonomous System (AS) Reservation for Private Use</li>
+<li class=""><a href=https://datatracker.ietf.org/doc/rfc9234/ target=_blank rel="noopener noreferrer" class="">RFC 9234</a> Route Leak Prevention and Detection Using Roles in UPDATE and OPEN Messages</li>
+<li class=""><a href=https://datatracker.ietf.org/doc/html/rfc5549 target=_blank rel="noopener noreferrer" class="">RFC 5549</a> Advertising IPv4 Network Layer Reachability Information with an IPv6 Next Hop</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/routing/>routing</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/bgp/>bgp</a></ul></div></div></footer></article>

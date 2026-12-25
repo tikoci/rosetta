@@ -1,0 +1,220 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/hardware/><span>Hardware</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Product naming</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Product naming</h1></header>
+<!-- -->
+<p>MikroTik product codes can look confusing at first, but they all follow a logical naming convention. With it, you can identify the key features and specifications of a product from its code. This page explains each segment of MikroTik product codes and decodes some model numbers as examples.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=routerboard-naming>RouterBOARD naming<a href=#routerboard-naming class=hash-link aria-label="Direct link to RouterBOARD naming" title="Direct link to RouterBOARD naming" translate=no>​</a></h2>
+<p>RouterBOARD (short version RB) product codes have this format:</p>
+<p><code>&lt;board name> &lt;board features>-&lt;built-in wireless> &lt;wireless card features>-&lt;connector type>-&lt;enclosure type></code></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=board-name>Board name<a href=#board-name class=hash-link aria-label="Direct link to Board name" title="Direct link to Board name" translate=no>​</a></h3>
+<p>The board name is one of three types:</p>
+<ul>
+<li class=""><strong>3-symbol name</strong>:<!-- -->
+<ul>
+<li class="">The 1st symbol stands for the series (a number or a letter). New additions: D - Dakota, C - Cypress, S - Chateau, L - Maple, E - Econet, MA - Miami.</li>
+<li class="">The 2nd digit indicates the number of potential wired interfaces (Ethernet, SFP, SFP+).</li>
+<li class="">The 3rd digit indicates the number of potential wireless interfaces (built-in and mPCI and mPCIe slots).</li>
+</ul>
+</li>
+<li class=""><strong>Word</strong>: the names in use are <strong>OmniTIK, Groove, SXT, SEXTANT, Metal, LHG, DynaDish, cAP, wAP, LDF, DISC, mANTBox, QRT, hAP, hEX</strong>. If the board has fundamental changes in hardware (such as a completely different CPU), a revision version is added at the end.</li>
+<li class=""><strong>Exceptional naming</strong>: the 600, 800, 1000, 1100, 1200, 2011, 3011 and 4011 boards are standalone representatives of the series or have more than 9 wired interfaces, so the name was simplified to full hundreds or the development year.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=board-features>Board features<a href=#board-features class=hash-link aria-label="Direct link to Board features" title="Direct link to Board features" translate=no>​</a></h3>
+<p>Board features follow the board name directly, with no spaces or dashes between them. The exception is a board name that is a word: then a space separates the board features from it.</p>
+<p>The features, in the order they appear:</p>
+<ul>
+<li class=""><strong>U</strong> – USB port.</li>
+<li class=""><strong>P</strong> – Power injection with a controller.</li>
+<li class=""><strong>i</strong> – Single-port power injector without a controller.</li>
+<li class=""><strong>A</strong> – Additional memory, a higher license level, or both.</li>
+<li class=""><strong>H</strong> – More powerful CPU.</li>
+<li class=""><strong>G</strong> – Gigabit Ethernet (can be combined with U, A or H, not used with L).</li>
+<li class=""><strong>L</strong> – Lite edition.</li>
+<li class=""><strong>D</strong> – Additional storage disk (SSD or M.2).</li>
+<li class=""><strong>S</strong> – SFP port (legacy usage for SwitchOS devices).</li>
+<li class=""><strong>e</strong> – PCIe interface extension card.</li>
+<li class=""><strong>xN</strong> – Number of CPU cores (for example, x2, x16, x36).</li>
+<li class=""><strong>R</strong> – MiniPCIe slot with both USB and PCIe lines.</li>
+<li class=""><strong>M</strong> – M.2 slot with both USB and PCIe lines.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=built-in-wireless-details>Built-in wireless details<a href=#built-in-wireless-details class=hash-link aria-label="Direct link to Built-in wireless details" title="Direct link to Built-in wireless details" translate=no>​</a></h3>
+<p>If the board has built-in wireless, its features are written in this format:</p>
+<p><code>&lt;band>&lt;power_per_chain>&lt;protocol>&lt;number_of_chains></code></p>
+<ul>
+<li class=""><strong>band</strong>:<!-- -->
+<ul>
+<li class=""><strong>6</strong> - 6 GHz.</li>
+<li class=""><strong>5</strong> - 5 GHz.</li>
+<li class=""><strong>2</strong> - 2.4 GHz.</li>
+<li class=""><strong>52</strong> - Dual-band 5 GHz and 2.4 GHz.</li>
+</ul>
+</li>
+<li class=""><strong>power per chain</strong>:<!-- -->
+<ul>
+<li class="">(Not used) - "Normal" - &lt;23 dBm at 6 Mbps 802.11a. &lt;24 dBm at 6 Mbps 802.11g.</li>
+<li class=""><strong>H</strong> - "High" - 23-24 dBm at 6 Mbps 802.11a. 24-27 dBm at 6 Mbps 802.11g.</li>
+<li class=""><strong>HP</strong> - "High Power" - 25-26 dBm at 6 Mbps 802.11a. 28-29 dBm at 6 Mbps 802.11g.</li>
+<li class=""><strong>SHP</strong> - "Super High Power" - 27+ dBm at 6 Mbps 802.11a. 30+ dBm at 6 Mbps 802.11g.</li>
+</ul>
+</li>
+<li class=""><strong>protocol</strong>:<!-- -->
+<ul>
+<li class="">(Not used) - For cards with only 802.11a/b/g support.</li>
+<li class=""><strong>n</strong> - For cards with 802.11n support.</li>
+<li class=""><strong>ac</strong> - For cards with 802.11ac support.</li>
+<li class=""><strong>ax</strong> - For cards with 802.11ax support.</li>
+<li class=""><strong>be</strong> - For cards with 802.11be support.</li>
+<li class=""><strong>bn</strong> - For interfaces with 802.11bn support.</li>
+</ul>
+</li>
+<li class=""><strong>number_of_chains</strong>:<!-- -->
+<ul>
+<li class="">(Not used) - Single chain.</li>
+<li class=""><strong>D</strong> - Dual (2) chain.</li>
+<li class=""><strong>T</strong> - Triple (3) chain.</li>
+<li class=""><strong>Q</strong> - Quad (4) chain.</li>
+<li class=""><strong>P</strong> - Penta (5) chain.</li>
+<li class=""><strong>H</strong> - Hexa (6) chain.</li>
+<li class=""><strong>S</strong> - Septa (7) chain.</li>
+<li class=""><strong>O</strong> - Octa (8) chain.</li>
+<li class=""><strong>N</strong> - Nona (9) chain.</li>
+<li class=""><strong>E</strong> - "Ene" (10) chain (D for "deca" is already taken).</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=connector-type>Connector type<a href=#connector-type class=hash-link aria-label="Direct link to Connector type" title="Direct link to Connector type" translate=no>​</a></h3>
+<ul>
+<li class="">(Not used) - The model has only one connector option.</li>
+<li class=""><strong>MMCX</strong> - MMCX connector type.</li>
+<li class=""><strong>u.FL</strong> - u.FL connector type.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=enclosure-type>Enclosure type<a href=#enclosure-type class=hash-link aria-label="Direct link to Enclosure type" title="Direct link to Enclosure type" translate=no>​</a></h3>
+<ul>
+<li class="">(Not used) - The main type of enclosure for the product.</li>
+<li class=""><strong>BU</strong> - Board unit (no enclosure), for when a board-only option is required but the main product comes in a case.</li>
+<li class=""><strong>RM</strong> - Rack-mount enclosure.</li>
+<li class=""><strong>IN</strong> - Indoor enclosure.</li>
+<li class=""><strong>EM</strong> - Extended memory.</li>
+<li class=""><strong>LM</strong> - Lite memory.</li>
+<li class=""><strong>BE</strong> - Black edition case.</li>
+<li class=""><strong>TC</strong> - Tower (vertical) case enclosure (for hEX, hAP and other home routers).</li>
+<li class=""><strong>OUT</strong> - Outdoor enclosure.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=specific-out-enclosure-types>Specific OUT enclosure types<a href=#specific-out-enclosure-types class=hash-link aria-label="Direct link to Specific OUT enclosure types" title="Direct link to Specific OUT enclosure types" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>SA</strong> - Sector antenna enclosure (for SXT).</li>
+<li class=""><strong>HG</strong> - High gain antenna enclosure (for SXT).</li>
+<li class=""><strong>BB</strong> - Basebox enclosure (for RB911).</li>
+<li class=""><strong>NB</strong> - NetBox enclosure (for RB911).</li>
+<li class=""><strong>NM</strong> - NetMetal enclosure (for RB911).</li>
+<li class=""><strong>QRT</strong> - QRT enclosure (for RB911).</li>
+<li class=""><strong>SX</strong> - Sextant enclosure (for RB911, RB711).</li>
+<li class=""><strong>SXTsq</strong> - SXTsq enclosure.</li>
+<li class=""><strong>PB</strong> - PowerBOX enclosure (for RB750P, RB950P).</li>
+<li class=""><strong>XL</strong> - Extra large enclosure (for example, a bigger size LHG).</li>
+<li class=""><strong>LTm</strong> - LtAP mini case.</li>
+<li class=""><strong>LT</strong> - LtAP case.</li>
+<li class=""><strong>KN</strong> - KNOT case.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=product-code-examples>Product code examples<a href=#product-code-examples class=hash-link aria-label="Direct link to Product code examples" title="Direct link to Product code examples" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=rb912uag-5hpnd>RB912UAG-5HPnD<a href=#rb912uag-5hpnd class=hash-link aria-label="Direct link to RB912UAG-5HPnD" title="Direct link to RB912UAG-5HPnD" translate=no>​</a></h3>
+<ul>
+<li class="">RB - RouterBOARD.</li>
+<li class="">912 - 9th series board with 1 wired (Ethernet) interface and two wireless interfaces (built-in and mini PCIe).</li>
+<li class="">UAG - Has a USB port, more memory and a Gigabit Ethernet port.</li>
+<li class="">5HPnD - Has a built-in 5 GHz high power dual chain wireless card with 802.11n support.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=rbd52g-5hacd2hnd-tc>RBD52G-5HacD2HnD-TC<a href=#rbd52g-5hacd2hnd-tc class=hash-link aria-label="Direct link to RBD52G-5HacD2HnD-TC" title="Direct link to RBD52G-5HacD2HnD-TC" translate=no>​</a></h3>
+<p>The <a href=https://mikrotik.com/product/hap_ac2 target=_blank rel="noopener noreferrer" class="">hAP ac²</a> product code:</p>
+<ul>
+<li class="">RB - RouterBOARD (deprecated in new products).</li>
+<li class="">D - Dakota series CPU.</li>
+<li class="">5 - Wired interfaces.</li>
+<li class="">2 - Wireless interfaces.</li>
+<li class="">G - Gigabit.</li>
+<li class="">5HacD - Has a built-in 5 GHz high power dual chain wireless card with 802.11ac support.</li>
+<li class="">2HnD - Has a built-in 2.4 GHz high power dual chain wireless card with 802.11n support.</li>
+<li class="">TC - Tower case.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=c52ig-5haxd2haxd-tc>C52iG-5HaxD2HaxD-TC<a href=#c52ig-5haxd2haxd-tc class=hash-link aria-label="Direct link to C52iG-5HaxD2HaxD-TC" title="Direct link to C52iG-5HaxD2HaxD-TC" translate=no>​</a></h3>
+<p>The <a href=https://mikrotik.com/product/hap_ax2 target=_blank rel="noopener noreferrer" class="">hAP ax²</a> product code:</p>
+<ul>
+<li class="">C - Cypress series CPU.</li>
+<li class="">5 - Wired interfaces.</li>
+<li class="">2 - Wireless interfaces.</li>
+<li class="">i - Single port power injector without controller.</li>
+<li class="">G - Gigabit.</li>
+<li class="">5HaxD - Has a built-in 5 GHz high power dual chain wireless card with 802.11ax support.</li>
+<li class="">2HaxD - Has a built-in 2.4 GHz high power dual chain wireless card with 802.11ax support.</li>
+<li class="">TC - Tower case.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=cloud-core-router-naming>Cloud Core Router naming<a href=#cloud-core-router-naming class=hash-link aria-label="Direct link to Cloud Core Router naming" title="Direct link to Cloud Core Router naming" translate=no>​</a></h2>
+<p>Cloud Core Router (short version CCR) product codes have this format:</p>
+<p><code>&lt;4 digit number>-&lt;list of ports>-&lt;enclosure type></code></p>
+<ul>
+<li class=""><strong>4 digit number</strong>:<!-- -->
+<ul>
+<li class="">The 1st digit stands for the series.</li>
+<li class="">The 2nd digit is reserved.</li>
+<li class="">The 3rd and 4th digits indicate the total number of CPU cores on the device.</li>
+</ul>
+</li>
+<li class=""><strong>List of ports</strong>:<!-- -->
+<ul>
+<li class="">-n<strong>G</strong> - Number of 1G Ethernet ports.</li>
+<li class="">-n<strong>P</strong> - Number of 1G Ethernet ports with PoE-out.</li>
+<li class="">-n<strong>C</strong> - Number of combo 1G Ethernet/SFP ports.</li>
+<li class="">-n<strong>S</strong> - Number of 1G SFP ports.</li>
+<li class="">-n<strong>G+</strong> - Number of 2.5G Ethernet ports.</li>
+<li class="">-n<strong>P+</strong> - Number of 2.5G Ethernet ports with PoE-out.</li>
+<li class="">-n<strong>C+</strong> - Number of combo 10G Ethernet/SFP+ ports.</li>
+<li class="">-n<strong>S+</strong> - Number of 10G SFP+ ports.</li>
+<li class="">-n<strong>XG</strong> - Number of 5G/10G Ethernet ports.</li>
+<li class="">-n<strong>XP</strong> - Number of 5G/10G Ethernet ports with PoE-out.</li>
+<li class="">-n<strong>XC</strong> - Number of combo 10G/25G SFP+ ports.</li>
+<li class="">-n<strong>XS</strong> - Number of 25G SFP+ ports.</li>
+<li class="">-n<strong>Q+</strong> - Number of 40G QSFP+ ports.</li>
+<li class="">-n<strong>XQ</strong> - Number of 100G QSFP+ ports.</li>
+<li class="">-n<strong>DQ</strong> - Number of 200G QSFP56 ports.</li>
+<li class="">-n<strong>DDQ</strong> - Number of 400G QSFP-DD ports.</li>
+</ul>
+</li>
+<li class=""><strong>Enclosure type</strong>: the same as for RouterBOARD products.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=cloud-router-switch-and-cloud-smart-switch-naming>Cloud Router Switch and Cloud Smart Switch naming<a href=#cloud-router-switch-and-cloud-smart-switch-naming class=hash-link aria-label="Direct link to Cloud Router Switch and Cloud Smart Switch naming" title="Direct link to Cloud Router Switch and Cloud Smart Switch naming" translate=no>​</a></h2>
+<p>Cloud Router Switch (short version CRS, a RouterOS device) and Cloud Smart Switch (short version CSS, a SwOS device) product codes have this format:</p>
+<p><code>&lt;3 digit number>-&lt;list of ports>-&lt;built-in wireless card>-&lt;enclosure type></code></p>
+<ul>
+<li class=""><strong>3-digit number</strong>:<!-- -->
+<ul>
+<li class="">The 1st digit stands for the series.</li>
+<li class="">The 2nd and 3rd digits indicate the total number of wired interfaces (Ethernet, SFP, SFP+).</li>
+</ul>
+</li>
+<li class=""><strong>List of ports</strong>:<!-- -->
+<ul>
+<li class="">-n<strong>F</strong> - Number of 100M Ethernet ports.</li>
+<li class="">-n<strong>Fi</strong> - Number of 100M Ethernet ports with PoE-out injector.</li>
+<li class="">-n<strong>Fp</strong> - Number of 100M Ethernet ports with controlled PoE-out.</li>
+<li class="">-n<strong>Fr</strong> - Number of 100M Ethernet ports with Reverse PoE (PoE-in).</li>
+<li class="">-n<strong>G</strong> - Number of 1G Ethernet ports.</li>
+<li class="">-n<strong>P</strong> - Number of 1G Ethernet ports with PoE-out.</li>
+<li class="">-n<strong>C</strong> - Number of combo 1G Ethernet/SFP ports.</li>
+<li class="">-n<strong>S</strong> - Number of 1G SFP ports.</li>
+<li class="">-n<strong>G+</strong> - Number of 2.5G Ethernet ports.</li>
+<li class="">-n<strong>P+</strong> - Number of 2.5G Ethernet ports with PoE-out.</li>
+<li class="">-n<strong>C+</strong> - Number of combo 10G Ethernet/SFP ports.</li>
+<li class="">-n<strong>S+</strong> - Number of 10G SFP+ ports.</li>
+<li class="">-n<strong>XG</strong> - Number of 5G/10G Ethernet ports.</li>
+<li class="">-n<strong>XP</strong> - Number of 5G/10G Ethernet ports with PoE-out.</li>
+<li class="">-n<strong>XC</strong> - Number of combo 10G/25G SFP+ ports.</li>
+<li class="">-n<strong>XS</strong> - Number of 25G SFP+ ports.</li>
+<li class="">-n<strong>Q+</strong> - Number of 40G QSFP+ ports.</li>
+<li class="">-n<strong>XQ</strong> - Number of 100G QSFP+ ports.</li>
+<li class="">-n<strong>DQ</strong> - Number of 200G QSFP56 ports.</li>
+<li class="">-n<strong>DDQ</strong> - Number of 400G QSFP-DD ports.</li>
+<li class=""><code>-nP</code> indicates PoE-out ports that support IEEE 802.3af/at (PoE and PoE+).</li>
+<li class=""><code>-&lt;n>B</code> indicates PoE-out ports that support IEEE 802.3af/at/bt (includes PoE++, 802.3bt high-power PoE).</li>
+</ul>
+</li>
+<li class=""><strong>Built-in wireless card</strong>: the same as for RouterBOARD products.</li>
+<li class=""><strong>Enclosure type</strong>: the same as for RouterBOARD products.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/routerboard/>routerboard</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/product-naming/>product-naming</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/board-features/>board-features</a></ul></div></div></footer></article>

@@ -77,7 +77,7 @@ To post a basic JSON message:
 Simply run the command:
 
 ```ros
-/tool/fetch url="https://next.kaaiot.com/kpc/kp1/<app-version>/epmx/<token>/update/keys" http-method=post  http-header-field="Content-Type: application/json" http-data="{\"test\":\"data\"}" output=user mode=https
+/tool/fetch url="https://next.kaaiot.com/kpc/kp1/<app-version>/epmx/<token>/update/keys" http-method=post  http-header-field="Content-Type: application/json" http-data="{\"test\":\"data\"}" output=user mode=https check-certificate=yes
 ```
 
 , where you should change `<app-version>` (that you can check under the "**Home>Device management>Devices>Specific device**" tab) and `<token>` (that you've generated after creating a device on the platform) to your respective values.
@@ -116,7 +116,7 @@ add dont-require-permissions=no name=systeminfo owner=admin policy=\
     \n:put (\"[*] Sending message...\")\r\
     \n/tool/fetch url=\"https://next.kaaiot.com/kpc/kp1/<app-version>/epmx/<token>/up\
     date/keys\" http-method=post  http-header-field=\"Content-Type: application/json\" http-data=\
-    \"\$message\" output=user mode=https\r\
+    \"\$message\" output=user mode=https check-certificate=yes\r\
     \n:put (\"[*] Done\")"
 ```
 

@@ -1,147 +1,171 @@
 # Spanning Tree Protocol
 
-> This page explains the Spanning Tree Protocol (STP) in MikroTik RouterOS, detailing how it prevents network loops by selecting a root bridge and optimizing port usage through Bridge Protocol Data Units (BPDUs). It...
+> How the Spanning Tree Protocol (STP, RSTP and MSTP) works on RouterOS bridges: root bridge and root port election, port roles and states, path costs and priorities, MSTP regions and instances, with monitoring...
 
 # Spanning Tree Protocol
 
----
+The Spanning Tree Protocol (STP) keeps a Layer 2 network with redundant links free of loops. Bridges connected in a ring, or two bridges cross-connected with more than one cable, form loops that flood the network with copies of the same frames. STP solves this by electing one root bridge. All bridges in the same Layer 2 domain exchange Bridge Protocol Data Units (BPDUs) with information about their path to the root bridge, and each bridge then decides which of its ports to use to reach it. Ports that would create a loop stop forwarding, and all bridges can still reach each other. IEEE 802.1D (STP and RSTP) and IEEE 802.1Q (MSTP) describe the protocols in detail.
 
-The purpose of the spanning tree protocol is to provide the ability to create loop-free Layer 2 topologies while having redundant links. While connecting multiple bridges or just cross-connecting bridge ports, it's possible to create network loops that can severely impact the stability of the network. Spanning tree protocol aims to resolve this problem by introducing the concept of the root bridge. All bridges in the same Layer 2 domain will exchange information about the shortest path to the root bridge. Afterward, each bridge will negotiate which ports to use to reach the root bridge. This information exchange is done with the help of Bridge Protocol Data Units (BPDUs). STP will disable certain ports for each bridge to avoid loops, while still ensuring that all bridges can communicate with each other. For an in-depth description of the protocol please refer to IEEE 802.1D.
+A RouterOS bridge runs RSTP by default. The bridge `protocol-mode` setting selects `stp`, `rstp`, `mstp` or `none`. The [bridge overview](./docs/bridging-and-switching/#spanning-tree-protocol) explains how to select the mode, and [per-port STP settings](./docs/bridging-and-switching/#per-port-stp) shows edge ports, BPDU guard and root guard.
 
-As a best practice, it is always recommended to manually set up each bridge's priority, port priority, and port path cost to ensure proper Layer2 functionality at all times. Leaving STP related values to defaults is acceptable for a network that consists of 1 to 2 bridges running with (R/M)STP enabled, but it is highly recommended to manually set these values for larger networks. Since STP elects a root bridge and root ports by checking STP related values from bridges over the network, leaving STP settings to automatic may elect an undesired root bridge and root ports and in case of a hardware failure can result in an inaccessible network.
+Set each bridge's priority, port priorities and port path costs yourself. The default values are fine for a network of one or two bridges, but in a larger network STP can elect an unwanted root bridge or root ports, and the network can become unreachable when a bridge fails.
 
 :::info
-RouterOS bridge does not work with PVST and its variants. The PVST BPDUs (with a MAC destination 01:00:0C:CC:CC:CD) are treated by RouterOS bridges as typical multicast packets. In simpler terms, they undergo RouterOS bridge/switch forwarding logic and may get tagged or untagged.
+RouterOS bridges do not run PVST or its variants. They treat PVST BPDUs (destination MAC address `01:00:0C:CC:CC:CD`) as ordinary multicast frames, which pass through the bridge forwarding logic and can be tagged or untagged.
 :::
 
-## Monitoring
+## Check the STP status
 
----
-
-You can check the STP status of a bridge by using the `/interface/bridge/monitor`  command, for example:
+Monitor a bridge to see the root bridge, the root port and the timers in use:
 
 ```ros
-/interface/bridge/monitor bridge1
-                    state: enabled                         
-      current-mac-address: 74:4D:28:6F:31:10               
-                bridge-id: 0x8000.74:4D:28:6F:31:10        
-              root-bridge: no                              
-           root-bridge-id: 0.74:4D:28:11:70:6B             
-  regional-root-bridge-id: 0.74:4D:28:11:70:6B             
-           root-path-cost: 0                               
-                root-port: combo1                          
-               port-count: 2                               
-    designated-port-count: 0                               
-         topology-changes: 4                               
-     last-topology-change: 24s                             
-                  max-age: 15s                             
-               hello-time: 2s                              
-            forward-delay: 10s                             
-        mst-config-digest: 4e22fbb9ede77faa45ec995c4ffa8085
-             fast-forward: no                              
-         multicast-router: yes                             
-             igmp-querier: none                            
-              mld-querier: none                            
-        declared-vlan-ids: 1                               
-      registered-vlan-ids: 1      
+[admin@MikroTik] > /interface/bridge/monitor bridge1 once
+                  state: enabled
+    current-mac-address: 9A:1E:38:CE:B9:74
+              bridge-id: 0x8000.9A:1E:38:CE:B9:74
+            root-bridge: no
+         root-bridge-id: 0x8000.3E:48:C1:4E:89:92
+         root-path-cost: 20000
+              root-port: ether6
+             port-count: 3
+  designated-port-count: 0
+       topology-changes: 1
+   last-topology-change: 6m17s
+                max-age: 20s
+             hello-time: 2s
+          forward-delay: 15s
+           fast-forward: no
 ```
 
-Note that the root bridge doesn't have any root ports, only designated ports.
+The `root-bridge-id` and `bridge-id` values consist of the bridge priority and the bridge MAC address. A root bridge has no root port: it shows `root-port: none` and all its ports are designated ports.
 
-You can check the STP status of a bridge port by using the `/interface/bridge/port/monitor` command, for example:
+Monitor a bridge port to see its role and state:
 
 ```ros
-/interface/bridge/port/monitor [find interface=combo1]
-                  interface: combo1             
-                     status: in-bridge          
-                    port-id: 0x80.1             
-                       role: root-port          
-                  edge-port: no                 
-        edge-port-discovery: yes                
-        point-to-point-port: yes                
-               external-fdb: no                 
-               sending-rstp: yes                
-                   learning: yes                
-                 forwarding: yes                
-           actual-path-cost: 2000               
-    internal-root-path-cost: 2000               
-       designated-bridge-id: 0.74:4D:28:11:70:6B
-   designated-internal-cost: 0                  
-         designated-port-id: 0x80.1             
-  designated-remaining-hops: 20                 
-                 tx-rx-bpdu: 3/7791             
-        discard-transitions: 0                  
-        forward-transitions: 1                  
-                   tx-rx-tc: 2/2                
-           topology-changes: 1                  
-       last-topology-change: 4h19m43s           
-                 host-moves: 0                  
-           multicast-router: no                 
-           hw-offload-group: switch1            
-          declared-vlan-ids: 1                  
-                             100                
-        registered-vlan-ids: 1                  
-                             100                
-                             200-203     
+[admin@MikroTik] > /interface/bridge/port/monitor [find interface=ether6] once
+               interface: ether6
+                  status: in-bridge
+                 port-id: 0x80.1
+                    role: root-port
+               edge-port: no
+     edge-port-discovery: yes
+     point-to-point-port: yes
+            external-fdb: no
+            sending-rstp: yes
+                learning: yes
+              forwarding: yes
+        actual-path-cost: 20000
+          root-path-cost: 20000
+    designated-bridge-id: 0x8000.3E:48:C1:4E:89:92
+         designated-cost: 0
+      designated-port-id: 0x80.1
+  designated-message-age: 0s
+      designated-max-age: 20s
+              tx-rx-bpdu: 3/189
+     discard-transitions: 0
+     forward-transitions: 1
+                tx-rx-tc: 2/2
+        topology-changes: 1
+    last-topology-change: 6m17s
+              host-moves: 0
 ```
 
-Note that `root-bridge-id` consists of the bridge priority and the bridge's MAC address; for non-root bridges the root bridge will be shown as `designated-bridge-id`.
+The `designated-bridge-id` is the bridge on the other end of the link, the bridge that sends BPDUs to this port. It equals the root bridge only when the port connects directly to the root bridge. The other ports of the same bridge, which STP blocks, show the `alternate-port` role:
+
+```ros
+[admin@MikroTik] > /interface/bridge/port/monitor [find interface=ether7] once
+                      ;;; blocked by stp
+               interface: ether7
+                  status: in-bridge
+                 port-id: 0x80.2
+                    role: alternate-port
+               edge-port: no
+     edge-port-discovery: yes
+     point-to-point-port: yes
+            external-fdb: no
+            sending-rstp: yes
+                learning: no
+              forwarding: no
+        actual-path-cost: 20000
+          root-path-cost: 20000
+    designated-bridge-id: 0x8000.3E:48:C1:4E:89:92
+         designated-cost: 0
+      designated-port-id: 0x80.2
+  designated-message-age: 0s
+      designated-max-age: 20s
+              tx-rx-bpdu: 5/188
+     discard-transitions: 1
+     forward-transitions: 1
+                tx-rx-tc: 0/2
+        topology-changes: 0
+              host-moves: 0
+```
+
+A port that spanning tree blocks has the comment `blocked by stp` in `/interface` and in `/interface/bridge/port`. The comment is not shown when the link is down:
+
+```ros
+[admin@MikroTik] > /interface/bridge/port/print
+Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6,
+         TRUSTED-ARP, TRUSTED-IPSG, FAST-LEAVE, BPDU-GUARD, EDGE,
+         POINT-TO-POINT, PVID
+# INTERFACE  BRIDGE   HW   HORI  TR  TR  TR  TR  TR  FA  BP  EDGE  POIN  P
+0 ether6     bridge1  yes  none  no  no  no  no  no  no  no  auto  auto  1
+;;; blocked by stp
+1 ether7     bridge1  yes  none  no  no  no  no  no  no  no  auto  auto  1
+;;; blocked by stp
+2 ether8     bridge1  yes  none  no  no  no  no  no  no  no  auto  auto  1
+```
 
 :::warning
-When using bridges that are set to use 802.1Q as EtherType, they will send out BPDUs to 01:80:C2:00:00:00, which are used by MSTP, RSTP, and STP. When using 802.1ad as the bridge VLAN protocol, the BPDUs are not compatible with 802.1Q bridges and they are sent to 01:80:C2:00:00:08. (R/M)STP will not function properly if there are different bridge VLAN protocols across the Layer2 network.
+A bridge that uses 802.1Q as its VLAN EtherType (`ether-type=0x8100`, the default) sends BPDUs to `01:80:C2:00:00:00`, which STP, RSTP and MSTP use. A bridge with `vlan-filtering=yes` and `ether-type=0x88a8` (802.1ad) sends BPDUs to `01:80:C2:00:00:08`, and the two kinds of bridges do not understand each other's BPDUs. (R/M)STP does not work when bridges in the same Layer 2 network use different VLAN protocols.
 :::
 
 ## STP and RSTP
 
----
+STP and Rapid STP (RSTP) are both in wide use, but most networks have moved to RSTP. STP can take up to 50 seconds to converge (to learn a topology change and forward traffic again). RSTP converges in a few seconds or less. Use RSTP instead of STP: it is faster and it is backward compatible with STP. One reason RSTP is faster is that it has fewer port states. STP port states:
 
-STP and Rapid STP are used widely across many networks, but almost all networks have switched over to using only RSTP because of its benefits. STP is a very old protocol and has a convergence time (the time needed to fully learn network topology changes and to continue properly forwarding traffic) of up to 50 seconds. RSTP has a lot of smaller convergence time, a few seconds or even a few milliseconds. It is recommended to use RSTP instead of STP since it is a lot faster and is also backward compatible with STP. One of the reasons why RSTP is faster is because of reduced possible port states, below is a list of possible STP port states:
+- **Forwarding** - The port forwards traffic, learns MAC addresses and receives BPDUs.
+- **Listening** - The port does not forward traffic and does not learn MAC addresses, but receives BPDUs.
+- **Learning** - The port does not forward traffic, but learns MAC addresses.
+- **Blocking** - The port is blocked because it causes a loop, but it receives BPDUs.
+- **Disabled** - The port is disabled or inactive.
 
-- **Forwarding** - port participates in traffic forwarding and is learning MAC addresses, and is receiving BPDUs.
-- **Listening** - port does not participate in traffic forwarding and is not learning MAC addresses, and is receiving BPDUs.
-- **Learning** - port does not participate in traffic forwarding but is learning MAC addresses.
-- **Blocking** - port is blocked since it is causing loops but is receiving BPDUs.
-- **Disabled** - port is disabled or inactive.
+RSTP replaces the disabled, listening and blocking states with one state, **Discarding**. The port monitor shows the state in the `learning` and `forwarding` fields:
 
-In RSTP the disabled, listening, and blocking port states are replaced with just one state called the **Discarding** state:
+- **Forwarding** - The port forwards traffic, learns MAC addresses and receives BPDUs (`forwarding: yes`).
+- **Learning** - The port does not forward traffic, but learns MAC addresses (`learning: yes`).
+- **Discarding** - The port does not forward traffic and does not learn MAC addresses, but receives BPDUs (`forwarding: no`).
 
-- **Forwarding** - port participates in traffic forwarding and is learning MAC addresses and is receiving BPDUs (forwarding=yes).
-- **Learning** - port does not participate in traffic forwarding but is learning MAC addresses (learning=yes).
-- **Discarding** - port does not participate in traffic forwarding and is not learning MAC addresses and is receiving BPDUs (forwarding=no).
+STP describes ports mainly by their state. The spanning tree algorithm decides whether a port forwards or blocks traffic from the root bridge, root ports and designated ports, but STP does not give a blocked port a role: it treats all blocked ports the same, without marking them as backups. RSTP assigns an explicit role to each port and represents backup paths with the alternate and backup roles. RSTP port roles:
 
-A port that spanning tree blocks is marked with the comment `blocked by stp` in both `/interface` and `/interface/bridge/port`. The comment is not shown while the link is down.
+- **Root port** - The port with the best (lowest cost) path to the root bridge. Each bridge, except the root bridge, has one root port.
+- **Designated port** - The port that forwards traffic away from the root bridge, towards downstream devices.
+- **Alternate port** - A port towards the root bridge that does not forward traffic. It provides a backup path to the root bridge if the root port fails.
+- **Backup port** - A port away from the root bridge that does not forward traffic. It is a backup for a designated port on the same segment.
+- **Disabled port** - A disabled or inactive port.
 
-In STP ports are primarily categorized by states (e.g., Forwarding, Listening, Learning, Blocking, Disabled). Port behavior is determined dynamically based on the spanning tree algorithm but without explicitly assigning roles. The logic of forwarding or blocking traffic is derived from the calculation of Root Bridge, Root Ports, and Designated Ports, but these are considered part of the spanning tree topology rather than formalized port roles. RSTP explicitly defines port roles and introduces the concept of backup paths, which are explicitly represented through the Alternate Port and Backup Port roles. These roles did not exist in STP because STP treated blocked ports generically, without distinguishing their function as potential backups.
+Neighbouring bridges see each other through BPDUs: designated ports send BPDUs to root ports. The root bridge advertises the spanning tree timers in its BPDUs, and other bridges use the Hello time, Max Age and Forward Delay learned from the root bridge, not their own configured values. Configure `hello-time` (1 to 10 seconds, default 2 seconds), `max-message-age` and `forward-delay` on the bridge that should be the root. When a port receives no BPDU for three times the Hello time (6 seconds with the 2-second Hello time), the bridge considers the link down and the topology converges again. In some setups you can reduce the STP convergence time by lowering `forward-delay`, which sets how long a port stays in the listening and learning states.
 
-Here is a breakdown of the port roles for the RSTP protocol:
+An edge port is a port that does not receive BPDUs. It skips the listening and learning states and goes straight to forwarding, which other vendors call PortFast. The default `edge=auto` detects edge ports automatically: a port that receives no BPDUs becomes an edge port. Set `edge=yes` manually only on ports that never have other bridges behind them, usually access ports.
 
-- **Root Port** - port that is facing towards the root bridge and has the best (lowest cost) path to the root bridge. Only one root port is elected per bridge (except the root bridge itself).
-- **Designated Port** - port that is facing away from the root bridge and forwards traffic away from the root bridge to downstream devices.
-- **Alternate Port** - port that is facing towards the root bridge, but is not going to forward traffic. The port provides a backup path to the root bridge if the current root port fails.
-- **Backup Port** - port that is facing away from the root bridge, but is not going to forward traffic. The port that serves as a backup for a designated port on the same segment.
-- **Disabled Port** - disabled or inactive port.
-
-In STP connectivity between bridges is determined by sending and receiving BPDUs between neighbor bridges. Designated ports are sending BPDUs to root ports. If a BPDU is not received 3 times the **HelloTime** in a row, then the connection is considered unavailable and network topology convergence will commence. It is possible to reduce STP convergence time in certain scenarios by reducing the `forward-delay` timer, which is responsible for how long the port can be in the learning/listening state.
-
-In RouterOS, it is possible to specify which bridge ports are edge ports. Edge ports are ports that are not supposed to receive any BPDUs. This is beneficial since this allows STP to skip the learning and the listening state and directly go to the forwarding state. This feature is sometimes called **PortFast**. You can leave this parameter to the default value, which is **auto**, but you can also manually specify it. You can set a port as an edge port manually for ports that should not have any more bridges behind them. Usually, these are access ports.
-
-Additionally, bridge port `point-to-point` specifies if a bridge port is connected to a bridge using a point-to-point link for faster convergence in case of failure. By setting this property to `yes`, you are forcing the link to be a point-to-point link, which will skip the checking mechanism, which detects and waits for BPDUs from other devices from this single link. By setting this property to `no`, you are implying that a link can receive BPDUs from multiple devices. By setting the property to `yes`, you are significantly improving (R/M)STP convergence time. In general, you should only set this property to `no`, if it is possible that another device can be connected between a link. This is mostly relevant to Wireless media and Ethernet hubs. If the Ethernet link is full-duplex, `auto` enables point-to-point functionality. This property has no effect when `protocol-mode` is set to `none`.
+The bridge port `point-to-point` setting tells STP whether the port connects to a single other bridge over a point-to-point link, which speeds up convergence after a failure. With `point-to-point=yes`, the port skips the check that waits for BPDUs from other devices on the link. With `no`, the bridge expects BPDUs from more than one device on the link. Set it to `no` only when another device can sit between the two bridges on the link, such as an Ethernet hub or a wireless medium. With `auto`, a full-duplex Ethernet link is treated as point-to-point. The setting has no effect when `protocol-mode` is `none`.
 
 ### Default values
 
-When creating a bridge or adding a port to the bridge the following are the default values that are assigned by RouterOS:
+A new bridge and a new bridge port get these STP values:
 
-- Default bridge priority: **32768** / **0x8000**
-- Default bridge port path cost: **based on interface speed**
-- Default bridge port priority: **0x80**
-- BPDU message age increment: **1**
-- HelloTime: **2**
-- Default max message age: **20**
+- Bridge priority: 32768 (`0x8000`).
+- Port priority: `0x80`.
+- Port path cost: based on the interface speed (see the following table).
+- BPDU message age increment: 1.
+- Hello time (`hello-time`): 2 seconds, configurable from 1 to 10 seconds.
+- Max message age (`max-message-age`): 20 seconds.
+- Forward delay (`forward-delay`): 15 seconds.
 
-The bridge interface setting `port-cost-mode` changes the port `path-cost` and `internal-path-cost` mode for bridged ports, utilizing automatic values based on interface speed. This setting does not impact bridged ports with manually configured `path-cost`  or `internal-path-cost` properties. Below are examples illustrating the path-costs corresponding to specific data rates (with proportionate calculations for intermediate rates):
+The bridge setting `port-cost-mode` (`long` by default, or `short`) selects the automatic `path-cost` and `internal-path-cost` values for bridge ports, based on the interface speed. It does not change ports with a manually set `path-cost` or `internal-path-cost`. Path costs for some data rates (intermediate rates are calculated proportionally):
 
 | Data rate | Long | Short |
-| :-- | :-- | --: |
+| :-- | --: | --: |
 | 10 Mbps | 2,000,000 | 100 |
 | 100 Mbps | 200,000 | 19 |
 | 1 Gbps | 20,000 | 4 |
@@ -151,78 +175,69 @@ The bridge interface setting `port-cost-mode` changes the port `path-cost` and `
 | 50 Gbps | 400 | 1 |
 | 100 Gbps | 200 | 1 |
 
-For bonded interfaces, the highest `path-cost` among all bonded member ports is applied, this value remains unaffected by the total link speed of the bonding. For virtual interfaces (such as VLAN, EoIP, VXLAN), as well as wifi, wireless, and 60GHz interfaces, a `path-cost` of 20,000 is assigned for long mode, and 10 for short mode. For dynamically bridged interfaces (e.g. wifi, wireless, PPP, VPLS), the `path-cost` defaults to 20,000 for long mode and 10 for short mode. However, this can be manually overridden by the service that dynamically adds interfaces to bridge, for instance, by using the CAPsMAN `datapath.bridge-cost` setting. RouterOS versions prior to 7.13 do not change port path cost based on the link speed, for 10M, 100M, 1000M, and 10000M link speeds the default path cost value when a port is added to a bridge was always **10**.
+A bonded interface gets the highest `path-cost` of its member ports; the total speed of the bond does not change it. Virtual interfaces (VLAN, EoIP, VXLAN) and wifi, wireless and 60 GHz interfaces get a `path-cost` of 20,000 in long mode and 10 in short mode. Dynamically bridged interfaces (wifi, wireless, PPP, VPLS) also default to 20,000 in long mode and 10 in short mode, but the service that adds them to the bridge can set another value, for example the CAPsMAN `datapath.bridge-cost` setting.
 
-The age of a BPDU is determined by how many bridges the BPDU has passed times the message age since RouterOS uses **1** as the message age increment, then the BPDU packet can pass as many bridges as specified in the `max-message-age` parameter. By default this value is set to **20**. This means that after the 20th bridge the BPDU packet will be discarded and the next bridge will become a root bridge. Note that if `max-message-age=20` is set, then it is hard to predict which ports will be the designated port on the 21st bridge and may result in traffic not being able to be forwarded properly.
+The age of a BPDU grows by one for each bridge it passes, because RouterOS uses 1 as the message age increment. A BPDU can therefore pass as many bridges as `max-message-age` allows, 20 by default. The bridge after the 20th discards the BPDU and becomes a root bridge itself. With `max-message-age=20`, it is hard to predict which ports become designated ports on the 21st bridge, which can stop traffic from being forwarded correctly.
 
 :::warning
-In case bridge filter rules are used, make sure you allow packets with DST-MAC address **01:80:C2:00:00:00** since these packets carry BPDUs that are crucial for STP to work properly.
+If you use bridge filter rules, allow packets with the destination MAC address `01:80:C2:00:00:00`. These packets carry the BPDUs that STP needs.
 :::
 
 ### Election process
 
-To properly configure STP in your network, you need to understand the election process and which parameters are involved in which order. In RouterOS, the root bridge will be elected based on the smallest priority and the smallest MAC address in this particular order:
+To configure STP correctly, know how the bridges elect the root bridge and root ports, and which parameters they compare in which order. The root bridge is the bridge with:
 
-1. Bridge priority (lowest).
-2. Bridge MAC address (lowest).
+1. The lowest bridge priority.
+2. The lowest bridge MAC address.
 
-In RouterOS root ports are elected based on the lowest Root port path cost, lowest bridge identifier, and lowest bridge port ID in this particular order:
+Each other bridge elects its root port by comparing, in this order:
 
-1. Root port path cost (lowest)
-2. Bridge identifier (lowest)
-3. Bridge port ID (lowest)
+1. The root path cost (lowest).
+2. The bridge identifier (lowest).
+3. The bridge port ID (lowest).
 
-First, when the device considers which of its ports to elect as the root port, it will check the **root path cost** seen by its ports. If the root path cost is the same for two or more ports then the **Bridge identifier** of the **upstream** device will be checked and the port connected to the lowest bridge identifier will become the root port. If the same bridge identifier is seen on two or more ports, then the **Bridge port ID** of the **upstream** device will be checked.
+The bridge first compares the root path cost seen on each of its ports. If two or more ports have the same root path cost, it compares the bridge identifier of the upstream bridge on each port, and the port connected to the lowest bridge identifier becomes the root port. If two or more ports see the same bridge identifier, it compares the bridge port ID of the upstream bridge.
 
-## Explanation of attributes
+The parameters in the election:
 
-Root path cost: all bridges have a Root Path Cost. The root bridge has a root path cost of 0. For all other Bridges, it is the sum of the Port Path Costs on the least-cost path to the Root Bridge. You can modify the local port path cost under `/interface/bridge/port`.
-The bridge identifier is a combination of "bridge priority" and "bridge MAC", configurable under `/interface/bridge`.
+- Root path cost: the root bridge has a root path cost of 0. For any other bridge, it is the sum of the port path costs on the lowest-cost path to the root bridge. Set the local port path cost with `path-cost` in `/interface/bridge/port`.
+- Bridge identifier: the bridge priority and the bridge MAC address. Set the priority with `priority` in `/interface/bridge`.
+- Bridge port ID: the bridge port priority and a unique port number. The bridge assigns the number when you add the port, and you cannot change it. WinBox shows the port ID in the **Port ID** column of the bridge port list, and `/interface/bridge/port/monitor` shows it as `port-id`. Set the port priority with `priority` in `/interface/bridge/port`.
 
-Bridge port ID is a combination of "unique ID" and "bridge port priority". The unique ID is automatically assigned to the bridge port upon adding it to the bridge. It cannot be edited. It can be seen in WinBox under the "Bridge Port" "Port ID" column, or with `/interface/bridge/port/monitor`, as `port-id`.
+Apply path cost and priority to the correct ports:
 
-:::tip Understanding STP Port Election
-Make sure you apply path cost and priority to the correct ports:
+- **Path cost** affects ports that face towards the root bridge. Path cost on a root bridge port has no effect.
+- **Port priority** affects ports that face away from the root bridge.
+- **Bridge identifier** does not affect the bridge's own root port election. It affects the root port election of downstream bridges.
 
-- **Path Cost** affects ports facing *towards* the root bridge. (Setting path cost on a root bridge port has no effect).
-- **Port Priority** affects ports facing *away* from the root bridge.
-- **Bridge Identifier** does not impact the device's own root port election; it affects the root port election for *downstream* devices.
+:::warning Bridge priority compatibility
+Use only bridge priorities in steps of 4096, as IEEE 802.1Q requires: `0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440`. RouterOS accepts any bridge priority from 0 to 65535, but it ignores the 12 lowest bits in every protocol mode and marks the bridge with the comment `bridge priority 12 lowest bits are ignored`. Two bridges set to `0x1400` and `0x1800` both use `0x1000`, so their MAC addresses decide which one becomes the root bridge. Hexadecimal notation makes valid values easy to write: 0 is `0x0000`, 4096 is `0x1000`, 8192 is `0x2000` and so on up to `0xF000`.
 :::
 
-:::warning Bridge Priority Compatibility
-RouterOS allows setting any bridge priority value between 0 and 65535. However, the IEEE 802.1W standard strictly requires bridge priorities to be in steps of 4096. To avoid incompatibility with other vendors' equipment, use **only** these priority values:
-`0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440`
-:::
+### Root path cost example
 
-### Examples
+![Four bridges in a ring: SW1 with bridge priority 0x1000 is connected to SW2 and SW3, and SW2 and SW3 are both connected to SW4. Each port is labelled with its path cost, and the SW2 to SW4 link is blocked.](./img/spanning-tree-protocol-01.webp)
 
-#### Root path cost example
+This example shows how the root path cost works. SW1 becomes the root bridge because it has the lowest priority, `0x1000`. Each other bridge calculates its path cost to the root bridge: the path cost configured on its own port plus the root path cost that the neighbouring bridge advertises.
 
-![Root Path](./img/spanning-tree-protocol-01.webp)
+- **SW1**: as the root bridge, it advertises a root path cost of 0 to its neighbours, even though its ports have a path cost of 10.
+- **SW2**: `ether1` has a root path cost of 0 + 25 = **25**. The path through `ether2` costs 10 + 10 + 10 + 0 = **30**.
+- **SW3**: `ether2` has a root path cost of 0 + 10 = **10**. The path through `ether4` costs 10 + 5 + 25 + 0 = **40**.
+- **SW4**: `ether1` has a root path cost of 0 + 25 + 5 = **30**. The path through `ether4` costs 10 + 10 + 0 = **20**.
 
-This example outlines how the root path cost works. SW1 will be the root bridge, due to it having the lowest priority of 0x1000, as the root bridge. Each bridge will calculate the path cost to the root bridge. When calculating root path cost, bridges take into account the configured path cost on their ports + root path cost advertised by neighboring bridges.
-
-**SW1**: due to it being the root bridge, it advertises a root path cost of 0 to its neighbors, even though it has a configured path cost of 10.
-
-**SW2:****ether1** has a root path cost of 0 + 25=**25**. On the **ether2** path the cost will be 10+10+10+0=**30**
-
-**SW3:** **ether2** has a root path cost of 0 + 10=**10**. On the **ether4** path, the path cost will be 10+5+25+0=**40**
-
-**SW4:** **ether1** has a root path cost of 0+25+5=**30**. On **ether4**, path cost will be 10+10+0=**20**.
-
-The Port with the lowest path cost will be elected as the root port. Every bridge in the STP topology needs a path to the root bridge. After the best path has been found, the redundant path will be blocked, in this case, the path between SW2 and SW4.
+The port with the lowest root path cost becomes the root port. Every bridge in the STP topology needs a path to the root bridge. When each bridge has found its best path, STP blocks the redundant path, here the link between SW2 and SW4.
 
 :::warning
-You can configure path cost on the root bridge, but it will only be taken into account when the bridge loses its root status.
+You can configure path cost on the root bridge, but it only takes effect when the bridge loses its root status.
 :::
 
-#### STP example
+### STP example
 
-![STP Example 1](./img/spanning-tree-protocol-02.webp)
+![Four bridges: SW1 (priority 0x1000) has two links each to SW2 (0x2000) and SW3 (0x3000), and both connect to SW4 (0x4000). ServerA connects to SW1 ether5 and ServerB to SW4 ether3. SW1 port priorities and SW4 path costs are labelled.](./img/spanning-tree-protocol-02.webp)
 
-In this example, we want to ensure Layer2 redundancy for connections from ServerA to ServerB. If a port is connected to a device that is not a bridge and not running (R)STP, then this port is considered as an edge port. In this case, ServerA and ServerB are connected to an edge port. This is possible by using STP in a network. Below are configuration examples for each switch:
+This example gives Layer 2 redundancy between ServerA and ServerB. A port that connects to a device that is not a bridge and does not run (R)STP is an edge port: here, the ports to ServerA and ServerB. SW1 is the root bridge, SW2 and SW3 each have two links to it, and SW4 connects to both SW2 and SW3.
 
-- Configuration for SW1:
+Configuration of SW1:
 
 ```ros
 /interface/bridge
@@ -235,7 +250,7 @@ add bridge=bridge interface=ether4 priority=0x30
 add bridge=bridge interface=ether5
 ```
 
-- Configuration for SW2:
+Configuration of SW2:
 
 ```ros
 /interface/bridge
@@ -246,7 +261,7 @@ add bridge=bridge interface=ether2
 add bridge=bridge interface=ether3
 ```
 
-- Configuration for SW3
+Configuration of SW3:
 
 ```ros
 /interface/bridge
@@ -257,198 +272,221 @@ add bridge=bridge interface=ether2
 add bridge=bridge interface=ether3
 ```
 
-- Configuration for SW4:
+Configuration of SW4:
 
 ```ros
 /interface/bridge
 add name=bridge priority=0x4000
 /interface/bridge/port
 add bridge=bridge interface=ether1
-add bridge=bridge interface=ether2 path-cost=20
+add bridge=bridge interface=ether2 path-cost=40000
 add bridge=bridge interface=ether3
 ```
 
-In this example, **SW1** is the root bridge since it has the lowest bridge priority. **SW2** and **SW3** have ether1,ether2 connected to the root bridge, and ether3 is connected to **SW4**. When all switches are working properly, the traffic will be flowing from ServerA through SW1\_ether2, through SW2, and through SW4 to ServerB. In the case of **SW1** failure, **SW2** becomes the root bridge because of the next lowest priority, indicated by the dotted line in the diagram. Below is a list of ports and their role for each switch:
+SW1 is the root bridge because it has the lowest bridge priority. SW2 and SW3 connect to the root bridge through `ether1` and `ether2`, and to SW4 through `ether3`. Both links of SW2 to SW1 have the same root path cost and the same upstream bridge, so the upstream port priority decides: SW1 `ether2` (`0x50`) wins over `ether1` (`0x60`), and SW2 elects `ether2` as its root port. SW3 elects `ether2` in the same way, because SW1 `ether4` has the lower priority (`0x30`). On SW4, a gigabit port has a path cost of 20,000 by default, so `path-cost=40000` makes the path through `ether2` more expensive and SW4 elects `ether1` as its root port.
 
-- **root-port** - SW2\_ether2, SW3\_ether2, SW4\_ether1
-- **alternate-port** - SW2\_ether1, SW3\_ether1, SW4\_ether2
-- **designated-port** - SW1\_ether1, SW1\_ether2, SW1\_ether3, SW1\_ether4, SW1\_ether5, SW2\_ether3, SW3\_ether3, SW4\_ether3
+When all bridges work, traffic from ServerA flows through SW1 `ether2`, SW2 and SW4 to ServerB. If SW1 fails, SW2 becomes the root bridge, because it has the next lowest priority. The port roles on each bridge:
 
-:::note
-**Note:** According to the 802.1Q recommendations, you should use bridge priorities in steps of 4096. To set a recommended priority, it is more convenient to use hexadecimal notation, for example, 0 is 0x0000, 4096 is 0x1000, 8192 is 0x2000, and so on (0..F).
-:::
+- **Root port** - SW2 `ether2`, SW3 `ether2`, SW4 `ether1`.
+- **Alternate port** - SW2 `ether1`, SW3 `ether1`, SW4 `ether2`.
+- **Designated port** - SW1 `ether1`, `ether2`, `ether3`, `ether4` and `ether5`, SW2 `ether3`, SW3 `ether3`, SW4 `ether3`.
 
 ## Multiple Spanning Tree Protocol
 
----
+The Multiple Spanning Tree Protocol (MSTP) keeps the topology free of loops across multiple VLANs. It also provides Layer 2 redundancy and can balance load per VLAN, because different VLANs can take different paths. MSTP works much like (R)STP, and most (R)STP concepts apply to it. Understand (R)STP before you use MSTP, and take the differences in the following sections into account when you design an MSTP network.
 
-Multiple Spanning Tree Protocol (MSTP) is used on a bridge interface to ensure loop-free topology across multiple VLANs. MSTP can also provide Layer2 redundancy and can be used as a load balancing technique for VLANs since it has the ability to have different paths across different VLANs. MSTP is operating very similarly to (R)STP and many concepts from (R)STP can be applied to MSTP and it is highly recommended to understand the principles behind (R)STP before using MSTP, but there are some differences that must be taken into account when designing an MSTP-enabled network.
-
-In case (R)STP is used, the BPDUs are sent across all physical interfaces in a bridge to determine loops and stop ports from being able to forward traffic if it causes a loop. In case there is a loop inside a certain VLAN, (R)STP might not be able to detect it. Some STP variants solve this problem by running an STP instance on every single VLAN (PVST), but this has been proven to be inefficient, and some STP variants solve this problem by running a single STP instance across all VLANs (CST), but it lacks the possibility to do load balancing for each VLAN or VLAN group. MSTP tends to solve both problems by using MST instances that can define a group of VLANs (VLAN mapping) that can be used for load balancing and redundancy, which means that each VLAN group can have a different root bridge and a different path. Note that it is beneficial to group multiple VLANs in a single instance to reduce the number of CPU cycles for each network topology change.
+With (R)STP, the bridge sends BPDUs on all its ports to find loops, and it stops ports from forwarding when they cause a loop. A loop that exists only inside one VLAN can stay undetected. Some STP variants run one STP instance per VLAN (PVST), which costs a lot of CPU time. Others run a single instance for all VLANs (Common Spanning Tree, CST), which cannot balance load per VLAN or VLAN group. MSTP solves both problems with MST instances (MSTIs). Each MSTI covers a group of VLANs (the VLAN mapping) and can have its own root bridge and its own path. Group several VLANs into one instance to reduce the CPU time spent on each topology change.
 
 :::danger
-In RouterOS with MSTP enabled the bridge priority is the CIST's root bridge priority, as stated in the IEEE 802.1Q standard the bridge priority must be in steps of 4096, the 12 lowest bits are ignored. These are valid bridge priorities: 0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440. When setting an invalid bridge priority, RouterOS will warn you about it and truncate the value to a valid value, but will save the original value in the configuration since invalid bridge priority values can still be used in (R)STP between devices running RouterOS, though it is recommended to use a valid bridge priority instead.
+With MSTP, the bridge priority in `/interface/bridge` is the bridge priority for the Common and Internal Spanning Tree (CIST). IEEE 802.1Q requires bridge priorities in steps of 4096, and RouterOS ignores the 12 lowest bits of the bridge priority, as with STP and RSTP. An MST instance priority in `/interface/bridge/msti` accepts only values in steps of 4096 (`0x0000`, `0x1000`, `0x2000` ... `0xF000`), and RouterOS rejects other values.
 :::
 
-### MSTP Regions
+### MSTP regions
 
-MSTP works in groups called regions. For each region there will be a regional root bridge, and between regions, there will be a root bridge elected. MSTP will use an Internal Spanning Tree (IST) to build the network topology inside a region and a Common Spanning Tree (CST) outside a region to build the network topology between multiple regions. MSTP combines these two protocols into Common and Internal Spanning Tree (CIST), which holds information about topology inside a region and between regions. From CST's perspective, a region will seemingly be a single virtual bridge, because of this MSTP is considered very scalable for large networks. For bridges to be in the same region, their configuration must match. BPDUs will not include VLAN mappings since they can be large, rather a computed hash is being transmitted. If a bridge receives a BPDU through a port and the configuration does not match, then MSTP will consider that port as a boundary port and that it can be used to reach other regions. Below is a list of parameters that need to match for MSTP to consider a BPDU from the same region:
+MSTP works in groups of bridges called regions. Each region has a regional root bridge, and the regions elect one root bridge between them. Inside a region, MSTP uses the Internal Spanning Tree (IST) to build the topology. Between regions, it uses the Common Spanning Tree (CST). MSTP combines the two into the Common and Internal Spanning Tree (CIST), which holds the topology inside a region and between regions. To the CST, a whole region looks like one virtual bridge, which is why MSTP scales well in large networks.
 
-- Region name
-- Region revision
-- VLAN mappings to MST Instance IDs (computed hash)
+Bridges are in the same region only when their region configuration matches. BPDUs do not carry the VLAN mappings, which can be large: they carry a computed hash, which the bridge monitor shows as `mst-config-digest`. If a bridge receives a BPDU with a different configuration on a port, MSTP treats that port as a boundary port to another region. These parameters must match for MSTP to consider a BPDU to be from the same region:
 
-It is possible to create an MSTP enabled network without regions, though to be able to do load balancing per VLAN group it is required for a bridge to receive a BPDU from a bridge that is connected to it with the same parameters mentioned above. In RouterOS the default region name is empty and the region revision is 0, which are valid values, but you must make sure that they match to get multiple bridges in a single MSTP region. A region cannot exist if its bridges are scattered over the network; these bridges must be connected in at least one way, in which they can send and receive BPDUs without leaving the region, for example, if a bridge with different region related parameters is between two bridges that have the same region related parameters, then there will exist at least 3 different MSTP regions.
+- Region name (`region-name`).
+- Region revision (`region-revision`).
+- VLAN mappings to MST instance IDs (the computed hash).
 
-![MSTP Topology](./img/spanning-tree-protocol-03.webp)
+You can build an MSTP network without regions, but to balance load per VLAN group, a bridge must receive BPDUs from a directly connected bridge with the same region parameters. By default the region name is empty and the region revision is 0. These are valid values, but they must match on all bridges of a region. The bridges of a region must be connected so that they can exchange BPDUs without leaving the region. For example, if a bridge with different region parameters sits between two bridges with the same region parameters, the network has three MSTP regions.
 
-The downside of running every single bridge in a single MSTP region is the excess CPU cycles. In comparison, PVST(+) creates a Spanning Tree Instance for each VLAN ID that exists on the network, since there will be very limited paths that can exist in a network, this approach creates a lot of overhead and unnecessary CPU cycles. This also means that this approach does not scale very well and can overload switches with not very powerful CPUs. MSTP solves this problem by dividing the network into MSTP regions, where each bridge inside this region will exchange and process information about VLANs that exist inside the same region, but will run a single instance of Spanning Tree Protocol in the background to maintain the network topology between regions. This approach has been proven to be much more effective and much more scalable. This means that regions should be used for larger networks to reduce CPU cycles.
+![Nine bridges in three MSTP regions of three bridges each, R1_SW1 to R3_SW3. Dashed lines mark the region borders, where the links between regions end on boundary ports.](./img/spanning-tree-protocol-03.webp)
 
-In regions, you can define MST Instances, which are used to configure load balancing per VLAN group and to elect the regional root bridge. It is worth mentioning that in each region there exists a pre-defined MST Instance, in most documentation, this is referred to as **MSTI0**· This MST Instance is considered as the default MST Instance. There are certain parameters that apply to this special MST Instance. When traffic passes through an MSTP-enabled bridge, MSTP will look for an MST Instance that has a matching VLAN mapping, but if a VLAN mapping does not exist for a certain VLAN ID, then traffic will fall under **MSTI0**.
+Running all bridges in one MSTP region costs CPU time. PVST(+) creates a spanning tree instance for every VLAN ID in the network, although a network has only a few possible paths. This creates overhead and unnecessary CPU load, does not scale well, and can overload switches with less powerful CPUs. MSTP divides the network into regions: the bridges in a region exchange and process information about the VLANs of that region, and a single spanning tree instance in the background keeps the topology between regions. This approach is more efficient and scales better, so use regions in larger networks to reduce the CPU load.
+
+In a region, you define MST instances to balance load per VLAN group and to elect the regional root bridge for each group. Each region also has a predefined instance, usually called **MSTI0**, the default MST instance. Some parameters apply only to MSTI0. When traffic passes an MSTP bridge, MSTP looks for an MST instance whose VLAN mapping contains the VLAN ID. A VLAN ID that no instance maps falls under MSTI0. RouterOS shows MSTI0 as a dynamic entry with identifier 0 in `/interface/bridge/msti`, with all VLAN IDs that no other instance maps.
 
 :::warning
-Since MSTP requires VLAN filtering on the bridge interface to be enabled, then make sure that you have allowed all required VLAN IDs in `/interface/bridge/vlan`, otherwise, the traffic will not be forwarded and it might seem as if MSTP is misconfigured, although this is a VLAN filtering misconfiguration.
+MSTP requires VLAN filtering on the bridge: RouterOS refuses `protocol-mode=mstp` on a bridge with `vlan-filtering=no`. Make sure that all required VLAN IDs are in `/interface/bridge/vlan`, otherwise the bridge does not forward the traffic, and it can look as if MSTP is misconfigured when the cause is the VLAN filtering configuration.
 :::
 
-### Election process
+### MSTP election process
 
-The election process in MSTP can be divided into two sections, intra-region and inter-region. For MSTP to work properly there will always need to be a regional root, that is the root bridge inside a region, and a CIST root, that is the root bridge between regions. A regional root is the root bridge inside a region, and the regional root bridge will be needed to properly set up load balancing for VLAN groups inside a region. The CIST root will be used to configure which ports will be alternate/backup ports (inactive) and which ports will be root ports (active).
+The MSTP election has two parts: inside a region and between regions. An MSTP network always has a regional root bridge (the root bridge inside a region) and a CIST root bridge (the root bridge between regions). You need the regional root bridge to set up load balancing for VLAN groups inside a region. The CIST root decides which ports are alternate or backup ports (inactive) and which are root ports (active).
 
 :::warning
-Between regions, there is no load balancing per VLAN group, no root port election process, and port blocking between MSTP regions is done the same way as in (R)STP. If CIST has blocked a port that is inside an MSTP region to prevent traffic loops between MSTP regions, then this port can still be active for IST to do load balancing per VLAN group inside an MSTP region.
+Between regions, MSTP has no load balancing per VLAN group and no separate root port election: it blocks ports between regions in the same way as (R)STP. If the CIST blocks a port inside a region to prevent a loop between regions, the IST can still use that port to balance load per VLAN group inside the region.
 :::
 
-- The following parameters are involved in electing a regional root bridge or root ports inside an MSTP region:
+Parameters that elect the regional root bridge and the root ports inside a region:
 
-| Property | Description |
-| :-- | :-- |
-| **priority** (*integer: 0..65535 decimal format or 0x0000-0xffff hex format*; Default: **32768 / 0x8000**) | `/interface/bridge/msti`, MST Instance priority, used to elect a regional root inside an MSTP region. Must be set in steps of 4096 (0x1000); the 12 lowest bits are ignored. Valid values: 0x0000, 0x1000, 0x2000, ..., 0xf000 (or decimal equivalents: 0, 4096, 8192, ..., 61440). |
-| **internal-path-cost** (*integer: 1..200000000*; Default: ) | `/interface/bridge/port`, path cost to the regional root for unknown VLAN IDs (MSTI0), used on a root port inside an MSTP region. |
-| **priority** (*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*; Default: **0x80**) | `/interface/bridge/port/mst-override`, MST port priority for a defined MST Instance, used on a bridge port on the regional root bridge. Must be set in steps of 16 (0x10). |
-| **internal-path-cost** (*integer: 1..200000000*; Default: ) | `/interface/bridge/port/mst-override`, MST port path cost for a defined MST Instance, used on a non-root bridge port inside an MSTP region. |
+- `priority` in [`/interface/bridge/msti`](./docs/cli-reference/interface/bridge/msti/): the MST instance priority, which elects the regional root bridge of the instance.
+- `internal-path-cost` in [`/interface/bridge/port`](./docs/cli-reference/interface/bridge/port/): the path cost to the regional root bridge for MSTI0, used on root ports inside the region.
+- `priority` in [`/interface/bridge/port/mst-override`](./docs/cli-reference/interface/bridge/port/mst-override/): the port priority for one MST instance, used on ports of the regional root bridge.
+- `internal-path-cost` in `/interface/bridge/port/mst-override`: the port path cost for one MST instance, used on ports of other bridges in the region.
 
-- The following parameters are involved in electing a CIST root bridge or CIST root ports:
+Parameters that elect the CIST root bridge and the CIST root ports:
 
-| Property | Description |
-| :-- | :-- |
-| **priority** (*integer: 0..65535 decimal format or 0x0000-0xffff hex format*; Default: **32768 / 0x8000**) | `/interface/bridge`, CIST bridge priority, used to elect a CIST root bridge. Must be set in steps of 4096 (0x1000); the 12 lowest bits are ignored. |
-| **priority** (*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*; Default: **0x80**) | `/interface/bridge/port`, CIST port priority, used on a CIST root bridge to elect CIST root ports. Must be set in steps of 16 (0x10). |
-| **path-cost** (*integer: 1..200000000*; Default: ) | `/interface/bridge/port`, CIST port path cost, used on a CIST non-root bridge port to elect CIST root ports. |
+- `priority` in [`/interface/bridge`](./docs/cli-reference/interface/bridge/): the CIST bridge priority, which elects the CIST root bridge.
+- `priority` in `/interface/bridge/port`: the CIST port priority, used on the CIST root bridge.
+- `path-cost` in `/interface/bridge/port`: the CIST port path cost, used on other bridges.
 
-:::warning
-The sequence of parameters in which MSTP checks to elect root bridge/ports is the same as in (R)STP, you can read more about it in the (R)STP Election Process section.
-:::
+MSTP compares these parameters in the same order as (R)STP; see the (R)STP election process.
 
-### MST Instance
+### MST instances
 
-**Sub-menu:** `/interface/bridge/msti`
+The `/interface/bridge/msti` menu groups VLAN IDs into MST instances, so that each VLAN group inside an MSTP region can have its own regional root bridge. An instance identifier is a number from 1 to 31, and a VLAN ID can belong to only one instance. The `vlan-mapping` setting accepts VLAN ranges and comma-separated values, for example `vlan-mapping=100-115,120`.
 
-This section is used to group multiple VLAN IDs into a single instance to create a different root bridge for each VLAN group inside an MSTP region.
+The regional root bridge ID of an instance shows the instance priority with the instance identifier added: the regional root of MSTI 2 with priority `0x1000` shows as `0x1002`.
 
-| Property | Description |
-| :-- | :-- |
-| **bridge** (*text*; Default: ) | Bridge to which the MST instance is assigned. |
-| **identifier** (*integer: 1..31*; Default: ) | MST instance identifier. |
-| **priority** (*integer: 0..65535 decimal format or 0x0000-0xffff hex format*; Default: **32768 / 0x8000**) | MST instance priority is used to determine the root bridge for a group of VLANs in an MSTP region. |
-| **vlan-mapping** (*integer: 1..4094*; Default: ) | The list of VLAN IDs to assign to the MST instance. This setting accepts the VLAN ID range, as well as comma-separated values. E.g. `vlan-mapping=100-115,120,122,128-130` |
+### MST override
 
-### MST Override
+The `/interface/bridge/port/mst-override` menu sets the port priority and path cost per MST instance, which selects the path of each VLAN group inside an MSTP region. You can add an entry only when the bridge runs MSTP. RouterOS adds a dynamic entry for each bridge port and MST instance, and your own entry replaces the dynamic one for that port and instance:
 
-**Sub-menu:** `/interface/bridge/port/mst-override`
+- `internal-path-cost` - Path cost of the port for the instance. Set it on ports that face towards the regional root bridge. A lower path cost is preferred.
+- `priority` - Port priority for the instance, from `0x00` to `0xF0` in steps of `0x10` (default `0x80`). Set it on ports of the regional root bridge, which face away from it. A lower priority is preferred.
 
-This section is used to select the desired path for each VLAN mapping inside an MSTP region.
+### Check the MSTP status
 
-| Property | Description |
-| :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Whether the entry is disabled. |
-| **internal-path-cost** (*integer: 1..200000000*; Default: ) | Path cost for an MST instance's VLAN mapping, used on VLANs that are facing towards the root bridge to manipulate path selection; lower path cost is preferred. |
-| **identifier** (*integer: 1..31*; Default: ) | MST instance identifier. |
-| **priority** (*integer: 0..240*; Default: **128**) | The priority of an MST instance's VLAN, used on VLANs that are facing away from the root bridge to manipulate path selection; lower priority is preferred. |
-| **interface** (*name*; Default: ) | Name of the port on which to use configured MST instance's VLAN mappings and defined path cost and priority. |
-
-### Monitoring
-
-Similarly to (R)STP, it is also possible to monitor MSTP status. By monitoring the bridge interface itself it is possible to see the current CIST root bridge and the current regional root bridge for MSTI0. It is also possible to see the computed hash of MST Instance identifiers and VLAN mappings. This is useful when making sure that certain bridges are in the same MSTP region. Below you can find an example of monitoring an MSTP bridge:
+Monitor the bridge to see the CIST root bridge and the regional root bridge of MSTI0. The monitor also shows `mst-config-digest`, the computed hash of the MST instance identifiers and VLAN mappings. Compare it between bridges to check that they are in the same MSTP region. The following outputs are from a bridge with three ports to another bridge in the same region. MSTI 1 maps VLAN 10, MSTI 2 maps VLAN 20, the other bridge is the CIST root and the regional root of MSTI 2, and an MST override gives `ether7` an internal path cost of 10000 for MSTI 2:
 
 ```ros
-/interface/bridge/monitor bridge
+[admin@MikroTik] > /interface/bridge/monitor bridge1 once
                     state: enabled
-      current-mac-address: 6C:3B:6B:7B:F0:AA
-                bridge-id: 0x8000.6C:3B:6B:7B:F0:AA 
+      current-mac-address: 9A:1E:38:CE:B9:74
+                bridge-id: 0x8000.9A:1E:38:CE:B9:74
               root-bridge: no
-           root-bridge-id: 0x1000.64:D1:54:24:23:72
-  regional-root-bridge-id: 0x4000.6C:3B:6B:7B:F0:AA
-           root-path-cost: 10
-                root-port: ether4
-               port-count: 5
-    designated-port-count: 3
-         topology-changes: 4
-     last-topology-change: 24s
+           root-bridge-id: 0x8000.3E:48:C1:4E:89:92
+  regional-root-bridge-id: 0x8000.3E:48:C1:4E:89:92
+           root-path-cost: 0
+                root-port: ether6
+               port-count: 3
+    designated-port-count: 0
+         topology-changes: 3
+     last-topology-change: 12s
                   max-age: 20s
                hello-time: 2s
             forward-delay: 15s
-        mst-config-digest: 74edbeefdbf82cf63a70cf60e43a56f3
-             fast-forward: no                              
-         multicast-router: yes                             
-             igmp-querier: none                            
-              mld-querier: none                            
-        declared-vlan-ids: 1                               
-      registered-vlan-ids: 1
+        mst-config-digest: 9357ebb7a8d74dd5fef4f2bab50531aa
+             fast-forward: no
 ```
 
-In MSTP it is possible to monitor the MST Instance. This is useful to determine the current regional root bridge for a certain MST Instance and VLAN group. Below you can find an example to monitor an MST Instance:
+Inside a region, `root-path-cost` shows the external path cost to the CIST root, which is 0 when the CIST root is in the same region. The MST instances and their VLAN mappings, with the dynamic MSTI0 entry:
 
 ```ros
-/interface/bridge/msti/monitor 1
+[admin@MikroTik] > /interface/bridge/msti/print
+Flags: D - DYNAMIC
+Columns: BRIDGE, IDENTIFIER, PRIORITY, VLAN-MAPPING
+#   BRIDGE   IDENTIFIER  PRIORITY  VLAN-MAPPING
+0 D bridge1           0  0x8000    1-9
+                                   11-19
+                                   21-4094
+1   bridge1           1  0x1000    10
+2   bridge1           2  0x8000    20
+```
+
+Monitor an MST instance to see its regional root bridge and the root port of the instance:
+
+```ros
+[admin@MikroTik] > /interface/bridge/msti/monitor [find identifier=2] once
                     state: enabled
                identifier: 2
-      current-mac-address: 6C:3B:6B:7B:F0:AA
-                bridge-id: 0x8000.6C:3B:6B:7B:F0:AA
+      current-mac-address: 9A:1E:38:CE:B9:74
+                bridge-id: 0x8000.9A:1E:38:CE:B9:74
               root-bridge: no
-           root-bridge-id: 0.00:00:00:00:00:00
-  regional-root-bridge-id: 0x1002.6C:3B:6B:7B:F9:08
+  regional-root-bridge-id: 0x1002.3E:48:C1:4E:89:92
            root-path-cost: 0
-                root-port: ether2
-               port-count: 5
-    designated-port-count: 1
-         topology-changes: 4
-     last-topology-change: 24s
+                root-port: ether7
+               port-count: 3
+    designated-port-count: 0
+         topology-changes: 1
+     last-topology-change: 12s
 ```
 
-It is also possible to monitor a certain MST Override entry. This is useful to determine the port role for a certain MST Instance when configuring root ports and alternate/backup ports in an MSTP region. Below you can find an example to monitor an MST Override entry:
+The MST override entries, dynamic and configured:
 
 ```ros
-/interface/bridge/port/mst-override/monitor 1
-                      port: ether3
-                    status: in-bridge
-                identifier: 2
-                   port-id: 0x80.1     
-                      role: alternate-port
-                  learning: no
-                forwarding: no
-   internal-root-path-cost: 15
-         designated-bridge-id: 0x1002.6C:3B:6B:7B:F9:08
-  designated-internal-cost: 0
-        designated-port-id: 0x80.1  
- designated-remaining-hops: 20                      
-                tx-rx-bpdu: 3/7991                  
-       discard-transitions: 0                       
-       forward-transitions: 1                       
-                  tx-rx-tc: 2/2                     
-          topology-changes: 1                       
+[admin@MikroTik] > /interface/bridge/port/mst-override/print
+Flags: D - DYNAMIC
+Columns: INTERFACE, IDENTIFIER, INTERNAL-PATH-COST
+#   INTERFACE  IDENTIFIER  INTERNAL-PATH-COST
+0 D ether8              1
+1 D ether7              1
+2 D ether6              1
+3 D ether8              2
+4 D ether6              2
+5   ether7              2               10000
+```
+
+Monitor an MST override entry to see the port role for one MST instance, which shows whether you configured root ports and alternate or backup ports as intended. For MSTI 2, `ether7` is the root port because of its lower internal path cost, and `ether6` is an alternate port:
+
+```ros
+[admin@MikroTik] > /interface/bridge/port/mst-override/monitor [find interface=ether7 identifier=2] once
+                       port: ether7
+                     status: in-bridge
+                 identifier: 2
+                    port-id: 0x80.2
+                       role: root-port
+                   learning: yes
+                 forwarding: yes
+    internal-root-path-cost: 10000
+       designated-bridge-id: 0x1002.3E:48:C1:4E:89:92
+   designated-internal-cost: 0
+         designated-port-id: 0x80.2
+  designated-remaining-hops: 20
+                 tx-rx-bpdu: 11/9
+        discard-transitions: 0
+        forward-transitions: 1
+                   tx-rx-tc: 2/2
+           topology-changes: 1
+       last-topology-change: 12s
+```
+
+```ros
+[admin@MikroTik] > /interface/bridge/port/mst-override/monitor [find interface=ether6 identifier=2] once
+                       port: ether6
+                     status: in-bridge
+                 identifier: 2
+                    port-id: 0x80.1
+                       role: alternate-port
+                   learning: no
+                 forwarding: no
+    internal-root-path-cost: 20000
+       designated-bridge-id: 0x1002.3E:48:C1:4E:89:92
+   designated-internal-cost: 0
+         designated-port-id: 0x80.1
+  designated-remaining-hops: 20
+                 tx-rx-bpdu: 11/10
+        discard-transitions: 0
+        forward-transitions: 0
+                   tx-rx-tc: 0/4
+           topology-changes: 0
 ```
 
 ### MSTP example
 
-Let's say that we need to design a topology and configure MSTP in a way that VLAN 10,20 will be forwarded in one path, but VLAN 30,40 will be forwarded in a different path, while all other VLAN IDs will be forwarded in one of those paths. This can easily be done by setting up MST Instances and assigning port path costs. Below you can find a network topology that needs to do load balancing per VLAN group with 3 separate regions as an example:
+![Nine bridges in three regions: R1_1, R1_2, R1_3 (region 1), R2_1, R2_2, R2_3 (region 2) and R3_1, R3_2, R3_3 (region 3), with labelled ports ether1 to ether4. Green arrows show the path of VLAN 10 and 20, blue arrows the path of VLAN 30 and 40.](./img/spanning-tree-protocol-04.webp)
 
-![MSTP Example](./img/spanning-tree-protocol-04.webp)
+This example forwards VLAN 10 and 20 over one path and VLAN 30 and 40 over another path, and sends all other VLAN IDs over one of those paths. It uses MST instances and port path costs in a network of three regions, as the diagram shows.
 
-The topology of an MSTP-enabled network with load balancing per VLAN group
+Each device is named after its region (Rx) and a device number (_x). In a larger network the many links and devices can make MSTP confusing to configure; you can use [The Dude](./docs/management-tools/dude/) to design and monitor the topology.
 
-Start by adding each interface to a bridge. Initially, you should create a (R)STP bridge without VLAN filtering enabled. This is to prevent losing access to the CPU. Each device in this example is named by the region that it is in (Rx) and a device number (\_x). For larger networks configuring MSTP can be confusing because of the number of links and devices. We recommend using The Dude to monitor and design a network topology.
+Start by creating a bridge and adding the ports. Create it as an (R)STP bridge without VLAN filtering, so that you do not lose access to the device during the configuration.
 
-- Use the following commands on **R1\_1**, **R1\_3**, **R2\_1**, **R2\_3**, **R3\_1**, **R3\_3**:
+On **R1_1**, **R1_3**, **R2_1**, **R2_3**, **R3_1** and **R3_3**:
 
 ```ros
 /interface/bridge
@@ -460,7 +498,7 @@ add bridge=bridge interface=ether3
 add bridge=bridge interface=ether4
 ```
 
-- Use the following commands on **R1\_2**, **R2\_2**, **R3\_2**.
+On **R1_2**, **R2_2** and **R3_2**:
 
 ```ros
 /interface/bridge
@@ -470,14 +508,15 @@ add bridge=bridge interface=ether1
 add bridge=bridge interface=ether2
 ```
 
-- Make sure you allow the required VLAN IDs on these devices. Here we will consider that each device will receive tagged traffic that needs to be load balanced per VLAN group. Use these commands on **R1\_1**, **R1\_3**, **R2\_1**, **R2\_3**, **R3\_1**, **R3\_3**:
+Add the required VLAN IDs to the bridge VLAN table. In this example, each device receives tagged traffic that it balances per VLAN group. On **R1_1**, **R1_3**, **R2_1**, **R2_3**, **R3_1** and **R3_3**:
 
 ```ros
 /interface/bridge/vlan
-add bridge=bridge tagged=ether1,ether2,ether3,ether4 vlan-ids=10,20,30,40
+add bridge=bridge tagged=ether1,ether2,ether3,ether4 \
+    vlan-ids=10,20,30,40
 ```
 
-- Use the following commands on **R1\_2**, **R2\_2**, **R3\_2**:
+On **R1_2**, **R2_2** and **R3_2**:
 
 ```ros
 /interface/bridge/vlan
@@ -485,21 +524,21 @@ add bridge=bridge tagged=ether1,ether2 vlan-ids=10,20,30,40
 ```
 
 :::warning
-Make sure you add all the needed VLAN IDs and ports to the bridge VLAN table, otherwise, your device will not forward all required VLANs, and/or you will lose access to the device.
+Add all required VLAN IDs and ports to the bridge VLAN table. Otherwise the device does not forward all the required VLANs, and you can lose access to it.
 :::
 
-We need to assign a region name for each bridge that we want to be in a single MSTP region. You can also specify the region revision, but it is optional, though they need to match. In this example, if all bridges have the same region name, then they will all be in a single MSTP bridge. In this case, we want to separate a group of 3 bridges in a different MSTP region to do load balancing per VLAN group and to create diversity and scalability:
-
-- Set the appropriate region name (and region revision) for each bridge, and use the following commands on each device (**change the region name!**):
+Set the same region name for all bridges that belong to one MSTP region. The region revision is optional, but it must match as well. If all bridges had the same region name, they would all be in one MSTP region. This example splits the bridges into three regions of three bridges, to balance load per VLAN group and to show how regions scale. On **R1_1**, **R1_2** and **R1_3**:
 
 ```ros
 /interface/bridge
-set bridge region-name=Rx region-revision=1
+set bridge region-name=R1 region-revision=1
 ```
 
-After we have created 3 different MSTP regions, we need to decide which device is going to be a regional root for each VLAN group. For consistency, we are going to set the first device (\_1) in each region as the regional root for VLAN 10,20 and the third device (\_3) in each region as the regional root for VLAN 30,40. This can be done by creating an MST Instance for each VLAN group and assigning a bridge priority to it. The MST Instance identifier is only relevant inside an MSTP region, outside an MSTP region, these identifiers can be different and mapped to a different VLAN group.
+On the devices of region 2 and region 3, use `region-name=R2` and `region-name=R3`.
 
-- Use the following commands on **R1\_1**, **R2\_1**, **R3\_1**:
+Decide which device is the regional root for each VLAN group. In this example, the first device (_1) of each region is the regional root for VLAN 10 and 20, and the third device (_3) is the regional root for VLAN 30 and 40. Create an MST instance for each VLAN group and give it a priority. The MST instance identifier matters only inside a region; other regions can use other identifiers and map them to other VLAN groups.
+
+On **R1_1**, **R2_1** and **R3_1**:
 
 ```ros
 /interface/bridge/msti
@@ -507,7 +546,7 @@ add bridge=bridge identifier=1 priority=0x1000 vlan-mapping=10,20
 add bridge=bridge identifier=2 priority=0x3000 vlan-mapping=30,40
 ```
 
-- Use the following commands on **R1\_3**, **R2\_3**, **R3\_3**:
+On **R1_3**, **R2_3** and **R3_3**:
 
 ```ros
 /interface/bridge/msti
@@ -515,7 +554,7 @@ add bridge=bridge identifier=1 priority=0x3000 vlan-mapping=10,20
 add bridge=bridge identifier=2 priority=0x1000 vlan-mapping=30,40
 ```
 
-- Use the following commands on **R1\_2**, **R2\_2**, **R3\_2**.
+On **R1_2**, **R2_2** and **R3_2**:
 
 ```ros
 /interface/bridge/msti
@@ -523,9 +562,16 @@ add bridge=bridge identifier=1 priority=0x2000 vlan-mapping=10,20
 add bridge=bridge identifier=2 priority=0x2000 vlan-mapping=30,40
 ```
 
-Now we need to override the port `path-cost` and/or port priority for each MST Instance. This can be done by adding an MST-Override entry for each port and each MST Instance. To achieve that for a certain MST Instance the traffic flow path is different, we simply need to make sure that the port path cost and/or priority is larger. We can either increase the port path cost or decrease the port path cost for ports that are facing toward the regional root bridge. It doesn't matter if you increase or decrease all values; it is important that in the end, one port's path cost is larger than the other's.
+Enable MSTP and VLAN filtering on **all** devices. MST override entries need a bridge that runs MSTP, so enable it before the next step:
 
-- Use the following commands on **R1\_1**, **R2\_1**, **R3\_1**:
+```ros
+/interface/bridge
+set bridge protocol-mode=mstp vlan-filtering=yes
+```
+
+Add an MST override entry for each port and MST instance whose path should differ. For an MST instance to take another path, make the port path cost or priority on that path higher. It does not matter whether you increase or decrease the values, only that in the end one path costs more than the other.
+
+On **R1_1**, **R2_1** and **R3_1**:
 
 ```ros
 /interface/bridge/port/mst-override
@@ -533,7 +579,7 @@ add identifier=2 interface=ether1 internal-path-cost=5
 add identifier=2 interface=ether2 internal-path-cost=15
 ```
 
-- Use the following commands on **R1\_2**, **R2\_2**, **R3\_2**:
+On **R1_2**, **R2_2** and **R3_2**:
 
 ```ros
 /interface/bridge/port/mst-override
@@ -541,62 +587,51 @@ add identifier=1 interface=ether1 internal-path-cost=5
 add identifier=2 interface=ether2 internal-path-cost=9
 ```
 
-- Use the following commands on **R1\_3**, **R2\_3**, **R3\_3**:
+On **R1_3**, **R2_3** and **R3_3**:
 
 ```ros
 /interface/bridge/port/mst-override
+add identifier=1 interface=ether1 internal-path-cost=9
 add identifier=1 interface=ether2 internal-path-cost=5
-add identifier=1 interface=ether3 internal-path-cost=9
 ```
 
-In this case for VLAN 10,20 to reach the third device from the first device, it would choose between ether1 and ether2, one port will be blocked and set as an alternate port, and ether1 will have path cost as `5+9=14` and ether2 will have path cost as `10`, ether2 will be elected as the root port for MSTI1 on the third device. In case for VLAN 30,40 to reach the first device from the third device, ether1 will have path cost as `5+9=14` and ether2 will have path cost as `15`, ether1 will be elected as the root port for MSTI2 on the third device.
+For VLAN 10 and 20 (MSTI 1, regional root on the first device), the third device chooses between `ether1` and `ether2`. The path through `ether1` costs 9 + 5 = 14, the direct path through `ether2` costs 5, so `ether2` becomes the root port of MSTI 1 on the third device and `ether1` an alternate port. For VLAN 30 and 40 (MSTI 2, regional root on the third device), the path through `ether1` of the first device costs 5 + 9 = 14 and the direct path through `ether2` costs 15, so `ether1` becomes the root port of MSTI 2 on the first device.
 
-Now we can configure the root ports for **MSTI0**, which will fall under all VLANs that are not assigned to a specific MST Instance, like in our example VLAN 10,20, and VLAN 30,40. To configure this special MST Instance, you will need to specify `internal-path-cost` for a bridge port. This value is only relevant to MSTP regions, it does not have any effect outside an MSTP region. In this example we will choose that all unknown VLANs will be forwarded over the same path as VLAN 30,40, we will simply increase the path cost on one of the ports.
+Next, configure the root ports for MSTI0, which carries all VLANs that no MST instance maps, here all VLANs except 10, 20, 30 and 40. MSTI0 uses the bridge port `internal-path-cost`. This value matters only inside an MSTP region and has no effect outside it. In this example, VLANs without an instance take the same path as VLAN 30 and 40: on the third device, make the direct path to the first device more expensive than the path through the second device. With the default path cost of 20,000 for a gigabit port, the path through the second device costs 40,000.
 
-- Use the following commands on **R1\_3**, **R2\_3**, **R3\_3**:
+On **R1_3**, **R2_3** and **R3_3**:
 
 ```ros
 /interface/bridge/port
-set [find where interface=ether3] internal-path-cost=25
+set [find where interface=ether2] internal-path-cost=50000
 ```
 
-At this point, a single region MSTP can be considered configured, and in general, MSTP is fully functional. It is highly recommended to configure the CIST part, but for testing purposes, it can be left with the default values. Before doing any tests, you need to enable MSTP on all bridges.
+The MSTP regions are now configured. Check them before you configure the CIST: on the third device, `/interface/bridge/msti/monitor [find identifier=1]` shows `root-port: ether2`, and on the first device, `/interface/bridge/msti/monitor [find identifier=2]` shows `root-port: ether1`. `/interface/bridge/port/mst-override/monitor` shows the role of each port per MST instance.
 
-- Use the following commands on **all** devices:
+Then configure the CIST, which elects the CIST root bridge and the CIST root ports. In this example, the first device of the first region is the CIST root bridge, and the other bridges get higher priorities in case of a failure:
 
-```ros
-/interface/bridge
-set bridge protocol-mode=mstp vlan-filtering=yes
-```
+| Device | Bridge priority |
+| :-- | :-- |
+| R1_1 | `0x1000` |
+| R1_2 | `0x2000` |
+| R1_3 | `0x3000` |
+| R2_1 | `0x4000` |
+| R2_2 | `0x5000` |
+| R2_3 | `0x6000` |
+| R3_1 | `0x7000` |
+| R3_2 | `0x8000` |
+| R3_3 | `0x9000` |
 
-When MSTP regions have been configured, you can check if they are properly configured by forwarding traffic, for example, sending tagged traffic from the first device to the third device and changing the VLAN ID for the tagged traffic to observe different paths based on VLAN ID. When this is working as expected, then you can continue to configure CIST-related parameters to elect a CIST root bridge and CIST root ports. For consistency, we will choose the first device in the first region to be the CIST root bridge and to ensure consistency in case of failure, we can set a higher priority to all other bridges.
-
-- Use the following commands on **R1\_1:**
+On **R1_1**, and on the other devices with the priority from the table:
 
 ```ros
 /interface/bridge
 set bridge priority=0x1000
 ```
 
-- Use the following commands on **R1\_2**:
+Elect a root port on each bridge. In this example, the root port is the port closest to **R1_1** with the fewest hops. From here, root ports are elected in the same way as in (R)STP.
 
-```ros
-/interface/bridge
-set bridge priority=0x2000
-```
-
-- ...
-
-- Use the following commands on **R3\_3**:
-
-```ros
-/interface/bridge
-set bridge priority=0x9000
-```
-
-We also need to elect a root port on each bridge; for simplicity, we will choose the port that is closest to **R1\_1** as the root port and has the fewest hops. At this point, the procedure to elect root ports is the same as the procedure in (R)STP.
-
-- Use the following commands on **R3\_3:**
+On **R3_3**:
 
 ```ros
 /interface/bridge/port
@@ -605,7 +640,7 @@ set [find where interface=ether3] path-cost=40
 set [find where interface=ether4] path-cost=20
 ```
 
-- Use the following commands on **R1\_3** and **R2\_3:**
+On **R1_3** and **R2_3**:
 
 ```ros
 /interface/bridge/port
@@ -613,9 +648,13 @@ set [find where interface=ether2] path-cost=20
 set [find where interface=ether3] path-cost=30
 ```
 
-- Use the following commands on **R1\_2**:
+On **R1_2**:
 
 ```ros
 /interface/bridge/port
 set [find where interface=ether1] path-cost=30
 ```
+
+`/interface/bridge/monitor bridge` on every device now shows `root-bridge-id` with priority `0x1000` and the MAC address of R1_1.
+
+All bridge, port, MST instance and MST override properties are described in the [`/interface/bridge`](./docs/cli-reference/interface/bridge/) CLI reference.

@@ -9,7 +9,7 @@
 **Type:** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the entry is not used by the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
@@ -53,7 +53,7 @@ Packet classification which sets the packet byte length for metering.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="green-counter" typ="num"></ArgTableRow>
-<ArgTableRow arg="yellow-counter" typ="num"></ArgTableRow>
-<ArgTableRow arg="red-counter" typ="num"></ArgTableRow>
+<ArgTableRow arg="green-counter" typ="num">Counter of the traffic classified as green.</ArgTableRow>
+<ArgTableRow arg="yellow-counter" typ="num">Counter of the traffic classified as yellow.</ArgTableRow>
+<ArgTableRow arg="red-counter" typ="num">Counter of the traffic classified as red.</ArgTableRow>
 </ArgTable>

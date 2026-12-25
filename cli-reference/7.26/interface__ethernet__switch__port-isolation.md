@@ -28,9 +28,9 @@ applied to the ingress packets.
 is applied to the egress packets.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">The entry was created automatically.</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the entry is not used by the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
@@ -54,15 +54,17 @@ Lookup type of the isolation/leakage entry:
 **Syscap:** rbswitch
 **Type:** Directory
 
+Port isolation: limits the switch ports that ingress traffic of a port can be forwarded to. Isolation works only between ports of the same switch chip. See the port isolation section of [Switch chip features](./docs/bridging-and-switching/switch-chip-features/).
+
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the setting is not used by the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="forwarding-override" typ="multi { array-id, port: alt { port: enum
 , interface-list: enum
  }
- }">Switch ports that ingress traffic is forwarded to. Switch port names and interface lists can be combined, the ports from all specified interface lists are added to the explicitly listed ports.</ArgTableRow>
+ }">Switch ports that ingress traffic is forwarded to. Switch port names and interface lists can be combined: the ports from all specified interface lists are added to the explicitly listed ports. Interface lists only add ports, a port cannot be excluded from the resolved set. The setting affects ingress traffic only: ports without `forwarding-override` can send packets to all switch ports. On Marvell Prestera switch chips, an empty value (`forwarding-override=""`) forwards to no port, use `unset` to remove the isolation. Hardware-offloaded bonding interfaces are not listed in this menu, set the property on each bond member port.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

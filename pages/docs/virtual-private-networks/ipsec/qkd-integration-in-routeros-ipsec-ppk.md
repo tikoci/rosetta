@@ -58,15 +58,11 @@ This manual focuses on a minimal setup with two devices:
 | Server | RouterOS | Hosts an IPsec tunnel; provides a QKD/PPK key |
 | Client | ROS/LibreSwan | Connects to the server using QKD/PPK |
 
-The RouterOS server may act as a QKD client to a KME, so no third device is required.
+QKD needs a Key Management Entity (KME) at each site, and the QKD link connects the two KMEs. Each router asks the KME of its own site for keys. In the KME configuration, a device that asks for keys is called a Secure Application Entity (SAE), so each router has an SAE ID.
 
-```routeros
-# Example of pushing a configuration to a remote peer (IPsec)
-/ip ipsec peer
-add address=192.168.88.1/32 name=Server exchange-mode=ike2
-/ip ipsec proposal
-set [ find default=yes ] auth-algorithms=sha256 enc-algorithms=aes-256-gcm
-```
+Without QKD equipment, use one-time PSKs or a static PPK.
+
+On a router with the default firewall, accept the IPsec packets from the internet first, see [Allow IKE and ESP](./docs/virtual-private-networks/ipsec/firewall-and-routing/#allow-ike-and-esp). The NAT and FastTrack rules of the default configuration must leave out the tunnel traffic, see [Site-to-site tunnel](./docs/virtual-private-networks/ipsec/site-to-site/#keep-nat-away-from-the-tunnel-traffic).
 
 ## 5. Configuration Objects
 
@@ -77,58 +73,48 @@ QKD requires:
 - CA certificate (to validate the server).
 - SAE client certificate (for authentication to the QKD server).
 
+Get the files from the operator of the KME and upload them to the router. The commands for the server:
+
 ```ros
 /certificate/import file-name=ca.crt.pem
-/certificate/import file-name=sae-server.crt.pem
-/certificate/import file-name=sae-server.key.pem
-
+/certificate/import file-name=sae-server.crt.pem name=sae-server
+/certificate/import file-name=sae-server.key.pem name=sae-server
 ```
 
-### 5.2 PSK Example
+`name` sets the name under which the other commands on this page refer to the certificate. The client has its own certificate and key: import them with `name=sae-client`.
 
-Generate one-time PSKs for PPK use:
+### 5.2 QKD Key Manager
+
+RouterOS server can act as a QKD client. The key server is configured as a provider of key material:
 
 ```ros
-/ip/ipsec/key/psk/generate count=10 key-size=32
-
+/system/keymat-provider
+add name=kme type=qkd key-size=256 qkd-address=10.2.3.4:8020 \
+    qkd-cache-size=1 qkd-certificate=sae-server \
+    qkd-kme-id=server-kme-id qkd-peer-sae-id=client-sae-id
 ```
 
-- **count** → number of PSKs to generate.
-- **key-size** → size of each key in bytes (32 bytes = 256 bits).
+- `key-size` is in bits.
+- `qkd-cache-size` is the number of keys that the router fetches from the KME in advance. `qkd-cache-state` in the output of `print detail` shows how many of them are available.
+- `qkd-kme-id` is used to validate the certificate of the KME. If it is not specified, the KME identity is not validated.
 
-### 5.3 QKD Key Manager
+All parameters are in the [CLI reference](./docs/cli-reference/system/keymat-provider/).
 
-RouterOS server can act as a QKD client:
+### 5.3 Profiles and Peers
+
+The profile refers to the provider by its name:
 
 ```ros
-/ip/ipsec/key/qkd/set address=10.2.3.4:8020 \
-    cache-size=1 \
-    certificate=sae-server \
-    key-size=32 \
-    kme-id=server-kme-id \
-    peer-sae-id=client-sae-id
-
+/ip/ipsec/profile
+add name=qkd-profile ppk=kme
+/ip/ipsec/peer
+add address=10.2.1.2 exchange-mode=ike2 name=peer-client \
+    profile=qkd-profile
+/ip/ipsec/identity
+add peer=peer-client secret="Replace-With-A-Long-Random-Secret"
 ```
 
-Parameter descriptions:
-
-| Parameter | Description |
-| :-- | :-- |
-| cache-size | Number of keys IPsec will prefetch from the QKD server. |
-| cache-state | Current number of keys cached and available. |
-| key-size | Requested size of each key in bytes (e.g., 32 bytes = 256 bits). |
-| kme-id | Used for certificate validation. If not specified, the KME identity will not be validated. |
-| peer-sae-id | Identifier for the peer SAE. |
-
-### 5.4 Profiles and Peers
-
-```ros
-/ip/ipsec/profile/add name=qkd-profile ppk=qkd
-/ip/ipsec/peer/add address=10.2.1.2 exchange-mode=ike2 \
-    name=peer-client profile=qkd-profile proposal-check=obey
-/ip/ipsec/identity/add peer=peer-client profile=qkd-profile
-
-```
+The peers authenticate each other with `secret`, which must be the same on both devices. The PPK is used in addition to it.
 
 PPK options for profiles:
 
@@ -137,76 +123,151 @@ PPK options for profiles:
 | no | PPK disabled. |
 | psk | One-time PSK used for IKE and ESP rekey. |
 | psk-ike-initial | PSK used only for the initial IKE SA (renamed from `psk-ike-only`). |
-| qkd | Keys retrieved from a QKD server. |
+| name of a provider | Keys from this entry of `/system/keymat-provider`, for example from a QKD server. |
 
-### 5.5 Proposal / Policy
+### 5.4 Proposal / Policy
+
+AES-GCM authenticates the packets itself, so `auth-algorithms` must be empty. The router refuses a proposal that has both.
 
 ```ros
-/ip/ipsec/proposal/add name=qkd-proposal auth-algorithms=sha256 \
-    enc-algorithms=aes-256-gcm pfs-group=modp2048
-/ip/ipsec/policy/add src-address=10.1.0.0/24 dst-address=10.2.0.0/24 \
-    peer=peer-client proposal=qkd-proposal tunnel=yes
-
+/ip/ipsec/proposal
+add name=qkd-proposal auth-algorithms="" enc-algorithms=aes-256-gcm \
+    pfs-group=modp2048
+/ip/ipsec/policy
+add src-address=10.1.0.0/24 dst-address=10.2.0.0/24 peer=peer-client \
+    proposal=qkd-proposal tunnel=yes
 ```
+
+To check the tunnel, send traffic between the two networks and look at the active peers. The flag `P` shows that the connection uses a PPK:
+
+```ros
+/ip/ipsec/active-peers/print
+```
+
+The flag does not tell where the PPK comes from. `qkd-total-keys-received` in the output of `/system/keymat-provider/print detail` counts the keys received from the KME.
+
+### 5.5 One-time PSKs instead of QKD
+
+Set the PPK option of the profile on both routers:
+
+```ros
+/ip/ipsec/profile/set qkd-profile ppk=psk
+```
+
+Generate the keys on one router:
+
+```ros
+/ip/ipsec/key/psk/generate peer=peer-client count=10 size=256
+```
+
+- **peer** → the peer that uses the PSKs.
+- **count** → number of PSKs to generate.
+- **size** → size of each key in bytes, not bits, from 256 to 1024.
+
+The other router needs the same keys with the same IDs. Show them:
+
+```ros
+/ip/ipsec/key/psk/print detail show-sensitive
+```
+
+Transfer the output over a secure channel, and add each key on the other router with the name of the peer there:
+
+```ros
+/ip/ipsec/key/psk/add peer=peer-server id="ID-Of-The-Key" \
+    key="Value-Of-The-Key"
+```
+
+Each used key is deleted on both routers. When no key is left, new connections fail and the log shows `ppk: no psk available`, unless the peer has a static PPK.
+
+### 5.6 Static PPK as a fallback
+
+A static PPK is used when the KME does not answer or no one-time PSK is left. Set the same value on both routers:
+
+```ros
+/ip/ipsec/peer/set peer-client \
+    ppk-secret="Replace-With-Another-Long-Random-Secret"
+```
+
+On the client, the peer is `peer-server`. If the profile has a PPK option set and there is no key at all, the tunnel is not established.
 
 ## 6. Behaviour
 
 - Dynamic keys: Pulled from `/ip/ipsec/key/psk/` or QKD server, consumed once, then deleted.
 - Static key: Configured per peer, used repeatedly.
 - One-time dynamic keys ensure the strongest protection but require synchronization.
-- Static fallback guarantees tunnel establishment but should be long enough (≥256 bits entropy).
+- Static fallback keeps the tunnel working when no dynamic key is available, but should be long enough (≥256 bits entropy).
 - PPK usage can optionally be restricted to IKE SA only (`psk-ike-initial`) to reduce key consumption.
 
 ## 7. Debugging and Troubleshooting
 
-To verify QKD integration and key retrieval, enable IPsec debug logging:
+If the KME does not answer, the log shows an error of the topic `ipsec`:
+
+```text
+2026-12-23 11:30:49 ipsec,error qkd error: timeout connecting
+```
+
+To see more, enable IPsec debug logging:
 
 ```ros
 /system/logging/add topics=ipsec,debug action=memory
-
 ```
 
-Sample debug output showing QKD key retrieval:
+:::warning
+The debug log contains the keys. Do not share it, and remove the logging rule when you finish.
+:::
 
-```text
-2025-10-11 17:32:38 ipsec,debug,packet POST
-2025-10-11 17:32:38 ipsec,debug,packet Host: 10.2.3.4\r\n
-2025-10-11 17:32:38 ipsec,debug,packet {"number":1,"size":16}
-2025-10-11 17:32:38 ipsec,debug,packet HTTP/1.1 200 OK\r\n
-2025-10-11 17:32:38 ipsec,debug,packet {"keys":[{"key_ID":"37f4c842-dd82-4c49-8dfc-52a3793e5331","key":"m/JIEIUCzAE="}]}
-2025-10-11 17:32:38 ipsec,debug,packet qkd: add to cache key 37f4c842-dd82-4c49-8dfc-52a3793e5331: 9bf24
+```ros
+/system/logging/remove [find topics="ipsec,debug"]
 ```
 
-If keys are not being added to the cache, check network connectivity to the KME, certificate validation, and correct `kme-id` and `peer-sae-id` configuration.
+If keys are not being added to the cache, check network connectivity to the KME, certificate validation, and correct `qkd-kme-id` and `qkd-peer-sae-id` configuration.
 
 ## 8. Example Export (Two-Device Setup)
+
+Import the certificates on both routers first. Each router has the address of the KME of its own site.
 
 ### RouterOS Server
 
 ```ros
-/ip/ipsec/key/qkd
-set address=10.2.3.4:8020 cache-size=1 certificate=sae-server key-size=32 \
-    kme-id=server-kme-id peer-sae-id=client-sae-id
-/ip/ipsec/profile/add name=qkd-profile ppk=qkd
-/ip/ipsec/proposal/add name=qkd-proposal auth-algorithms=sha256 enc-algorithms=aes-256-gcm pfs-group=modp2048
-/ip/ipsec/peer/add address=10.2.1.2 exchange-mode=ike2 name=peer-client profile=qkd-profile proposal-check=obey
-/ip/ipsec/identity/add peer=peer-client profile=qkd-profile
-/ip/ipsec/policy/add src-address=10.1.0.0/24 dst-address=10.2.0.0/24 peer=peer-client proposal=qkd-proposal tunnel=yes
-
+/system/keymat-provider
+add name=kme type=qkd key-size=256 qkd-address=10.2.3.4:8020 \
+    qkd-cache-size=1 qkd-certificate=sae-server \
+    qkd-kme-id=server-kme-id qkd-peer-sae-id=client-sae-id
+/ip/ipsec/profile
+add name=qkd-profile ppk=kme
+/ip/ipsec/proposal
+add name=qkd-proposal auth-algorithms="" enc-algorithms=aes-256-gcm \
+    pfs-group=modp2048
+/ip/ipsec/peer
+add address=10.2.1.2 exchange-mode=ike2 name=peer-client \
+    profile=qkd-profile
+/ip/ipsec/identity
+add peer=peer-client secret="Replace-With-A-Long-Random-Secret"
+/ip/ipsec/policy
+add src-address=10.1.0.0/24 dst-address=10.2.0.0/24 peer=peer-client \
+    proposal=qkd-proposal tunnel=yes
 ```
 
 ### Client Device
 
 ```ros
-/ip/ipsec/key/qkd
-set address=10.2.3.4:8020 cache-size=1 certificate=sae-client key-size=32 \
-    kme-id=client-kme-id peer-sae-id=server-sae-id
-/ip/ipsec/profile/add name=qkd-profile ppk=qkd
-/ip/ipsec/proposal/add name=qkd-proposal auth-algorithms=sha256 enc-algorithms=aes-256-gcm pfs-group=modp2048
-/ip/ipsec/peer/add address=10.2.1.1 exchange-mode=ike2 name=peer-server profile=qkd-profile proposal-check=obey
-/ip/ipsec/identity/add peer=peer-server profile=qkd-profile
-/ip/ipsec/policy/add src-address=10.2.0.0/24 dst-address=10.1.0.0/24 peer=peer-server proposal=qkd-proposal tunnel=yes
-
+/system/keymat-provider
+add name=kme type=qkd key-size=256 qkd-address=10.2.4.4:8020 \
+    qkd-cache-size=1 qkd-certificate=sae-client \
+    qkd-kme-id=client-kme-id qkd-peer-sae-id=server-sae-id
+/ip/ipsec/profile
+add name=qkd-profile ppk=kme
+/ip/ipsec/proposal
+add name=qkd-proposal auth-algorithms="" enc-algorithms=aes-256-gcm \
+    pfs-group=modp2048
+/ip/ipsec/peer
+add address=10.2.1.1 exchange-mode=ike2 name=peer-server \
+    profile=qkd-profile
+/ip/ipsec/identity
+add peer=peer-server secret="Replace-With-A-Long-Random-Secret"
+/ip/ipsec/policy
+add src-address=10.2.0.0/24 dst-address=10.1.0.0/24 peer=peer-server \
+    proposal=qkd-proposal tunnel=yes
 ```
 
 ## 9. References
@@ -236,7 +297,7 @@ set address=10.2.3.4:8020 cache-size=1 certificate=sae-client key-size=32 \
 
 - **Key exhaustion**: one-time PSKs are consumed quickly during aggressive rekeying (IKE + ESP). QKD avoids this by continuously providing fresh keys.
 - **Hub-and-spoke topologies**: dynamic PSKs need peer association to avoid desynchronization between spokes.
-- **Fallback behavior**: ensure the system can gracefully switch to static PPK if dynamic keys are unavailable.
+- **Fallback behavior**: set a static PPK on both peers, so that the tunnel can be established when dynamic keys are unavailable.
 
 ### Compatibility Notes
 

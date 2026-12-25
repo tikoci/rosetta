@@ -1,11 +1,13 @@
 # otp
 
-> RouterOS directory reference for /certificate/scep-server/otp.
+> One-time passwords for SCEP clients.
 
 -----------
 
 ## certificate/scep-server/otp 
 **Type:** Directory
+
+One-time passwords for SCEP clients.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="E" typ="expired">expired</ArgTableRow>

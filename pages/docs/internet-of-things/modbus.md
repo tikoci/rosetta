@@ -68,28 +68,15 @@ By default, a port with the name "*modbus"* is assigned to the Modbus service, b
 
 Additionally, when you want to allow Modbus clients to communicate with the Modbus server using TCP(502)/IP protocol, you need to make sure that device's IP+502 TCP port is accessible. From LAN it should be allowed from the get-go as there are no firewall rules restricting such access. From the outside (in case "slave" devices are connecting from the WAN side) - it is not allowed by default. You can find information on how to configure the firewall using the manual. It is not advised keeping public/WAN access available for everyone, and you should specify source-ip addresses of the allowed public "clients" (with the help of **src-address** parmeter inside the firewall rule) if such access is required. Otherwise, you open Modbus port for everyone to probe.
 
-| Property | Description |
-| --- | --- |
-| **disabled** (yes \| no; Default: yes) | To enables or disable Modbus functionality. |
-| **hardware-port** (*list of string*; Default: modbus) | Assign a port to the service. Use the default "modbus" port. |
-| **tcp-port** (*integer:0..4294967295*; Default: 502)  | Specify the TCP port that the device will use for Modbus TCP communication. |
-| **timeout**(*integer:0..1000*; Default: 1000) | Specify the timeout value, in milliseconds. Maximum allowed time during which a Modbus request is sent, and the reply is to be received. If the time between the request and the reply is longer than the configured value, the "failure" is returned. |
-| **disable-security-rules** (yes \| no; Default: yes) | To enable or disable security-rule feature. |
-| **interframe-gap** (*integer;* Default: 0) | Modbus is "half-duplex" → either Tx or Rx window is open at a time. Per the standard, after Tx-ing, a 3.5-character (which varies for different baud rates) silence interval must follow. However, not all Modbus Slave devices follow the rule, and they can start Tx-ing back much sooner or later. This can result in bits of information lost and failed communication. This parameter can be used in cases where "slave" devices do not follow the standard's rule. `interframe-gap=0` represents `~4 ms` 3.5-character gap. |
-| **rx-switch-offset** (integer;) | Defines how fast Modbus window switches (the pin's direction) from Tx to Rx. |
+The service is disabled by default, uses the port `modbus`, and listens on TCP port 502. `timeout` (10 to 10000 ms, 1000 by default) is the maximum time between a request and its reply; a slower reply is a failure. `interframe-gap` and `rx-switch-offset` adjust the timing for slave devices that do not keep the 3.5-character silence interval of the standard. The [`/iot/modbus`](./docs/cli-reference/iot/modbus/) reference describes all properties.
 
 ## Sending function code commands via Modbus RTU
 
-Available only starting with v**7.10.** This is meant for the "**Modbus RTU**" scenario. This feature allows sending function code commands (supports all function codes) directly from RouterOS. For the "Modbus TCP" scenario, you have to use 3d-party software to send function code commands.
+This is meant for the "**Modbus RTU**" scenario. This feature allows sending function code commands (supports all function codes) directly from RouterOS. For the "Modbus TCP" scenario, you have to use 3d-party software to send function code commands.
 
 **Sub-menu:** `/iot modbus transceive`
 
-| Property | Description |
-| --- | --- |
-| **address** (*integer:0..255*; Default: ) | Specify device address or unit ID. |
-| **function** (*integer:0..255*; Default: ) | Specify the function code. For example:  function=3 → Read Holding Register function code; function=6 → Write Single Holding Register function code.  |
-| **data** (*string, max length 504*; Default: ) | Input data string that usually specifies register address and data to be sent. For example:  data=20000001 The data string is 4 bytes long. "0x2000" is the command to the register (2 bytes long) and "0x0001" (2 bytes long) is the device's address. See the Modbus device's specifications for the exact data string that needs to be sent.  |
-| **values** (*integer:0..4294967295*; Default: ) | An alternative way to send the data (see **data** parameter above). In this case, each value specified represents 1 byte of the data payload/string. For example:  values=32,0,0,1   Equals to the output of data=20000001. 32(dec)=0x20(hex), 0(dec)=0x00(hex), 0(dec)=0x00(hex), 1(dec)=0x01(hex) → 0x20000001. |
+Give the device address or unit ID in `address`, the function code in `function` (for example `3` to read holding registers or `6` to write a single holding register), and the payload either as a hex string in `data` or as decimal byte values in `values`: `values=32,0,0,1` equals `data=20000001`. In `data=20000001`, `0x2000` is the command to the register and `0x0001` is the device's address; see the Modbus device's specifications for the exact data string. The [`/iot/modbus/transceive`](./docs/cli-reference/iot/modbus/transceive/) reference describes the parameters. When no device answers, the command ends with `failure: Timeout`.
 
 An example of sending function code 3 command using the "transceive" feature:
 
@@ -120,8 +107,6 @@ Parameters that can vary are "reg-addr" (address in the data string), "num-regs"
 
 ## Modbus security
 
-Available starting with v**7.12**.
-
 **Sub-menu:** `/iot modbus security-rules`
 
 Modbus security feature allows you to set up specific rules, that can restrict or allow access to the Modbus-connected device. **This works only for Modbus TCP communication**(the rules will not work for Modbus RTU communication). It makes it possible to allow specific IP ranges/networks to have access to specific function code commands.
@@ -129,18 +114,16 @@ Modbus security feature allows you to set up specific rules, that can restrict o
 To enable the feature, input the command:
 
 ```ros
-/iot modbus set disable-security-rules=no
+/iot/modbus/set disable-security-rules=no
 ```
 
 After you enable the feature, add the rules themselves. For example:
 
 ```ros
-/iot modbus security-rules add ip-range=0.0.0.0/0 allowed-function-codes=3,6
+/iot/modbus/security-rules/add ip-range=192.168.88.10 \
+    allowed-function-codes=3
 ```
 
-The rule above will allow any possible IP address to send function code 3 and 6 commands to the Modbus-connected device. Everything else is restricted.
+The rule lets only the address `192.168.88.10` read holding registers (function code 3). Everything else is restricted. Allow codes that write to the device, such as 6 (write a single register), only for the addresses that need them.
 
-| Property | Description |
-| --- | --- |
-| **ip-range** (*Address/Netmask*; Default: ) | Specify the IP address ranges (or networks) that will be allowed to send function code commands. |
-| **allowed-function-codes** (*integer:0..4294967295*; Default: ) | Specify the function codes that will be accessible only from the configured ip-range. |
+`ip-range` holds the addresses or networks of the rule, and `allowed-function-codes` the function codes that they can send. See the [`/iot/modbus/security-rules`](./docs/cli-reference/iot/modbus/security-rules/) reference.

@@ -1,6 +1,6 @@
 # Cannot upgrade SwOS
 
-> MikroTik switches that support SwOS store two separate firmware images in flash memory: a primary (active) image and a backup image. Under normal operation, the device boots from the primary image. When a firmware...
+> MikroTik switches that support SwOS store two separate firmware images in flash memory: a main (active) image and a backup image. The boot menu calls the backup image primary SwOS, and its version number ends with...
 
 # Cannot upgrade SwOS
 
@@ -8,14 +8,14 @@
 
 ## Overview
 
-MikroTik switches that support SwOS store two separate firmware images in flash memory: a **primary** (active) image and a **backup** image. Under normal operation, the device boots from the primary image. When a firmware upgrade is initiated — either automatically via the web interface or manually via file upload — the device writes the new image to the primary slot and reboots into it.
+MikroTik switches that support SwOS store two separate firmware images in flash memory: a **main** (active) image and a **backup** image. The boot menu calls the backup image *primary SwOS*, and its version number ends with the letter `p`. Under normal operation, the device boots from the main image. When a firmware upgrade is initiated — either automatically via the web interface or manually via file upload — the device writes the new image to the main slot and reboots into it.
 
 Upgrade failures typically occur due to one of the following:
 
 - Incorrect firmware file selected (wrong model or firmware branch)
-- Interrupted write operation leaving the primary image corrupted
-- Network connectivity issue preventing the automatic download from reaching MikroTik servers
-- On dual-boot devices: device-mode policy restricting OS transitions (RouterOS 7.17+)
+- Interrupted write operation leaving the main image corrupted
+- Network connectivity issue preventing the automatic download from reaching MikroTik servers (the web browser downloads the firmware file and passes it to the switch, so the computer with the browser needs Internet access)
+- On dual-boot devices: device-mode policy restricting OS transitions
 
 SwOS-only devices and dual-boot devices require different recovery procedures, described separately below.
 
@@ -39,7 +39,7 @@ These devices do not run RouterOS and have no serial console boot menu. Recovery
 
 **Step 1 — Attempt manual firmware upload**
 
-Navigate to the **Upgrade** tab in the SwOS web interface, select the correct `.swos` firmware file for your device model, and click **Upgrade**. Do not interrupt power during the write process. After the upload completes, the device will reboot automatically. Reload the web interface and verify the firmware version shown in the **System** tab.
+Navigate to the **Upgrade** tab in the SwOS web interface, select the correct `.bin` firmware file for your device model under **Manual Upgrade**, and select **Upgrade**. Do not interrupt power during the write process. After the upload completes, the device will reboot automatically. Reload the web interface and verify the firmware version shown as **Current Installed Version** in the **Upgrade** tab.
 
 **Step 2 — Boot into backup firmware via hardware reset**
 
@@ -55,6 +55,14 @@ The device will load the backup firmware and apply the factory default configura
 **Step 3 — Reattempt manual firmware upload**
 
 Once the device is accessible on the backup firmware, repeat the manual upgrade procedure from Step 1. The backup firmware environment provides a clean state from which the upgrade is more likely to succeed.
+
+---
+
+### Backup image is running
+
+When the device runs the backup image, the web interface shows the message "A backup version of SwOS is running, update SwOS for full functionality." and the version number in the **Upgrade** tab ends with the letter `p`. Install the main image from the **Upgrade** tab.
+
+If the backup image has the same version as the latest release, the automatic check reports "SwOS is up to date" and the **Download & Upgrade** button stays disabled. In that case, download the `.bin` file of the model's firmware family and install it with **Manual Upgrade**. The file name has `css` in it for CRS models too: a CRS326-24G-2S+ takes `swos-css326-<version>.bin`.
 
 ---
 
@@ -108,15 +116,15 @@ Once booted into RouterOS, SwOS can be upgraded directly without using the web i
 
 Internet access is required for this command to resolve and download the correct firmware package from MikroTik's update servers. Verify connectivity before executing.
 
-**Step 5 — Device-mode restriction (RouterOS 7.17 and later)**
+**Step 5 — Device-mode restriction**
 
-Starting with RouterOS **v7.17**, the `device-mode` policy restricts OS transitions between SwOS and RouterOS on dual-boot hardware. If the upgrade command fails or OS switching is blocked, explicitly permit the transition with:
+The `device-mode` policy restricts OS transitions between SwOS and RouterOS on dual-boot hardware. If the upgrade command fails or OS switching is blocked, explicitly permit the transition with:
 
 ```ros
 /system/device-mode/update routerboard=yes
 ```
 
-This command must be executed in RouterOS before re-attempting the SwOS upgrade or switching back to SwOS.
+This command must be executed in RouterOS before re-attempting the SwOS upgrade or switching back to SwOS. Confirm the change with physical access to the device (a button press or a power cycle), as described in [Device mode](./docs/system-information-and-utilities/device-mode/).
 
 **Step 6 — Return to SwOS**
 

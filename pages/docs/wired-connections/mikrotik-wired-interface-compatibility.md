@@ -372,11 +372,7 @@ The SFP interface on the listed devices is compatible with [fast ethernet fiber]
 For MikroTik devices with SFP+ interfaces that support both 10G and 1G link rates, the following settings must be set on both linked devices for the required interfaces. These settings only relate when optical SFP transceivers are used. In order to get them working in 1G link rate, use the following configuration:
 
 ```ros
-# Since RouterOS v7.12
 /interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=1G-baseX
-
-# Older RouterOS
-/interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=1Gbps full-duplex=yes 
 ```
 
 - Auto-negotiation disabled.
@@ -410,11 +406,7 @@ For MikroTik devices with SFP+ interfaces that support both 10G and 1G link rate
 MikroTik devices with SFP+ ports can establish 10G links using 10G/25G optical fiber transceivers; however, an additional SFP Rate Select setting must be configured to avoid data corruption during transmission. The following settings are required on the SFP+ interface:
 
 ```ros
-# Since RouterOS v7.12
 /interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=10G-baseSR-LR sfp-rate-select=low
-
-# Older RouterOS
-/interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=10Gbps full-duplex=yes sfp-rate-select=low
 ```
 
 This requirement applies to MikroTik 10G/25G modules:
@@ -424,14 +416,10 @@ This requirement applies to MikroTik 10G/25G modules:
 
 ## SFP+/SFP28 interface compatibility with 2.5G transceivers
 
-The 2.5G link rate support has been implemented since RouterOS v7.3. MikroTik devices with SFP+ and SFP28 interfaces that support 2.5G link rate require the following settings to be set on both linked device interfaces.
+MikroTik devices with SFP+ and SFP28 interfaces that support 2.5G link rate require the following settings to be set on both linked device interfaces.
 
 ```ros
-# Since RouterOS v7.12
 /interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=2.5G-baseX
-
-# Older RouterOS
-/interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=2.5Gbps full-duplex=yes
 ```
 
 - Auto-negotiation disabled.
@@ -531,11 +519,9 @@ For MikroTik CRS3xx series devices, QSFP+ interfaces support the following link 
 - **40G**: Can be configured with either auto-negotiation or a forced 40G speed.
 - **4x10G and 4x1G**: Must be set with a forced speed mode and auto-negotiation disabled.
 
-Starting from RouterOS version 7.12, in addition to choosing the right transmission rate, it's important to specify the correct link mode. For example, you might use **CR4** for DAC(Direct Attach Copper) or **SR4-LR4** for optical fiber.
+In addition to choosing the right transmission rate, it is important to specify the correct link mode. For example, you might use **CR4** for DAC(Direct Attach Copper) or **SR4-LR4** for optical fiber.
 
 #### Configuration Examples
-
-*For RouterOS v7.12 and later:*
 
 ```ros
 # 1x40G - DAC
@@ -561,25 +547,12 @@ Starting from RouterOS version 7.12, in addition to choosing the right transmiss
 In single-link mode, only the first QSFP+ sub-interface needs to be configured, while the remaining sub-interfaces should remain enabled.
 :::
 
-*For RouterOS versions earlier than v7.12:*
-
-```routeros
-# 1x40G - DAC/Optical
-/interface/ethernet/set qsfpplus1-1 auto-negotiation=no speed=40Gbps full-duplex=yes
-
-# 4x10G - DAC/Optical
-/interface/ethernet/set qsfpplus1-1 auto-negotiation=no speed=10Gbps full-duplex=yes
-/interface/ethernet/set qsfpplus1-2 auto-negotiation=no speed=10Gbps full-duplex=yes
-/interface/ethernet/set qsfpplus1-3 auto-negotiation=no speed=10Gbps full-duplex=yes
-/interface/ethernet/set qsfpplus1-4 auto-negotiation=no speed=10Gbps full-duplex=yes 
-```
-
 ### QSFP28
 
 For MikroTik CRS5xx series and CCR2216 devices, QSFP28 interfaces support the following link speeds:
 
 - 1x 100G.
-- 2x 50G (available since RouterOS v7.12).
+- 2x 50G.
 - 1x 40G.
 - 4x 25G.
 - 4x 10G.
@@ -594,11 +567,9 @@ Not supported: 50G over single channel, 2x 40G
 - **100G**: Can be configured with either auto-negotiation or a forced 100G speed.
 - **2x50G, 1x40G, 4x25G, 4x10G, and 4x1G**: Must be set with a forced speed mode and auto-negotiation disabled.
 
-Starting from RouterOS version 7.12, in addition to choosing the right transmission rate, it's important to specify the correct link mode. For example, you might use **CR4** for DAC(Direct Attach Copper) or **SR4-LR4** for optical fiber.
+In addition to choosing the right transmission rate, it is important to specify the correct link mode. For example, you might use **CR4** for DAC(Direct Attach Copper) or **SR4-LR4** for optical fiber.
 
 #### Configuration Examples
-
-*For RouterOS v7.12 and later:*
 
 ```ros
 # 1x100G - DAC
@@ -631,19 +602,6 @@ Starting from RouterOS version 7.12, in addition to choosing the right transmiss
 :::warning
 In single-link mode, only the first QSFP28 sub-interface needs to be configured, while the remaining sub-interfaces should remain enabled. Similarly, for 2x50G link mode, only the master interfaces (e.g., qsfp28-1-1 and qsfp28-1-3) need to be configured, but the other sub-interfaces must remain enabled.
 :::
-
-*For RouterOS versions earlier than v7.12:*
-
-```ros
-# 1x100G - DAC/Optical
-/interface/ethernet/set qsfp28-1-1 auto-negotiation=no speed=100Gbps full-duplex=yes
-
-# 4x25G - DAC/Optical
-/interface/ethernet/set qsfp28-1-1 auto-negotiation=no speed=25Gbps full-duplex=yes
-/interface/ethernet/set qsfp28-1-2 auto-negotiation=no speed=25Gbps full-duplex=yes
-/interface/ethernet/set qsfp28-1-3 auto-negotiation=no speed=25Gbps full-duplex=yes
-/interface/ethernet/set qsfp28-1-4 auto-negotiation=no speed=25Gbps full-duplex=yes
-```
 
 ### QSFP56
 
@@ -844,8 +802,6 @@ MikroTik devices can establish links between QSFP+/QSFP28/QSFP56/QSFP56-DD and S
 
 ### Configuration Examples
 
-*For RouterOS v7.12 and later:*
-
 ```ros
 # QSFP+ - DAC
 /interface/ethernet/set qsfpplus1-1 auto-negotiation=no speed=10G-baseCR
@@ -967,20 +923,4 @@ Or to configure different speed rates for each QSFP+/QSFP28 sub-interface:
 /interface/ethernet/set qsfp28-1-2 auto-negotiation=no speed=25G-baseSR-LR
 /interface/ethernet/set qsfp28-1-3 auto-negotiation=no speed=10G-baseSR-LR
 /interface/ethernet/set qsfp28-1-4 auto-negotiation=no speed=10G-baseSR-LR
-```
-
-*For RouterOS versions earlier than v7.12:*
-
-```routeros
-# QSFP+ - DAC/Optical
-/interface/ethernet/set qsfpplus1-1 auto-negotiation=no speed=10Gbps full-duplex=yes
-/interface/ethernet/set qsfpplus1-2 auto-negotiation=no speed=10Gbps full-duplex=yes
-/interface/ethernet/set qsfpplus1-3 auto-negotiation=no speed=10Gbps full-duplex=yes
-/interface/ethernet/set qsfpplus1-4 auto-negotiation=no speed=10Gbps full-duplex=yes
-
-# QSFP28 - DAC/Optical
-/interface/ethernet/set qsfp28-1-1 auto-negotiation=no speed=25Gbps full-duplex=yes
-/interface/ethernet/set qsfp28-1-2 auto-negotiation=no speed=25Gbps full-duplex=yes
-/interface/ethernet/set qsfp28-1-3 auto-negotiation=no speed=25Gbps full-duplex=yes
-/interface/ethernet/set qsfp28-1-4 auto-negotiation=no speed=25Gbps full-duplex=yes
 ```

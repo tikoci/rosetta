@@ -1,28 +1,28 @@
 # Peripherals
 
-> This article describes supported add-on peripherals for RouterBOARD hardware devices.
+> Add-on peripherals that work with MikroTik RouterBOARD devices: supported cellular modems (USB, mini-PCIe and M.2), tested SFP and SFP+ modules, and verified U.2 disks for the RDS.
 
 # Peripherals
 
-This article describes supported add-on peripherals for RouterBOARD hardware devices.
+This page lists the supported add-on peripherals for RouterBOARD devices.
 
 ## Cellular modems
 
-RouterOS v7 supports the following cellular modems:
+RouterOS supports these cellular modems:
 
 - MikroTik modems.
 - Third-party modems supported by device class/type:
-  - MBIM class USB interface
-  - USB-CDC class USB interface
-  - RNDIS type USB interface
-- Third-party modems with added support (see the modem table below).
+  - MBIM class USB interface.
+  - USB-CDC class USB interface.
+  - RNDIS type USB interface.
+- Third-party modems with added support (see the supported modems table).
 
-## Please note
+## Compatibility notes
 
-- Not all modems are listed in the supported modem table. Some modems may work even if not listed because modem manufacturers often re-use the same hardware IDs, and vice versa.
-- Customized, localized, or locked units may have compatibility issues.
-- Third-party modems may require configuration adjustments before they can be used with RouterOS.
-- For mini-PCIe modems with a USB3.0 interface installed in a mini-PCIe slot with PCIe/USB2.0 support, the USB speed must be limited to USB2.0, or the mini-PCIe shared PCIe/USB3.0 pin must be isolated. See the picture below the table.
+- The supported modems table does not list all modems. Some modems that are not listed can work, because modem manufacturers often reuse the same hardware IDs, and the other way round.
+- Customized, localized or locked units can have compatibility issues.
+- Third-party modems can require configuration adjustments before you can use them with RouterOS.
+- For mini-PCIe modems with a USB 3.0 interface in a mini-PCIe slot with PCIe/USB 2.0 support, limit the USB speed to USB 2.0, or isolate the mini-PCIe shared PCIe/USB 3.0 pin. See the picture after the table.
 
 ## Supported modems
 
@@ -48,16 +48,16 @@ RouterOS v7 supports the following cellular modems:
 | Huawei E153 |  |  | v6.31 and higher |  | USB |
 | Huawei E171 |  |  | v6.xx | Works! ppp interface, vendorid=0x12d1 deviceid=0x140c | USB |
 | Huawei e3131 |  |  | v6.xx and higher | ppp interface | USB |
-| Huawei E3372h, E5576h, E8372h | 0x12d1 | 0x14db | v6.8 | Config-less LTE interface for modems with vendor-id="0x12d1" device-id="0x14db"  Models with suffixes -320 and -608 will not work with RouterOS v6, please use v7 instead  Models with suffixes -325 work only with arm cpu | USB |
+| Huawei E3372h, E5576h, E8372h | 0x12d1 | 0x14db | v6.8 | Config-less LTE interface for modems with vendor-id="0x12d1" device-id="0x14db"  Models with suffixes -320 and -608 will not work with RouterOS v6, use v7 instead  Models with suffixes -325 work only with arm cpu | USB |
 | Huawei E3276-150 |  |  | v6.xx | ppp interface | USB |
 | Huawei E3351 |  |  | v6.24 and higher |  | USB |
-| Huawei E3531 |  |  | v6.24 or 6.40RC25 | There are different versions of this modem E3531-6 works from version 6.40RC25 as ppp, mbim is supported only from RouterOS V7 | USB |
+| Huawei E3531 |  |  | v6.24 or 6.40RC25 | This modem has different versions. E3531-6 works from version 6.40RC25 as ppp, mbim is supported only from RouterOS V7 | USB |
 | Huawei e398 |  |  | v6.xx and higher | ppp interface | USB |
 | Huawei E5377 |  |  | v6.36.1 | MIFI unit. No serial support, but works with IP on LTE interface | USB |
 | Huawei E5673s-609 |  |  | v6.xx | LTE interface | USB |
 | Huawei K5160 |  |  | v6.37  v7.0beta6 | v6 and v7 - config-less LTE interface  v7 - by default will try to use the modem in MBIM mode | USB |
 | Huawei K5161 |  |  | v6.47 | Config-less LTE interface | USB |
-| Huawei ME909s-120 |  |  | v6.28 | Recommended modem firmware version 11.617.24.00.00. To reduce LTE interface IP subnet mask to /32 configure modem with at-chat command: `/interface/lte/at-chat [find]` input="AT^CUSTFEATURE=3,1" | MiniPCI-e |
+| Huawei ME909s-120 |  |  | v6.28 | Recommended modem firmware version 11.617.24.00.00. To reduce LTE interface IP subnet mask to /32 configure modem with at-chat command: `/interface/lte/at-chat [find] input="AT^CUSTFEATURE=3,1"` | MiniPCI-e |
 | Huawei ME909u-521 |  |  | v6.11 |  | MiniPCI-e |
 | Huawei MU609 |  |  | v6.11 |  | MiniPCI-e |
 | Huawei MU709s-2 |  |  | v6.28 |  | MiniPCI-e |
@@ -71,7 +71,7 @@ RouterOS v7 supports the following cellular modems:
 | Quectel BG95-M3 |  |  | v6.47 | Serial/PPP interface, single AT/modem channel  Will not work on wAP R ac boards. | mini-PCIe |
 | Quectel BG96 |  |  | v6.45 | Serial/PPP interface, 2x AT/modem channels | mini-PCIe |
 | Quectel EC25-EU | 0x2c7c | 0x0125 | v6.42 | ppp/LTE interface.  RouterOS v6  CDC-ECM mode - LTE interface receive address in modem's internal network.  RouterOS v7 MBIM mode -  LTE interface uses APN IP address. | MiniPCI-e |
-| Quectel EG25-G | 0x2c7c | 0x0125 | 6.48.3 | RouterOS v6  CDC-ECM mode - LTE interface receive address in modems internal network.  RouterOS v7 MBIM mode -  LTE interface uses APN IP address.  On some boards it may be required to disable SIM hot plug detection: ```/interface/lte/set [find] modem-init="AT+QSIMDET=0,1"``` | MiniPCI-e |
+| Quectel EG25-G | 0x2c7c | 0x0125 | 6.48.3 | RouterOS v6  CDC-ECM mode - LTE interface receive address in modems internal network.  RouterOS v7 MBIM mode -  LTE interface uses APN IP address.  On some boards it may be required to disable SIM hot plug detection: `/interface/lte/set [find] modem-init="AT+QSIMDET=0,1"` | MiniPCI-e |
 | Quectel EM12-G | 0x2c7c | 0x0512 | v7.1beta5 | MBIM driver | m.2 |
 | Quectel EP06 |  |  | v6.42 | ppp/LTE interface | MiniPCI-e |
 | Quectel RG255C-GL |  |  | v7.18 | Basic support with at-chat, minimum firmware revision: RG255CGLABR01A04M4G\_A0.004.A0.004  Modem composition: `at+qcfg="usbnet",0` | mini-PCIe |
@@ -89,7 +89,7 @@ RouterOS v7 supports the following cellular modems:
 | Sierra Wireless MC7430 |  |  | v6.xx and higher | Data channel 2, Info channel 2, Modem init: AT+CGATT=0, Dial-command: AT+CGATT=1;D\*99#, also needs 3.0 pins isolated (PINS:23,25,27,31,33) | MiniPCI-e |
 | Sierra Wireless MC74xx |  |  | v7.1 | Basic functionality support for modems with MBIM interface/USB composition | mini-PCIe |
 | Sierra Wireless MC7455 |  |  | v7.3beta37 | MBIM mode with extended support for USB compositions: 1009 - diag,modem,mbim100D - diag,nmea,modem,mbim | mini-PCIe |
-| Sierra Wireless MC7710/MC7700/MC7750 |  |  | v5.25, v6.0 and 6.40RC43 | If the modem uses firmware 3.5 it should be upgraded to 3.5.23.2 firmware release in order to work in RouterOS correctly again. | MiniPCI-e |
+| Sierra Wireless MC7710/MC7700/MC7750 |  |  | v5.25, v6.0 and 6.40RC43 | If the modem uses firmware 3.5 it should be upgraded to 3.5.23.2 firmware release to work in RouterOS correctly again. | MiniPCI-e |
 | SIMcom SIM5360 |  |  | v6.xx | Works! Using PPP interface, vendor-id="0x05c6" device-id="0x9000" | MiniPCI-e / USB w/ converter |
 | SIMcom SIM7100 | 0x1e0e | 0x9001 | v6.xx(ppp) v7.xx (LTE) | Works! PPP interface. And starting with v7.xx it will support LTE interface. | MiniPCI-e / USB w/ converter |
 | SIMCom SIM8202G-M.2 |  |  | v7.11 | MBIM driver supported: AT+CUSBCFG=usbid,1e0e,901e | m.2 |
@@ -125,7 +125,7 @@ Not all modems are listed. Localized and locked units may have compatibility iss
 
 :::
 
-For some modems with USB3.0 support in some cases USB3.0 pins need to be isolated to ensure correct initialization:
+Some modems with USB 3.0 support need, in some cases, the USB 3.0 pins isolated to initialize correctly:
 
 ![miniPCIe card edge connector with a red cross over part of the contacts](./img/peripherals-01.webp)
 
@@ -218,9 +218,9 @@ For some modems with USB3.0 support in some cases USB3.0 pins need to be isolate
 
 </WideTable>
 
-## U.2 Disks for RDS
+## U.2 disks for RDS
 
-The RDS2216-2XG-4S+4XS-2XQ supports U.2 SSD drives of any capacity, with a physical height limitation of 7mm. While any drive meeting this physical requirement should be supported, the following models has been verified:
+The RDS2216-2XG-4S+4XS-2XQ supports U.2 SSD drives of any capacity, with a physical height limit of 7 mm. Any drive that meets this physical requirement should be supported. These models have been verified:
 
 - Samsung PM9A3
 - Samsung PM983

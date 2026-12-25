@@ -6,6 +6,8 @@
 
 The packet sniffer captures packets that the router receives, sends and forwards. Use it to diagnose network problems: whether a device sends a request and gets an answer, which packets arrive on an interface, or what a protocol exchange looks like. You can watch the packets live in the console, save them to a file for [Wireshark](https://www.wireshark.org/), or stream them to a PC while they are captured.
 
+The packet sniffer is not available when the [device mode](./docs/system-information-and-utilities/device-mode/) is `home`.
+
 The sniffer keeps the captured packets in memory, 100 KiB by default. Filters decide which packets it captures; without filters, it captures everything on every interface, which on a busy router fills the memory quickly. Captures hold the traffic of your users, so treat the files like other private data.
 
 ## Capture packets and open them in Wireshark

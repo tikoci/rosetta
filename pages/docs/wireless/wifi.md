@@ -70,7 +70,7 @@ Columns: INTERFACE, SSID, MAC-ADDRESS, UPTIME, LAST-ACTIVITY, SIGNAL,
 0 A wifi1  MikroTik  02:00:00:00:02:00  43s  0ms  -18  wpa3-psk   5ghz-ax
 ```
 
-Devices whose default configuration uses the `/interface/wifi/network` menu, such as the hAP be³ Media, have dynamic interfaces that cannot be changed this way. Change the network instead, see Network.
+Interfaces that a network of the `/interface/wifi/network` menu created are dynamic (flag `D`) and cannot be changed this way. Change the network instead, see Network.
 
 ### Reset an interface
 
@@ -175,6 +175,10 @@ Both forms also work in `/interface/wifi/configuration`.
 
 The `/interface/wifi/network` menu describes a Wi-Fi network once (its SSID, security and datapath settings), and RouterOS creates the interfaces for it on every radio the network applies to. Settings per radio, such as the country, go to `/interface/wifi/network/radio`.
 
+:::warning
+The networks have no effect on a radio whose interface is already configured, as in the default configuration. If `/interface/wifi/print` shows your enabled interfaces without the flag `D`, add your home network here first and then convert the radios, as described in Converting to/from network-managed Wi-Fi. To keep the existing Wi-Fi and only add another network, add a virtual interface instead, see [Add a network for smart home devices](./docs/wireless/wifi/configuring-standalone-access-point/#add-a-network-for-smart-home-devices).
+:::
+
 ```ros
 # One network on all radios, with its interfaces in the bridge
 /interface/wifi/network
@@ -204,7 +208,24 @@ Columns: NAME, CONFIGURATION.SSID
 
 A network applies to the radios that match its `labels`. Each radio has a label for its band (`2ghz`, `5ghz`, `6ghz`) and one with its MAC address, and `all` matches every radio. A `-` in front of a label excludes the radios that have it. `extra-labels` in `/interface/wifi/network/radio` adds your own labels to the radios that entry matches. A second network on a radio becomes a virtual interface on it.
 
-For example, a guest network on all radios except 6 GHz, and a network for smart home devices on 2.4 GHz only:
+For example, add a guest network on all radios except 6 GHz, and a network for smart home devices on 2.4 GHz only. The guests get a bridge of their own with its own addresses:
+
+```ros
+/interface/bridge
+add name=bridge-guest
+/ip/address
+add address=192.168.89.1/24 interface=bridge-guest
+/ip/pool
+add name=guest ranges=192.168.89.10-192.168.89.254
+/ip/dhcp-server
+add name=guest interface=bridge-guest address-pool=guest
+/ip/dhcp-server/network
+add address=192.168.89.0/24 gateway=192.168.89.1 dns-server=192.168.89.1
+```
+
+The separate bridge alone does not keep the guests out of the local network, because the router forwards traffic between its networks. Before you give the password to guests, add the firewall rules from [Keep a guest network away from the local network](./docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network). These rules also let the guests use the DNS server of the router, which the default firewall blocks for them.
+
+Then add the two Wi-Fi networks:
 
 ```ros
 /interface/wifi/network/radio
@@ -212,7 +233,8 @@ add labels=2ghz extra-labels=iot
 /interface/wifi/network
 add ssid=Guest labels=-6ghz \
     security.authentication-types=wpa2-psk,wpa3-psk \
-    security.passphrase="passphrase for guests" datapath.bridge=bridge
+    security.passphrase="passphrase for guests" \
+    datapath.bridge=bridge-guest
 add ssid=Home-IoT labels=iot mlo=no \
     security.authentication-types=wpa2-psk \
     security.passphrase="passphrase for smart home devices" \
@@ -240,6 +262,8 @@ Columns: NAME, MASTER-INTERFACE, CONFIGURATION.SSID
 7 MDB  wifi3                             MikroTik          
 ```
 
+To check the guest network, connect a phone to it. It must open web pages, and it must not reach a device of your local network.
+
 Changes in the network menu apply to its interfaces at once. The interfaces of a network cannot be changed in `/interface/wifi`: `set` on them fails with `can not change dynamic interface`.
 
 ### Converting to/from network-managed Wi-Fi
@@ -253,7 +277,7 @@ RouterOS decides what to do with a radio in this order:
 
 A network therefore changes only the radios it already manages and the radios that have only the disabled interface of step 4. Adding a network does not create interfaces on a radio that has an enabled interface of its own or one created by a provisioning rule.
 
-To let the networks manage such radios, remove the provisioning rules and provision the radios again:
+To let the networks manage such radios, first add your home network to the network menu. The next step deletes the Wi-Fi settings of the interfaces, so do it from a computer on an Ethernet port. Remove the provisioning rules and provision the radios again:
 
 ```ros
 /interface/wifi/provisioning/remove [find]

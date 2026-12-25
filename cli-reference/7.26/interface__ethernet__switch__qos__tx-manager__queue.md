@@ -21,9 +21,9 @@ On some device models, due to hardware limitations, enabling ECN on one queue tu
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="*" typ="default"></ArgTableRow>
-<ArgTableRow arg="I" typ="inactive"></ArgTableRow>
-<ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
+<ArgTableRow arg="*" typ="default">Built-in default entry.</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">The entry is inactive.</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-offloaded">The entry is offloaded to the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

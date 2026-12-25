@@ -1,12 +1,14 @@
 # async-data
 
-> RouterOS directory reference for /iot/bluetooth/connections/async-data.
+> Data received from the characteristics that the router is subscribed to with subscribe. clear empties the list. See Bluetooth.
 
 -----------
 
 ## iot/bluetooth/connections/async-data 
 **Package:** iot
 **Type:** Directory
+
+Data received from the characteristics that the router is subscribed to with [`subscribe`](./docs/cli-reference/iot/bluetooth/connections/subscribe/). [`clear`](./docs/cli-reference/iot/bluetooth/connections/async-data/clear/) empties the list. See [Bluetooth](./docs/internet-of-things/bluetooth/).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="pdev" typ="string"></ArgTableRow>

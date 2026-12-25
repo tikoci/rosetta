@@ -43,7 +43,7 @@ Step by step requires two quick steps:
 You can copy "Gateway ID" from the RouterOS settings (`gateway-id` field):
 
 ```routeros
-[admin@MikroTik] > /iot wiliot configuration print
+[admin@MikroTik] > /iot/wiliot/print
                   status: inactive                
               gateway-id: XXXXXXXXX          
                     type: mikrotik-knot-embedded
@@ -51,7 +51,6 @@ You can copy "Gateway ID" from the RouterOS settings (`gateway-id` field):
                spoof-gps: xx                   
                      lat: xx                    
                     long: xx                    
-  token-refresh-handicap: 3600                  
                   server: Wiliot US East        
                  scanner: bt1                   
               advertiser: bt1                   
@@ -80,12 +79,11 @@ From here, you can use "GUI" or "CLI" commands. **The guide shows "CLI" command 
 - Confirm that the device successfully obtained a token, was authorized and connected to the MQTT server with the "**active**" status (`status: active`).
 
 ```routeros
-[admin@MikroTik] > /iot/wiliot/configuration/print
+[admin@MikroTik] > /iot/wiliot/print
                   status: active                  
               gateway-id: XXXXXXXXX           
                     type: mikrotik-knot-embedded
                    owner: xxxx              
-  token-refresh-handicap: 3600                  
                   server: Wiliot US East        
                  scanner: bt1                   
               advertiser: bt1                   
@@ -108,11 +106,15 @@ From here, you can use "GUI" or "CLI" commands. **The guide shows "CLI" command 
 
 **Sub-menu:** `/iot/wiliot`
 
-***note**:* **iot** package is required.
+:::note
+The **iot** package is required.
+:::
 
-| Property | Description |
+The general gateway settings are in the `/iot/wiliot` menu itself. It has these submenus:
+
+| Submenu | Description |
 | :-- | :-- |
-| **configuration** | General Wiliot gateway/bridge settings. |
+| **options** | Token refresh and MQTT log limits. |
 | **servers** | MQTT server configuration. |
 | **bluetooth traffic** | Bluetooth traffic menu. |
 | **mqtt traffic** | MQTT traffic menu. |
@@ -154,27 +156,11 @@ Example:
 /iot/wiliot/set features=gateway
 ```
 
-| Property | Description |
-| :-- | :-- |
-| **advertiser** (Default: bt1) | Select Bluetooth interface which will be used for advertising (relaying commands obtained from the MQTT server). |
-| **scanner** (Default: bt1) | Select Bluetooth interface which will be used for scanning (capturing Pixel's payloads). |
-| **spoof-gps** (*yes \| no*; Default: no) | Choose whether to use manual GPS coordinates, which are going to be delivered to the server. |
-| **lat** (Default: ) | Set GPS latitude value to be included during connection with the server when using "spoof-gps". |
-| **long** (Default: ) | Set GPS longitude value to be included during connection with the server when using "spoof-gps". |
-| **features** (*gateway \| bridge* ; Default: ) | Select a role for the device: gateway. In this mode, the device establishes MQTT connection with the server and forwards scanner's captured IoT Pixel beacons to it. It also advertises commands to the nearby bridges received from the subscribed topic.bridge. In this mode, the device energizes surrounding IoT Pixels (powering them up).**Caution:** `bridge` mode is not implemented yet.  |
-| **server**(Default: ) | Set the server for the MQTT connection. |
+The [`/iot/wiliot`](./docs/cli-reference/iot/wiliot/) reference describes the properties. `scanner` and `advertiser` are `none` by default: set them to the Bluetooth device, for example `bt1`. In `gateway` mode, the device establishes the MQTT connection with the server and forwards the IoT Pixel beacons that the scanner captures; it also advertises commands from the subscribed topic to the nearby bridges. `bridge` mode, which energizes the surrounding IoT Pixels, is not implemented yet.
 
 ### Servers
 
-To change MQTT server's settings:
-
-| Property | Description |
-| :-- | :-- |
-| **address** (Default: ) | IP/domain name address of the MQTT server. |
-| **certificate** (Default: ) | Specify [certificate from certificate store](./docs/authentication-authorization-accounting/certificates.md) to be used for the SSL MQTT connection if required by the server. |
-| **name** (Default: ) | Server's name. |
-| **port** (Default: ) | TCP port used by the MQTT server. |
-| **ssl** (yes \| no; Default: ) | To enable SSL communication with the server. |
+The menu holds the MQTT servers that the gateway can use; the entry `Wiliot US East` is built in. Change a server with `/iot/wiliot/servers/set`. The [`/iot/wiliot/servers`](./docs/cli-reference/iot/wiliot/servers/) reference describes the properties.
 
 ### Bluetooth traffic
 

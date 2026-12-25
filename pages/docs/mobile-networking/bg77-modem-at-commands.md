@@ -93,7 +93,7 @@ If you get the response "+CME ERROR: SIM not inserted" → double-check that the
 The "CFUN" command is used to check the functional mode. There could be different responses to this command.
 
 ```ros
-[Ctrl-A is the prefix key]   
+[Ctrl-A is the prefix key]   
 
 at+cfun?
 +CFUN: 1
@@ -112,7 +112,7 @@ You can manually set the mode to full functionality with the command ***at+cfun=
 The **at+cops?** command is used to check the current network connection.
 
 ```ros
-[Ctrl-A is the prefix key]      
+[Ctrl-A is the prefix key]      
 
 at+cops?
 +cops: 0,0,"LMT",8
@@ -135,7 +135,7 @@ The fourth part of the response represents the technology used. "8" stands for e
 The **at+cops=?** is used to get the list of all available ISPs. This command can take some time (up ~ 1 min) to display the results.
 
 ```ros
-[Ctrl-A is the prefix key]      
+[Ctrl-A is the prefix key]      
 
 at+cops=?
 +cops: (1,"LMT","LMT","24701",9),(2,"LMT","LMT","24701",8),,(0,1,2,3,4),(0,1,2)
@@ -152,7 +152,7 @@ To select ISP automatically, use the command ***at+cops=0***.
 ***at+creg?*** command is used to check the network's registration status.
 
 ```ros
-[Ctrl-A is the prefix key]              
+[Ctrl-A is the prefix key]              
 
 at+creg?
 +CREG: 0,1
@@ -169,7 +169,7 @@ If you have more than 2 values returned, it means that network registration and 
 The ***at+csq*** command returns received signal strength indication (RSSI) and channel bit error (BER) values. This command will return proper values only when the registration in the network is complete.
 
 ```ros
-[Ctrl-A is the prefix key]           
+[Ctrl-A is the prefix key]           
 
 at+csq
 +csq: 25,99
@@ -208,7 +208,7 @@ As per the example/output "***+csq: 25,99***", the result translates to RSSI~63 
 The command returns information about access technology, ISP and band selected. This command will return proper information only when the registration in the network is complete.
 
 ```ros
-[Ctrl-A is the prefix key]              
+[Ctrl-A is the prefix key]              
 
 at+qnwinfo
 +QNWINFO: "eMTC","24701","LTE BAND 20",6300
@@ -223,7 +223,7 @@ As per the example above, you can see that the current module uses "eMTC" (CAT-M
 The command **at+qcsq** returns information about the signal strength of the current ISP connection and the technology used.
 
 ```ros
-[Ctrl-A is the prefix key]                 
+[Ctrl-A is the prefix key]                 
 
 at+qcsq
 +QCSQ: "eMTC",-62,-87,111,-12
@@ -248,7 +248,7 @@ As per the example above, RSSI=-62 dBm, RSRP=-87 dBm, SINR=111(111/5-20)~2 dB, R
 The command is used to check which technology is used to connect to ISP. It is possible for the modem to work only in CAT-M mode, only in NB-IoT mode, or in both.
 
 ```ros
-[Ctrl-A is the prefix key]   
+[Ctrl-A is the prefix key]   
 
 at+qcfg="iotopmode"?
 +QCFG: "iotopmode",2
@@ -265,7 +265,7 @@ To speed up network searching, it is suggested to execute the command ***at+cfun
 This command is used to check which bands/frequencies are currently accepted.
 
 ```ros
-[Ctrl-A is the prefix key]   
+[Ctrl-A is the prefix key]   
 
 at+qcfg="band"?
 +QCFG: "band",0x0,0x100002000000000f0e189f,0x10004200000000090e189f
@@ -327,7 +327,7 @@ You can change the band with the command ***at+qcfg="band",GSM_band,CAT_M_band,N
 To setup module the way so that all bands are supported, use the command:
 
 ```ros
-[Ctrl-A is the prefix key]     
+[Ctrl-A is the prefix key]     
 
 at+qcfg="band",0x0,0x100002000000000f0e189f,0x10004200000000090e189f,1
 
@@ -343,7 +343,7 @@ It is important to understand that data transfer over CAT-M/NB-IoT and GNSS can 
 It is possible to change the priority with the commands:
 
 ```ros
-[Ctrl-A is the prefix key]    
+[Ctrl-A is the prefix key]    
 
 at+qgpscfg="priority",0
 

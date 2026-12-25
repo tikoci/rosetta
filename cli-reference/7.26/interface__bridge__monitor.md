@@ -12,15 +12,15 @@
 <ArgTableRow arg="current-mac-address" typ="macAddr">The current MAC address of the bridge.</ArgTableRow>
 <ArgTableRow arg="bridge-id" typ="composite { prio: num
 , mac: macAddr
- }">The local bridge identifier, in the form bridge-priority.bridge-MAC-address.</ArgTableRow>
+ }">The local bridge identifier, in the form bridge-priority.bridge-MAC-address. On an MLAG peer, it shows the bridge identifier of the primary MLAG node.</ArgTableRow>
 <ArgTableRow arg="root-bridge" typ="bool">Shows whether the bridge is the root bridge of the spanning tree.</ArgTableRow>
 <ArgTableRow arg="root-bridge-id" typ="composite { prio: num
 , mac: macAddr
  }">The root bridge identifier, in the form bridge-priority.bridge-MAC-address.</ArgTableRow>
 <ArgTableRow arg="regional-root-bridge-id" typ="composite { prio: num
 , mac: macAddr
- }">The regional root bridge identifier, in the form bridge-priority.bridge-MAC-address. Only applies when MSTP is enabled.</ArgTableRow>
-<ArgTableRow arg="root-path-cost" typ="num">The total cost of the path to the root bridge.</ArgTableRow>
+ }">The regional root bridge identifier of the CIST inside the MSTP region (MSTI0), in the form bridge-priority.bridge-MAC-address. Only applies when MSTP is enabled.</ArgTableRow>
+<ArgTableRow arg="root-path-cost" typ="num">The total cost of the path to the root bridge. With MSTP, the external path cost to the CIST root bridge, which is 0 when the CIST root bridge is in the same region.</ArgTableRow>
 <ArgTableRow arg="root-port" typ="iface_enum { none:0 }">The port to which the root bridge is connected.</ArgTableRow>
 <ArgTableRow arg="port-count" typ="num">The number of bridge ports.</ArgTableRow>
 <ArgTableRow arg="designated-port-count" typ="num">The number of designated bridge ports.</ArgTableRow>
@@ -43,5 +43,5 @@
 <ArgTableRow arg="registered-vlan-ids" typ="multi { vlan-range: range
  }">The VLAN IDs registered on the bridge interface with the Multiple VLAN Registration Protocol (MVRP).</ArgTableRow>
 <ArgTableRow arg="mlag-state" typ="string">Shows the MLAG connection state: `connected` when ICCP is established, `connecting` while the peers establish or re-establish the connection, or an error such as `peer port not running` when the configured peer port is unavailable.</ArgTableRow>
-<ArgTableRow arg="mlag-active-role" typ="enum (primary | secondary)">The peer with the lowest `priority` acts as the primary device. If the priorities are the same, the peer with the lowest bridge MAC address becomes the primary. The `system-id` of the primary device is used for sending the (R/M)STP BPDU bridge identifier and LACP system ID. The role is shown after a successful MLAG connection.</ArgTableRow>
+<ArgTableRow arg="mlag-active-role" typ="enum (primary | secondary)">The peer with the lowest `mlag-priority` acts as the primary device. If the priorities are the same, the peer with the lowest bridge MAC address becomes the primary. Both peers use the bridge identifier of the primary in (R/M)STP BPDUs and the LACP system ID of the primary for dual-connected bonds. The role is shown after a successful MLAG connection.</ArgTableRow>
 </ArgTable>

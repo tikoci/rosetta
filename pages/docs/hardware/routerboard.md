@@ -1,6 +1,6 @@
 # RouterBOARD
 
-> This page documents the /system/routerboard menu in MikroTik RouterOS, providing hardware and firmware information such as model, serial number, and current/upgrade firmware versions. It includes upgrade instructions...
+> The /system/routerboard menu in RouterOS: hardware and RouterBOOT firmware information, RouterBOOT upgrade, RouterBOOT settings and device mode, preboot etherboot for remote reinstallation, Protected RouterBOOT, and...
 
 # RouterBOARD
 
@@ -9,7 +9,10 @@ On RouterBOARD devices, you can view basic hardware and firmware information fro
 To display this information, run the following command:
 
 ```ros
-[admin@demo.mt.lv] /system/routerboard/print 
+/system/routerboard/print
+```
+
+```text
        routerboard: yes                                                      
              model: CCR2116-12G-4S+                                                                                                
      serial-number: MT123456789                                              
@@ -19,15 +22,15 @@ To display this information, run the following command:
   upgrade-firmware: 7.22.2                          
 ```
 
-Detailed description of each parameter can be found in [CLI reference](./docs/cli-reference/system/routerboard.md).
+Each field is described in the [CLI reference](./docs/cli-reference/system/routerboard.md). The fields depend on the device: some boards also show `board-name` or `revision`.
 
 ## Upgrading RouterBOOT
 
-RouterBOOT upgrades typically include minor improvements to overall RouterBOARD operation. You should keep the firmware up to date.
+RouterBOOT upgrades typically include minor improvements to overall RouterBOARD operation. Keep the firmware up to date.
 
-To check whether an upgrade is available, compare the **current-firmware** and **upgrade-firmware** values under `/system/routerboard`. If **upgrade-firmware** shows a higher version than **current-firmware**, a newer version is ready to be applied.
+To check whether an upgrade is available, compare the `current-firmware` and `upgrade-firmware` values under `/system/routerboard`. If `upgrade-firmware` shows a higher version than `current-firmware`, a newer version is ready to be applied.
 
-### Upgrade Steps
+### Upgrade steps
 
 1. Run the upgrade command:
 
@@ -46,13 +49,23 @@ To check whether an upgrade is available, compare the **current-firmware** and *
    /system/reboot
    ```
 
-After the reboot, verify that **current-firmware** matches **upgrade-firmware**. Matching values confirm the upgrade applied successfully.
+After the reboot, verify that `current-firmware` matches `upgrade-firmware`. Matching values confirm that the upgrade was applied.
 
-## Preboot Etherboot
+To apply the new RouterBOOT automatically after a RouterOS upgrade, set `auto-upgrade=yes` in `/system/routerboard/settings`. The new firmware is applied after an additional reboot.
 
-Preboot etherboot instructs a RouterOS device to search for a Netinstall server on every boot for a specified amount of time, before starting the regular boot process (for example, RouterOS).
+## Change RouterBOOT settings
 
-By default, Etherboot accepts addresses from any BOOTP/DHCP server, but it is possible to lock preboot-etherboot process to aspecific Netinstall server with a specific IP address with [`preboot-etherboot-server`](./docs/cli-reference/system/routerboard/settings/#preboot-etherboot-server) parameter.
+`/system/routerboard/settings` holds the RouterBOOT settings: boot delay, boot device, boot protocol, CPU frequency and others, depending on the device. [Device mode](./docs/system-information-and-utilities/device-mode.md) protects them: unless the `routerboard` feature is enabled in device mode, a change fails with `not allowed by device-mode`. Only `auto-upgrade` can be changed without it. Enabling the `routerboard` feature must be confirmed with physical access: press the reset or mode button, or power-cycle the device, within the activation timeout; the device then reboots. See the device mode page.
+
+```ros
+/system/device-mode/update routerboard=yes
+```
+
+## Preboot etherboot
+
+Preboot etherboot instructs a RouterOS device to search for a Netinstall server on every boot for a specified amount of time (1 to 30 seconds), before starting the regular boot process (for example, RouterOS).
+
+By default, Etherboot accepts addresses from any BOOTP/DHCP server. To lock the preboot etherboot process to a Netinstall server with a specific IP address, set [`preboot-etherboot-server`](./docs/cli-reference/system/routerboard/settings/#preboot-etherboot-server).
 
 When both options are enabled, you can reinstall the device remotely without accessing RouterOS or pressing the reset button.
 
@@ -66,16 +79,17 @@ For example:
 Run:
 
 ```ros
-/system/routerboard/settings/set preboot-etherboot=9s preboot-etherboot-server=10.10.10.100
+/system/routerboard/settings/set preboot-etherboot=9s \
+    preboot-etherboot-server=192.168.99.100
 ```
 
-On every reboot or power cycle, the device attempts to receive an IP address from the Netinstall server with the IP address **10.10.10.100** for **9 seconds**. If no such server is available, the device continues with the normal boot process.
+On every reboot or power cycle, the device attempts to receive an IP address from the Netinstall server with the IP address 192.168.99.100 for 9 seconds. If no such server is available, the device continues with the regular boot process.
 
 :::warning
 If `preboot-etherboot-server` is not specified, the device accepts an IP address from any Netinstall server and enters Etherboot mode, waiting for a reinstall process. DHCP servers are used only if the RouterBOOT `boot-protocol` is set to **dhcp** (the default is **bootp**).
 :::
 
-RouterOS reinstallation does not affect BIOS settings. If preboot-etherboot is enabled, the device continues to attempt Etherboot on every boot.
+RouterOS reinstallation does not affect the RouterBOOT settings. If preboot-etherboot is enabled, the device continues to attempt Etherboot on every boot.
 
 To prevent unintended Etherboot activation without accessing RouterOS, disable any attached Netinstall or DHCP server.
 
@@ -89,31 +103,34 @@ You can enable or disable this setting only from within RouterOS after login. No
 If you forget the RouterOS admin password while Protected RouterBOOT is enabled, the device cannot be recovered without performing a complete reformat.
 :::
 
-### Behavior When Enabled
+### Behavior when enabled
 
 When this setting is active:
 
 - The reset button and reset pin-hole are disabled.
-- The RouterBOOT menu is inaccessible via serial console.
+- The RouterBOOT menu is inaccessible from the serial console.
 - Etherboot (Netinstall) is disabled.
 - You can access the device only through RouterOS with a valid admin password.
 - You can enable or disable this setting only from within RouterOS. No RouterBOOT-level option exists.
 
 :::warning
-If you enable Protected RouterBOOT and forget your RouterOS password, **the device cannot be recovered** through normal means.
+If you enable Protected RouterBOOT and forget your RouterOS password, **the device cannot be recovered** with the usual recovery methods.
 :::
 
-### Enabling or Disabling
+### Enable or disable Protected RouterBOOT
 
-Starting from RouterOS v7, enabling or modifying this setting requires confirmation by pressing the reset or mode button.
+Enabling or changing this setting requires confirmation by pressing the reset or mode button.
 
 You have **60 seconds** to confirm the change.
 
-#### Enable (Example)
+To enable it:
 
 ```ros
-[admin@450] > /system/routerboard/settings/set protected-routerboot=enabled
-[admin@450] > /system/routerboard/settings/print
+/system/routerboard/settings/set protected-routerboot=enabled
+/system/routerboard/settings/print
+```
+
+```text
                         ;;; press button within 60 seconds to confirm
                             protected routerboot enable
               auto-upgrade: no
@@ -131,7 +148,7 @@ You have **60 seconds** to confirm the change.
   reformat-hold-button-max: 10m
 ```
 
-#### Disable (Example)
+To disable it:
 
 ```ros
 /system/routerboard/settings/set protected-routerboot=disabled
@@ -141,7 +158,7 @@ You have **60 seconds** to confirm the change.
 If the button is not pressed within the timeout, the change is not applied.
 :::
 
-### Emergency Reformat (Recovery Method)
+### Emergency reformat (recovery method)
 
 As an emergency recovery option, you can reset the device by holding the reset button during power-on for longer than `reformat-hold-button`, but shorter than `reformat-hold-button-max`.
 
@@ -160,14 +177,14 @@ When triggered, the following actions are performed:
 Reformat on some RouterBOARD devices can take more than 5 minutes.
 :::
 
-### LED Indicator
+### LED indicator
 
 When Protected RouterBOOT is enabled, the LED blinks every second to assist with timing:
 
 - LED off for one second.
 - LED on for one second.
 
-### Support on Older MikroTik Hardware
+### Support on older MikroTik hardware
 
 :::warning
 This section applies only to older devices that display the specific error message described in the following text. Do not modify the bootloader unless that message instructs you to do so.
@@ -179,7 +196,7 @@ The Protected RouterBOOT setting is supported on all modern MikroTik devices. Ho
 
 If you see this message, follow the steps for your RouterOS version.
 
-#### RouterOS v7 — Upgrade Steps
+#### RouterOS v7 upgrade steps
 
 1. [Upgrade or downgrade](./docs/getting-started/installation-and-upgrade/upgrade.md#manual-upgrade) your device to RouterOS **7.19.3** specifically. You can find this release on the [MikroTik download page](https://mikrotik.com/download).
 
@@ -189,24 +206,22 @@ If you see this message, follow the steps for your RouterOS version.
 
 4. When the previous steps are complete, you can upgrade the device to a later RouterOS release.
 
-#### RouterOS v6 — Upgrade Steps
+#### RouterOS v6 upgrade steps
 
 If your device is running RouterOS **v6** and you encounter the same message, follow the steps in the previous section, with these differences:
 
 - Target version: **6.49.7** (instead of 7.19.3)
 - Use the [v6 universal package (all architectures)](https://box.mikrotik.com/f/b062a26b4bd34c55aa52/?dl=1) (instead of the v7 package)
 
-## Mode and Reset Buttons
+## Mode and reset buttons
 
-All MikroTik devices running RouterOS support additional options for the **Reset** button. Select RouterBOARD devices also include a **Mode** button, which you can configure to run a custom script when pressed.
+All MikroTik devices running RouterOS support additional options for the **Reset** button (`/system/routerboard/reset-button`). Select RouterBOARD devices also include a **Mode** button (`/system/routerboard/mode-button`), which you can configure to run a custom script when pressed. On a device without a Mode button (or WPS button), `print` in that button's menu shows no settings. By default, both buttons have no script (`enabled=no`).
 
 :::warning
 Scripts triggered by the Mode or Reset button run with the `ftp`, `reboot`, `read`, `write`, `test`, and `romon` policies. See [script permissions](./docs/developer-guides/scripting/#script-permissions) for more information.
 :::
 
----
-
-### Supported Devices (Mode Button)
+### Supported devices (Mode button)
 
 The following devices support the Mode button:
 
@@ -227,6 +242,7 @@ The following devices support the Mode button:
 - CCR1036-8G-2S+ r2
 - RBD53G-5HacD2HnD (Chateau)
 - RBD53GR-5HacD2HnD (hAP ac³)
+- RBD53iG-5HacD2HnD (hAP ac³)
 - E50UG (hEX)
 - L41G-2axD (hAP ax lite)
 - L009UiGS-RM, L009UiGS-2HaxD-IN
@@ -237,40 +253,38 @@ The following devices support the Mode button:
 - CCR2116-12G-4S+
 - RDS2216-2XG-4S+4XS-2XQ
 
----
-
-### Basic Mode Button Example
+### Basic Mode button example
 
 The following example creates a script and assigns it to the Mode button. When the button is pressed, a message is written to the system log.
 
 ```ros
-/system/script/add name=test-mode-button source={:log info message=("mode button pressed");}
-/system/routerboard/mode-button/set on-event=test-mode-button enabled=yes
+/system/script/add name=test-mode-button \
+    source={:log info message=("mode button pressed");}
+/system/routerboard/mode-button/set on-event=test-mode-button \
+    enabled=yes
 ```
 
----
+### Hold-time option
 
-### Hold-Time Option
-
-You can configure the button to trigger only when held for a specific duration. The following example activates the script when the Mode button is held for 3 to 5 seconds:
+You can configure the button to trigger only when held for a specific duration, from 0 seconds to 1 minute (default `0s..1m`). The following example, with the script from the previous example, activates the script when the Mode button is held for 3 to 5 seconds:
 
 ```ros
-/system/script/add name=test-mode-button source={:log info message=("mode button pressed");}
-/system/routerboard/mode-button/set on-event=test-mode-button hold-time=3..5 enabled=yes
+/system/routerboard/mode-button/set on-event=test-mode-button \
+    hold-time=3..5 enabled=yes
 ```
 
 The Reset button is configured in the same way as the Mode button, but uses a different menu path: `/system/routerboard/reset-button`.
 
 ```ros
-/system/script/add name=test-reset-button source={:log info message=("reset button pressed");}
-/system/routerboard/reset-button/set on-event=test-reset-button hold-time=0..10 enabled=yes
+/system/script/add name=test-reset-button \
+    source={:log info message=("reset button pressed");}
+/system/routerboard/reset-button/set on-event=test-reset-button \
+    hold-time=0..10 enabled=yes
 ```
 
----
+### Toggle LED dark mode with the Mode button
 
-### Example: Toggle LED Dark Mode with the Mode Button
-
-The following script toggles [LED dark mode](./docs/hardware/leds.md#led-settings) on and off each time the Mode button is pressed:
+The following script toggles [LED dark mode](./docs/hardware/leds.md#turn-off-all-leds-led-dark-mode) on and off each time the Mode button is pressed. On a device without LED dark mode, the script fails with `This feature is not supported on this board!`.
 
 ```ros
 /system/script/add name=dark-mode source={
@@ -283,20 +297,20 @@ The following script toggles [LED dark mode](./docs/hardware/leds.md#led-setting
 /system/routerboard/mode-button/set enabled=yes on-event=dark-mode
 ```
 
----
-
-### WPS Button (D53, C53, S53, and H53 Series)
+### WPS button (D53, C53, S53 and H53 series)
 
 RouterBOARD devices in the D53, C53, S53, and H53 series include a configurable **WPS button**. It works the same way as the Mode and Reset buttons: it executes a script when pressed.
 
-#### Basic WPS Button Example
+#### Basic WPS button example
 
 ```ros
-/system/script/add name=test-wps-button source={:log info message=("wps button pressed");}
-/system/routerboard/wps-button/set on-event=test-wps-button hold-time=0..10 enabled=yes
+/system/script/add name=test-wps-button \
+    source={:log info message=("wps button pressed");}
+/system/routerboard/wps-button/set on-event=test-wps-button \
+    hold-time=0..10 enabled=yes
 ```
 
-#### Trigger WPS Pairing with the WPS Button or Mode Button
+#### Trigger WPS pairing with the WPS button or Mode button
 
 The following script initiates WPS push-button pairing on all active Wi-Fi access point interfaces. You can assign it to the WPS button, the Mode button, or both.
 

@@ -44,5 +44,5 @@ Whether the client may connect.
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="last-logged-in" typ="date" unset="1"></ArgTableRow>
 <ArgTableRow arg="last-logged-out" typ="date" unset="1"></ArgTableRow>
-<ArgTableRow arg="match-count" typ="num" unset="1"></ArgTableRow>
+<ArgTableRow arg="match-count" typ="num" unset="1">Number of times the rule matched a client.</ArgTableRow>
 </ArgTable>

@@ -1,42 +1,39 @@
 # Quality of Service
 
-> This documentation introduces Quality of Service (QoS) features in MikroTik RouterOS for devices with Marvell Prestera switch chips, detailing QoS prioritization, traffic shaping, and congestion management. It covers...
+> Switch chip Quality of Service (QoS) on MikroTik devices with Marvell Prestera switch chips: QoS profiles, DSCP and PCP trust, maps, switch rule marking, Tx queues and scheduling, CPU queues, WRED, ECN, PFC and...
 
 # Quality of Service
 
-This document describes **Quality of Service (QoS)** implementation in RouterOS for devices equipped with **[Marvell Prestera switch chips](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md)**.
+This page describes the switch chip **Quality of Service (QoS)** in RouterOS for devices with **[Marvell Prestera switch chips](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md)**. The switch chip applies it to the packets it forwards between switch ports; packets sent to the CPU use separate queues (see To CPU QoS).
 
-QoS is a collection of features in network switches that allows network administrators to prioritize traffic and allocate network resources to ensure that critical data flows smoothly with low latency.
+QoS is a set of switch features that prioritize traffic and share the switch resources, so that critical data flows with low latency.
 
-The primary function of QoS in a network switch is to manage traffic in a way that meets the specific requirements of different types of network applications. For example, voice and video data require low latency and minimal packet loss to ensure high-quality communication, while file transfers and other data applications can tolerate higher levels of latency and packet loss.
+Different applications need different treatment. Voice and video need low latency and little packet loss, while file transfers and other data tolerate more latency and some loss.
 
-QoS works by identifying the type of traffic flowing through the switch and assigning it a priority level based on its requirements. The switch then uses this information to modify packet headers and prioritize traffic flow, ensuring that higher-priority traffic receives preferential treatment over lower-priority traffic.
+The switch identifies the type of each packet and assigns it a priority. It uses the priority to choose the transmit queue, to send higher-priority traffic first, and to set the priority fields in the packet headers.
 
-RouterOS v7.15 or later is required to support all QoS features:
+RouterOS supports these QoS features:
 
 1. **QoS Marking.** QoS profile matching by ingress packet header, then egress header modification according to the assigned QoS profile.
 2. **QoS Enforcement.** Avoid or resolve congestion based on the assigned QoS profile and traffic shaping.
-3. **QoS Policy.** Assign QoS profiles via ACL rules.
+3. **QoS Policy.** Assign QoS profiles with ACL rules.
 4. Active Queue Management: **WRED** (Weighted Random Early Detection), **ECN** notification and processing, **PFC** (Priority-based Flow Control).
 5. Traffic shaping.
 
-## QoS Changes in RouterOS v7.23
+## Automatic settings and lossless traffic
 
-RouterOS v7.23 introduces significant changes to Quality of Service (QoS) offloading. These changes simplify the configuration process and add support for "lossless" traffic classes. Although hardware resources are finite, active queue management using ECN and/or PFC can prevent packet loss when all connected devices support these features and are properly configured. Previous RouterOS versions already supported ECN and PFC, but v7.23 streamlines how you set them up.
+Most QoS settings default to `auto`, so RouterOS picks the settings that work best for the setup. Hardware resources are finite, but active queue management with ECN and PFC can prevent packet loss ("lossless" traffic classes) when all connected devices support these features and are configured for them.
 
 :::info
-Not all devices support lossless traffic. Check the QoS Device Support table.
+Not all devices support lossless traffic. Check the QoS device support table.
 :::
 
-### Configuration Change Summary
+- QoS Settings: `lossless-traffic-class` lists the lossless traffic classes, and `lossless-buffers` reserves queue resources for them. Both can stay `auto`.
+- QoS Monitor: shows the shared pool usage for lossy and lossless traffic separately.
+- Tx Queue: the queues have no shared pool index; RouterOS selects the shared pool from the traffic type (lossy or lossless).
+- QoS Profile: `automap` (on by default) maps the profile's PCP and DSCP values to the profile. RouterOS adds dynamic entries (`D` flag) to `/interface/ethernet/switch/qos/map/ip` and `/interface/ethernet/switch/qos/map/vlan`, so a QoS profile with `dscp=46` applies to packets with DSCP 46 received on trusted ports. A static map entry for the same value replaces the dynamic one.
 
-- QoS Settings: most changes were set to "auto" by default, allowing RouterOS to pick the best known settings for the setup.
-- QoS Settings: added `lossless-traffic-class` and `lossless-buffers`, allowing explicit specification of lossless traffic and the reservation of queue resources for it. The user can leave those fields as "auto" as well.
-- QoS Monitor: displays the shared pool usage for lossy and lossless separately.
-- Tx Queue: removed shared pool index. RouterOS automatically selects the shared pool based on the traffic type (lossy or lossless).
-- QoS Profile: added automapping to the specified PCP and DSCP values (enabled by default). For example, adding a QoS profile with DSCP=46 automatically applies the profile to traffic received from trusted ports.
-
-## QoS Terminology
+## QoS terminology
 
 This section defines the key terms and abbreviations used throughout this documentation:
 
@@ -44,23 +41,23 @@ This section defines the key terms and abbreviations used throughout this docume
 - **ACL** - Access Control List, a set of switch rules used to filter network traffic based on specified criteria.
 - **AQM** - Active Queue Management, a congestion control mechanism that manages traffic flow by dropping or marking packets before queue overflow occurs.
 - **DSCP** - Differentiated Services Code Point, a 6-bit field in the IP header used to prioritize network traffic.
-- **ECN** - Explicit Congestion Notification, a mechanism that allows routers to signal congestion to endpoints devices without dropping packets.
-- **ETS** - Enhanced Transmission Selection, a traffic scheduling method that uses weighted round-robin to allocate bandwidth among multiple queues groups.
+- **ECN** - Explicit Congestion Notification, a mechanism that allows routers to signal congestion to endpoint devices without dropping packets.
+- **ETS** - Enhanced Transmission Selection, a traffic scheduling method that uses weighted round-robin to allocate bandwidth among the queues of a group.
 - **PCP** - Priority Code Point, a 3-bit field in the VLAN header used to prioritize traffic within a VLAN.
 - **PFC** - Priority-based Flow Control (IEEE 802.1Qbb), a flow control mechanism that pauses traffic on specific priority queues to prevent packet loss.
 - **RoCE** - RDMA over Converged Ethernet, a protocol that enables remote direct memory access over Ethernet networks.
 - **WRED** - Weighted Random Early Detection, a congestion avoidance mechanism that randomly drops packets as a queue approaches capacity.
 - **/in/eth/sw/** - A CLI shortcut for `/interface/ethernet/switch/`.
 
-## QoS Enhancements in new generation Marvell Prestera Switch Chips
+## QoS enhancements in new generation Marvell Prestera switch chips
 
-MikroTik devices with new generation Marvell Prestera switch chips (e.g. CRS8xx series running the [switch-marvell package](./docs/getting-started/installation-and-upgrade/packages.md#extra-packages) offer a new approach in QoS enforcement. Previous models required making a tradeoff between guaranteed and shared Tx queue buffers. By increasing the shared buffer percentage, the device can absorb larger traffic bursts, but at the same time, one congested port can occupy all shared buffers, limiting the QoS capabilities of other ports. Using the new generation switch chips enables the best of both worlds by introducing **Dynamic Buffers**. A switch chip dynamically adjusts port and queue buffer limits based on the current congestion level. If there is no congestion within the device, a single port can absorb a large burst of traffic, preventing packet loss. When the Tx queue size increases across multiple ports, the device reduces per-port and per-queue limits, enforcing fair use of shared resources while ensuring enough buffers for non-congested queues to continue forwarding traffic. The entire process is automated, requiring zero configuration from the user.
+MikroTik devices with new generation Marvell Prestera switch chips (for example, the CRS8xx series, which runs the [switch-marvell package](./docs/getting-started/installation-and-upgrade/packages.md#extra-packages)) offer a new approach to QoS enforcement. Previous models required making a tradeoff between guaranteed and shared Tx queue buffers. By increasing the shared buffer percentage, the device can absorb larger traffic bursts, but at the same time, one congested port can occupy all shared buffers, limiting the QoS capabilities of other ports. Using the new generation switch chips enables the best of both worlds by introducing **Dynamic Buffers**. A switch chip dynamically adjusts port and queue buffer limits based on the current congestion level. If there is no congestion within the device, a single port can absorb a large burst of traffic, preventing packet loss. When the Tx queue size increases across multiple ports, the device reduces per-port and per-queue limits, enforcing fair use of shared resources while ensuring enough buffers for non-congested queues to continue forwarding traffic. The entire process is automated, requiring zero configuration from the user.
 
-Another improvement in the new generation Marvell Prestera switch chips is eliminating the shortage of enqueued packet descriptors for storing control data. The previous generation devices had Packet Cap and Use stats. When a device received a burst of small packets, it could start tail-dropping packets due to hitting Packet Cap, even though it had enough queue buffers to store the payload. The new generation devices ensure there is always enough memory to store control data, leaving the Dynamic Buffer size as the only limiting factor. That's why there are no Packet Cap/Use stats in the new generation devices.
+Another improvement in the new generation Marvell Prestera switch chips is eliminating the shortage of enqueued packet descriptors for storing control data. The previous generation devices had Packet Cap and Use stats. When a device received a burst of small packets, it could start tail-dropping packets due to hitting Packet Cap, even though it had enough queue buffers to store the payload. The new generation devices ensure there is always enough memory to store control data, leaving the Dynamic Buffer size as the only limiting factor. For this reason, the new generation devices have no Packet Cap/Use stats.
 
 New generation devices require QoS HW Offloading to be enabled at all times (**qos-hw-offloading=yes**). RouterOS ignores user requests to disable it while keeping the field for backward compatibility.
 
-## QoS Device Support
+## QoS device support
 
 <WideTable>
 
@@ -87,53 +84,56 @@ New generation devices require QoS HW Offloading to be enabled at all times (**q
 <sup>**2**</sup> Due to hardware limitations, some switch chip models may experience temporary traffic flow disruption while reading or polling QoS port/queue usage data.  
 <sup>**3**</sup> Usage data for individual queues on a port is unavailable; only the aggregate total usage for the entire physical port can be accessed.
 
-## Applications and Usage Examples
+## Applications and usage examples
 
----
+### Basic configuration example
 
-### Basic Configuration Example
+This example configures one QoS level for VoIP (IP telephony) on top of the standard best-effort class. It uses a CRS326-24G-2S+ with this setup:
 
-This example demonstrates how to configure a single QoS level for VoIP (IP Telephony) on top of the standard Best Effort class. The configuration uses a CRS326-24G-2S+ device with the following setup:
+- All ports are bridged and use [VLAN filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering).
+- `sfp-sfpplus2` is a VLAN trunk to another switch.
+- `ether2` to `ether9` connect IP phones.
+- `ether10` to `ether24` connect other hosts.
 
-- All ports are bridged and use **[vlan-filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering)**;
-- sfp-sfpplus1 serves as a VLAN trunk connected to another switch;
-- ether1 through ether9 are dedicated ports for IP phones;
-- ether10 through ether24 are standard ports for host connection.
-
-First, define a QoS profile. This profile specifies the DSCP and PCP values that will be applied to forwarded packets on egress:
+First, define a QoS profile. The profile sets the traffic class (the transmit queue) and the DSCP and PCP values for forwarded packets on egress:
 
 ```ros
 /interface/ethernet/switch/qos/profile
 add dscp=46 name=voip pcp=5 traffic-class=5
 ```
 
-Next, assign the VoIP QoS profile to the dedicated ports for IP phones. This applies the profile to ingress traffic on these ports. All other Ethernet ports will use the default profile (where dscp=0 and pcp=0):
+Next, assign the `voip` profile to the IP phone ports. The profile applies to the packets received on these ports. All other Ethernet ports use the `default` profile (`dscp=0`, `pcp=0`):
 
 ```ros
 /interface/ethernet/switch/qos/port
-set ether1 profile=voip
-set ether2 profile=voip
-set ether3 profile=voip
-set ether4 profile=voip
-set ether5 profile=voip
-set ether6 profile=voip
-set ether7 profile=voip
-set ether8 profile=voip
-set ether9 profile=voip
+set ether2,ether3,ether4,ether5,ether6,ether7,ether8,ether9 profile=voip
 ```
 
-The trunk port receives both types of QoS traffic. To differentiate between them, enable trust-l3 and trust-l2:
+The trunk port receives both types of traffic. To tell them apart, trust the DSCP and PCP fields of the received packets:
 
 ```ros
 /interface/ethernet/switch/qos/port
-set sfp-sfpplus1 trust-l3=trust trust-l2=trust
+set sfp-sfpplus2 trust-l3=trust trust-l2=trust
 ```
 
-:::note
-If you are running RouterOS version 7.23 or later, the VLAN priority and IP DSCP mapping is created automatically, so this step is not required. If you are using an earlier RouterOS version, you must manually create the VLAN priority and IP DSCP mapping with the QoS profile:
-:::
+The `voip` profile maps DSCP 46 and PCP 5 to itself (`automap=yes`, the default), so trusted ports need no map entries. The maps show the dynamic entries:
 
-```routeros
+```ros
+[admin@MikroTik] > /interface/ethernet/switch/qos/map/ip/print
+Flags: D - DYNAMIC; H - HW-OFFLOADED
+Columns: MAP, DSCP, PROFILE
+#    MAP      DSCP  PROFILE
+0 DH default    46  voip   
+[admin@MikroTik] > /interface/ethernet/switch/qos/map/vlan/print
+Flags: D - DYNAMIC; H - HW-OFFLOADED
+Columns: MAP, PCP, DEI-ONLY, PROFILE
+#    MAP      PCP  DEI-ONLY  PROFILE
+0 DH default    5  no        voip   
+```
+
+To map other values to the profile, or to use a profile with `automap=no`, add static map entries:
+
+```ros
 /interface/ethernet/switch/qos/map/ip
 add dscp=46 profile=voip
 
@@ -141,46 +141,47 @@ add dscp=46 profile=voip
 add pcp=5 profile=voip
 ```
 
-You can verify the port QoS settings using the `print` command:
+Check the port QoS settings:
 
 ```ros
-[admin@MikroTik] /interface/ethernet/switch/qos/port/print
-Column: NAME, SWITCH, PROFILE, MAP, TRUST-L2, TRUST-L3
- # NAME          SWITCH   PROFILE  MAP      TRUST-L2  TRUST-L3  TX-MANAGER
- 0 ether1        switch1  voip     default  ignore    ignore    default
- 1 ether2        switch1  voip     default  ignore    ignore    default
- 2 ether3        switch1  voip     default  ignore    ignore    default
- 3 ether4        switch1  voip     default  ignore    ignore    default
- 4 ether5        switch1  voip     default  ignore    ignore    default
- 5 ether6        switch1  voip     default  ignore    ignore    default
- 6 ether7        switch1  voip     default  ignore    ignore    default
- 7 ether8        switch1  voip     default  ignore    ignore    default
- 8 ether9        switch1  voip     default  ignore    ignore    default
- 9 ether10       switch1  default  default  ignore    ignore    default
-10 ether11       switch1  default  default  ignore    ignore    default
-11 ether12       switch1  default  default  ignore    ignore    default
-12 ether13       switch1  default  default  ignore    ignore    default
-13 ether14       switch1  default  default  ignore    ignore    default
-14 ether15       switch1  default  default  ignore    ignore    default
-15 ether16       switch1  default  default  ignore    ignore    default
-16 ether17       switch1  default  default  ignore    ignore    default
-17 ether18       switch1  default  default  ignore    ignore    default
-18 ether19       switch1  default  default  ignore    ignore    default
-19 ether20       switch1  default  default  ignore    ignore    default
-20 ether21       switch1  default  default  ignore    ignore    default
-21 ether22       switch1  default  default  ignore    ignore    default
-22 ether23       switch1  default  default  ignore    ignore    default
-23 ether24       switch1  default  default  ignore    ignore    default
-24 sfp-sfpplus1  switch1  default  default  trust     ignore    default
-25 sfp-sfpplus2  switch1  default  default  ignore    ignore    default
-26 switch1-cpu   switch1   
+[admin@MikroTik] > /interface/ethernet/switch/qos/port/print
+Flags: R - RUNNING
+Columns: NAME, SWITCH, PROFILE, MAP, TRUST-L2, TRUST-L3, TX-MANAGER
+ #   NAME          SWITCH   PROFILE  MAP      TRUST-L2  TRUST-L3  TX-MANAGER
+ 0 R ether1        switch1  default  default  ignore    ignore    default   
+ 1 R ether2        switch1  voip     default  ignore    ignore    default   
+ 2 R ether3        switch1  voip     default  ignore    ignore    default   
+ 3   ether4        switch1  voip     default  ignore    ignore    default   
+ 4   ether5        switch1  voip     default  ignore    ignore    default   
+ 5   ether6        switch1  voip     default  ignore    ignore    default   
+ 6   ether7        switch1  voip     default  ignore    ignore    default   
+ 7   ether8        switch1  voip     default  ignore    ignore    default   
+ 8   ether9        switch1  voip     default  ignore    ignore    default   
+ 9   ether10       switch1  default  default  ignore    ignore    default   
+10   ether11       switch1  default  default  ignore    ignore    default   
+11   ether12       switch1  default  default  ignore    ignore    default   
+12   ether13       switch1  default  default  ignore    ignore    default   
+13   ether14       switch1  default  default  ignore    ignore    default   
+14   ether15       switch1  default  default  ignore    ignore    default   
+15   ether16       switch1  default  default  ignore    ignore    default   
+16   ether17       switch1  default  default  ignore    ignore    default   
+17   ether18       switch1  default  default  ignore    ignore    default   
+18   ether19       switch1  default  default  ignore    ignore    default   
+19   ether20       switch1  default  default  ignore    ignore    default   
+20   ether21       switch1  default  default  ignore    ignore    default   
+21   ether22       switch1  default  default  ignore    ignore    default   
+22   ether23       switch1  default  default  ignore    ignore    default   
+23   ether24       switch1  default  default  ignore    ignore    default   
+24 R sfp-sfpplus1  switch1  default  default  ignore    ignore    default   
+25 R sfp-sfpplus2  switch1  default  default  trust     trust     default   
+26 R switch1-cpu   switch1  default  default  keep      keep      default   
 ```
 
-With this configuration, incoming packets on port ether1 through ether9 are marked with a Priority Code Point (PCP) value of 5 and a Differentiated Services Code Point (DSCP) value of 46. Incoming packets on port ether10 through ether24 are marked with PCP and DSCP value of 0. When packets are received on the sfp-sfpplus1 port, any packets with a PCP value of 5 retain their PCP value of 5 and DSCP value of 46, while all other packets are marked with PCP and DSCP value of 0.
+With this configuration, packets received on `ether2` to `ether9` are marked with PCP 5 and DSCP 46, and packets received on `ether10` to `ether24` with PCP 0 and DSCP 0. Packets received on `sfp-sfpplus2` with PCP 5 keep PCP 5 and get DSCP 46, while all other packets are marked with PCP 0 and DSCP 0.
 
 ## Dante
 
-Starting from RouterOS v7.15, all MikroTik QoS-capable devices are compatible with Dante audio networking.
+All QoS-capable MikroTik devices are compatible with Dante audio networking.
 
 Dante hardware uses the following DSCP/Diffserv priority values for traffic prioritization:
 
@@ -192,7 +193,7 @@ Dante hardware uses the following DSCP/Diffserv priority values for traffic prio
 
 This example assumes the switch is using its default configuration, which includes a default bridge interface with all Ethernet interfaces added as bridge ports. Any of these interfaces can be used for Dante.
 
-First, create QoS profiles to match Dante traffic classes. There is already a pre-existing "default" profile that corresponds to Dante's None priority.
+First, create QoS profiles for the Dante traffic classes. The built-in `default` profile corresponds to Dante's None priority.
 
 ```ros
 /interface/ethernet/switch/qos/profile
@@ -200,13 +201,7 @@ add name=dante-ptp dscp=56 pcp=7 traffic-class=7
 add name=dante-audio dscp=46 pcp=5 traffic-class=5
 ```
 
-If you are running RouterOS version 7.23 or later, the IP DSCP mapping is created automatically, so this step is not required. If you are using an earlier RouterOS version, create a QoS mapping to match QoS profile based on DSCP values:
-
-```ros
-/interface/ethernet/switch/qos/map/ip
-add dscp=56 profile=dante-ptp
-add dscp=46 profile=dante-audio
-```
+The profiles map DSCP 56 and 46 to themselves (`automap`), so no `/interface/ethernet/switch/qos/map/ip` entries are needed.
 
 Configure the hardware queue to enforce QoS on Dante traffic:
 
@@ -216,20 +211,21 @@ set [find where traffic-class=7] schedule=strict-priority
 set [find where traffic-class=5] schedule=strict-priority
 ```
 
-Dante's High and Medium priority traffic is scheduled in strict priority order. The device transmits time-critical PTP packets until queue7 is empty, then proceeds with audio (queue5). Other traffic is transmitted only when PTP and audio queues are empty.
+Dante's High and Medium priority traffic is scheduled in strict priority order. The device transmits time-critical PTP packets until queue7 is empty, then audio (queue5). Other traffic is transmitted only when the PTP and audio queues are empty.
 
-The next step is to enable trust mode for incoming Layer 3 packets (IP DSCP field):
+Then trust the DSCP field of received IP packets on all ports, and keep the DSCP value in forwarded packets:
 
 ```ros
 /interface/ethernet/switch/qos/port
 set [find] trust-l3=keep
 ```
 
-When using Dante in multicast mode, it is beneficial to enable IGMP snooping on the switch. This feature directs traffic only to ports with subscribed devices, preventing unnecessary flooding. Additionally, enabling an IGMP querier (if not already enabled on another device in the same LAN), adjusting query interval, and activating fast-leave can further optimize multicast performance.
+When Dante runs in multicast mode, enable [IGMP snooping](./docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md) on the bridge. The switch then sends the multicast traffic only to the ports with subscribed devices instead of flooding it. Also enable an IGMP querier (unless another device in the LAN already is one), set the query interval, and turn on fast leave:
 
 ```ros
 /interface/bridge
-set [find name=bridge] igmp-snooping=yes multicast-querier=yes query-interval=60s
+set [find name=bridge] igmp-snooping=yes multicast-querier=yes \
+    query-interval=60s
 
 /interface/bridge/port
 set [find] fast-leave=yes
@@ -239,7 +235,7 @@ set [find] fast-leave=yes
 
 RoCE enables direct memory access to remote storage systems over Ethernet networks without involving the host CPU. This significantly reduces latency and CPU overhead, making RoCE ideal for high-performance computing and data center environments. RoCE also allows a converged network where various services (such as data storage, networking, and multimedia) run over a single Ethernet infrastructure, simplifying network management and reducing the cost and complexity of maintaining separate networks.
 
-RoCE achieves this through the use of **ECN** and **PFC** mechanisms. These features help prevent network congestion and packet loss, ensuring reliable, lossless communication. See the [device feature table](./docs/bridging-and-switching/quality-of-service.md#qos-device-support) for compatible switches. Any switch that has ECN and PFC as supported is compatible with RoCE. While the switch can support a RoCE environment, the end hosts must also be compatible with the RoCE protocol and equipped with RDMA-capable network interface cards (NICs).
+RoCE achieves this through the use of **ECN** and **PFC** mechanisms. These features help prevent network congestion and packet loss, ensuring reliable, lossless communication. See the QoS device support table for compatible switches. Any switch that has ECN and PFC as supported is compatible with RoCE. While the switch can support a RoCE environment, the end hosts must also be compatible with the RoCE protocol and equipped with RDMA-capable network interface cards (NICs).
 
 There are two main versions of RoCE. RoCEv1 operates as an Ethernet link layer protocol and uses Ethertype 0x8915. RoCEv2 works over standard IP networks, using UDP destination port number 4791. ECN bits in the IP header are marked to signal network congestion, and a Congestion Notification Packet (CNP) is used to acknowledge congestion to the sender. For traffic prioritization, DSCP 26 is used for RoCEv2 traffic, while DSCP 48 is used for CNPs.
 
@@ -255,7 +251,7 @@ add dscp=26 name=roce traffic-class=3
 add dscp=48 name=cnp traffic-class=6
 ```
 
-The default queue schedule needs no changes (see [Traffic Prioritization](./docs/bridging-and-switching/quality-of-service/#traffic-prioritization)). Traffic class 3 is in the high-priority group, ahead of traffic class 1 in the low-priority group, so the switch sends RoCEv2 packets first. Traffic class 6 has strict priority, so CNPs reach the senders without waiting behind data.
+The default queue schedule needs no changes (see Traffic prioritization). Traffic class 3 is in the high-priority group, ahead of traffic class 1 in the low-priority group, so the switch sends RoCEv2 packets first. Traffic class 6 has strict priority, so CNPs reach the senders without waiting behind data.
 
 On a converged network, traffic in the default class, such as user traffic, waits while RoCEv2 traffic fills a link. To give it an equal share instead, put traffic class 1 in the high-priority group with the same weight as traffic class 3 (ETS). When both classes have packets waiting, the switch then sends one packet from each in turn. Either class can still use the whole link while the other one is idle.
 
@@ -277,7 +273,7 @@ add name=pfc-tc3 rx=yes traffic-class=3 tx=yes \
     pause-threshold=10% resume-threshold=5%
 ```
 
-With these thresholds, the switch pauses a port when the packets it received fill 10% of the lossless buffer pool, and lets the port send again 5% below that. The switch pauses only the ports that send to a congested port, as long as the whole lossless buffer pool stays below its global limit. At that limit, it pauses all ports with a PFC profile at the same time (global XOFF). On switch chips without Dynamic Buffers, keep the pause threshold at 25% or less, so that the pool stays below the limit (see [Priority-based Flow Control (PFC)](./docs/bridging-and-switching/quality-of-service/#priority-based-flow-control-pfc)).
+With these thresholds, the switch pauses a port when the packets it received fill 10% of the lossless buffer pool, and lets the port send again 5% below that. The switch pauses only the ports that send to a congested port, as long as the whole lossless buffer pool stays below its global limit. At that limit, it pauses all ports with a PFC profile at the same time (global XOFF). On switch chips without Dynamic Buffers, keep the pause threshold at 25% or less, so that the pool stays below the limit (see Priority-based flow control (PFC)).
 
 Turn on ECN marking for traffic class 3. When the queue grows, the switch marks RoCEv2 packets, the receiving host answers with CNPs, and the senders slow down before the switch has to pause them. The queues stay short, and the switch sends fewer pause frames. The switch marks packets with its WRED mechanism, where WRED would drop them, so `wred-threshold=high` makes it start to mark as early as the configuration allows. In this configuration, the threshold applies only to ECN marking: no queue drops packets with WRED.
 
@@ -288,7 +284,7 @@ set [find traffic-class=3] ecn=yes
 set wred-threshold=high
 ```
 
-ECN does not replace PFC: without PFC, the switch and the hosts drop packets under congestion. A queue with `ecn=yes` is lossless only for ECN-capable packets (see [Explicit Congestion Notification (ECN)](./docs/bridging-and-switching/quality-of-service/#explicit-congestion-notification-ecn)).
+ECN does not replace PFC: without PFC, the switch and the hosts drop packets under congestion. A queue with `ecn=yes` is lossless only for ECN-capable packets (see Explicit congestion notification (ECN)).
 
 Set Layer3 trust mode (`trust-l3=keep`) on the switch ports of the RoCEv2 hosts and assign the PFC profile. The example uses 100 Gbit/s QSFP28 ports. Change the port names to match your interfaces.
 
@@ -333,15 +329,13 @@ On a working configuration, `tx-pause` grows on the ports of the sending hosts, 
 
 For complete switch and host configurations for a cluster of NVIDIA DGX Spark units, with and without PFC, see [NVIDIA DGX Spark clusters](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/).
 
-## QoS Marking
+## QoS marking
 
----
+### Map ranges
 
-### Understanding Map Ranges
+A map entry can list several PCP or DSCP values and ranges, so related values share one entry instead of one entry per value.
 
-To avoid defining every possible PCP and DSCP mapping individually, RouterOS allows you to specify multiple values or ranges for PCP and DSCP when creating QoS profile mappings.
-
-In this example, PCP values 0 and 2 use the default QoS profile, values 1 and 3-4 use the streaming profile, value 5 uses the voip profile, and values 6-7 use the control profile:
+In this example, PCP values 0 and 2 use the `default` QoS profile, values 1 and 3-4 use the `streaming` profile, value 5 uses the `voip` profile, and values 6-7 use the `control` profile. The three profiles must exist:
 
 ```ros
 /interface/ethernet/switch/qos/map/vlan
@@ -350,11 +344,22 @@ add pcp=5 profile=voip
 add pcp=6-7 profile=control
 ```
 
-This approach simplifies configuration by grouping related priority values together rather than creating separate mappings rules for each individual value.
+```ros
+[admin@MikroTik] > /interface/ethernet/switch/qos/map/vlan/print
+Flags: H - HW-OFFLOADED
+Columns: MAP, PCP, DEI-ONLY, PROFILE
+#   MAP      PCP  DEI-ONLY  PROFILE  
+0 H default  1    no        streaming
+             3-4                     
+1 H default  5    no        voip     
+2 H default  6-7  no        control  
+```
 
-### Understanding Port, Profile, and Map relation
+On the 98DX3236 switch chip, which supports only the built-in `default` map, a user-defined map is accepted but stays inactive (`I` flag).
 
-Each switch port has Layer2 and Layer3 trust settings that will change how ingress packets are classified into QoS profiles and what PCP and DSCP values will be used. Below are tables that describe all possible options:
+### Port, profile, and map relation
+
+Each switch port has Layer 2 and Layer 3 trust settings (`trust-l2`, `trust-l3`) that decide how received packets are classified into QoS profiles and which PCP and DSCP values forwarded packets carry. The default for both is `ignore`. The tables list all combinations:
 
 | **qos-trust-l2** | **qos-trust-l3** | Behavior |
 | :-- | :-- | :-- |
@@ -366,7 +371,7 @@ Each switch port has Layer2 and Layer3 trust settings that will change how ingre
 | **trust** | **keep** | The same as **trust+trust**, but the original DSCP value is preserved in forwarded/routed packets. |
 | **keep** | **ignore** | Trust the Layer 2 header but ignore L3. If an ingress packet is VLAN-tagged, use the PCP field from the VLAN header for QoS profile lookup (see `/in/eth/sw/qos/map/vlan`). If the lookup fails (no QoS profiles are mapped to the given PCP value), the **default** QoS profile is used. The switch port's **profile** field is used only for untagged traffic. If the packet is VLAN-tagged on both ingress and egress, the original PCP value is kept. |
 | **keep** | **trust** | Trust both headers, but Layer 3 has higher precedence. In the case of an IP packet, use the DSCP field for QoS profile lookup (see `/in/eth/sw/qos/map/ip`). If the DSCP-to-QoS lookup fails, use the **default** profile. If the packet is not an IP packet but is VLAN-tagged, use the PCP field from the VLAN header for QoS profile lookup (see `/in/eth/sw/qos/map/vlan`).  If the VLAN-to-QoS lookup fails, use the **default** QoS profile. Non-IP untagged packets use the switch port's **profile**. If the packet is VLAN-tagged on both ingress and egress, the original PCP value is kept. The DSCP value in forwarded/routed packets is set from the selected QoS profile. |
-| **keep** | **keep** | Trust both headers, but Layer 3 has higher precedence. In the case of an IP packet, use the DSCP field for QoS profile lookup (see `/in/eth/sw/qos/map/ip`). If the DSCP-to-QoS lookup fails, use the **default** profile. If the packet is not an IP packet but is VLAN-tagged, use the PCP field from the VLAN header for QoS profile lookup (see `/in/eth/sw/qos/map/vlan`).  If the VLAN-to-QoS lookup fails, use the **default** QoS profile. Non-IP untagged packets use the switch port's **profile**. Keep both the original PCP and/or DSCP values intact in cases of VLAN-tagged and/or IP packets, respectively. |
+| **keep** | **keep** | Trust both headers, but Layer 3 has higher precedence. In the case of an IP packet, use the DSCP field for QoS profile lookup (see `/in/eth/sw/qos/map/ip`). If the DSCP-to-QoS lookup fails, use the **default** profile. If the packet is not an IP packet but is VLAN-tagged, use the PCP field from the VLAN header for QoS profile lookup (see `/in/eth/sw/qos/map/vlan`).  If the VLAN-to-QoS lookup fails, use the **default** QoS profile. Non-IP untagged packets use the switch port's **profile**. Keep the original PCP of VLAN-tagged packets and the original DSCP of IP packets. |
 
 <WideTable>
 
@@ -388,21 +393,23 @@ Each switch port has Layer2 and Layer3 trust settings that will change how ingre
 
 <sup>**1**</sup> Applies only when ingress traffic is untagged, but the egress interface requires the frames to be VLAN-tagged.
 
-### QoS Marking via Switch Rules (ACL)
+### QoS marking with switch rules (ACL)
 
-Starting from **RouterOS v7.15**, you can assign QoS profiles to network traffic using Switch Rules (ACL). This method allows for flexible traffic classification based on various packet attributes.
+Switch rules (ACL) can assign QoS profiles with `new-qos-profile`. This method allows flexible traffic classification based on various packet attributes.
 
 The following example assigns a QoS profile based on the source MAC address:
 
 ```ros
 /interface/ethernet/switch/rule
-add new-qos-profile=stream port=ether1,ether2 src-mac-address=00:01:02:00:00:00/FF:FF:FF:00:00:00 switch=switch1
-add new-qos-profile=voip port=ether1,ether2 src-mac-address=04:05:06:00:00:00/FF:FF:FF:00:00:00 switch=switch1
+add switch=switch1 ports=ether1,ether2 new-qos-profile=streaming \
+    src-mac-address=00:01:02:00:00:00/FF:FF:FF:00:00:00
+add switch=switch1 ports=ether1,ether2 new-qos-profile=voip \
+    src-mac-address=04:05:06:00:00:00/FF:FF:FF:00:00:00
 ```
 
-## QoS Enforcement
+## QoS enforcement
 
-### Hardware Queues
+### Hardware queues
 
 Each switch port has eight hardware transmission (Tx) queues (queue0 through queue7). Each queue corresponds to a traffic class (tc0 through tc7) defined by a [QoS profile](./docs/cli-reference/interface/ethernet/switch/qos/profile.md). When a packet enters the switch, it receives a QoS profile assignment, which determines the traffic class and consequently selects the appropriate egress queue for transmission.
 
@@ -429,7 +436,7 @@ The separation keeps the control plane responsive when data traffic saturates th
 TO_CPU traffic uses only two priorities. `queue1` is the highest, unlike the eight port queues where `queue7` is the highest. The port QoS profile, DSCP, and PCP marking of an ingress packet do not affect which TO_CPU queue the packet uses.
 :::
 
-#### Default High-Priority Traffic
+#### Default high-priority traffic
 
 The switch assigns the high-priority CPU queue to control traffic trapped by these traffic types:
 
@@ -454,7 +461,7 @@ RouterOS also creates dynamic ACL rules with `cpu-high-priority=yes` for feature
 
 All other packets sent to the CPU use `queue0`.
 
-#### Viewing TO_CPU Counters
+#### View TO_CPU counters
 
 The `switch-cpu` port reports per-queue counters in the [QoS port statistics](./docs/cli-reference/interface/ethernet/switch/qos/port.md):
 
@@ -473,23 +480,29 @@ Queue0 counters growing while queue1 counters stay flat mean that data traffic i
 On boards with several CPU lanes, the same field prints one value per lane. To monitor the changes live, use:
 
 ```ros
-/interface/ethernet/switch/qos/port/print stats proplist=name,tx-queue0-packet,tx-queue1-packet interval=1s where name~"cpu"
+/interface/ethernet/switch/qos/port/print stats interval=1s \
+    proplist=name,tx-queue0-packet,tx-queue1-packet where name~"cpu"
 ```
 
-#### Prioritizing Management Access with ACL Rules
+#### Prioritize management access with ACL rules
 
 A Layer 2 loop or a broadcast storm can saturate the CPU with data traffic and make the switch unreachable. Prioritize the management traffic so you can still log in, find the cause, and stop the loop. The following rules put SSH and WinBox traffic received on `ether1` into the high-priority CPU queue:
 
 ```ros
-/interface/ethernet/switch/rule/add switch=switch1 ports=ether1 protocol=tcp dst-port=22 redirect-to-cpu=yes cpu-high-priority=yes
-/interface/ethernet/switch/rule/add switch=switch1 ports=ether1 protocol=tcp dst-port=8291 redirect-to-cpu=yes cpu-high-priority=yes
+/interface/ethernet/switch/rule
+add switch=switch1 ports=ether1 protocol=tcp dst-port=22 \
+    redirect-to-cpu=yes cpu-high-priority=yes
+add switch=switch1 ports=ether1 protocol=tcp dst-port=8291 \
+    redirect-to-cpu=yes cpu-high-priority=yes
 ```
 
 Replace `ether1` with the port where management traffic enters the switch. Use `copy-to-cpu=yes` instead of `redirect-to-cpu=yes` when the packet must also be forwarded to its destination.
 
-You can use the same rule structure to prioritize dynamic routing protocol traffic, such as OSPF or BGP. `cpu-high-priority=yes` requires `redirect-to-cpu=yes` or `copy-to-cpu=yes` in the same rule, otherwise RouterOS rejects the rule.
+The same rule structure prioritizes dynamic routing protocol traffic, such as OSPF or BGP. `cpu-high-priority=yes` requires `redirect-to-cpu=yes` or `copy-to-cpu=yes` in the same rule; otherwise RouterOS rejects the rule with `failure: cpu-high-priority requires copy-to-cpu=yes or redirect-to-cpu=yes`.
 
-## Hardware Resources
+The packets that a rule sends to the high-priority queue count in `tx-queue1-packet` of the CPU port, and the rule's own counters are in `/interface/ethernet/switch/rule/print stats`.
+
+## Hardware resources
 
 The switch chip has limited hardware resources (memory). Two main hardware resources are relevant to QoS operations:
 
@@ -508,7 +521,7 @@ RouterOS abstracts low-level hardware details, allowing resource limits to be co
 Modifying any hardware resource allocation parameter at runtime causes a temporary device halt during which no packets can be enqueued or transmitted. Temporary packet loss is expected while the device is forwarding traffic.
 :::
 
-## Resource Saving (Previous Generation Devices)
+## Resource saving (previous generation devices)
 
 :::info
 This section applies only to devices that do **not** support **Dynamic Buffers**.
@@ -531,7 +544,7 @@ When configuring the `tx-manager` setting for a QSFP+ or QSFP28 interface, you m
 The four sub-interfaces share one hardware port, so the port `usage` values are the same for all of them. The port `stats` counters are kept per sub-interface.
 :::
 
-## Traffic Prioritization
+## Traffic prioritization
 
 The hardware supports two types of traffic transmission prioritization:
 
@@ -540,35 +553,38 @@ The hardware supports two types of traffic transmission prioritization:
 
 **Strict Priority** queuing is straightforward. If the highest priority queue (Q7) has packets, those are transmitted first. When Q7 is empty, packets from Q6 get transmitted, and so on. The packets from the lowest priority queue (Q0) are transmitted only if all other queues are empty.
 
-The downside of strict prioritization is increased latency in lower queues while "overprioritizing" higher queues. Suppose the acceptable latency of TC5 is 20ms, TC3 - 50ms. Traffic appearing in Q5 gets immediately transmitted due to the strict priority of the queue, adding extra latency to every packet in the lower queues (Q4..Q0). A packet burst in Q5 (e.g., a start of a voice call) may temporarily "paralyze" Q3, increasing TC3 latencies over the acceptable 50ms (or even causing packet drops due to a full queue) while TC5 packets get transmitted at &lt;1ms (way below the 20ms limit). Slightly sacrificing TC5 latency by transmitting TC3 packets in between would make everybody happy. That is what **ETS** is for.
+The downside of strict prioritization is increased latency in lower queues while "overprioritizing" higher queues. Suppose the acceptable latency of TC5 is 20ms, TC3 - 50ms. Traffic appearing in Q5 gets immediately transmitted due to the strict priority of the queue, adding extra latency to every packet in the lower queues (Q4..Q0). A packet burst in Q5 (for example, the start of a voice call) may temporarily "paralyze" Q3, increasing TC3 latencies over the acceptable 50ms (or even causing packet drops due to a full queue) while TC5 packets get transmitted at &lt;1ms (way below the 20ms limit). Transmitting some TC3 packets in between costs TC5 a little latency and keeps both classes within their limits. That is what **ETS** is for.
 
-**Enhanced Transmission Selection (ETS)** schedules traffic for transmission from multiple queues (group members) in a weighted round-robin manner. A queue's weight sets the number of packets transmitted from the queue in each round. For example, if Q2, Q1, and Q0 are the group members, and their weights are 3, 2, and 1, respectively, the scheduler transmits 3 packets from Q2, 2 from Q1, and 1 from Q0. The actual transmission order in each round of the above example is "Q2, Q1, Q0, Q2, Q1, Q2" - for even fairer scheduling.
+**Enhanced Transmission Selection (ETS)** schedules traffic for transmission from multiple queues (group members) in a weighted round-robin manner. A queue's weight sets the number of packets transmitted from the queue in each round. For example, if Q2, Q1, and Q0 are the group members with weights 3, 2 and 1, the scheduler transmits 3 packets from Q2, 2 from Q1, and 1 from Q0. The actual transmission order in each round of the above example is "Q2, Q1, Q0, Q2, Q1, Q2" - for even fairer scheduling.
 
-There are two hardware groups: `low-priority-group` and `high-priority-group`. There is a strict priority ordering between the two groups: the low-priority-group transmits only when *all* queues in the high-priority-group are empty. However, it is possible to use only one group for all queues.
+There are two hardware groups: `low-priority-group` and `high-priority-group`. There is a strict priority ordering between the two groups: the low-priority-group transmits only when *all* queues in the high-priority-group are empty. All queues can also use only one group.
 
-The default (built-in) RouterOS queue setup is listed below. Q3-Q5 share the bandwidth within the high-priority group, where packets are transmitted while Q6 and Q7 are empty. Q0-Q2 are the members of the low-priority-group, where packets are transmitted while Q3-Q7 are empty.
+The default (built-in) RouterOS queue setup is: Q3-Q5 share the bandwidth within the high-priority group, where packets are transmitted while Q6 and Q7 are empty. Q0-Q2 are the members of the low-priority-group, where packets are transmitted while Q3-Q7 are empty.
 
 ```ros
-[admin@MikroTik] /interface/ethernet/switch/qos/tx-manager/queue> print 
+[admin@MikroTik] > /interface/ethernet/switch/qos/tx-manager/queue/print
+Flags: I - INACTIVE, H - HW-OFFLOADED
 Columns: TX-MANAGER, TRAFFIC-CLASS, SCHEDULE, WEIGHT, QUEUE-BUFFERS, USE-SHARED-BUFFERS
-#  TX-MANAGER  TRAFFIC-CLASS  SCHEDULE             WEIGHT  QUEUE-BUFFERS  USE-SHARED-BUFFERS
-0  default     0              low-priority-group   1       auto           no                
-1  default     1              low-priority-group   2       auto           yes                
-2  default     2              low-priority-group   3       auto           yes                
-3  default     3              high-priority-group  3       auto           yes               
-4  default     4              high-priority-group  4       auto           yes               
-5  default     5              high-priority-group  5       auto           yes               
-6  default     6              strict-priority              auto           yes               
-7  default     7              strict-priority              auto           yes 
+#   TX-MANAGER  TRAFFIC-CLASS  SCHEDULE             WEIGHT  QUEUE-BUFFERS  USE-SHARED-BUFFERS
+0 I default                 0  low-priority-group        1  auto           no                
+1 H default                 1  low-priority-group        2  auto           yes               
+2 I default                 2  low-priority-group        3  auto           yes               
+3 I default                 3  high-priority-group       3  auto           yes               
+4 I default                 4  high-priority-group       4  auto           yes               
+5 I default                 5  high-priority-group       5  auto           yes               
+6 I default                 6  strict-priority              auto           yes               
+7 I default                 7  strict-priority              auto           yes               
 ```
+
+On a CRS326-24G-2S+, a queue is inactive (`I`) while no QoS profile uses its traffic class, so with only the `default` profile, only queue 1 is active.
 
 :::tip
 It is recommended that all group members are adjacent to each other.
 :::
 
-## Active Queue Management (AQM)
+## Active queue management (AQM)
 
-### Weighted Random Early Detection (WRED)
+### Weighted random early detection (WRED)
 
 WRED is a congestion control mechanism that operates on a per-queue basis. It signals congestion events to end-point devices by dropping packets before queue overflow occurs. WRED relies on rate throttling mechanisms in end-points that respond to packet loss, such as TCP/IP.
 
@@ -576,7 +592,7 @@ WRED uses a randomized packet drop algorithm to anticipate congestion events and
 
 WRED can be enabled or disabled per queue in each Tx Manager. Disable WRED for lossless traffic classes. There is also no reason to enable WRED on high-speed ports where congestion should not occur in the first place.
 
-The behavior is controlled via the WRED threshold (`wred-threshold` in [`/interface/ethernet/switch/qos/settings`](./docs/cli-reference/interface/ethernet/switch/qos/settings/)): a margin below the queue's full shared buffer limit (cap). How the switch applies it depends on the switch chip.
+The behavior is controlled by the WRED threshold (`wred-threshold` in [`/interface/ethernet/switch/qos/settings`](./docs/cli-reference/interface/ethernet/switch/qos/settings/)): a margin below the queue's full shared buffer limit (cap). How the switch applies it depends on the switch chip.
 
 On switch chips without Dynamic Buffers, enabling WRED on a queue lowers its shared cap by the margin, so that enough buffers remain for the other queues. The `queueX-shared-packet-cap` and `queueX-shared-byte-cap` values in `/interface/ethernet/switch/qos/port/print usage` show the lowered cap. Random packet drops begin when queue usage exceeds it:
 
@@ -612,16 +628,19 @@ add name=tcp-wred traffic-class=2 pcp=0 dscp=0
 
 # move TCP traffic to queue2
 /interface/ethernet/switch/rule
-add new-qos-profile=tcp-wred ports=ether1,ether2,ether3,ether4 protocol=tcp switch=switch1
+add switch=switch1 ports=ether1,ether2,ether3,ether4 protocol=tcp \
+    new-qos-profile=tcp-wred
 
 # set the same scheduling priority (weight) between queue1 and queue2
 # apply WRED only to queue2 - TCP traffic
-/interface/ethernet/switch/qos/tx-manager/queue/
-set [find where traffic-class=1] weight=2 schedule=low-priority-group use-shared-buffers=yes wred=no
-set [find where traffic-class=2] weight=2 schedule=low-priority-group use-shared-buffers=yes wred=yes
+/interface/ethernet/switch/qos/tx-manager/queue
+set [find where traffic-class=1] schedule=low-priority-group weight=2 \
+    use-shared-buffers=yes wred=no
+set [find where traffic-class=2] schedule=low-priority-group weight=2 \
+    use-shared-buffers=yes wred=yes
 ```
 
-## Explicit Congestion Notification (ECN)
+## Explicit congestion notification (ECN)
 
 Certain switch chip models support hardware-level ECN marking for IP packets, compliant with RFC 3168. The switch chip marks packets with its WRED mechanism: instead of dropping packets during congestion, it marks them with the CE (Congestion Experienced, binary 11) flag in the ECN field. Only ECN-capable IP packets can receive this mark—those with the ECN field value set to ECT(1) or ECT(0) (binary 01 or 10). Non-ECN-capable transport packets (ECN=00) are never marked. If a packet already carries the CE mark (ECN=11), it retains this designation regardless of whether the device experiences congestion.
 
@@ -638,7 +657,7 @@ A packet receives the CE mark when **all** of the following conditions are met:
 3. The egress port's Tx Queue has **ecn=yes** enabled and uses shared buffers (**use-shared-buffers=yes**).
 4. Queue usage exceeds the shared buffer capacity: `queueX-packet-use > queueX-shared-packet-cap` or `queueX-byte-use > queueX-shared-byte-cap`. On switch chips with Dynamic Buffers, the queue reaches the fill level that `wred-threshold` sets.
 
-ECN marking uses the WRED threshold as WRED drops do (see [Weighted Random Early Detection (WRED)](./docs/bridging-and-switching/quality-of-service/#weighted-random-early-detection-wred)), also on queues with `wred=no`. On switch chips without Dynamic Buffers, enabling ECN on a queue lowers its shared cap by the margin, and the chance of a mark grows with the queue usage above the lowered cap. A higher `wred-threshold` starts the marking sooner, so the senders slow down earlier, except in the configurations where the settings start marking at the same point. ECN marking does not need WRED drops on the queue.
+ECN marking uses the WRED threshold as WRED drops do (see Weighted random early detection (WRED)), also on queues with `wred=no`. On switch chips without Dynamic Buffers, enabling ECN on a queue lowers its shared cap by the margin, and the chance of a mark grows with the queue usage above the lowered cap. A higher `wred-threshold` starts the marking sooner, so the senders slow down earlier, except in the configurations where the settings start marking at the same point. ECN marking does not need WRED drops on the queue.
 
 :::danger
 ECN prevents drops of ECN-capable packets, so queue usage may exceed WRED thresholds if the traffic sender does not respond to congestion notification in time.
@@ -646,13 +665,17 @@ ECN prevents drops of ECN-capable packets, so queue usage may exceed WRED thresh
 
 ECN marking protects only ECN-capable packets. When a queue has **ecn=yes**, the switch treats its non-ECT traffic (ECN=00) as lossy, also when the queue belongs to a lossless traffic class. These packets are dropped under congestion before the switch pauses the senders with PFC. Set **ecn=yes** on a queue only when its senders mark their packets as ECT(0) or ECT(1). A queue that carries both, for example RDMA traffic marked by the hosts and unmarked bulk TCP, is lossless only for the marked packets.
 
-## Priority-based Flow Control (PFC)
+## Priority-based flow control (PFC)
 
 Priority-based Flow Control (PFC) enables lossless operation for up to eight traffic classes, ensuring that congestion in one traffic class does not pause traffic in other classes. This allows loss-sensitive traffic types to coexist with loss-tolerant traffic types on the same network.
 
 PFC-capable switch chips comply with IEEE 802.1Qbb PFC standard, meaning they can generate and respond to PFC frames. When congestion occurs on an egress port, the source port transmits a PFC frame for the affected traffic class. The generated PFC frames use timer value 0xFFFF for pause (XOFF) and 0x0 for resume (XON), with the appropriate bit set in the priority enable vector. On the receiving end, the PFC frame pauses the specific priority queues on the destination port for the duration specified in the PFC frame.
 
-In RouterOS, PFC configuration is organized into profiles. Each port can be assigned to a specific PFC profile, which defines the traffic classes to enable PFC on, the pause and resume thresholds for sending XOFF and XON frames respectively, and whether the assigned ports should transmit and/or receive PFC frames.
+In RouterOS, PFC configuration is organized into profiles. Each port can be assigned to a specific PFC profile, which defines the traffic classes to enable PFC on, the pause threshold for sending XOFF frames, the resume threshold for sending XON frames, and whether the assigned ports should transmit and/or receive PFC frames.
+
+A port assigned a PFC profile (except the builtin `disabled` profile) uses PFC instead of IEEE 802.3x flow control, so the `tx-flow-control` and `rx-flow-control` settings of [`/interface/ethernet`](./docs/wired-connections/ethernet.md) do not apply. The `disabled` profile leaves the 802.3x flow control settings in effect.
+
+On switches running the [switch-marvell package](./docs/getting-started/installation-and-upgrade/packages.md#extra-packages), use PFC instead of IEEE 802.3x flow control even when only one traffic class is used and all traffic goes through one queue. Use IEEE 802.3x flow control only as a backward-compatibility option when the device on the other end does not support PFC.
 
 When congestion occurs on an egress port, PFC is triggered on the ingress port. Shared buffers must be used to associate the amount of ingress traffic with the packets waiting in Tx queues. For each PFC-enabled traffic class, set **use-shared-buffers=yes** on the corresponding Tx queue.
 
@@ -664,7 +687,7 @@ When selecting pause and resume thresholds, account for the delay in transmittin
 
 Each pause threshold applies to one ingress port. The switch also limits the fill level of the whole lossless buffer pool. When the pool reaches this global limit, the switch pauses all ports with a PFC profile at the same time (global XOFF), including ports that send nothing to the congested port. The global XOFF is a last resort against packet drops. Choose thresholds that keep the pool below the global limit, so that the switch pauses only the ports that send to a congested port:
 
-- On switch chips without **Dynamic Buffers** (see the QoS Device Support table), the per-port limits do not scale with the number of congested ports, so RouterOS sets a conservative global limit to prevent buffer overflow. Keep each pause threshold below 50% of the pool, preferably at 25% or less.
+- On switch chips without **Dynamic Buffers** (see the QoS device support table), the per-port limits do not scale with the number of congested ports, so RouterOS sets a conservative global limit to prevent buffer overflow. Keep each pause threshold below 50% of the pool, preferably at 25% or less.
 - On switch chips with **Dynamic Buffers**, the per-port limits shrink as more ports congest, and the global XOFF triggers only at a much higher pool fill level.
 - The buffer use of ports that congest at the same time adds up. For example, two ports with a 50% pause threshold that hold 40% of the pool each stay below their own threshold, but together they fill 80% of the pool and trigger the global XOFF. Lower the thresholds when several such ports can congest at the same time.
 
@@ -673,6 +696,8 @@ The default thresholds, `auto`, are chosen to work in most configurations. Thres
 PFC receive needs the egress rate of all associated queues to calculate the pause time. For a PFC-enabled traffic class without a set rate, the switch uses the link speed. The derived rate is in `egress-rate-queueX-actual` (replace X with the queue number) in `/interface/ethernet/switch/qos/port/print detail`, and the field appears once a PFC profile enables the traffic class. That rate is not stored in the configuration, so it does not appear in `export`. A rate set with `egress-rate-queueX` overrides the link speed and is the rate PFC receive uses. For example, PFC on traffic class 3 on two 10 Gbit/s ports works with no rate set:
 
 ```routeros
-/interface/ethernet/switch/qos/priority-flow-control/add name=pfctc3 traffic-class=3 rx=yes
-/interface/ethernet/switch/qos/port/set sfp-sfpplus1,sfp-sfpplus2 pfc=pfctc3
+/interface/ethernet/switch/qos/priority-flow-control
+add name=pfctc3 traffic-class=3 rx=yes
+/interface/ethernet/switch/qos/port
+set sfp-sfpplus1,sfp-sfpplus2 pfc=pfctc3
 ```

@@ -1,0 +1,33 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/><span>Installation and Upgrade</span></a><li class=breadcrumbs__item><span class=breadcrumbs__link>Install</span><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/install/chr-installation/><span>CHR: Installation</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>CHR: Troubleshooting</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">CHR: Troubleshooting</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=ipv6-does-not-work-through-a-linux-bridge>IPv6 does not work through a Linux bridge<a href=#ipv6-does-not-work-through-a-linux-bridge class=hash-link aria-label="Direct link to IPv6 does not work through a Linux bridge" title="Direct link to IPv6 does not work through a Linux bridge" translate=no>​</a></h2>
+<p>If the Linux bridge of the host has IGMP snooping enabled and IPv6 traffic does not pass, disable
+IGMP snooping on the bridge. IGMP snooping interferes with the MLD packets (multicast) of IPv6 and
+keeps them from passing through the bridge. For the bridge <code>vmbr0</code>, run on the host:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token builtin class-name" style="color:hsl(35, 99%, 36%)">echo</span><span class="token plain"> </span><span class="token parameter variable" style="color:hsl(221, 87%, 60%)">-n</span><span class="token plain"> </span><span class="token number" style="color:hsl(35, 99%, 36%)">0</span><span class="token plain"> </span><span class="token operator" style="color:hsl(221, 87%, 60%)">></span><span class="token plain"> /sys/class/net/vmbr0/bridge/multicast_snooping</span><br/></div></code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=traffic-from-a-vlan-eoip-or-bridge-interface-does-not-leave-the-host>Traffic from a VLAN, EoIP or bridge interface does not leave the host<a href=#traffic-from-a-vlan-eoip-or-bridge-interface-does-not-leave-the-host class=hash-link aria-label="Direct link to Traffic from a VLAN, EoIP or bridge interface does not leave the host" title="Direct link to Traffic from a VLAN, EoIP or bridge interface does not leave the host" translate=no>​</a></h2>
+<p><strong>Problem:</strong> After you configure a software interface (VLAN, EoIP, bridge and similar) on the CHR,
+the router stops passing data to the outside world.</p>
+<p><strong>Solution:</strong> Check the security settings of the virtual switch in your hypervisor or cloud
+platform. Make sure that it lets through:</p>
+<ul>
+<li class="">frames with other MAC addresses than the one of the virtual adapter,</li>
+<li class="">frames with VLAN tags.</li>
+</ul>
+<p>Change the settings as needed: for example, enable MAC address spoofing or allow a range of MAC
+addresses. For VLAN interfaces, you can usually set the allowed VLAN IDs or a range of them.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=vlans-on-the-hypervisor>VLANs on the hypervisor<a href=#vlans-on-the-hypervisor class=hash-link aria-label="Direct link to VLANs on the hypervisor" title="Direct link to VLANs on the hypervisor" translate=no>​</a></h2>
+<p>CHR does not control VLAN tagging outside the virtual machine. It processes only the VLAN tags that
+it receives from the virtual network adapter. On some hypervisors, configure the VLANs on the
+hypervisor side before you use them in the CHR:</p>
+<ul>
+<li class="">VMware ESXi: enable promiscuous mode (see <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/esxi/>CHR: VMware ESXi Installation</a>).</li>
+<li class="">Hyper-V: Microsoft documentation,
+<a href=https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/configure-virtual-local-area-networks-for-hyper-v target=_blank rel="noopener noreferrer" class="">Configure virtual local area networks for Hyper-V</a>,
+and for a VLAN trunk to the virtual machine,
+<a href="https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmnetworkadaptervlan?view=windowsserver2025-ps" target=_blank rel="noopener noreferrer" class="">Set-VMNetworkAdapterVlan</a>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=vmware-tools-and-guest-agents>VMware Tools and guest agents<a href=#vmware-tools-and-guest-agents class=hash-link aria-label="Direct link to VMware Tools and guest agents" title="Direct link to VMware Tools and guest agents" translate=no>​</a></h2>
+<p>CHR does not support VMware Tools or any guest agent integration.
+Guest-level automation, for example running scripts inside the CHR through VMware Tools, VIX or
+the vSphere APIs, is not available. The hypervisor can use only its basic functions on the CHR,
+such as power management and resource allocation.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/chr/>chr</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/vlan/>vlan</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/igmp/>igmp</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/security-settings/>security-settings</a></ul></div></div></footer></article>

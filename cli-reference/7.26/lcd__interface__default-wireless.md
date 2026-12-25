@@ -1,6 +1,6 @@
 # default-wireless
 
-> RouterOS command reference for /lcd/interface/default-wireless.
+> Marks a wireless interface as the default wireless interface; the entry gets the W flag. Refused for an interface that is not wireless. See LCD touchscreen.
 
 -----------
 
@@ -8,3 +8,5 @@
 **Conditions:** !smips
 **Syscap:** lcd
 **Type:** Command
+
+Marks a wireless interface as the default wireless interface; the entry gets the `W` flag. Refused for an interface that is not wireless. See [LCD touchscreen](./docs/hardware/lcd-touchscreen/).

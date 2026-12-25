@@ -1,6 +1,6 @@
 # display
 
-> RouterOS command reference for /lcd/interface/display.
+> Selects the interface that the Stats screen shows; the entry gets the D flag. See LCD touchscreen.
 
 -----------
 
@@ -8,3 +8,5 @@
 **Conditions:** !smips
 **Syscap:** lcd
 **Type:** Command
+
+Selects the interface that the Stats screen shows; the entry gets the `D` flag. See [LCD touchscreen](./docs/hardware/lcd-touchscreen/).

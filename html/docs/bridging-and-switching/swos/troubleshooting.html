@@ -1,0 +1,74 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/bridging-and-switching/><span>Bridging and Switching</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/bridging-and-switching/swos/><span>Introduction to SwitchOS (SwOS)</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Cannot upgrade SwOS</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Cannot upgrade SwOS</h1></header>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=overview>Overview<a href=#overview class=hash-link aria-label="Direct link to Overview" title="Direct link to Overview" translate=no>​</a></h2>
+<p>MikroTik switches that support SwOS store two separate firmware images in flash memory: a <strong>main</strong> (active) image and a <strong>backup</strong> image. The boot menu calls the backup image <em>primary SwOS</em>, and its version number ends with the letter <code>p</code>. Under normal operation, the device boots from the main image. When a firmware upgrade is initiated — either automatically via the web interface or manually via file upload — the device writes the new image to the main slot and reboots into it.</p>
+<p>Upgrade failures typically occur due to one of the following:</p>
+<ul>
+<li class="">Incorrect firmware file selected (wrong model or firmware branch)</li>
+<li class="">Interrupted write operation leaving the main image corrupted</li>
+<li class="">Network connectivity issue preventing the automatic download from reaching MikroTik servers (the web browser downloads the firmware file and passes it to the switch, so the computer with the browser needs Internet access)</li>
+<li class="">On dual-boot devices: device-mode policy restricting OS transitions</li>
+</ul>
+<p>SwOS-only devices and dual-boot devices require different recovery procedures, described separately below.</p>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=before-you-begin>Before You Begin<a href=#before-you-begin class=hash-link aria-label="Direct link to Before You Begin" title="Direct link to Before You Begin" translate=no>​</a></h2>
+<blockquote>
+<p><strong>Warning:</strong> The reset button procedure described in this article will erase the active configuration and load factory defaults. Export a configuration backup from the <strong>System</strong> tab before proceeding.</p>
+</blockquote>
+<p>Confirm which firmware file you need before attempting a manual upgrade. Each switch series uses a dedicated firmware binary — cross-series firmware files are not interchangeable and will be rejected or cause a boot failure. The correct file for your device can be found at:</p>
+<p><a href=https://mikrotik.com/download target=_blank rel="noopener noreferrer" class="">mikrotik.com Software download centre</a></p>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=resolution>Resolution<a href=#resolution class=hash-link aria-label="Direct link to Resolution" title="Direct link to Resolution" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=swos-only-devices-css-series>SwOS-only Devices (CSS series)<a href=#swos-only-devices-css-series class=hash-link aria-label="Direct link to SwOS-only Devices (CSS series)" title="Direct link to SwOS-only Devices (CSS series)" translate=no>​</a></h3>
+<p>These devices do not run RouterOS and have no serial console boot menu. Recovery relies on the hardware backup firmware stored in a protected flash partition.</p>
+<p><strong>Step 1 — Attempt manual firmware upload</strong></p>
+<p>Navigate to the <strong>Upgrade</strong> tab in the SwOS web interface, select the correct <code>.bin</code> firmware file for your device model under <strong>Manual Upgrade</strong>, and select <strong>Upgrade</strong>. Do not interrupt power during the write process. After the upload completes, the device will reboot automatically. Reload the web interface and verify the firmware version shown as <strong>Current Installed Version</strong> in the <strong>Upgrade</strong> tab.</p>
+<p><strong>Step 2 — Boot into backup firmware via hardware reset</strong></p>
+<p>If the manual upload fails or the device becomes unreachable after the upgrade attempt, the backup (primary) firmware can be force-loaded using the reset button:</p>
+<ol>
+<li class="">Disconnect power from the device.</li>
+<li class="">Hold the <strong>Reset</strong> button and reapply power.</li>
+<li class="">Continue holding the button for approximately 5 seconds until the device completes its boot sequence.</li>
+<li class="">Release the button.</li>
+</ol>
+<p>The device will load the backup firmware and apply the factory default configuration. It will be accessible at <strong>192.168.88.1</strong> or at a DHCP-assigned address.</p>
+<p><strong>Step 3 — Reattempt manual firmware upload</strong></p>
+<p>Once the device is accessible on the backup firmware, repeat the manual upgrade procedure from Step 1. The backup firmware environment provides a clean state from which the upgrade is more likely to succeed.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=backup-image-is-running>Backup image is running<a href=#backup-image-is-running class=hash-link aria-label="Direct link to Backup image is running" title="Direct link to Backup image is running" translate=no>​</a></h3>
+<p>When the device runs the backup image, the web interface shows the message "A backup version of SwOS is running, update SwOS for full functionality." and the version number in the <strong>Upgrade</strong> tab ends with the letter <code>p</code>. Install the main image from the <strong>Upgrade</strong> tab.</p>
+<p>If the backup image has the same version as the latest release, the automatic check reports "SwOS is up to date" and the <strong>Download & Upgrade</strong> button stays disabled. In that case, download the <code>.bin</code> file of the model's firmware family and install it with <strong>Manual Upgrade</strong>. The file name has <code>css</code> in it for CRS models too: a CRS326-24G-2S+ takes <code>swos-css326-&lt;version>.bin</code>.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=dual-boot-devices-crs-series>Dual-Boot Devices (CRS series)<a href=#dual-boot-devices-crs-series class=hash-link aria-label="Direct link to Dual-Boot Devices (CRS series)" title="Direct link to Dual-Boot Devices (CRS series)" translate=no>​</a></h3>
+<p>Dual-boot devices store both SwOS and RouterOS and can boot into either operating system. This provides additional recovery paths, including upgrade via the RouterOS CLI.</p>
+<p><strong>Step 1 — Attempt manual firmware upload</strong></p>
+<p>As with SwOS-only devices, first attempt a manual upgrade via the <strong>Upgrade</strong> tab in the SwOS web interface using the correct firmware file for your device.</p>
+<p><strong>Step 2 — Boot into backup SwOS via serial console</strong></p>
+<p>If the manual upload fails, connect to the device using a serial console cable with the following parameters:</p>
+<table><thead><tr><th>Parameter<th>Value<tbody><tr><td>Baud rate<td>115200<tr><td>Data bits<td>8<tr><td>Stop bits<td>1<tr><td>Parity<td>None<tr><td>Flow control<td>None</table>
+<p>At the boot menu prompt, select:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">p - boot primary SwOS</span><br/></div></code></pre></div></div>
+<p>This loads the factory backup SwOS image. Once the device is accessible, reattempt the manual firmware upload as described in Step 1.</p>
+<p><strong>Step 3 — Boot into RouterOS via reset button (no console access)</strong></p>
+<p>If no serial console port is available or no cable is at hand, the device can be forced into RouterOS using the reset button:</p>
+<ol>
+<li class="">With the device powered on, press and hold the <strong>Reset</strong> button.</li>
+<li class="">Hold until the user LED begins to flash (approximately 5 seconds).</li>
+<li class="">Release the button.</li>
+</ol>
+<p>The device will reset the RouterOS configuration to factory defaults and boot into RouterOS.</p>
+<blockquote>
+<p><strong>Warning:</strong> This procedure resets the RouterOS configuration. Ensure a RouterOS configuration backup exists before proceeding if the device was previously running RouterOS.</p>
+</blockquote>
+<p><strong>Step 4 — Upgrade SwOS from RouterOS CLI</strong></p>
+<p>Once booted into RouterOS, SwOS can be upgraded directly without using the web interface. The following command fetches and installs the latest available SwOS firmware for the device:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command-root builtin" style="color:hsl(119, 34%, 47%)">/system</span><span class="token plain"> swos </span><span class="token menu-name builtin" style="color:hsl(119, 34%, 47%)">upgrade</span><br/></div></code></pre></div></div>
+<p>Internet access is required for this command to resolve and download the correct firmware package from MikroTik's update servers. Verify connectivity before executing.</p>
+<p><strong>Step 5 — Device-mode restriction</strong></p>
+<p>The <code>device-mode</code> policy restricts OS transitions between SwOS and RouterOS on dual-boot hardware. If the upgrade command fails or OS switching is blocked, explicitly permit the transition with:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/system/device-mode/update</span><span class="token plain"> </span><span class="token property" style="color:hsl(5, 74%, 59%)">routerboard</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token boolean" style="color:hsl(35, 99%, 36%)">yes</span><br/></div></code></pre></div></div>
+<p>This command must be executed in RouterOS before re-attempting the SwOS upgrade or switching back to SwOS. Confirm the change with physical access to the device (a button press or a power cycle), as described in <a class="" href=/docs/system-information-and-utilities/device-mode/>Device mode</a>.</p>
+<p><strong>Step 6 — Return to SwOS</strong></p>
+<p>After the SwOS firmware has been successfully updated from RouterOS, set the default boot target back to SwOS and reboot the device:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command-root builtin" style="color:hsl(119, 34%, 47%)">/system</span><span class="token plain"> routerboard </span><span class="token menu-name builtin" style="color:hsl(119, 34%, 47%)">settings</span><span class="token plain"> </span><span class="token keyword" style="color:hsl(301, 63%, 40%)">set</span><span class="token plain"> </span><span class="token property" style="color:hsl(5, 74%, 59%)">boot-os</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">swos</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"></span><span class="token command-root builtin" style="color:hsl(119, 34%, 47%)">/system</span><span class="token plain"> reboot</span><br/></div></code></pre></div></div>
+<p>The device will restart and load the newly installed SwOS firmware.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/swos/>swos</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/switchos/>switchos</a></ul></div></div></footer></article>

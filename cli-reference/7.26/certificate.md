@@ -31,11 +31,11 @@
 <ArgTableRow arg="digest-algorithm" typ="enum (md5 | sha1 | sha256 | sha384 | sha512)">Hash algorithm of the certificate signature. Default: `sha256`.</ArgTableRow>
 <ArgTableRow arg="trusted" typ="bool">Whether services trust the certificate as an authority. A self-signed authority created on the router and an imported certificate are trusted by default. A certificate issued by an authority on the router is not.</ArgTableRow>
 <ArgTableRow arg="common-name" typ="string">Common name (CN) of the subject.</ArgTableRow>
-<ArgTableRow arg="organization" typ="string"></ArgTableRow>
-<ArgTableRow arg="unit" typ="string"></ArgTableRow>
-<ArgTableRow arg="locality" typ="string"></ArgTableRow>
-<ArgTableRow arg="state" typ="string"></ArgTableRow>
-<ArgTableRow arg="country" typ="string"></ArgTableRow>
+<ArgTableRow arg="organization" typ="string">Organization (O) of the subject.</ArgTableRow>
+<ArgTableRow arg="unit" typ="string">Organizational unit (OU) of the subject.</ArgTableRow>
+<ArgTableRow arg="locality" typ="string">Locality (L) of the subject, for example a city.</ArgTableRow>
+<ArgTableRow arg="state" typ="string">State or province (ST) of the subject.</ArgTableRow>
+<ArgTableRow arg="country" typ="string">Country (C) of the subject, a two-letter code such as `LV`.</ArgTableRow>
 <ArgTableRow arg="subject-alt-name" typ="object { alt-name: composite { type: enum (IP | DNS | email)
 , value: alt { ip: alt { ipv6: ip6Addr
 , ip: ipAddr
@@ -53,11 +53,11 @@
 <ArgTableRow arg="ca-crl-host" typ="string">Host where this authority publishes its certificate revocation list.</ArgTableRow>
 <ArgTableRow arg="ca" typ="enum">Authority on this router that issued the certificate.</ArgTableRow>
 <ArgTableRow arg="scep-url" typ="string">URL of the SCEP server the certificate was enrolled from.</ArgTableRow>
-<ArgTableRow arg="fingerprint" typ="string"></ArgTableRow>
-<ArgTableRow arg="req-fingerprint" typ="string"></ArgTableRow>
-<ArgTableRow arg="ca-fingerprint" typ="string"></ArgTableRow>
+<ArgTableRow arg="fingerprint" typ="string">SHA-256 fingerprint of the certificate.</ArgTableRow>
+<ArgTableRow arg="req-fingerprint" typ="string">Fingerprint of the certificate request that the SCEP client sent. The SCEP server shows the same value in `/certificate/scep-server/requests`.</ArgTableRow>
+<ArgTableRow arg="ca-fingerprint" typ="string">Fingerprint of the authority certificate received from the SCEP server.</ArgTableRow>
 <ArgTableRow arg="expires-after" typ="time">Time left until the certificate expires.</ArgTableRow>
-<ArgTableRow arg="challenge-password" typ="string"></ArgTableRow>
+<ArgTableRow arg="challenge-password" typ="string">Challenge password for the SCEP server.</ArgTableRow>
 <ArgTableRow arg="domain-names" typ="string">Domain names of the ACME certificate.</ArgTableRow>
 <ArgTableRow arg="directory-url" typ="string">Directory URL of the ACME authority.</ArgTableRow>
 <ArgTableRow arg="acme-status" typ="string">State of the ACME client. For an issued certificate, the time of the next renewal.</ArgTableRow>

@@ -11,6 +11,8 @@ or group of peers. Routing filters decide which routes are accepted and advertis
 Start with [Understanding BGP](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/) for the concepts and [Peering sessions](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/) for
 the configuration.
 
+To connect a network to two internet providers, see [Connect to two providers with BGP](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/).
+
 Related pages: [Route selection and filtering](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/) (routing filters for BGP),
 [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/) (origin and ASPA validation), [EVPN](./docs/user-guides/routing-and-networking-protocols/unicast/evpn/), [VRF](./docs/user-guides/routing-and-networking-protocols/vrf/) (L3VPN) and
 [VPLS](./docs/user-guides/routing-and-networking-protocols/mpls/vpls/).

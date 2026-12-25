@@ -4,22 +4,20 @@
 
 # MikroTik mobile app
 
-## Summary
+The MikroTik mobile app is available for Android and iOS. It is a convenient way to configure a new device: a simple setup screen covers the most basic settings of your new router, and an advanced menu serves more experienced users.
 
-The application is available for both Android and iOS operating systems. It is a good way to configure a new device, as it provides a simple and user-friendly setup screen for the most basic settings of your new router. It also features an advanced menu, for the more experienced user.
+Use the app to configure your router in the field, or to apply the most basic initial settings to your MikroTik home access point.
 
 ## Download the app
 
-The MikroTik app is available on the App Store and Google Play. See the [MikroTik mobile app page](https://mikrotik.com/mobile_app) for direct download links, or scan the QR code.
+The MikroTik app is available on the App Store and Google Play. See the [MikroTik mobile app page](https://mikrotik.com/mobile_app) for direct download links, or scan the QR code:
 
 ![QR code with the download link for the MikroTik mobile app](./img/mikrotik-mobile-app-01.webp)
 
-Use the MikroTik smartphone app to configure your router in the field, or to apply the most basic initial settings for your MikroTik home access point.
+## Quick start
 
-## Quick start with the application
-
-- Scan QR code and choose your preferred OS.
-- Install and connect to your wireless network.
-- Open the application. By default, the IP address and username will be already entered.
-- Select **Connect** to establish a connection.
-- Choose Quick setup, and the application will guide you through all basic configuration settings in a couple of easy steps.
+1. Scan the QR code and choose your operating system.
+2. Install the app and connect to your wireless network.
+3. Open the app. The IP address and user name are already filled in by default.
+4. Select **Connect** to connect to the router.
+5. Choose **Quick setup**. The app guides you through all basic configuration settings in a few steps.

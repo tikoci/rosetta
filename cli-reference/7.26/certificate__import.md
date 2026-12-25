@@ -1,11 +1,13 @@
 # import
 
-> RouterOS command reference for /certificate/import.
+> Imports certificates and private keys from a file or a pasted PEM string.
 
 -----------
 
 ## certificate/import 
 **Type:** Command
+
+Imports certificates and private keys from a file or a pasted PEM string.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name for the imported certificate.</ArgTableRow>
@@ -20,10 +22,10 @@
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="certificates-imported" typ="num"></ArgTableRow>
-<ArgTableRow arg="private-keys-imported" typ="num"></ArgTableRow>
-<ArgTableRow arg="files-imported" typ="num"></ArgTableRow>
-<ArgTableRow arg="decryption-failures" typ="num"></ArgTableRow>
-<ArgTableRow arg="keys-with-no-certificate" typ="num"></ArgTableRow>
-<ArgTableRow arg="keys-decrypted" typ="num"></ArgTableRow>
+<ArgTableRow arg="certificates-imported" typ="num">Number of imported certificates.</ArgTableRow>
+<ArgTableRow arg="private-keys-imported" typ="num">Number of imported private keys.</ArgTableRow>
+<ArgTableRow arg="files-imported" typ="num">Number of imported files.</ArgTableRow>
+<ArgTableRow arg="decryption-failures" typ="num">Number of private keys that could not be decrypted.</ArgTableRow>
+<ArgTableRow arg="keys-with-no-certificate" typ="num">Number of private keys without a matching certificate.</ArgTableRow>
+<ArgTableRow arg="keys-decrypted" typ="num">Number of decrypted private keys.</ArgTableRow>
 </ArgTable>

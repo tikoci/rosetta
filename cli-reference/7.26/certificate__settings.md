@@ -1,11 +1,13 @@
 # settings
 
-> RouterOS settings reference for /certificate/settings.
+> Settings for the built-in authorities and for certificate revocation lists (CRL).
 
 -----------
 
 ## certificate/settings 
 **Type:** Settings Directory
+
+Settings for the built-in authorities and for certificate revocation lists (CRL).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="builtin-trust-store" typ="alt { all-none: enum (default | all | untrusted)

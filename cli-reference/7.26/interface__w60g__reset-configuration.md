@@ -1,6 +1,6 @@
 # reset-configuration
 
-> RouterOS command reference for /interface/w60g/reset-configuration.
+> Resets the settings of the interface to the default values and disables the interface.
 
 -----------
 
@@ -8,3 +8,5 @@
 **Syscap:** 60ghz
 **Package:** wireless-rep
 **Type:** Command
+
+Resets the settings of the interface to the default values and disables the interface.

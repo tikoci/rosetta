@@ -1,18 +1,16 @@
 # Switch Chip Features
 
-> This page introduces MikroTik RouterOS switch chip features, detailing supported functionalities like Port Switching and Mirroring across various models, along with limitations in bandwidth controls and VLAN...
+> Switch chip features of MikroTik devices without a Marvell Prestera switch: which chip each device has, port switching, mirroring, the switch VLAN, host and rule tables, port isolation, CPU flow control, statistics...
 
 # Switch Chip Features
 
----
-
-There are several types of switch chips on Routerboards and they have different sets of features.
+MikroTik devices use several types of switch chips, and each type has a different set of features. This page covers the switch chips of devices without a Marvell Prestera switch.
 
 :::info
-Cloud Router Switch (CRS) series devices have highly advanced switch chips built-in. They support a wide variety of features. For MikroTik devices with Marvell Prestera switch (e.g. CRS3xx), see the [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md) manual. For more details about switch chip capabilities on CRS1xx/CRS2xx series devices, check the [CRS1xx/CRS2xx series switches](./docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples/) manual.
+Cloud Router Switch (CRS) series devices have advanced switch chips that support a wide range of features. For devices with a Marvell Prestera switch chip (for example, CRS3xx), see [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/). For the switch chips of CRS1xx and CRS2xx series devices, see [CRS1xx/CRS2xx series switches](./docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples/).
 :::
 
-| Switch Chip | Port Switching | Port Mirroring | TX limit¹ | RX limit¹ | Host table | Vlan table² | Rule table |
+| Switch chip | Port switching | Port mirroring | TX limit¹ | RX limit¹ | Host table | VLAN table² | Rule table |
 | :-- | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
 | 88E6393X | ✓ | ✓ | ✓ | ✓ | up to 16K | up to 4K | up to 256 rules |
 | 88E6191X, 88E6190 | ✓ | ✓ | ✓ | ✓ | up to 16K | up to 4K | ✗ |
@@ -25,10 +23,10 @@ Cloud Router Switch (CRS) series devices have highly advanced switch chips built
 | ICPlus175D | ✓ | ✓ | ✗ | ✗ | up to 2K | ✗ | ✗ |
 | IPQ-PPE | ✓ | ✗ | ✗ | ✗ | up to 2K | ✗ | ✗ |
 | PIPE 98PX1012 | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| QCA8386 | ✓ | ✓ | ✗ | ✗ | up to 2K | via bridge² | up to 96 rules |
+| QCA8386 | ✓ | ✓ | ✗ | ✗ | up to 2K | in bridge² | up to 96 rules |
 
-1. For RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531 and EN7523 Tx/Rx rate limit can be changed with `egress-rate` and `ingress-rate` properties on `/interface/ethernet/switch/port` menu. For QCA8337, Atheros8327, Atheros8316, Atheros8227, and Atheros7240 the Tx/Rx rate limits can be changed with the `bandwidth` property on the `/interface/ethernet` menu, see more details in the [Ethernet manual](./docs/wired-connections/ethernet.md).
-2. For 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, EN7523, RTL8367, QCA8386 switch chips, the VLAN table is configured through [bridge HW vlan-filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) using the `/interface/bridge` menu. For other switches with VLAN table support, see [VLAN Table](./docs/bridging-and-switching/switch-chip-features.md#vlan-table) and configure the VLAN table using the `/interface/ethernet/switch/vlan` menu.
+1. On the RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531 and EN7523 switch chips, set the TX and RX rate limits with the [`egress-rate`](./docs/cli-reference/interface/ethernet/switch/port/#egress-rate) and [`ingress-rate`](./docs/cli-reference/interface/ethernet/switch/port/#ingress-rate) properties in `/interface/ethernet/switch/port`. On the QCA8337, Atheros8327, Atheros8316, Atheros8227 and Atheros7240 switch chips, set them with the `bandwidth` property in `/interface/ethernet`, see the [Ethernet manual](./docs/wired-connections/ethernet/).
+2. On the 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, EN7523, RTL8367 and QCA8386 switch chips, the VLAN table is configured through [bridge VLAN filtering with hardware offloading](./docs/bridging-and-switching/#bridge-vlan-filtering) in `/interface/bridge`. Other switch chips with a VLAN table use `/interface/ethernet/switch/vlan`, see [VLAN table](./docs/bridging-and-switching/switch-chip-features/#vlan-table).
 
 | RouterBoard | Switch-chip description |
 | :-- | :-- |
@@ -80,7 +78,7 @@ Cloud Router Switch (CRS) series devices have highly advanced switch chips built
 | **RB493 series** | ICPlus178C (ether2-ether9) |
 | **RB816** | ICPlus178C (ether1-ether16) |
 
-The command-line configuration is under the switch menu. This menu contains a list of all switch chips present in the system and some sub-menus as well.
+The switch configuration is in the `/interface/ethernet/switch` menu. It lists all switch chips of the device and holds the submenus for ports, rules, VLANs, hosts and port isolation:
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/switch/print 
@@ -90,64 +88,31 @@ Flags: I - invalid
  1   switch2      Atheros-8227     none                none               
 ```
 
-Depending on the switch type there can be different configuration capabilities available.
+The available settings depend on the switch chip type. All properties are described in the CLI reference: [`/interface/ethernet/switch`](./docs/cli-reference/interface/ethernet/switch/), [`port`](./docs/cli-reference/interface/ethernet/switch/port/), [`vlan`](./docs/cli-reference/interface/ethernet/switch/vlan/), [`host`](./docs/cli-reference/interface/ethernet/switch/host/), [`rule`](./docs/cli-reference/interface/ethernet/switch/rule/) and [`port-isolation`](./docs/cli-reference/interface/ethernet/switch/port-isolation/).
 
 ## Features
 
----
-
-### Port Switching
-
-To set up port switching on non-CRS series devices, check the [Bridge Hardware Offloading](./docs/bridging-and-switching.md#bridge-hardware-offloading) page.
+### Port switching
 
 :::warning
-Port switching in RouterOS v6.41 and newer is done using the bridge configuration. Before RouterOS v6.41 port switching was done using the master-port property.
+Port switching is configured with a bridge that has hardware offloading. To set it up, see [Bridge hardware offloading](./docs/bridging-and-switching/#bridge-hardware-offloading).
 :::
 
-#### Switch All Ports Feature
+#### Switch all ports
 
-Ether1 port on RB450G/RB435G/RB850Gx2 devices has a feature that allows it to be removed/added to the default switch group. This setting is available on the `/interface/ethernet/switch` menu. By default ether1 port will be included in the switch group.
+On RB450G, RB435G and RB850Gx2 devices, ether1 can be removed from or added to the switch group with the [`switch-all-ports`](./docs/cli-reference/interface/ethernet/switch/#switch-all-ports) property in `/interface/ethernet/switch`. By default, ether1 is part of the switch group. When it is removed, ether1 works as a stand-alone Ethernet port: it gets more throughput to other ports in bridged and routed mode, but cannot be switched.
 
-![Switch 4](./img/switch-chip-features-01.webp)
+![WinBox switch window with the switch-all-ports setting](./img/switch-chip-features-01.webp)
 
-| Property | Description |
-| :-- | :-- |
-| **switch-all-ports** (no*\| yes*; Default: **yes**) | Changes the ether1 switch group only on RB450G/RB435G/RB850Gx2 devices. <code>yes</code> - ether1 is part of the switch and supports switch grouping and all other advanced Atheros8316/Atheros8327 features including extended statistics (<code>`/interface/ethernet/print` stats</code>).<code>no</code> - ether1 is not part of the switch, effectively making it a stand-alone ethernet port, this way increasing its throughput to other ports in bridged and routed mode, but removing the switching possibility on this port. |
+### Port mirroring
 
-### Port Mirroring
+Port mirroring lets the switch copy all traffic that goes in and out of one port ([`mirror-source`](./docs/cli-reference/interface/ethernet/switch/#mirror-source)) and send the copies out of another port ([`mirror-target`](./docs/cli-reference/interface/ethernet/switch/#mirror-target)). Use it to set up a "tap" device that receives all traffic of a specific port. The `mirror-source` and `mirror-target` ports have to belong to the same switch chip; the `/interface/ethernet` menu shows which port belongs to which switch. Set `mirror-target=cpu` to send the mirrored packets to the CPU port of the switch chip. Port mirroring works independently of the switch groups.
 
-Port mirroring lets the switch copy all traffic that is going in and out of one port (`mirror-source`) and send out these copied frames to some other port (`mirror-target`). This feature can be used to easily set up a 'tap' device that receives all traffic that goes in/out of some specific port. Note that `mirror-source` and `mirror-target` ports have to belong to the same switch (see which port belongs to which switch in the `/interface/ethernet` menu). Also, mirror-target can have a special `cpu` value, which means that mirrored packets should be sent out to the switch chips CPU port. Port mirroring happens independently of switching groups that have or have not been set up.
+Other sources of mirrored packets are the `mirror` action of [switch rules](./docs/bridging-and-switching/switch-chip-features/#rule-table) and of [static host entries](./docs/bridging-and-switching/switch-chip-features/#host-table): both send a copy of the matched packets to `mirror-target`. On the 88E6393X switch chip, a rule can send the copies to several ports with [`mirror-ports`](./docs/cli-reference/interface/ethernet/switch/rule/#mirror-ports).
 
-**Sub-menu:** `/interface/ethernet/switch`
+The 88E6393X, 88E6191X and 88E6190 switch chips mirror per port: set [`mirror-ingress`](./docs/cli-reference/interface/ethernet/switch/port/#mirror-ingress) and [`mirror-egress`](./docs/cli-reference/interface/ethernet/switch/port/#mirror-egress) on the source ports, and select the targets with `mirror-ingress-target` in `/interface/ethernet/switch/port` and `mirror-egress-target` in `/interface/ethernet/switch`.
 
-| Property | Description |
-| :-- | :-- |
-| **mirror-source** (*name \| none*; Default: **none**) | Selects a single mirroring source port. Ingress and egress traffic will be sent to the `mirror-target` port. Note that the `mirror-target` port has to belong to the same switch (see which port belongs to which switch in the `/interface/ethernet` menu). |
-| **mirror-target** (*name \| none \| cpu*; Default: **none**) | Selects a single mirroring target port. Mirrored packets from `mirror-source` and `mirror` (see the property in the rule and host table) will be sent to the selected port. |
-| **mirror-egress-target** (*name \| none*; Default: **none**) | Selects a single mirroring egress target port, only available on **88E6393X**, **88E6191X** and **88E6190** switch chips. Mirrored packets from `mirror-egress` (see the property in the port menu) will be sent to the selected port. |
-
-**Sub-menu:** `/interface/ethernet/switch/rule`
-
-| Property | Description |
-| :-- | :-- |
-| **mirror** (*no \| yes*; Default: **no**) | Whether to send a packet copy to the `mirror-target` port. |
-| **mirror-ports** (*name*; Default: ) | Selects multiple mirroring target ports, only available on the **88E6393X** switch chip. Matched packets in the ACL rule will be copied and sent to selected ports. |
-
-**Sub-menu:** `/interface/ethernet/switch/host`
-
-| Property | Description |
-| :-- | :-- |
-| **mirror** (*no \| yes*; Default: **no**) | Whether to send a frame copy to the `mirror-target` port from a frame with a matching MAC destination address (matching destination or source address for CRS3xx series switches) |
-
-**Sub-menu:** `/interface/ethernet/switch/port`
-
-| Property | Description |
-| :-- | :-- |
-| **mirror-egress** (*no \| yes*; Default: **no**) | Whether to send egress packet copy to the `mirror-egress-target` port, only available on **88E6393X**, **88E6191X** and **88E6190** switch chips. |
-| **mirror-ingress** (*no \| yes*; Default: **no**) | Whether to send ingress packet copy to the `mirror-ingress-target` port, only available on **88E6393X**, **88E6191X** and **88E6190** switch chips. |
-| **mirror-ingress-target** (*name \| none*; Default: **none**) | Selects a single mirroring ingress target port, only available on  **88E6393X**, **88E6191X** and **88E6190** switch chips. Mirrored packets from `mirror-ingress` will be sent to the selected port. |
-
-Port mirroring configuration example:
+Mirror ingress and egress traffic of ether2 to ether3:
 
 ```ros
 /interface/ethernet/switch
@@ -155,63 +120,55 @@ set switch1 mirror-source=ether2 mirror-target=ether3
 ```
 
 :::danger
-If you set mirror-source as an Ethernet port for a device with at least two switch chips and these mirror-source ports are in a single bridge while mirror-target for both switch chips is set to send the packets to the CPU, then this will result in a loop, which can make your device inaccessible.
+On a device with two or more switch chips, do not set `mirror-target=cpu` on both switch chips while their `mirror-source` Ethernet ports are in the same bridge. This creates a loop, which can make the device inaccessible.
 :::
 
-### Port Settings
+### Port settings
 
-Properties under this menu are used to configure VLAN switching and filtering options for switch chips that support a VLAN Table. These properties are only available to switch chips that have VLAN Table support. Check the [Switch Chip Features](./docs/bridging-and-switching/switch-chip-features.md) table to make sure your device supports such a feature.
+On switch chips with a [VLAN table](./docs/bridging-and-switching/switch-chip-features/#vlan-table) in `/interface/ethernet/switch/vlan`, the `/interface/ethernet/switch/port` menu has the VLAN switching and filtering settings of each port. Check the switch chip table at the top of this page to see whether your device has a VLAN table.
+
+- [`vlan-mode`](./docs/cli-reference/interface/ethernet/switch/port/#vlan-mode) selects how ingress traffic is checked against the VLAN table: `disabled`, `fallback`, `check` or `secure`.
+- [`vlan-header`](./docs/cli-reference/interface/ethernet/switch/port/#vlan-header) selects what happens to the VLAN tag of egress traffic: `leave-as-is` for hybrid ports, `always-strip` for access ports, `add-if-missing` for trunk ports.
+- [`default-vlan-id`](./docs/cli-reference/interface/ethernet/switch/port/#default-vlan-id) sets the VLAN ID that is added to untagged ingress traffic.
 
 :::danger
-Ingress traffic is considered as traffic that is being sent **IN** a certain port; this port is sometimes called **ingress port**. Egress traffic is considered as traffic that is being sent **OUT** of a certain port; this port is sometimes called **egress port**. Distinguishing them is very important to properly set up VLAN filtering since some properties apply only to either ingress or egress traffic.
+Ingress traffic is traffic that is sent **in** a port, the **ingress port**. Egress traffic is traffic that is sent **out** of a port, the **egress port**. To set up VLAN filtering properly, tell the two apart: some properties apply only to ingress traffic, others only to egress traffic.
 :::
-
-| Property | Description |
-| :-- | :-- |
-| **vlan-mode** (*check \| disabled \| fallback \| secure*; Default: **disabled**) | Changes the VLAN lookup mechanism against the [VLAN Table](./docs/bridging-and-switching/switch-chip-features.md#vlan-table) for ingress traffic.<code>disabled</code> - disables checking against the VLAN Table completely for ingress traffic. No traffic is dropped when set on the ingress port.<code>fallback</code> - checks tagged traffic against the VLAN Table for ingress traffic and forwards all untagged traffic. If ingress traffic is tagged and the egress port is not found in the VLAN table for the appropriate VLAN ID, then traffic is dropped. If a VLAN ID is not found in the VLAN Table, then traffic is forwarded. Used to allow known VLANs only in specific ports.<code>check</code> - checks tagged traffic against the VLAN Table for ingress traffic and drops all untagged traffic. If ingress traffic is tagged and the egress port is not found in the VLAN table for the appropriate VLAN ID, then traffic is dropped.<code>secure</code> - checks tagged traffic against the VLAN Table for ingress traffic and drops all untagged traffic. Both ingress and egress ports must be found in the VLAN Table for the appropriate VLAN ID, otherwise, traffic is dropped. |
-| **vlan-header** (*add-if-missing \| always-strip \| leave-as-is*; Default: **leave-as-is**) | Sets the action which is performed on the port for egress traffic.<code>add-if-missing</code> - adds a VLAN tag on egress traffic and uses default-vlan-id from the ingress port. Should be used for trunk ports.<code>always-strip</code> - removes a VLAN tag on egress traffic. Should be used for access ports.<code>leave-as-is</code> - does not add or remove a VLAN tag on egress traffic. Should be used for hybrid ports. |
-| **default-vlan-id** (*auto \| integer: 0..4095*; Default: **auto**) | Adds a VLAN tag with the specified VLAN ID on all untagged ingress traffic on a port. It should be used with vlan-header set to `always-strip` on a port to configure the port to be the access port. For hybrid ports default-vlan-id is used to tag untagged traffic. If two ports have the same default-vlan-id, then the VLAN tag is not added since the switch chip assumes that traffic is being forwarded between access ports. |
 
 :::warning
-On **QCA8337** and **Atheros8327** switch chips, a default `vlan-header=leave-as-is` property should be used. The switch chip will determine which ports are access ports by using the `default-vlan-id` property. The `default-vlan-id` should only be used on access/hybrid ports to specify which VLAN the untagged ingress traffic is assigned to.
+On **QCA8337** and **Atheros8327** switch chips, use the default `vlan-header=leave-as-is`. The switch chip determines which ports are access ports from the `default-vlan-id` property. Use `default-vlan-id` only on access and hybrid ports, to select the VLAN of their untagged ingress traffic.
 :::
 
-### VLAN Table
+### VLAN table
 
-The VLAN table specifies certain forwarding rules for packets that have a specific 802.1Q tag. Those rules are of higher priority than switch groups configured using the [Bridge Hardware Offloading](./docs/bridging-and-switching.md#bridge-hardware-offloading) feature. Basically, the table contains entries that map specific VLAN tag IDs to a group of one or more ports. Packets with VLAN tags leave the switch chip through one or more ports that are set in the corresponding table entry. The exact logic that controls how packets with VLAN tags are treated is controlled by a `vlan-mode` parameter that is changeable per switch port.
+The VLAN table holds forwarding rules for packets with a specific 802.1Q tag. These rules have a higher priority than the switch groups configured with [bridge hardware offloading](./docs/bridging-and-switching/#bridge-hardware-offloading). Each entry maps a VLAN ID to a group of one or more ports, and packets with that VLAN tag leave the switch chip only through those ports. The [`vlan-mode`](./docs/cli-reference/interface/ethernet/switch/port/#vlan-mode) property of each switch port controls how the switch applies the table.
 
-VLAN ID based forwarding takes into account the MAC addresses dynamically learned or manually added in the host table. QCA8337 and Atheros8327 switch-chips also support Independent VLAN Learning (IVL) which does the learning based on both - MAC addresses and VLAN IDs, thus allowing the same MAC to be used in multiple VLANs.
+VLAN ID based forwarding uses the MAC addresses that are learned dynamically or added manually in the host table. The QCA8337 and Atheros8327 switch chips also support independent VLAN learning (IVL), which learns MAC addresses per VLAN ID, so the same MAC address can be used in several VLANs. Select IVL or shared VLAN learning per entry with [`independent-learning`](./docs/cli-reference/interface/ethernet/switch/vlan/#independent-learning).
 
-Packets without a VLAN tag are treated just as if they had a VLAN tag with port`default-vlan-id`. If `vlan-mode=check` or `vlan=mode=secure` is configured, to forward packets without VLAN tags you have to add an entry to the VLAN table with the same VLAN ID according to the `default-vlan-id`.
+Packets without a VLAN tag are handled as if they had a VLAN tag with the `default-vlan-id` of the port. With `vlan-mode=check` or `vlan-mode=secure`, add a VLAN table entry with the same VLAN ID as `default-vlan-id` to forward packets without a VLAN tag.
 
-| Property | Description |
-| :-- | :-- |
-| **disabled** (*no \| yes*; Default: **no**) | Enables or disables switch VLAN entry. |
-| **independent-learning** (no*\| yes*; Default: **yes**) | Whether to use shared-VLAN-learning (SVL) or independent-VLAN-learning (IVL). |
-| **ports** (*name*; Default: **none**) | Interface member list for the respective VLAN. This setting accepts comma-separated values. e.g. `ports=ether1,ether2`. |
-| **switch** (*name*; Default: **none**) | Name of the switch for which the respective VLAN entry is intended. |
-| **vlan-id** (*integer: 0..4095*; Default:) | The VLAN ID for certain switch port configurations. |
+The [`/interface/ethernet/switch/vlan`](./docs/cli-reference/interface/ethernet/switch/vlan/) menu describes the properties of the entries.
 
 :::warning
-Devices with **MT7621**, **MT7531**, **EN7523, RTL8367**, **88E6393X**, **88E6191X**, **88E6190** switch chips support [HW offloaded vlan-filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) in RouterOS v7. VLAN-related configuration on the `/interface/ethernet/switch` menu is not available.
+Devices with **MT7621**, **MT7531**, **EN7523**, **RTL8367**, **88E6393X**, **88E6191X**, **88E6190** and **QCA8386** switch chips support [hardware-offloaded VLAN filtering](./docs/bridging-and-switching/#bridge-vlan-filtering). VLAN-related configuration in the `/interface/ethernet/switch` menu is not available on them.
 :::
 
-#### VLAN Forwarding
+#### VLAN forwarding
 
-Both `vlan-mode` and `vlan-header` along with the VLAN Table can be used to configure VLAN tagging, untagging and filtering. Multiple combinations are possible, each achieving a different result. Below you can find a table of what kind of traffic is going to be sent out through an egress port when certain traffic is received on an ingress port for each VLAN Mode.
+Use `vlan-mode`, `vlan-header` and the VLAN table together to configure VLAN tagging, untagging and filtering. Each combination gives a different result. The tables below show what an egress port sends out when an ingress port receives certain traffic, for each `vlan-mode`.
 
-**NOTES:**
+Legend:
 
 - **L** - `vlan-header` is set to `leave-as-is`
 - **S** - `vlan-header` is set to `always-strip`
 - **A** - `vlan-header` is set to `add-if-missing`
 - **U** - Untagged traffic is sent out
-- **T** - Tagged traffic is sent out, a tag is already present on the ingress port
-- **TA** - Tagged traffic is sent out, a tag was added on the ingress port
-- **DI** - Traffic is dropped on ingress port because of the mode selected in vlan-mode
-- **DE** - Traffic is dropped on egress port because the egress port was not found in the VLAN Table
-- **VID match** - VLAN ID from the VLAN tag for ingress traffic is present in the VLAN Table
-- **Port match** - Ingress port is present in the VLAN Table for the appropriate VLAN ID
+- **T** - Tagged traffic is sent out, the tag was already present on the ingress port
+- **TA** - Tagged traffic is sent out, the tag was added on the ingress port
+- **DI** - Traffic is dropped on the ingress port because of the mode selected in `vlan-mode`
+- **DE** - Traffic is dropped on the egress port because the egress port was not found in the VLAN table
+- **VID match** - The VLAN ID from the VLAN tag of ingress traffic is present in the VLAN table
+- **Port match** - The ingress port is present in the VLAN table for the VLAN ID
 
 |  |  |  |  |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -250,120 +207,84 @@ Both `vlan-mode` and `vlan-header` along with the VLAN Table can be used to conf
 | Tagged traffic; VID match; Port match | DE | DE | DE | T | U | T |
 
 :::warning
-The tables above are meant for more advanced configurations and to double-check your understanding of how packets will be processed with each VLAN related property.
+The tables above are meant for advanced configurations and to double-check your understanding of how each VLAN-related property affects packets.
 :::
 
-### Host Table
+### Host table
 
-The host table represents switch chip's internal MAC address to port mapping. It can contain two kinds of entries: dynamic and static. Dynamic entries get added automatically. This is also called a learning process: when the switch chip receives a packet from a certain port, it adds the packet's source MAC address and the port it received the packet from to the host table, so when a packet comes in with the same destination MAC address, it knows to which port it should forward the packet. If the destination MAC address is not present in the host table (so-called unknown-unicast traffic), then it forwards the packet to all ports in the group. Dynamic entries take about 5 minutes to time out. Learning is enabled only on ports that are configured as part of the switch group, so you won't see dynamic entries if you have not set up port switching. Also, you can add static entries that take over dynamic entries if a dynamic entry with the same MAC address already exists. Since port switching is configured using a bridge with hardware offloading, any static entries created on one table (either bridge host or switch host) will appear on the opposite table as a dynamic entry. Adding a static entry on the switch host table will provide access to some more functionality that is controlled via the following params:
+The host table is the internal MAC address to port mapping of the switch chip. It holds dynamic and static entries.
 
-| Property | Description |
-| :-- | :-- |
-| **copy-to-cpu** (*no \| yes*; Default: **no**) | Whether to send a frame copy to the switch CPU port from a frame with a matching MAC destination address (matching destination or source address for CRS3xx series switches) |
-| **drop** (*no \| yes*; Default: **no**) | Whether to drop a frame with a matching MAC source address received on a certain port (matching destination or source address for CRS3xx series switches) |
-| **mac-address** (*MAC;* Default: **00:00:00:00:00:00**) | Host's MAC address |
-| **mirror** (*no \| yes*; Default: **no**) | Whether to send a frame copy to the `mirror-target` port from a frame with a matching MAC destination address (matching destination or source address for CRS3xx series switches) |
-| **ports** (*name*; Default: **none**) | Name of the interface, a static MAC address can be mapped to more than one port, including the switch CPU port |
-| **redirect-to-cpu** (*no \| yes*; Default: **no**) | Whether to redirect a frame to the switch CPU port from a frame with a matching MAC destination address (matching destination or source address for CRS3xx series switches) |
-| **share-vlan-learned**(*no \| yes*; Default: **no**) | Whether the static host MAC address lookup is used with shared-VLAN-learning (SVL) or independent-VLAN-learning (IVL). The SVL mode is used for those VLAN entries that do not support IVL or IVL is disabled (independent-learning=no) |
-| **switch** (*name*; Default: **none**) | Name of the switch to which the MAC address is going to be assigned |
-| **vlan-id** (*integer: 0..4095*; Default:) | VLAN ID for the statically added MAC address entry |
+The switch chip adds dynamic entries itself. This is called learning: when the switch chip receives a packet on a port, it adds the source MAC address of the packet and the port to the host table. When a packet with that destination MAC address arrives, the switch knows which port to forward it to. If the destination MAC address is not in the host table (unknown unicast traffic), the switch forwards the packet to all ports in the group. Dynamic entries time out after about 5 minutes. Learning works only on ports that are part of a switch group, so there are no dynamic entries until port switching is set up.
+
+Static entries take over dynamic entries with the same MAC address. Because port switching is configured with a hardware-offloaded bridge, a static entry created in one table (the bridge host table or the switch host table) appears as a dynamic entry in the other. A static entry in the switch host table (`/interface/ethernet/switch/host`) can also copy, redirect, drop or mirror matching frames, see [`/interface/ethernet/switch/host`](./docs/cli-reference/interface/ethernet/switch/host/).
 
 :::warning
-Every switch chip has a finite number of MAC addresses it can store on the chip, see the Introduction table for a specific host table size. Once a host table is full, different techniques can be utilized to cope with the situation, for example, the switch can remove older entries to free space for more recent MAC addresses (used on QCA-8337 and Atheros-8327 switch chips), another option is to simply ignore the new MAC addresses and only remove entries after a timeout has passed (used on Atheros8316, Atheros8227, Atheros-7240, ICPlus175D and Realtek-RTL8367 switch chips), the last option is a combination of the previous two - only allow a certain number of entries to be renewed and keep the other host portion intact till the timeout (used on MediaTek-MT7621, MT7531, EN7523 switch chips). These techniques cannot be changed with configuration.
+Every switch chip can store a limited number of MAC addresses, see the host table size in the switch chip table at the top of this page. Switch chips handle a full host table in different ways, and the behavior cannot be configured:
+
+- QCA8337 and Atheros8327 remove older entries to make room for newer MAC addresses.
+- Atheros8316, Atheros8227, Atheros7240, ICPlus175D and RTL8367 ignore new MAC addresses and remove entries only after they time out.
+- MT7621, MT7531 and EN7523 combine the two: they renew a limited number of entries and keep the rest until they time out.
+
 :::
 
 :::warning
-For Atheros8316, Atheros8227 and Atheros-7240 switch chips, the switch-cpu port will always participate in the host learning process when at least one hardware offloaded bridge port is active on the switching group. It will cause the switch-cpu port to learn MAC addresses from non-HW offloaded interfaces. This might cause packet loss when a single bridge contains HW and non-HW offloaded interfaces. Also, packet loss might appear when a duplicate MAC address is used on the same switching group regardless of whether hosts are located on different logical networks. It is recommended to use HW offloading only when all bridge ports can use HW offloading or keep it disabled on all switch ports when one or more bridge ports cannot be configured with HW offloading.
+On Atheros8316, Atheros8227 and Atheros7240 switch chips, the switch CPU port always takes part in host learning when at least one hardware-offloaded bridge port of the switch group is active. The switch CPU port then learns MAC addresses from interfaces without hardware offloading. This can cause packet loss when one bridge holds ports with and without hardware offloading. Packet loss can also happen when the same MAC address is used twice in the switch group, even if the hosts are in different logical networks. Use hardware offloading only when all bridge ports can use it, or disable it on all switch ports when one or more bridge ports cannot use it.
 :::
 
 :::note
-The switch chips **QCA-8337** and **Atheros-8327** automatically add reserved multicast MAC addresses (01:80:C2:00:00:0x) to the host table when a hardware-offloaded bridge is created with `forward-reserved-addresses=no` and `protocol-mode=stp/rstp`. These MACs should not be forwarded by 802.1Q compatible bridges and they are essential for correct operation with R/STP. Since the switch has a limited number of host table entries, these MAC addresses are only assigned to VLAN 1.
+The **QCA8337** and **Atheros8327** switch chips add the reserved multicast MAC addresses (01:80:C2:00:00:0x) to the host table automatically when a hardware-offloaded bridge has `forward-reserved-addresses=no` and `protocol-mode` set to `stp` or `rstp`. 802.1Q compatible bridges do not forward these addresses, and they are essential for R/STP to work. Because the host table has limited space, the switch adds these MAC addresses for VLAN 1 only.
 :::
 
 :::info
-To ensure packets with these destination MAC addresses are processed correctly:
+To make sure packets to these destination MAC addresses are handled correctly:
 
-- Switch ports should be set to default VLAN 1 (`default-vlan-id=auto` or `default-vlan-id=1`).
-- If VLAN 1 is explicitly configured, it must use independent VLAN learning (`independent-learning=yes`).
+- Set switch ports to default VLAN 1 (`default-vlan-id=auto` or `default-vlan-id=1`).
+- If VLAN 1 is configured in the VLAN table, it must use independent VLAN learning (`independent-learning=yes`).
 
 :::
 
-### Rule Table
+### Rule table
 
-Rule table is a very powerful tool allowing wire-speed packet filtering, forwarding and VLAN tagging based on L2, L3 and L4 protocol header field conditions. The menu contains an ordered list of rules just like in `/ip/firewall/filter`, so ACL rules are checked for each packet until a match has been found. If multiple rules can match, then only the first rule will be triggered. A rule without any action parameters is a rule to accept the packet.
+The rule table filters, forwards and tags packets at wire speed, based on fields of the L2, L3 and L4 protocol headers. The `/interface/ethernet/switch/rule` menu holds an ordered list of rules, like `/ip/firewall/filter`: the switch checks the rules for each packet until one matches. If several rules can match, only the first one acts. A rule without action parameters accepts the packet.
 
-Each rule contains a condition part and an action part. The action part is controlled by the following parameters:
+Each rule has conditions and actions:
 
-| Property | Description |
-| :-- | :-- |
-| **copy-to-cpu** (*no \| yes*; Default: **no**) | Whether to send a packet copy to switch CPU port |
-| **mirror** (*no \| yes*; Default: **no**) | Whether to send a packet copy to `mirror-target` port |
-| **new-dst-ports** (*name*; Default: **none**) | Changes the destination port as specified, multiple ports allowed, including a switch CPU port. An empty setting will drop the packet. When the parameter is not used, the packet will be accepted |
-| **new-vlan-id** (*integer: 0..4095*) | Changes the VLAN ID to the specified value or adds a new VLAN tag if one was not already present (the property only applies to the **Atheros8316** and **88E6393X** switch chips (**NOTE**: in case of 88E6393X switch chip, vlan-filtering=yes is also required)) |
-| **new-vlan-priority** (*integer: 0..7*) | Changes the VLAN priority field (priority code point; the property only applies to **Atheros8327**, **QCA8337** and **Atheros8316** switch chips) |
-| **rate** (*integer: 0..4294967295*) | Sets ingress traffic limitation (bits per second) for matched traffic and can only be applied to the first 32 rule slots (the property only applies to **Atheros8327/QCA8337** switch chips) |
-| **redirect-to-cpu** (*no \| yes*; Default: **no**) | Changes the destination port of a matching packet to the switch CPU |
+- Conditions match the ingress ports, MAC addresses, MAC protocol, VLAN ID and priority, IPv4 or IPv6 addresses, IP protocol, ports, DSCP and the IPv6 flow label and traffic class.
+- Actions copy the packet to the CPU (`copy-to-cpu`), redirect it to the CPU (`redirect-to-cpu`), mirror it (`mirror`), send it to other ports or drop it (`new-dst-ports`), change its VLAN ID or priority (`new-vlan-id`, `new-vlan-priority`) or limit its rate (`rate`).
 
-The conditions part is controlled by the rest of the parameters:
-
-| Property | Description |
-| :-- | :-- |
-| **disabled** (*no \| yes*; Default: **no**) | Enables or disables the switch rule |
-| **dscp** (*integer: 0..63*) | Matching DSCP field of the packet |
-| **dst-address** (*IP address/Mask*) | Matching destination IP address and mask |
-| **dst-address6** (*IPv6 address/Mask*) | Matching destination IPv6 address and mask |
-| **dst-mac-address** (*MAC address/Mask*) | Matching destination MAC address and mask |
-| **dst-port** (*integer:* *0..65535*) | Matching destination protocol port number or range |
-| **flow-label** (*integer:* *0..1048575*) | Matching IPv6 flow label |
-| **mac-protocol** (*802.2 \| arp \| capsman \| dot1x \| homeplug-av \| ip \| ipv6 \| ipx \| lacp \| lldp \| loop-protect \| macsec \| mpls-multicast \| mpls-unicast \| mvrp \| packing-compr \| packing-simple \| pppoe \| pppoe-discovery \| rarp \| romon \| service-vlan \| vlan \| or 0..65535 \| or 0x0000-0xffff*) | Matching a particular MAC protocol specified by protocol name or number (skips VLAN tags if any) |
-| **ports** (*name*) | The Name of the interface on which the rule will apply to the received traffic, multiple ports are allowed. If the ports property is left empty, the rule will apply to all switch interfaces |
-| **protocol** (*dccp \| ddp \| egp \| encap \| etherip \| ggp \| gre \| hmp \| icmp \| icmpv6 \| idpr-cmtp \| igmp \| ipencap \| ipip \| ipsec-ah \| ipsec-esp \| ipv6 \| ipv6-frag \| ipv6-nonxt \| ipv6-opts \| ipv6-route \| iso-tp4 \| l2tp \| ospf \| pim \| pup \| rdp \| rspf \| rsvp \| sctp \| st \| tcp \| udp \| udp-lite \| vmtp \| vrrp \| xns-idp \| xtp \| or 0..255*) | Matching a particular IP protocol specified by protocol name or number |
-| **src-address** (*IP address/Mask*) | Matching source IP address and mask |
-| **src-address6** (*IPv6 address/Mask*) | Matching source IPv6 address and mask |
-| **src-mac-address** (*MAC address/Mask*) | Matching source MAC address and mask |
-| **src-port** (*0..65535*) | Matching source protocol port number or range |
-| **switch** (*switch group*) | Matching the switch group on which the rule will apply |
-| **traffic-class** (*0..255*) | Matching IPv6 traffic class |
-| **vlan-id** (*0..4095*) | Matching VLAN ID (the property only applies to the Atheros8316, Atheros8327, QCA8337, 88E6393X switch chips) |
-| **vlan-header** (*not-present \| present*) | Matching VLAN header, whether the VLAN header is present or not (the property only applies to the Atheros8316, Atheros8327, QCA8337, 88E6393X switch chips. In case of **88E6393X** switch chip, vlan-filtering=yes is also required) |
-| **vlan-priority** (*0..7*) | Matching VLAN priority (priority code point) |
+Some conditions and actions are available only on certain switch chips. The [`/interface/ethernet/switch/rule`](./docs/cli-reference/interface/ethernet/switch/rule/) menu lists every property and the switch chips that support it.
 
 :::warning
-IPv4 and IPv6 specific conditions cannot be present in the same rule.
+IPv4 and IPv6 specific conditions cannot be used in the same rule.
 :::
 
 :::warning
-Because the rule table is processed entirely in switch chip hardware, there is a limitation on how many rules you may have. Depending on the number of conditions (MAC layer, IP layer, IPv6, L4 layer) you use in your rules, the number of active rules may vary from 8 to 32 for Atheros8316 switch chip, from 8 to 92 for Atheros8327/QCA8337 switch chip and from 42 to 256 for 88E6393X switch chip. You can always do `/interface/ethernet/switch/rule/print` after modifying your rule set to see that no rules at the end of the list are 'invalid', which means those rules did not fit into the switch chip.
+The rule table is processed entirely in the switch chip, so the number of rules is limited. Depending on the conditions the rules use (MAC layer, IP layer, IPv6, L4 layer), the number of active rules varies from 8 to 32 on the Atheros8316 switch chip, from 8 to 92 on the Atheros8327 and QCA8337 switch chips and from 42 to 256 on the 88E6393X switch chip. After changing the rule set, run `/interface/ethernet/switch/rule/print` and check that no rules at the end of the list are invalid. Invalid rules did not fit into the switch chip.
 :::
 
 ### Port isolation
 
-Port isolation provides the possibility to divide (isolate) certain parts of your network. This might be useful when you need to make sure that certain devices cannot access other devices. This can be done by isolating switch ports. Port isolation only works between ports that are members of the same switch. Switch port isolation is available on all switch chips.
-
-| Property | Description |
-| :-- | :-- |
-| **forwarding-override** (*interface*; Default: ) | Forces ingress traffic to be forwarded to a specific interface. Multiple interfaces can be specified by separating them with a comma. |
+Port isolation divides a network into parts, for example to make sure that certain devices cannot reach other devices. It works by limiting the switch ports that a port can forward to, with the [`forwarding-override`](./docs/cli-reference/interface/ethernet/switch/port-isolation/#forwarding-override) property in `/interface/ethernet/switch/port-isolation`. Separate several ports with commas. Port isolation works only between ports of the same switch chip, and all switch chips support it.
 
 :::info
-(R/M)STP will only work properly in PVLAN setups. (R/M)STP will not work properly in setups where there are multiple isolated switch groups, because switch groups might not properly receive BPDUs and therefore fail to detect network loops.
+(R/M)STP works properly only in private VLAN setups. It does not work properly with several isolated switch groups, because the switch groups might not receive BPDUs and then fail to detect network loops.
 :::
 
 :::warning
-The `forwarding-override` property affects ingress traffic only. Switch ports that do not have the `forwarding-override` specified can send packets through all switch ports.
+The `forwarding-override` property affects ingress traffic only. Switch ports without `forwarding-override` can send packets to all switch ports.
 :::
 
 :::warning
-Switch chips with VLAN table support (**QCA8337**, **Atheros8327**, **Atheros8316**, **Atheros8227** and **Atheros7240**) can override the port isolation configuration when enabling a VLAN lookup on the switch port (the `vlan-mode` is set to `fallback`, `check` or `secure`). If additional port isolation is needed between ports on the same VLAN, a switch rule with a new-dst-ports property can be implemented. Other devices without switch rule support cannot overcome this limitation.
+Switch chips with a VLAN table (**QCA8337**, **Atheros8327**, **Atheros8316**, **Atheros8227** and **Atheros7240**) can override the port isolation configuration when VLAN lookup is enabled on the switch port (`vlan-mode` set to `fallback`, `check` or `secure`). To isolate ports in the same VLAN as well, add a switch rule with the `new-dst-ports` property. Devices without switch rule support cannot work around this limitation.
 :::
 
 #### Private VLAN
 
-In some scenarios, you might need to forward all traffic to an uplink port while all other ports are isolated from each other. This kind of setup is called **Private VLAN** configuration. The **Switch** will forward all Ethernet frames directly to the uplink port allowing the **Router** to filter unwanted packets and limit access between devices that are behind switch ports.
+In some setups, all traffic must go to an uplink port while all other ports are isolated from each other. This is called a **private VLAN** configuration. The **switch** forwards all Ethernet frames directly to the uplink port, and the **router** filters unwanted packets and limits access between the devices behind the switch ports.
 
-![Port Isolation](./img/switch-chip-features-02.webp)
+![Private VLAN: a switch forwards the traffic of each isolated port to the uplink port, which connects to a router](./img/switch-chip-features-02.webp)
 
-To configure switch port isolation, you need to switch all required ports:
+First, switch all required ports:
 
 ```ros
 /interface/bridge
@@ -376,10 +297,10 @@ add interface=ether3 bridge=bridge1 hw=yes
 ```
 
 :::warning
-By default, the bridge interface is configured with `protocol-mode` set to `rstp`. For some devices, this can disable hardware offloading because specific switch chips do not support this feature. See the [Bridge Hardware Offloading](./docs/bridging-and-switching.md#bridge-hardware-offloading) section with supported features.
+By default, the bridge interface has `protocol-mode` set to `rstp`. On some devices, this disables hardware offloading, because their switch chip does not support it. See the supported features in [Bridge hardware offloading](./docs/bridging-and-switching/#bridge-hardware-offloading).
 :::
 
-Override the egress port for each switch port that needs to be isolated (excluding the uplink port):
+Then override the egress port of each switch port that must be isolated (all ports except the uplink port):
 
 ```ros
 /interface/ethernet/switch/port-isolation
@@ -389,26 +310,26 @@ set ether3 forwarding-override=sfp1
 ```
 
 :::warning
-It is possible to set multiple uplink ports for a single switch chip, this can be done by specifying multiple interfaces and separating them with a comma.
+A switch chip can have several uplink ports. To use them, list the interfaces in `forwarding-override`, separated by commas.
 :::
 
 Instead of listing switch ports, `forwarding-override` can refer to interface lists. Ports from all named interface lists are combined with the explicitly listed ports, and the resulting set is shown in the read-only `current-forwarding-override` property. Interface lists only add ports, excluding a port from the resolved set is not possible.
 
 #### Isolated switch groups
 
-In some scenarios you might need to isolate a group of devices from other groups. This can be done using the switch port isolation feature. This is useful when you have multiple networks but you want to use a single switch. With port isolation you can allow certain switch ports to be able to communicate through only a set of switch ports. In this example, devices on **ether1-3** will only be able to communicate with devices that are on **ether1-3**, while devices on **ether4-5** will only be able to communicate with devices on **ether4-5** (**ether1-3** is not able to communicate with **ether4-5**).
+In some setups, a group of devices must be isolated from other groups, for example to run several networks on one switch. With port isolation, switch ports can communicate only through a set of switch ports. In this example, devices on **ether1-ether3** can communicate only with devices on **ether1-ether3**, and devices on **ether4-ether5** only with devices on **ether4-ether5**. **ether1-ether3** cannot communicate with **ether4-ether5**.
 
 :::warning
 Port isolation is only available between ports that are members of the same switch.
 :::
 
-![Port Isolation 2](./img/switch-chip-features-03.webp)
+![Isolated switch groups: ports of group A and ports of group B on one switch cannot reach each other](./img/switch-chip-features-03.webp)
 
-To configure isolated switch groups you must first switch all ports:
+First, switch all ports:
 
 ```ros
 /interface/bridge
-add name=bridge
+add name=bridge1
 /interface/bridge/port
 add bridge=bridge1 interface=ether1 hw=yes
 add bridge=bridge1 interface=ether2 hw=yes
@@ -418,10 +339,10 @@ add bridge=bridge1 interface=ether5 hw=yes
 ```
 
 :::warning
-By default, the bridge interface is configured with `protocol-mode` set to `rstp`. For some devices, this can disable hardware offloading because specific switch chips do not support this feature. See the [Bridge Hardware Offloading](./docs/bridging-and-switching.md#bridge-hardware-offloading) section with supported features.
+By default, the bridge interface has `protocol-mode` set to `rstp`. On some devices, this disables hardware offloading, because their switch chip does not support it. See the supported features in [Bridge hardware offloading](./docs/bridging-and-switching/#bridge-hardware-offloading).
 :::
 
-Then specify in the `forwarding-override` property all ports that you want to be in the same isolated switch group (except the port on which you are applying the property), for example, to create an isolated switch group for **A** devices:
+Then set `forwarding-override` on each port to the other ports of its isolated switch group (without the port itself). Create the isolated switch group for the **A** devices:
 
 ```ros
 /interface/ethernet/switch/port-isolation
@@ -430,7 +351,7 @@ set ether2 forwarding-override=ether1,ether3
 set ether3 forwarding-override=ether1,ether2
 ```
 
-To create an isolated switch group for **B** devices:
+Create the isolated switch group for the **B** devices:
 
 ```ros
 /interface/ethernet/switch/port-isolation
@@ -438,21 +359,21 @@ set ether4 forwarding-override=ether5
 set ether5 forwarding-override=ether4
 ```
 
-### CPU Flow Control
+### CPU flow control
 
-All switch chips have a special port that is called **switchX-cpu**. This is the CPU port for a switch chip. It is meant to forward traffic from a switch chip to the CPU. Such a port is required for management traffic and routing features. By default, the switch chip ensures that this special CPU port is not congested and sends out Pause Frames when link capacity is exceeded to make sure the port is not oversaturated. This feature is called **CPU Flow Control**. Without this feature, packets that might be crucial for routing or management purposes might get dropped.
+Every switch chip has a special port called **switchX-cpu**, the CPU port of the switch chip. It forwards traffic from the switch chip to the CPU and is required for management traffic and routing features. By default, the switch chip makes sure that the CPU port is not congested: when the link capacity is exceeded, it sends out pause frames. This feature is called **CPU flow control**. Without it, packets that are crucial for routing or management can be dropped.
 
-It is possible to disable the CPU Flow Control feature on some devices that are using one of the following switch chips: QCA8337, Atheros8227, Atheros8327, Atheros7240, Atheros8316, 88E6191X and 88E6393X. Other switch chips have this feature enabled by default and cannot be changed. To disable CPU Flow Control, use the following command:
+On devices with the QCA8337, Atheros8227, Atheros8327, Atheros7240, Atheros8316, 88E6191X and 88E6393X switch chips, CPU flow control can be disabled with the [`cpu-flow-control`](./docs/cli-reference/interface/ethernet/switch/#cpu-flow-control) property. Other switch chips always use it. To disable CPU flow control:
 
 ```ros
 /interface/ethernet/switch/set switch1 cpu-flow-control=no
 ```
 
-On switch chips with hardware QoS support, traffic sent toward the CPU additionally gets priority treatment inside the switch: high-priority control packets (for example, BPDUs) are served by the CPU high-priority queue before regular traffic, so a data packet storm toward the CPU cannot block them. For details, see [To CPU QoS](./docs/bridging-and-switching/quality-of-service.md#to-cpu-qos).
+On switch chips with hardware QoS support, traffic sent toward the CPU also gets priority treatment inside the switch: high-priority control packets (for example, BPDUs) are served by the CPU high-priority queue before regular traffic, so a data packet storm toward the CPU cannot block them. For details, see [To CPU QoS](./docs/bridging-and-switching/quality-of-service/#to-cpu-qos).
 
 ### Statistics
 
-Some switch chips are capable of reporting statistics, this can be useful to monitor how many packets are sent to the CPU from the built-in switch chip. These statistics can also be used to monitor CPU Flow Control. You can find an example of the switch chip's statistics below:
+Some switch chips report statistics. Use them to see how many packets the switch chip sends to the CPU, and to monitor CPU flow control. An example of switch chip statistics:
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/switch/print stats
@@ -507,7 +428,7 @@ Some switch chips are capable of reporting statistics, this can be useful to mon
             tx-rx-1519-max:            0
 ```
 
-Some devices have multiple CPU cores that are directly connected to a built-in switch chip using separate data lanes. These devices can report which data lane was used to forward the packet from or to the CPU port from the switch chip. For such devices, an extra line is added for each row, the first line represents data that was sent using the first data lane, the second line represents data that was sent using the second data line, and so on. You can find an example of the switch chip's statistics for a device with multiple data lanes connecting the CPU and the built-in switch chip:
+On some devices, several CPU cores connect to the switch chip through separate data lanes. These devices report which data lane carried a packet between the CPU port and the switch chip: each counter has one line per data lane, the first line for the first data lane, the second line for the second data lane, and so on. An example of switch chip statistics on a device with several data lanes between the CPU and the switch chip:
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/switch/print stats
@@ -542,37 +463,35 @@ Some devices have multiple CPU cores that are directly connected to a built-in s
                                    0
 ```
 
-## Setup Examples
-
----
+## Setup examples
 
 :::info
-Make sure you have added all needed interfaces to the VLAN table when using secure `vlan-mode`. For routing functions to work properly on the same device through ports that use secure `vlan-mode`, you will need to allow access to the CPU from those ports; this can be done by adding the switchX-cpu interface itself to the VLAN table. Examples can be found in the [Management port](./docs/bridging-and-switching/switch-chip-features.md#management-access-configuration) section.
+When using `vlan-mode=secure`, add all needed interfaces to the VLAN table. For routing functions on the same device to work through ports with `vlan-mode=secure`, allow access to the CPU from those ports by adding the switchX-cpu interface to the VLAN table. See the examples in [Management access configuration](./docs/bridging-and-switching/switch-chip-features/#management-access-configuration).
 :::
 
 :::note
-It is possible to use the built-in switch chip and the CPU at the same time to create a Switch-Router setup, where a device acts as a switch and as a router at the same time. You can find a configuration example in the [Switch-Router](./docs/bridging-and-switching/switch-chip-features.md#inter-vlan-routing) section.
+The switch chip and the CPU can work together in a switch-router setup, where the device is a switch and a router at the same time. See the configuration example in [Inter-VLAN routing](./docs/bridging-and-switching/switch-chip-features/#inter-vlan-routing).
 :::
 
 :::warning
-When allowing access to the CPU, you are allowing access from a certain port to the actual router/switch. This is not always desirable. Make sure you implement proper firewall filter rules to secure your device when access to the CPU is allowed from a certain VLAN ID and port. Use firewall filter rules to allow access to only certain services.
+Allowing access to the CPU from a port gives that port access to the router or switch itself, which is not always wanted. When access to the CPU is allowed from a certain VLAN ID and port, secure the device with firewall filter rules that allow only certain services.
 :::
 
 :::warning
-Devices with **MT7621**, **MT7531**, **EN7523, RTL8367**, **88E6393X**, **88E6191X,** **88E6190** switch chips support [HW offloaded vlan-filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) in RouterOS v7. VLAN-related configuration on the `/interface/ethernet/switch` menu is not available.
+Devices with **MT7621**, **MT7531**, **EN7523**, **RTL8367**, **88E6393X**, **88E6191X**, **88E6190** and **QCA8386** switch chips support [hardware-offloaded VLAN filtering](./docs/bridging-and-switching/#bridge-vlan-filtering). VLAN-related configuration in the `/interface/ethernet/switch` menu is not available on them.
 :::
 
 :::warning
-For VLAN related matchers or VLAN related action parameters to work on the **88E6393X** switch chip, you need to enable vlan-filtering on the bridge interface and make sure that hardware offloading is enabled on those ports, otherwise, these parameters will not have any effect.
+For VLAN-related conditions and actions of switch rules to work on the **88E6393X** switch chip, enable `vlan-filtering` on the bridge interface and make sure that hardware offloading is enabled on the ports. Otherwise, these parameters have no effect.
 :::
 
-### VLAN Example 1 (Trunk and Access Ports)
+### VLAN example 1 (trunk and access ports)
 
-RouterBOARDs with Atheros switch chips can be used for 802.1Q Trunking. This feature in RouterOS v6 is supported by **QCA8337, Atheros8316, Atheros8327, Atheros8227** and **Atheros7240** switch chips. In this example, **ether3**, **ether4,** and **ether5** interfaces are access ports, while **ether2** is a trunk port. VLAN IDs for each access port: ether3 - 200, ether4 - 300, ether5 - 400.
+Devices with Atheros switch chips can be used for 802.1Q trunking. The **QCA8337**, **Atheros8316**, **Atheros8327**, **Atheros8227** and **Atheros7240** switch chips support it. In this example, **ether3**, **ether4** and **ether5** are access ports, and **ether2** is a trunk port. The VLAN IDs of the access ports are: ether3 - 200, ether4 - 300, ether5 - 400.
 
-![Access Ports](./img/switch-chip-features-04.webp)
+![Trunk and access ports: ether2 carries VLANs 200, 300 and 400 tagged, ether3, ether4 and ether5 carry one VLAN each untagged](./img/switch-chip-features-04.webp)
 
-Switch together the required ports:
+Switch the required ports together:
 
 ```ros
 /interface/bridge
@@ -585,7 +504,7 @@ add bridge=bridge1 interface=ether5 hw=yes
 ```
 
 :::warning
-By default, the bridge interface is configured with `protocol-mode` set to `rstp`. For some devices, this can disable hardware offloading because specific switch chips do not support this feature. See the [Bridge Hardware Offloading](./docs/bridging-and-switching.md#bridge-hardware-offloading) section with supported features.
+By default, the bridge interface has `protocol-mode` set to `rstp`. On some devices, this disables hardware offloading, because their switch chip does not support it. See the supported features in [Bridge hardware offloading](./docs/bridging-and-switching/#bridge-hardware-offloading).
 :::
 
 Add VLAN table entries to allow frames with specific VLAN IDs between ports:
@@ -597,7 +516,7 @@ add ports=ether2,ether4 switch=switch1 vlan-id=300
 add ports=ether2,ether5 switch=switch1 vlan-id=400
 ```
 
-Assign `vlan-mode` and `vlan-header` mode for each port and also `default-vlan-id` on ingress for each access port:
+Set `vlan-mode` and `vlan-header` on each port, and `default-vlan-id` on each access port:
 
 ```ros
 /interface/ethernet/switch/port
@@ -607,22 +526,22 @@ set ether4 vlan-mode=secure vlan-header=always-strip default-vlan-id=300
 set ether5 vlan-mode=secure vlan-header=always-strip default-vlan-id=400
 ```
 
-- Setting `vlan-mode=secure` ensures strict use of the VLAN table.
-- Setting `vlan-header=always-strip` for access ports removes the VLAN header from the frame when it leaves the switch chip.
-- Setting `vlan-header=add-if-missing` for trunk port adds VLAN header to untagged frames.
-- `default-vlan-id` specifies what VLAN ID is added for untagged ingress traffic of the access port.
+- `vlan-mode=secure` makes the switch use the VLAN table strictly.
+- `vlan-header=always-strip` on access ports removes the VLAN header from frames that leave the switch chip.
+- `vlan-header=add-if-missing` on the trunk port adds a VLAN header to untagged frames.
+- `default-vlan-id` selects the VLAN ID that is added to untagged ingress traffic of the access port.
 
 :::warning
-On **QCA8337** and **Atheros8327** switch chips, a default `vlan-header=leave-as-is` property should be used. The switch chip will determine which ports are access ports by using the `default-vlan-id` property. The `default-vlan-id` should only be used on access/hybrid ports to specify which VLAN the untagged ingress traffic is assigned to.
+On **QCA8337** and **Atheros8327** switch chips, use the default `vlan-header=leave-as-is`. The switch chip determines which ports are access ports from the `default-vlan-id` property. Use `default-vlan-id` only on access and hybrid ports, to select the VLAN of their untagged ingress traffic.
 :::
 
-### VLAN Example 2 (Trunk and Hybrid Ports)
+### VLAN example 2 (trunk and hybrid ports)
 
-VLAN Hybrid ports can forward both tagged and untagged traffic. This configuration is supported only by some Gigabit switch chips (**QCA8337, Atheros8327**).
+Hybrid ports forward both tagged and untagged traffic. Only some Gigabit switch chips support this configuration (**QCA8337**, **Atheros8327**).
 
-![Hybrid Ports](./img/switch-chip-features-05.webp)
+![Trunk and hybrid ports: ether2 carries VLANs 200, 300 and 400 tagged, ether3, ether4 and ether5 carry one VLAN untagged and the others tagged](./img/switch-chip-features-05.webp)
 
-Switch together the required ports:
+Switch the required ports together:
 
 ```ros
 /interface/bridge
@@ -635,10 +554,10 @@ add bridge=bridge1 interface=ether5 hw=yes
 ```
 
 :::warning
-By default, the bridge interface is configured with `protocol-mode` set to `rstp`. For some devices, this can disable hardware offloading because specific switch chips do not support this feature. See the [Bridge Hardware Offloading](./docs/bridging-and-switching.md#bridge-hardware-offloading) section with supported features.
+By default, the bridge interface has `protocol-mode` set to `rstp`. On some devices, this disables hardware offloading, because their switch chip does not support it. See the supported features in [Bridge hardware offloading](./docs/bridging-and-switching/#bridge-hardware-offloading).
 :::
 
-Add VLAN table entries to allow frames with specific VLAN IDs between ports.
+Add VLAN table entries to allow frames with specific VLAN IDs between ports:
 
 ```ros
 /interface/ethernet/switch/vlan
@@ -647,7 +566,7 @@ add ports=ether2,ether3,ether4,ether5 switch=switch1 vlan-id=300
 add ports=ether2,ether3,ether4,ether5 switch=switch1 vlan-id=400
 ```
 
-In the switch port menu set `vlan-mode` on all ports and also `default-vlan-id` on planned hybrid ports:
+Set `vlan-mode` on all ports, and `default-vlan-id` on the hybrid ports:
 
 ```ros
 /interface/ethernet/switch/port
@@ -657,13 +576,13 @@ set ether4 vlan-mode=secure vlan-header=leave-as-is default-vlan-id=300
 set ether5 vlan-mode=secure vlan-header=leave-as-is default-vlan-id=400
 ```
 
-- `vlan-mode=secure` will ensure strict use of the VLAN table.
-- `default-vlan-id` will define VLAN for untagged ingress traffic on the port.
-- In QCA8337 and Atheros8327 chips when `vlan-mode=secure` is used, it ignores switch port `vlan-header` options. VLAN table entries handle all the egress tagging/untagging and work as `vlan-header=leave-as-is` on all ports. It means what comes in tagged, goes out tagged as well, only `default-vlan-id` frames are untagged at the egress port.
+- `vlan-mode=secure` makes the switch use the VLAN table strictly.
+- `default-vlan-id` selects the VLAN of untagged ingress traffic on the port.
+- With `vlan-mode=secure`, the QCA8337 and Atheros8327 switch chips ignore the `vlan-header` option of the switch port. The VLAN table entries handle all egress tagging and untagging, and all ports work as with `vlan-header=leave-as-is`: frames that come in tagged go out tagged, and only frames of the `default-vlan-id` VLAN go out untagged.
 
 ### Management access configuration
 
-In these examples, there will be shown examples for multiple scenarios, but each of these scenarios requires you to have switched ports. Below you can find how to switch multiple ports:
+The examples below show several ways to reach the device itself. Each of them needs switched ports. Switch the ports:
 
 ```ros
 /interface/bridge
@@ -674,10 +593,10 @@ add interface=ether2 bridge=bridge1 hw=yes
 ```
 
 :::warning
-By default, the bridge interface is configured with `protocol-mode` set to `rstp`. For some devices, this can disable hardware offloading because specific switch chips do not support this feature. See the [Bridge Hardware Offloading](./docs/bridging-and-switching.md#bridge-hardware-offloading) section with supported features.
+By default, the bridge interface has `protocol-mode` set to `rstp`. On some devices, this disables hardware offloading, because their switch chip does not support it. See the supported features in [Bridge hardware offloading](./docs/bridging-and-switching/#bridge-hardware-offloading).
 :::
 
-In these examples, it will be assumed that **ether1** is the trunk port and **ether2** is the access port, for configuration as follows:
+In these examples, **ether1** is the trunk port and **ether2** is the access port:
 
 ```ros
 /interface/ethernet/switch/port
@@ -689,7 +608,7 @@ add ports=ether1,ether2,switch1-cpu switch=switch1 vlan-id=100
 
 #### Tagged
 
-To make the device accessible only from a certain VLAN, you need to create a new VLAN interface on the bridge interface and assign an IP address to it:
+To make the device accessible only from a certain VLAN, create a VLAN interface on the bridge interface and add an IP address to it:
 
 ```ros
 /interface/vlan
@@ -698,7 +617,7 @@ add name=MGMT vlan-id=99 interface=bridge1
 add address=192.168.99.1/24 interface=MGMT
 ```
 
-Specify from which interfaces it is allowed to access the device:
+Specify the interfaces from which the device can be accessed:
 
 ```ros
 /interface/ethernet/switch/vlan
@@ -706,10 +625,10 @@ add ports=ether1,switch1-cpu switch=switch1 vlan-id=99
 ```
 
 :::warning
-Only specify trunk ports in this VLAN table entry. It is not possible to allow access to the CPU with tagged traffic through an access port since the access port will tag all ingress traffic with the specified `default-vlan-id` value.
+Add only trunk ports to this VLAN table entry. Tagged access to the CPU through an access port is not possible, because the access port tags all ingress traffic with its `default-vlan-id`.
 :::
 
-When the VLAN table is configured, you can enable `vlan-mode=secure` to limit access to the CPU:
+When the VLAN table is configured, enable `vlan-mode=secure` to limit access to the CPU:
 
 ```ros
 /interface/ethernet/switch/port
@@ -720,7 +639,7 @@ set switch1-cpu vlan-header=leave-as-is vlan-mode=secure
 
 #### Untagged
 
-To make the device accessible from the access port, create a VLAN interface with the same VLAN ID as set in `default-vlan-id`, for example, VLAN 100, and add an IP address to it:
+To make the device accessible from the access port, create a VLAN interface with the same VLAN ID as `default-vlan-id`, for example VLAN 100, and add an IP address to it:
 
 ```ros
 /interface/vlan
@@ -729,7 +648,7 @@ add name=VLAN100 vlan-id=100 interface=bridge1
 add address=192.168.100.1/24 interface=VLAN100
 ```
 
-Specify which access (untagged) ports are allowed to access the CPU:
+Specify the access (untagged) ports that can access the CPU:
 
 ```ros
 /interface/ethernet/switch/vlan
@@ -737,10 +656,10 @@ add ports=ether1,ether2,switch1-cpu switch=switch1 vlan-id=100
 ```
 
 :::danger
-Most commonly an access (untagged) port is accompanied by a trunk (tagged) port. In case of untagged access to the CPU, you are forced to specify both the access port and the trunk port. This gives access to the CPU from the trunk port as well. This is not always desired and a Firewall might be required on top of VLAN filtering.
+An access (untagged) port usually comes together with a trunk (tagged) port. For untagged access to the CPU, you have to specify both the access port and the trunk port, which gives the trunk port access to the CPU as well. This is not always wanted, and you might need a firewall in addition to VLAN filtering.
 :::
 
-When the VLAN table is configured, you can enable `vlan-mode=secure` to limit access to the CPU:
+When the VLAN table is configured, enable `vlan-mode=secure` to limit access to the CPU:
 
 ```ros
 /interface/ethernet/switch/port
@@ -750,44 +669,45 @@ set switch1-cpu vlan-header=leave-as-is vlan-mode=secure
 ```
 
 :::warning
-To set up the management port using untagged traffic on a device with the **Atheros7240** switch chip, you will need to set `vlan-header=add-if-missing` for the CPU port.
+To set up the management port with untagged traffic on a device with the **Atheros7240** switch chip, set `vlan-header=add-if-missing` on the CPU port.
 :::
 
 #### Untagged from tagged port
 
-It is possible to allow access to the device from the trunk (tagged) port with untagged traffic. To do so, assign an IP address to the bridge interface:
+The device can also be accessed with untagged traffic from the trunk (tagged) port. To do so, add an IP address to the bridge interface:
 
 ```ros
 /ip/address
 add address=10.0.0.1/24 interface=bridge1
 ```
 
-Specify which ports are allowed to access the CPU. Use the `vlan-id` that is used in `default-vlan-id` for switch-cpu and trunk ports, by default it is set to 0 or 1.
+Specify the ports that can access the CPU. Use the VLAN ID that the switch CPU port and the trunk ports have in `default-vlan-id`. By default, it is 0 or 1.
 
 ```ros
 /interface/ethernet/switch/vlan
 add ports=ether1,switch1-cpu switch=switch1 vlan-id=1
 ```
 
-When the VLAN table is configured, you can enable `vlan-mode=secure` to limit access to the CPU:
+When the VLAN table is configured, enable `vlan-mode=secure` to limit access to the CPU:
 
 ```ros
 /interface/ethernet/switch/port
 set ether1 default-vlan-id=1 vlan-header=add-if-missing vlan-mode=secure
-set switch1-cpu default-vlan-id=1 vlan-header=leave-as-is vlan-mode=secure
+set switch1-cpu default-vlan-id=1 vlan-header=leave-as-is \
+    vlan-mode=secure
 ```
 
 :::warning
-This configuration example is not possible for devices with the **Atheros8316** and **Atheros7240** switch chips. For devices with **QCA8337** and **Atheros8327** switch chips, it is possible to use any other `default-vlan-id` as long as it stays the same on switch-cpu and trunk ports. For devices with **Atheros8227** switch chip, only `default-vlan-id=0` can be used and the trunk port must use `vlan-header=leave-as-is`.
+This configuration is not possible on devices with the **Atheros8316** and **Atheros7240** switch chips. On devices with the **QCA8337** and **Atheros8327** switch chips, any other `default-vlan-id` works, as long as it is the same on the switch CPU port and the trunk ports. On devices with the **Atheros8227** switch chip, only `default-vlan-id=0` works, and the trunk port must use `vlan-header=leave-as-is`.
 :::
 
 ### Inter-VLAN routing
 
-Many MikroTik devices come with a built-in switch chip that can be used to greatly improve overall throughput when configured properly. Devices with a switch chip can be used as a router and a switch at the same time. This gives you the possibility to use a single device instead of multiple devices for your network.
+Many MikroTik devices have a built-in switch chip that greatly improves throughput when configured properly. A device with a switch chip can be a router and a switch at the same time, so a single device can replace several devices in your network.
 
-![Switch Router](./img/switch-chip-features-06.webp)
+![Switch-router: one device switches ports and routes between VLAN 10 and VLAN 20](./img/switch-chip-features-06.webp)
 
-For this type of setup to work, you must switch all required ports together
+For this setup to work, switch all required ports together:
 
 ```ros
 /interface/bridge
@@ -797,7 +717,7 @@ add bridge=bridge1 interface=ether2 hw=yes
 add bridge=bridge1 interface=ether3 hw=yes
 ```
 
-Create a VLAN interface for each VLAN ID and assign an IP address to it:
+Create a VLAN interface for each VLAN ID and add an IP address to it:
 
 ```ros
 /interface/vlan
@@ -808,7 +728,7 @@ add address=192.168.10.1/24 interface=VLAN10
 add address=192.168.20.1/24 interface=VLAN20
 ```
 
-Setup a DHCP Server for each VLAN:
+Set up a DHCP server for each VLAN:
 
 ```ros
 /ip/pool
@@ -829,15 +749,17 @@ Enable NAT on the device:
 add action=masquerade chain=srcnat out-interface=ether1
 ```
 
-Add each port to the VLAN table and allow these ports to access the CPU to make DHCP and routing work:
+Add each port to the VLAN table, and allow these ports to access the CPU so that DHCP and routing work:
 
 ```ros
 /interface/ethernet/switch/vlan
-add independent-learning=yes ports=ether2,switch1-cpu switch=switch1 vlan-id=10
-add independent-learning=yes ports=ether3,switch1-cpu switch=switch1 vlan-id=20
+add independent-learning=yes ports=ether2,switch1-cpu switch=switch1 \
+    vlan-id=10
+add independent-learning=yes ports=ether3,switch1-cpu switch=switch1 \
+    vlan-id=20
 ```
 
-Specify each port to be an access port, and enable secure VLAN mode on each port and on the switch1-cpu port:
+Make each port an access port, and enable secure VLAN mode on each port and on the switch1-cpu port:
 
 ```ros
 /interface/ethernet/switch/port
@@ -847,23 +769,24 @@ set switch1-cpu vlan-mode=secure
 ```
 
 :::warning
-On **QCA8337** and **Atheros8327** switch chips, a default `vlan-header=leave-as-is` property should be used. The switch chip will determine which ports are access ports by using the `default-vlan-id` property. The `default-vlan-id` should only be used on access/hybrid ports to specify which VLAN the untagged ingress traffic is assigned to.
+On **QCA8337** and **Atheros8327** switch chips, use the default `vlan-header=leave-as-is`. The switch chip determines which ports are access ports from the `default-vlan-id` property. Use `default-vlan-id` only on access and hybrid ports, to select the VLAN of their untagged ingress traffic.
 :::
 
-If your device has a switch rule table, then you can limit access between VLANs on a hardware level. As soon as you add an IP address on the VLAN interface, you enable inter-VLAN routing, but this can be limited on a hardware level while preserving DHCP Server and other router-related services. To do so, use these ACL rules. With this type of configuration, you can achieve isolated port groups using VLANs.
+As soon as the VLAN interfaces have IP addresses, the device routes between the VLANs. If your device has a switch rule table, you can limit routing between the VLANs in hardware while the DHCP server and other router services keep working. With the rules below, VLANs work as isolated port groups:
 
 ```ros
 /interface/ethernet/switch/rule
-add dst-address=192.168.20.0/24 new-dst-ports="" ports=ether2 switch=switch1
-add dst-address=192.168.10.0/24 new-dst-ports="" ports=ether3 switch=switch1
+add dst-address=192.168.20.0/24 new-dst-ports="" ports=ether2 \
+    switch=switch1
+add dst-address=192.168.10.0/24 new-dst-ports="" ports=ether3 \
+    switch=switch1
 ```
 
 ## See also
 
-- [Switch Router](./docs/bridging-and-switching/switch-chip-features.md#inter-vlan-routing)
-- [Basic VLAN Switching](./docs/bridging-and-switching/user-guides/basic-vlan-switching.md)
-- [Bridge Hardware Offloading](./docs/bridging-and-switching.md#bridge-hardware-offloading)
-- [Spanning Tree Protocol](./docs/bridging-and-switching/user-guides/spanning-tree-protocol.md)
-- [DHCP Snooping and Option 82](./docs/bridging-and-switching.md#dhcp-snooping-and-dhcp-option-82)
-- [MTU on RouterBOARD](./docs/hardware/mtu-in-routeros.md)
-- [Layer2 misconfiguration](./docs/bridging-and-switching/user-guides/layer2-misconfiguration.md)
+- [Basic VLAN switching](./docs/bridging-and-switching/user-guides/basic-vlan-switching/)
+- [Bridge hardware offloading](./docs/bridging-and-switching/#bridge-hardware-offloading)
+- [Spanning Tree Protocol](./docs/bridging-and-switching/user-guides/spanning-tree-protocol/)
+- [DHCP snooping and DHCP option 82](./docs/bridging-and-switching/#dhcp-snooping-and-dhcp-option-82)
+- [MTU in RouterOS](./docs/hardware/mtu-in-routeros/)
+- [Layer 2 misconfiguration](./docs/bridging-and-switching/user-guides/layer2-misconfiguration/)

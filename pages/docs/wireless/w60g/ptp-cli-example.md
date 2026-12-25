@@ -1,112 +1,89 @@
 # PtP CLI example
 
-> This page provides a step-by-step CLI example for configuring a transparent wireless bridge between two MikroTik W60G devices, including connecting via MAC-Telnet, setting up a bridge with interface members, and...
+> Configure a transparent point-to-point bridge between two MikroTik 60 GHz devices from the command line.
 
 # PtP CLI example
 
-## Summary
+This example connects two Ethernet networks with a transparent 60 GHz bridge. Replace the SSID and the password with your own values, and set `region` to the region where you use the devices.
 
-This example shows how to configure a transparent wireless bridge in CLI from one W60G device to another.
+## Connect to the device
 
-The example is done from an empty configuration state with the [[WinBox](https://mikrotik.com/download)] utility
-
-## Connect to the device step by step
-
-- After configuration reset - only mac-telnet is possible.
-   Connect to the device by connecting to its MAC address or use WinBox New terminal to find device MAC address of the W60G device by issuing command:
+The example starts from an empty configuration. To remove the current configuration, use this command:
 
 ```ros
-/ip/neighbor/print
+/system/reset-configuration no-defaults=yes
 ```
 
-- To connect to the W60G device issue a command:
+:::warning
+This command erases the configuration of the device. Make a [backup](./docs/getting-started/configuration-management/backup/) first if you need it.
+:::
 
-```ros
-/tool/mac-telnet/mac-address
-```
+After this reset, the device has no IP address. Connect to it by its MAC address with WinBox, or with MAC Telnet from another RouterOS device in the same network:
 
-- Enter username and password. By default the username is **admin** and no password is set:
+1. Find the MAC address of the device:
 
-```ros
-[admin@KD_GW] > /tool/mac-telnet C4:AD:34:84:EE:5D
-Login: admin
-Password:
-Trying C4:AD:34:84:EE:5D...
-Connected to C4:AD:34:84:EE:5D
-```
+   ```ros
+   /ip/neighbor/print
+   ```
 
-## Configure bridge
+2. Connect to this address and log in:
 
-- Add a new bridge and assign bridge members to it by issuing the following command:
+   ```ros
+   /tool/mac-telnet C4:AD:34:84:EE:5D
+   ```
+
+The default user name is `admin`. If the device has a password on its label, use that password. Otherwise, the password is empty. To check that you are connected to the correct device, compare the model and serial number in the output of `/system/routerboard/print`.
+
+## Configure the bridge device
+
+The device in the `bridge` mode is the access point of the link. `put-stations-in-bridge` adds the interface of the connected station to the bridge:
 
 ```ros
 /interface/bridge/add name=bridge
+/ip/address/add address=192.168.99.1/24 interface=bridge
+/interface/w60g/set wlan60-1 mode=bridge region=eu \
+    ssid=MySSID password=choosepassword \
+    put-stations-in-bridge=bridge disabled=no
+/interface/bridge/port/add bridge=bridge interface=ether1
 ```
 
-&emsp;&emsp;   To check if the bridge has been created, issue a command:
+## Configure the station device
+
+Use the same SSID and password. On the station, add the `wlan60-1` interface to the bridge:
 
 ```ros
-[admin@MikroTik] > /interface/bridge/print
-Flags: X - disabled, R - running
-0 R name="bridge" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled arp-timeout=auto mac-address=1A:7F:BB:41:B0:94 protocol-mode=rstp  fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6  vlan-filtering=no dhcp-snooping=no
+/interface/bridge/add name=bridge
+/interface/bridge/port/add bridge=bridge interface=wlan60-1
+/ip/address/add address=192.168.99.2/24 interface=bridge
+/interface/w60g/set wlan60-1 mode=station-bridge region=eu \
+    ssid=MySSID password=choosepassword disabled=no
+/interface/bridge/port/add bridge=bridge interface=ether1
 ```
 
-- Add interface members (ether1 and wlan60-1) to the newly created bridge:
+The last command of each block bridges `ether1`. Your session can disconnect at this point. Connect to the device again if this happens.
+
+:::warning
+Do not leave the Ethernet ports of the devices in the same network when the wireless link is up. The Ethernet network and the wireless link form a loop, and a ping can pass through the cable instead of the wireless link.
+:::
+
+## Check the link
+
+On the bridge device, the station interface has the `R` flag when the station is connected:
 
 ```ros
-[admin@MikroTik] > /interface/bridge/port/add interface=ether1 bridge=bridge
-[admin@MikroTik] > /interface/bridge/port/add interface=wlan60-1 bridge=bridge
-[admin@MikroTik] > /interface/bridge/port/print
-Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
-#     INTERFACE                              BRIDGE                              HW   PVID PRIORITY  PATH-COST INTERNAL-PATH-COST    HORIZON
-0     ether1                                 bridge                             yes     1     0x80         10                 10       none
-1 I   wlan60-1                               bridge                                     1     0x80         10                 10       none
+[admin@MikroTik] > /interface/w60g/station/print detail
+Flags: R - RUNNING
+0  R name="wlan60-station-1" parent=wlan60-1 remote-address=04:CE:14:F7:89:04
+     mtu=1500 mac-address=04:CE:14:F7:88:F7 arp=enabled arp-timeout=auto
+     put-in-bridge=parent
 ```
 
-## Set up wireless connection
-
-All previously explained steps are identical to Bridge and Station devices. When configuring the wireless interface different modes need to be used.  
-  
-### For bridge device
-
-- Choose SSID, Password, frequency and choose bridge mode option that will act as a **bridge** for the setup, please see the example;
-- Enable W60G interface after required parameters have been set:
+From the station, ping the bridge device to check that traffic passes through the link:
 
 ```ros
-[admin@MikroTik] > /interface/w60g/set wlan60-1 mode=bridge frequency=auto ssid=MySSID password=choosepassword put-stations-in-bridge=bridge isolate-stations=yes
-[admin@MikroTik] > /interface/w60g/print
-Flags: X - disabled, R - running 
-0 X name="wlan60-1" mtu=1500 l2mtu=1600 mac-address=C4:AD:34:84:EE:5E arp=enabled arp-timeout=auto region=no-region-set mode=bridge ssid="MySSID"  frequency=auto default-scan-list=58320,60480,62640,64800 password="choosepassword" tx-sector=auto put-stations-in-bridge=bridge isolate-stations=yes
-[admin@MikroTik] > /interface/w60g/enable wlan60-1
+/ping 192.168.99.1 count=3
 ```
 
-### For station device
+Set an administrator password on all devices.
 
-- Choose the same SSID, password, and frequency as the bridge device and choose the station-bridge mode option that will act as a **station** for the setup, please see the example;
-- Enable the W60G interface after required parameters have been set:
-
-```ros
-[admin@MikroTik] > /interface/w60g/set wlan60-1 mode=station-bridge frequency=auto ssid=MySSID password=choosepassword
-[admin@MikroTik] > /interface/w60g/print
-Flags: X - disabled, R - running 
-0 X name="wlan60-1" mtu=1500 l2mtu=1600 mac-address=C4:AD:34:84:EE:5E arp=enabled arp-timeout=auto region=no-region-set mode=station-bridge  ssid="MySSID" frequency=auto default-scan-list=58320,60480,62640,64800 password="choosepassword" tx-sector=auto put-stations-in-bridge=bridge isolate-stations=yes
-[admin@MikroTik] > /interface/w60g/enable wlan60-1
-```
-
-## Additional configuration
-
-The link should be established after all previously explained steps are done. It's recommended to set up administrator's password on both devices.
-
-## Troubleshooting
-
-Ensure the connection is established to the correct device by checking the device settings like serial number and model name by issuing a command:
-
-```ros
-[admin@MikroTik] > /system/routerboard/print
-```
-
-If the bridge wlan60-1 interface in bridge settings is inactive and the configuration is done properly  to enable the interface on a device - issue a command:
-
-```ros
-[admin@MikroTik] > /interface/w60g/enable wlan60-1 
-```
+If the link does not work, see the [troubleshooting section](./docs/wireless/w60g/#troubleshoot) of the W60G page.

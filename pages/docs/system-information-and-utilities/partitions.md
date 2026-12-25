@@ -1,88 +1,81 @@
 # Partitions
 
-> RouterOS allows repartitioning NAND flash on compatible devices to enable multiple OS installations with automatic fallback, ensuring system reliability during upgrades. The feature supports up to 8 partitions,...
+> Split the NAND flash of a RouterBOARD into up to 8 partitions, each with its own RouterOS installation, and fall back to another partition when the active one fails to boot. Covers checking the partitions, the...
 
 # Partitions
 
-Partitioning is supported on ARM, ARM64, MIPS, TILE, and PowerPC RouterBOARD devices that use NAND flash.
+Partitioning is supported on ARM, ARM64, MIPS, TILE and PowerPC RouterBOARD devices that use NAND flash.
 
-RouterOS allows repartitioning of NAND flash, enabling:
+RouterOS can split the NAND flash into partitions. This gives you:
 
-- Separate RouterOS installations on each partition.
-- The ability to specify primary and fallback partitions.
+- A separate RouterOS installation on each partition.
+- An active partition to boot from and a fallback partition for each partition.
 
-If one partition fails to boot (due to a failed upgrade, configuration issue, or software error), the next partition will automatically boot, providing a fallback. This feature acts as an interactive backup, allowing you to keep a verified, working installation and perform upgrades only on a secondary partition.
-
-Once you've confirmed the new configuration is stable, you can use the "Save Config To" function to copy it to the other partitions.
+If one partition fails to boot (because of a failed upgrade, a configuration issue or a software error), the router boots the next partition instead. Use this as a backup that you can boot: keep a verified, working installation on one partition and upgrade only a second partition. When the new configuration is stable, copy it to the other partitions with `save-config-to`.
 
 :::warning
-Repartitioning of the NAND requires the latest bootloader version
+
+Repartitioning the NAND requires the latest bootloader version.
+
 :::
 
-## Requirements and Limits
-
-- Starting from RouterOS 7.20beta2, the minimum storage size for repartitioning is 128 MiB.
-- Minimum RouterOS partition size during repartitioning: 60 MiB.
-- The maximum number of allowed partitions is 8.
-
-For devices where the Partitions menu is supposed to be hidden, but were previously repartitioned:
-
-- It will be possible to repartition into a single partition.
-
-- The Partitions menu will then be hidden after reboot.
-
-## Example
-
-For a device with 128 MiB NAND that previously had 4\*32 MiB partitions, where RouterOS fits within 32 MiB, the behavior after upgrading, starting from RouterOS 7.20beta2, will be as follows:
-
-- It will continue using all 4 partitions with full partitioning options, as before repartitioning.
-- In case of repartitioning, the only available options will be 1\*128 MiB or 2\*64 MiB partitions, and full partitioning features will remain available.
+## Check the partitions
 
 ```ros
-[admin@MikroTik] > /partitions/print
+[admin@MikroTik] > /partitions/print proplist=name,fallback-to,size
 Flags: A - ACTIVE; R - RUNNING
-Columns: NAME, FALLBACK-TO, VERSION, SIZE
-# NAME FALL VERSION SIZE 
-0 AR part0  next         RouterOS v7.18.2 2025-03-11 11:59:04  128MiB
+Columns: NAME, FALLBACK-TO, SIZE
+#    NAME   FALLBACK-TO  SIZE  
+0 AR part0  next         128MiB
 ```
 
-:::warning
-Starting from RouterOS version 7.17, you need to update the [device-mode](./docs/system-information-and-utilities/device-mode.md) to use the partitions.
-:::
+The `A` flag marks the active partition, the one the router boots from. The `R` flag marks the partition the router is running from. This router has one partition, `part0`, which uses the whole 128 MiB of storage. A plain `print` also shows the RouterOS version installed on each partition.
 
-## Inspect partitions in WinBox
+On devices without partition support, such as CHR, the `/partitions` menu does not exist. Viewing the list does not change anything, also when the `partitions` setting of [device mode](./docs/system-information-and-utilities/device-mode/) is off.
+
+### Check the partitions in WinBox
 
 Open **Partition** in the left menu:
 
-1. Check the partition name, **Fallback To**, and installed RouterOS version in the list. The `A` flag identifies the active boot partition, and `R` identifies the running partition. The screenshot shows one partition, `part0`, with both flags.
-2. The right panel contains **Repartition**, **Copy To**, **Save Config To**, and **Restore Config From**. These actions change storage or configuration; use the command descriptions to select the operation you intend to perform.
+1. Check the partition name, **Fallback To** and the installed RouterOS version in the list. The `A` flag identifies the active boot partition, and `R` identifies the running partition. The screenshot shows one partition, `part0`, with both flags.
+2. The right panel contains **Repartition**, **Copy To**, **Save Config To** and **Restore Config From**. These actions change storage or configuration: read their descriptions in the following section before you select one.
 
 ![WinBox Partition overview with partition details and available actions](./img/partitions-winbox.webp)
 
-Viewing the list does not repartition the router. **Repartition** reformats storage and reboots the device, and **Copy To** replaces the contents of its destination. Check hardware support and device mode before planning a partition change.
+Viewing the list does not repartition the router. **Repartition** reformats storage and reboots the device, and **Copy To** replaces the contents of its destination. Check hardware support and device mode before you plan a partition change.
 
-## Commands
+## Change the partitions
 
-| Property | Description |
-| :-- | :-- |
-| **activate** (*partition*) | Assigns another partition as Active. This option is available if the "partitions" setting is enabled in device mode (since RouterOS 7.17). |
-| **repartition** (*integer*) | Will reboot the router and reformat the NAND, leaving only the active partition. |
-| **copy-to** (*partition*) | Clone the **running** OS with the config to the specified partition. Previously stored data on the partition will be erased. |
-| **save-config-to** (*partition*) | Clone **running-config** on a specified partition. Everything else is untouched. |
-| **restore-config-from** (*partition*) | Copy config from the specified partition to the **running** partition |
+:::warning
 
-## Properties
+To use the partitions, update [device mode](./docs/system-information-and-utilities/device-mode/) to enable `partitions`. Changing device mode needs physical access to the router. With `partitions` disabled, the router does not allow changing the count of partitions, but if it is unable to boot, it can still boot from the other partitions.
 
-| Property | Description |
-| :-- | :-- |
-| **name** (*string*; Default: ) | Name of the partition |
-| **fallback-to** (*etherboot \| next \| partition-name*; Default: **next**) | What to do if an active partition fails to boot:etherboot - switch to etherbootnext - try next partitionfallback to the specified partition |
+:::
 
-### Read-only
+The `/partitions` commands:
 
-| Property | Description |
-| :-- | :-- |
-| **active** (*yes \| no*) | Partition is active |
-| **running** (*yes \| no*) | Currently running partition |
-| **size** (*integer[MiB]*) | Partition size |
-| **version** (*string*) | Current RouterOS version installed on the partition |
+- `repartition` - Reboots the router and reformats the NAND into the given number of partitions (1 to 8), leaving only the active partition.
+- `activate` - Makes another partition the active one, which the router boots from. This command is available when `partitions` is enabled in device mode.
+- `copy-to` - Copies the running RouterOS with its configuration to the given partition. Data stored on that partition before is deleted.
+- `save-config-to` - Copies the running configuration to the given partition. Everything else on that partition stays as it was.
+- `restore-config-from` - Copies the configuration from the given partition to the running partition.
+
+Set what happens when a partition fails to boot with `fallback-to`. With `next` (default), the router tries the next partition. With `etherboot`, it switches to Etherboot. With the name of a partition, it boots that partition. See the [`/partitions` CLI reference](./docs/cli-reference/partitions/) for all settings.
+
+## Prerequisites and limits
+
+- The device needs at least 128 MiB of storage to be repartitioned.
+- Each RouterOS partition must have at least 60 MiB when you repartition.
+- A device can have up to 8 partitions.
+
+On devices where the Partitions menu is meant to be hidden, but which were repartitioned earlier:
+
+- You can still repartition them into a single partition.
+- After the next reboot, the Partitions menu is hidden.
+
+### Example: a 128 MiB device with four partitions
+
+A device with 128 MiB of NAND that was split into four 32 MiB partitions earlier, with RouterOS fitting in 32 MiB:
+
+- Keeps using all four partitions, with all partition functions, as before.
+- When you repartition it, the only choices are one 128 MiB partition or two 64 MiB partitions. All partition functions stay available.

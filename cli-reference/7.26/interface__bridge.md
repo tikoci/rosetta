@@ -42,12 +42,12 @@ Default: enabled.
 , arp-timeout: time
  }">How long the ARP record is kept in the ARP table after no packets are received from an IP address. The value `auto` equals the value of `arp-timeout` in `/ip/settings`, default 30s. Default: auto.</ArgTableRow>
 <ArgTableRow arg="protocol-mode" typ="enum (none | stp | rstp | mstp) { none:0, stp:1, rstp:2, mstp:3 }">
-Spanning Tree Protocol mode. Select `stp` or `rstp` to ensure a loop-free topology for any bridged LAN. RSTP provides faster spanning tree convergence after a topology change. Select `mstp` to ensure loop-free topology across multiple VLANs.
+Spanning Tree Protocol mode. Select `stp` or `rstp` to ensure a loop-free topology for any bridged LAN. RSTP provides faster spanning tree convergence after a topology change. Select `mstp` to ensure loop-free topology across multiple VLANs. `mstp` requires `vlan-filtering=yes`: RouterOS refuses `protocol-mode=mstp` on a bridge without VLAN filtering.
 
 Forwarding of reserved MAC addresses in the `01:80:C2:00:00:0x` range is separated from `protocol-mode=none` and is controlled by `forward-reserved-addresses`. Default: rstp.
 </ArgTableRow>
 <ArgTableRow arg="fast-forward" typ="bool">A special and faster case of Fast Path that works only on bridges with two interfaces. Enabled by default only for new bridges. Default: yes.</ArgTableRow>
-<ArgTableRow arg="igmp-snooping" typ="bool">Enables multicast group and port learning to prevent multicast traffic from flooding all interfaces in a bridge. Default: no.</ArgTableRow>
+<ArgTableRow arg="igmp-snooping" typ="bool">Enables IGMP and MLD snooping: multicast group and port learning to prevent multicast traffic from flooding all interfaces in a bridge. Default: no.</ArgTableRow>
 <ArgTableRow arg="multicast-router" typ="enum (disabled | temporary-query | permanent) { disabled:0, temporary-query:1, permanent:2 }">
 A multicast router port is a port where a multicast router or querier is connected. On this port, unregistered multicast streams and IGMP/MLD membership reports are sent. This setting changes the state of the multicast router for the bridge interface itself, to send IGMP/MLD membership reports and multicast traffic to the bridge interface for further multicast routing or proxying.
 
@@ -96,12 +96,13 @@ If the configuration changes, for example when you add a new port to the bridge,
 When `auto-mac=no` is configured, you can set a static MAC address manually with the `admin-mac` property. Default: yes.
 </ArgTableRow>
 <ArgTableRow arg="admin-mac" typ="macAddr">Static MAC address of the bridge. This property only has an effect when `auto-mac` is set to `no`. Default: none.</ArgTableRow>
-<ArgTableRow arg="ageing-time" typ="time">How long a host's information is kept in the bridge database. Default: 00:05:00.</ArgTableRow>
+<ArgTableRow arg="ageing-time" typ="time">How long a host's information is kept in the bridge database. Default: 5m.</ArgTableRow>
 <ArgTableRow arg="priority" typ="alt { priority: enum (0x0000 | 0x1000 | 0x2000 | 0x3000 | 0x4000 | 0x5000 | 0x6000 | 0x7000 | 0x8000 | 0x9000 | 0xa000 | 0xb000 | 0xc000 | 0xd000 | 0xe000 | 0xf000) { 0x0000:0x0000, 0x1000:0x1000, 0x2000:0x2000, 0x3000:0x3000, 0x4000:0x4000, 0x5000:0x5000, 0x6000:0x6000, 0x7000:0x7000, 0x8000:0x8000, 0x9000:0x9000, 0xa000:0xa000, 0xb000:0xb000, 0xc000:0xc000, 0xd000:0xd000, 0xe000:0xe000, 0xf000:0xf000 }
 , priority: num [0 .. 65535]
  }">Bridge priority, used by STP and RSTP to determine the root bridge and by MSTP to determine the CIST and IST regional root bridge. This property has no effect when `protocol-mode` is set to `none`. The bridge priority must be set in steps of 4096 (0x1000), the 12 lowest bits are ignored. Valid values are 0x0000, 0x1000, 0x2000, 0x3000, 0x4000, 0x5000, 0x6000, 0x7000, 0x8000, 0x9000, 0xa000, 0xb000, 0xc000, 0xd000, 0xe000, 0xf000, or their decimal equivalents 0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440. Default: 32768 (0x8000).</ArgTableRow>
-<ArgTableRow arg="max-message-age" typ="time">Changes the Max Age value in BPDU packets transmitted by the root bridge. A root bridge sends BPDUs with Max Age set to the `max-message-age` value and a Message Age of 0. Every sequential bridge increments the Message Age before sending its BPDUs. When a bridge receives a BPDU where Message Age is equal to or greater than Max Age, the BPDU is ignored. This property only has an effect when `protocol-mode` is set to `stp` or `rstp`. Default: 00:00:20.</ArgTableRow>
-<ArgTableRow arg="forward-delay" typ="time">The time spent during the initialization phase of the bridge interface, after router startup or after enabling the interface, in the listening and learning state before the bridge starts to function normally. Default: 00:00:15.</ArgTableRow>
+<ArgTableRow arg="max-message-age" typ="time">Changes the Max Age value in BPDU packets transmitted by the root bridge. A root bridge sends BPDUs with Max Age set to the `max-message-age` value and a Message Age of 0. Every sequential bridge increments the Message Age before sending its BPDUs. When a bridge receives a BPDU where Message Age is equal to or greater than Max Age, the BPDU is ignored. This property only has an effect when `protocol-mode` is set to `stp` or `rstp`. Default: 20s.</ArgTableRow>
+<ArgTableRow arg="hello-time" typ="time">The interval between BPDUs sent by the root bridge. Other bridges learn the Hello time from the root bridge BPDUs. Accepted values are 1 to 10 seconds. This property has no effect when `protocol-mode` is set to `none`. Default: 2s.</ArgTableRow>
+<ArgTableRow arg="forward-delay" typ="time">The time spent during the initialization phase of the bridge interface, after router startup or after enabling the interface, in the listening and learning state before the bridge starts to function normally. Default: 15s.</ArgTableRow>
 <ArgTableRow arg="transmit-hold-count" typ="num">The Transmit Hold Count used by the Port Transmit state machine to limit the transmission rate. Default: 6.</ArgTableRow>
 <ArgTableRow arg="region-name" typ="string">MSTP region name. This property only has an effect when `protocol-mode` is set to `mstp`. Default: empty.</ArgTableRow>
 <ArgTableRow arg="region-revision" typ="num">MSTP configuration revision number. This property only has an effect when `protocol-mode` is set to `mstp`. Default: 0.</ArgTableRow>
@@ -109,11 +110,11 @@ When `auto-mac=no` is configured, you can set a static MAC address manually with
 <ArgTableRow arg="vlan-filtering" typ="bool">Globally enables or disables VLAN functionality for the bridge. Default: no.</ArgTableRow>
 <ArgTableRow arg="ether-type" typ="enum (0x8100 | 0x88a8 | 0x9100) { 0x8100:0x8100, 0x88a8:0x88a8, 0x9100:0x9100 }">Changes the EtherType used to determine whether a packet has a VLAN tag. Packets with a matching EtherType are considered tagged packets. This property only has an effect when `vlan-filtering` is set to `yes`. Default: 0x8100.</ArgTableRow>
 <ArgTableRow arg="pvid" typ="num">Port VLAN ID (pvid) specifies which VLAN the untagged ingress traffic is assigned to. It applies for example to frames sent from the bridge IP address and destined to a bridge port. This property only has an effect when `vlan-filtering` is set to `yes`. Default: 1.</ArgTableRow>
-<ArgTableRow arg="frame-types" typ="enum (admit-all | admit-only-vlan-tagged | admit-only-untagged-and-priority-tagged) { admit-all:0, admit-only-vlan-tagged:1, admit-only-untagged-and-priority-tagged:2 }">Specifies allowed frame types on a bridge port. This property only has an effect when `vlan-filtering` is set to `yes`. Default: admit-all.</ArgTableRow>
+<ArgTableRow arg="frame-types" typ="enum (admit-all | admit-only-vlan-tagged | admit-only-untagged-and-priority-tagged) { admit-all:0, admit-only-vlan-tagged:1, admit-only-untagged-and-priority-tagged:2 }">Specifies allowed frame types on the bridge interface (the CPU port). With `admit-only-vlan-tagged`, the bridge interface is not added as a dynamic untagged member of its `pvid` VLAN, and untagged frames to the bridge interface are dropped, even when it is a static untagged member of a VLAN. This property only has an effect when `vlan-filtering` is set to `yes`. Default: admit-all.</ArgTableRow>
 <ArgTableRow arg="ingress-filtering" typ="bool">Enables or disables VLAN ingress filtering, which checks whether the ingress port is a member of the received VLAN ID in the bridge VLAN table. By default, VLANs that do not exist in the bridge VLAN table are dropped before they are sent out, but this property allows the packets to be dropped when they are received. Use it together with `frame-types` to specify whether the ingress traffic should be tagged or untagged. This property only has an effect when `vlan-filtering` is set to `yes`. Default: yes.</ArgTableRow>
-<ArgTableRow arg="dhcp-snooping" typ="bool">Enables or disables DHCP snooping on the bridge. DHCP snooping redirects DHCP traffic to the CPU with an ACL rule, but it does not disable bridge fast-path. Other traffic on the bridge can still use fast-path and fasttrack. In RouterOS 7.25 and earlier, enabling DHCP snooping disabled bridge fast-path. Default: no.</ArgTableRow>
+<ArgTableRow arg="dhcp-snooping" typ="bool">Enables or disables DHCP snooping on the bridge. DHCP snooping redirects DHCP traffic to the CPU with an ACL rule, but it does not disable bridge fast-path. Other traffic on the bridge can still use fast-path and fasttrack. Default: no.</ArgTableRow>
 <ArgTableRow arg="dhcp-snooping-vlan-ids" typ="multi { vlan-id-range: range [1 .. 4094]
- }">VLAN IDs on which DHCP snooping is applied. VLANs outside the list are forwarded without snooping. By default, all VLANs are snooped. This property only has an effect when `dhcp-snooping` and `vlan-filtering` are set to `yes`.</ArgTableRow>
+ }">VLAN IDs on which DHCP snooping is applied. VLANs outside the list are forwarded without snooping. By default, all VLANs are snooped. This property only has an effect when `dhcp-snooping` and `vlan-filtering` are set to `yes`. Default: 1-4094.</ArgTableRow>
 <ArgTableRow arg="dhcp-agent-circuit-id" typ="string">
 Specify the relay agent circuit-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge.
 The string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID).
@@ -134,7 +135,7 @@ The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC.
 
 This setting replaces the deprecated `add-dhcp-option82` property. On upgrade, a bridge that had it enabled is converted automatically to the `$(BRIDGEMAC)` value.
 </ArgTableRow>
-<ArgTableRow arg="dhcp-snooping-option82-policy" typ="enum (drop | keep | replace)">Action for DHCP client messages that arrive on an untrusted bridge port with Option 82 already present: `drop` discards the message, `keep` forwards it with the original option, `replace` overwrites the option with the values set in `dhcp-agent-circuit-id` and `dhcp-agent-remote-id`. Messages received on trusted ports are always forwarded unchanged. The `replace` policy requires at least one of the agent ID properties to be configured. Default: drop. This property only has an effect when `dhcp-snooping` is set to `yes`.</ArgTableRow>
+<ArgTableRow arg="dhcp-snooping-option82-policy" typ="enum (drop | keep | replace)">Action for DHCP client messages that arrive on an untrusted bridge port with Option 82 already present: `drop` discards the message, `keep` forwards it with the original option, `replace` overwrites the option with the values set in `dhcp-agent-circuit-id` and `dhcp-agent-remote-id`. Messages received on trusted ports are always forwarded unchanged. The `replace` policy requires at least one of the agent ID properties to be configured. This property only has an effect when `dhcp-snooping` is set to `yes`. Default: drop.</ArgTableRow>
 <ArgTableRow arg="arp-inspection" typ="bool">Enables or disables ARP inspection. When enabled, ARP packets arriving on untrusted ports are validated against the DHCP snooping binding database. Packets whose sender MAC and IP address pair does not match a binding entry are dropped. On trusted ports, all ARP packets are forwarded without verification. This property only has an effect when `dhcp-snooping` is set to `yes`. Default: no.</ArgTableRow>
 <ArgTableRow arg="dhcpv6-snooping" typ="bool">Enables or disables DHCPv6 snooping on the bridge. Enabling DHCPv6 snooping turns off bridge fast path, which in turn affects the ability to fasttrack connections going over that bridge. Default: no.</ArgTableRow>
 <ArgTableRow arg="dhcpv6-agent-circuit-id" typ="string">
@@ -164,7 +165,7 @@ Use port monitor to observe the applied path-cost. This property has an effect w
 </ArgTableRow>
 <ArgTableRow arg="mvrp" typ="bool">Enables MVRP for the bridge. It ensures that the MAC address 01:80:C2:00:00:21 is trapped and not forwarded. `vlan-filtering` must be enabled. Default: no.</ArgTableRow>
 <ArgTableRow arg="forward-reserved-addresses" typ="bool">
-Whether to forward IEEE reserved multicast MAC addresses in the `01:80:C2:00:00:0x` range. Bridges compliant with R/STP and MSTP standards should not forward these packets. This property can only be applied when `protocol-mode` is set to `none`.
+Whether to forward IEEE reserved multicast MAC addresses in the `01:80:C2:00:00:0x` range. Bridges compliant with R/STP and MSTP standards should not forward these packets. This property can only be applied when `protocol-mode` is set to `none`. `protocol-mode=none` alone does not forward them.
 
 Enabling forwarding of reserved MAC addresses can affect protocols that rely on these addresses. Enable forwarding only when necessary, such as in transparent bridging setups that extend long links, use bridges as media converters, or perform network analysis.
 
@@ -188,19 +189,22 @@ Default: no.
  }">
 An interface that will be used as a peer port. Both peer devices are using inter-chassis communication over these peer ports to establish MLAG and update the host table.  
 Peer ports can be configured as single Ethernet interfaces or bonding interfaces. However, using a bonding interface is recommended, as it helps prevent a single interface failure from affecting connectivity, especially when both MLAG nodes are still up and running.  
-It is recommended to keep the untagged VLAN used by the peer ports separate from the rest of your network, either by assigning a dedicated untagged VLAN (using `pvid`), or by setting the peer port to only allow VLAN tagged frames (using `frame-types=admit-only-vlan-tagged`).  
+It is recommended to keep the untagged VLAN used by the peer ports separate from the rest of the network, either by assigning a dedicated untagged VLAN (using `pvid`), or by setting the peer port to only allow VLAN tagged frames (using `frame-types=admit-only-vlan-tagged`).  
 All VLANs used for bridge slave ports must also be configured as tagged VLANs for peer-port (in the `/interface/bridge/vlan` table), so that peer-port is a member of those VLANs and can forward data.
+
+Default: none.
 </ArgTableRow>
-<ArgTableRow arg="mlag-priority" typ="num">This setting changes the priority for selecting the primary MLAG node. A lower number means higher priority. If both MLAG nodes have the same priority, the one with the lowest bridge MAC address will become the primary device.</ArgTableRow>
+<ArgTableRow arg="mlag-priority" typ="num">This setting changes the priority for selecting the primary MLAG node. A lower number means higher priority. If both MLAG nodes have the same priority, the one with the lowest bridge MAC address becomes the primary device. A change of the value restarts the MLAG session, and the peers elect the primary again. Accepted values are 0 to 128. Default: 128.</ArgTableRow>
 <ArgTableRow arg="mlag-heartbeat" typ="alt { mlag-heartbeat: enum (none) { none:0 }
 , mlag-heartbeat: time [1s .. 10s]
- }">This setting controls how often heartbeat messages are sent to check the connection between peers. If no heartbeat message is received for three intervals in a row, the peer logs a warning and ends the MLAG session, which then reconnects on its own. If set to `none`, heartbeat messages are not sent at all.</ArgTableRow>
+ }">This setting controls how often heartbeat messages are sent to check the connection between peers. If no heartbeat message is received for three intervals in a row, the peer logs a warning and ends the MLAG session, which then reconnects on its own. If set to `none`, heartbeat messages are not sent at all. Default: 5s.</ArgTableRow>
 <ArgTableRow arg="mlag-init-delay" typ="time">
 After the device reboots, keep the slave interfaces of dual-connected (MLAG) bonds out of the LACP bond for the specified time, or until the MLAG peers synchronize their system IDs, whichever happens first. Set the delay longer than the time the device needs to boot and reconnect to the MLAG peer. This prevents the bond from activating with a locally generated system ID before the MLAG system ID is synchronized, which would otherwise reset the LACP session on the partner.  
-Default: 1 minute.
+Accepted values are 1m to 1h.  
+Default: 1m.
 </ArgTableRow>
 <ArgTableRow arg="mlag-lacp-fallback" typ="bool">
-Specify what happens to the LACP system ID of dual-connected (MLAG) bonds when the MLAG peer link is lost. When set to `yes`, the bond reverts to its own LACP system ID. When set to `no`, the bond keeps the MLAG system ID, which prevents the LACP partner from renegotiating the bond when one MLAG node reboots or its peer link fails.  
+Specify what happens to the LACP system ID of dual-connected (MLAG) bonds when the MLAG peer link is lost. When set to `yes`, the bond reverts to its own LACP system ID. When set to `no`, the bond keeps the MLAG system ID, which prevents the LACP partner from renegotiating the bond when one MLAG node reboots or its peer link fails. The bridge ID that the secondary uses for STP follows the same setting: its own bridge ID with `yes`, the shared MLAG bridge ID with `no`.  
 Default: no.
 </ArgTableRow>
 </ArgTable>

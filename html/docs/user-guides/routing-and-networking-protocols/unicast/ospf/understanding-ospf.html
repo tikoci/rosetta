@@ -1,0 +1,50 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/><span>Routing and Networking Protocols</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/unicast/><span>Unicast</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/unicast/ospf/><span>OSPF</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Understanding OSPF</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Understanding OSPF</h1></header>
+<p>OSPF is an Interior Gateway Protocol (IGP) designed to distribute routing information between routers in the same Autonomous System (AS).</p>
+<p>The protocol is based on link-state technology with several advantages over distance-vector protocols such as RIP:</p>
+<ul>
+<li class="">No hop count limitations exist.</li>
+<li class="">Multicast addressing sends routing information updates.</li>
+<li class="">Updates are sent only when network topology changes occur.</li>
+<li class="">Networks are logically defined by dividing routers into areas.</li>
+<li class="">External routes injected into the AS are transferred and tagged.</li>
+</ul>
+<p>However, OSPF has some disadvantages:</p>
+<ul>
+<li class="">OSPF needs more CPU and memory than distance-vector protocols, because every router keeps the link-state database of its areas and runs the SPF calculation on it.</li>
+<li class="">It is more complex to implement than RIP.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=terminology>Terminology<a href=#terminology class=hash-link aria-label="Direct link to Terminology" title="Direct link to Terminology" translate=no>​</a></h2>
+<p>Review the following terms to understand how OSPF operates. You will encounter these terms throughout the documentation.</p>
+<ul>
+<li class=""><strong>Neighbor</strong>: A directly connected router running OSPF with its interface assigned to the same area. Hello packets discover neighbors unless you configure neighbors manually.</li>
+<li class=""><strong>Adjacency</strong>: A relationship between neighbors that synchronize their link-state databases. On point-to-point links, the two neighbors form an adjacency. On broadcast and NBMA networks, each router forms adjacencies only with the DR and BDR. Routers do not exchange routing information unless adjacencies are formed.</li>
+<li class=""><strong>Link</strong>: A network or router interface assigned to any given network.</li>
+<li class=""><strong>Interface</strong>: An interface on the router, for example an Ethernet port, a VLAN, a bridge or a tunnel. When you add the interface to OSPF, it becomes a link used to build the link database.</li>
+<li class=""><strong>LSA</strong>: Link State Advertisement, a data packet with link-state and routing information shared among OSPF neighbors.</li>
+<li class=""><strong>DR</strong>: Designated Router, a router chosen to minimize the number of adjacencies formed. OSPF uses this option in broadcast networks.</li>
+<li class=""><strong>BDR</strong>: Backup Designated Router, a hot standby for the DR. The BDR receives all routing updates from adjacent routers but does not flood LSA updates.</li>
+<li class=""><strong><a class="" href=/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/>Area</a></strong>: A logical grouping to establish a hierarchical network.</li>
+<li class=""><strong>ABR</strong>: Area Border Router, a router connected to multiple areas. ABRs are responsible for summarization and update suppression between connected areas.</li>
+<li class=""><strong>ASBR</strong>: Autonomous System Boundary Router, a router connected to an external network (in a different AS). A router becomes an ASBR when you import routes from other protocols into OSPF on that router.</li>
+<li class=""><strong>NBMA</strong>: Non-broadcast multi-access networks. These networks allow multi-access but have no broadcast capability. You must configure OSPF neighbors manually on these networks.</li>
+<li class=""><strong>Broadcast</strong>: A network with broadcast capability. For example, Ethernet.</li>
+<li class=""><strong>Point-to-point</strong>: A network type where DRs and BDRs are not required.</li>
+<li class=""><strong>Router-ID</strong>: A 32-bit number written like an IPv4 address that identifies the OSPF router. Every router in the OSPF domain needs a unique Router ID. By default, the OSPF <a class="" href=/docs/cli-reference/routing/ospf/instance/#router-id><code>router-id</code></a> is <code>main</code>, which takes the ID of the <code>main</code> entry in <code>/routing/id</code>, one of the router's own IP addresses. Set a fixed address, for example the address of a loopback interface, so that the ID does not change when addresses change.</li>
+<li class=""><strong>Link State</strong>: The status of a link between two routers. It defines the relationship between a router's interface and its neighboring routers.</li>
+<li class=""><strong>Cost</strong>: A value assigned to each link by link-state protocols. Each router interface has an associated <a class="" href=/docs/cli-reference/routing/ospf/interface-template/#cost><code>cost</code></a> on its output side, referred to as the interface output cost. In RouterOS, it is 1 on every interface unless you set it.</li>
+<li class=""><strong>Autonomous System</strong>: A group of routers that use a common routing protocol to exchange routing information.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=supported-standards>Supported standards<a href=#supported-standards class=hash-link aria-label="Direct link to Supported standards" title="Direct link to Supported standards" translate=no>​</a></h2>
+<ul>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc2328 target=_blank rel="noopener noreferrer" class="">2328</a> - OSPF Version 2</li>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc3101 target=_blank rel="noopener noreferrer" class="">3101</a> - The OSPF Not-So-Stubby Area (NSSA) Option</li>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc3630 target=_blank rel="noopener noreferrer" class="">3630</a> - Traffic Engineering (TE) Extensions to OSPF Version 2</li>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc4577 target=_blank rel="noopener noreferrer" class="">4577</a> - OSPF as the Provider/Customer Edge Protocol for BGP/MPLS IP Virtual Private Networks (VPNs)</li>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc5329 target=_blank rel="noopener noreferrer" class="">5329</a> - Traffic Engineering Extensions to OSPF Version 3</li>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc5340 target=_blank rel="noopener noreferrer" class="">5340</a> - OSPF for IPv6</li>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc5643 target=_blank rel="noopener noreferrer" class="">5643</a> - Management Information Base for OSPFv3</li>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc6549 target=_blank rel="noopener noreferrer" class="">6549</a> - OSPFv2 Multi-Instance Extensions</li>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc6565 target=_blank rel="noopener noreferrer" class="">6565</a> - OSPFv3 as a Provider Edge to Customer Edge (PE-CE) Routing Protocol</li>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc6845 target=_blank rel="noopener noreferrer" class="">6845</a> - OSPF Hybrid Broadcast and Point-to-Multipoint Interface Type</li>
+<li class="">RFC <a href=https://tools.ietf.org/html/rfc7471 target=_blank rel="noopener noreferrer" class="">7471</a> - OSPF Traffic Engineering (TE) Metric Extensions</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/routing/>routing</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/ospf/>ospf</a></ul></div></div></footer></article>

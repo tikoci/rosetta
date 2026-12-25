@@ -96,14 +96,14 @@ When enabled, prevents the port from propagating received topology change notifi
 Default: no. This property only has an effect when `protocol-mode` is set to `stp`, `rstp` or `mstp`.
 </ArgTableRow>
 <ArgTableRow arg="pvid" typ="num">
-Port VLAN ID. Assigns untagged ingress traffic to this VLAN.
+Port VLAN ID. Assigns untagged ingress traffic to this VLAN. A port that accepts untagged frames is added as an untagged member of this VLAN with a dynamic VLAN entry (comment `added by pvid`), separate from static entries for the same VLAN ID.
 
-Default: 1. This property only has an effect when `vlan-filtering` is set to `yes`.
+This property only has an effect when `vlan-filtering` is set to `yes`. Default: 1.
 </ArgTableRow>
 <ArgTableRow arg="frame-types" typ="enum (admit-all | admit-only-vlan-tagged | admit-only-untagged-and-priority-tagged) { admit-all:0, admit-only-vlan-tagged:1, admit-only-untagged-and-priority-tagged:2 }">
-Allowed ingress frame types on the port.
+Allowed ingress frame types on the port. A port with `admit-all` or `admit-only-untagged-and-priority-tagged` is added as an untagged member of its `pvid` VLAN with a dynamic VLAN entry (comment `added by pvid`). A port with `admit-only-vlan-tagged` is not. The port drops the frame types it does not admit also when `ingress-filtering=no`.
 
-Default: admit-all. This property only has an effect when `vlan-filtering` is set to `yes`.
+This property only has an effect when `vlan-filtering` is set to `yes`. Default: admit-all.
 </ArgTableRow>
 <ArgTableRow arg="ingress-filtering" typ="bool">
 Checks that the ingress port is a member of the received VLAN ID in the bridge VLAN table, and drops frames in VLANs the port is not a member of. Combine it with `frame-types` to select tagged or untagged ingress traffic.
@@ -116,7 +116,7 @@ Whether the bridge floods unknown unicast traffic to this port. Only controls eg
 Default: yes.
 </ArgTableRow>
 <ArgTableRow arg="unknown-multicast-flood" typ="bool">
-Whether the bridge floods unknown multicast traffic to this port. Only controls egress traffic, and the setting covers all multicast, including non-IP, IPv4, IPv6 and the link-local ranges such as `224.0.0.0/24` and `ff02::1`. With `igmp-snooping` enabled and a querier detected, only multicast present in the MDB table is sent to the port.
+Whether the bridge floods unknown multicast traffic to this port. Only controls egress traffic, and the setting covers all multicast, including non-IP, IPv4, IPv6 and the link-local ranges such as `224.0.0.0/24` and `ff02::1`. When `igmp-snooping` is enabled and an IGMP/MLD querier is detected, the bridge restricts the flooding of unknown IP multicast on its own, so this setting is not needed for IGMP/MLD snooping. When the setting is disabled together with `igmp-snooping`, only the multicast groups in the MDB table are sent to the port.
 
 Default: yes.
 </ArgTableRow>
@@ -131,9 +131,9 @@ Treats all ingress frames as untagged. Every frame is tagged with an additional 
 Default: no. This property only has an effect when `vlan-filtering` is set to `yes`.
 </ArgTableRow>
 <ArgTableRow arg="bpdu-guard" typ="bool">
-Puts the port into a disabled role when it receives a BPDU, and keeps it there until it is manually disabled and enabled again. Use it to protect the bridge from BPDU-related attacks.
+Puts the port into a disabled role when it receives a BPDU, and keeps it there until it is manually disabled and enabled again, also after BPDUs stop arriving. The port shows the comment `BPDU guard changed port role to disabled due to received BPDU frame, manual bridge port re-enable is required`, and the log has a `bridge,stp,warning` entry `bpdu-guard disabling <port> due to received bpdu`. Use it to protect the bridge from BPDU-related attacks.
 
-Default: no. This property has no effect when `protocol-mode` is set to `none`.
+This property has no effect when `protocol-mode` is set to `none`. Default: no.
 </ArgTableRow>
 <ArgTableRow arg="trusted" typ="bool">
 Allows DHCP packets towards the DHCP server through this port, and stops DHCP server messages received on it from being dropped. Mainly used to prevent unauthorized DHCP servers from providing malicious information to users.

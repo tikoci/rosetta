@@ -1,69 +1,54 @@
 # Bridge VLAN Table
 
-> This page introduces MikroTik RouterOS's Bridge VLAN Table feature, explaining how to configure VLAN filtering in bridges using tagged/untagged ports, PVIDs, and ingress/egress rules. It includes setup examples for...
+> In-depth guide to the RouterOS bridge VLAN table: tagged and untagged ports, PVID, dynamic entries, management access, frame-types and ingress filtering, VLAN tunnelling with IEEE 802.1ad and tag stacking.
 
 # Bridge VLAN Table
 
----
-
-It is possible to use a bridge to filter out VLANs in your network. To achieve this, you should use the [Bridge VLAN Filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) feature. This feature should be used instead of many known VLAN misconfigurations that are most likely causing you either performance issues or connectivity issues. You can read about one of the most popular misconfigurations in the [VLAN in a bridge with a physical interface](./docs/bridging-and-switching/user-guides/layer2-misconfiguration.md#vlan-in-a-bridge-with-a-physical-interface) section. The most important part of the bridge VLAN filtering feature is the bridge VLAN table, which specifies which VLANs are allowed on each port, but configuring it might get quite complex if you are trying to make a more advanced setup, for generic setups you should be able to configure your device using the [Trunk and Access ports](./docs/bridging-and-switching.md#vlan-example-trunk-and-access-ports) example, but the purpose of this guide is to provide an in-depth explanation and point out some of the behavior characteristics when using bridge VLAN Filtering.
+A bridge can filter VLANs in your network with the [bridge VLAN filtering](./docs/bridging-and-switching/#bridge-vlan-filtering) feature. Use it instead of the known VLAN misconfigurations that cause performance or connectivity issues, such as the popular [VLAN in a bridge with a physical interface](./docs/bridging-and-switching/user-guides/layer2-misconfiguration/#vlan-in-a-bridge-with-a-physical-interface). The most important part of bridge VLAN filtering is the bridge VLAN table, which specifies which VLANs are allowed on each port. For a generic setup, follow the [Trunk and Access Ports](./docs/bridging-and-switching/#vlan-example-trunk-and-access-ports) example. This guide explains the bridge VLAN table in depth and points out the behaviour to be aware of when you use bridge VLAN filtering.
 
 ## Background
 
----
+Before configuring bridge VLAN filtering, get to know these basic concepts:
 
-Before explaining bridge VLAN filtering in-depth, you should understand a few basic concepts that are involved in bridge VLAN filtering.
-
-- **Tagged/Untagged** - Under the `/interface/bridge/vlan` menu, you can specify an entry that contains tagged and untagged ports. In general, tagged ports should be your trunk port and untagged port should be your access port. By specifying a tagged port, the bridge will always set a VLAN tag for packets that are being sent out through this port (egress). By specifying an untagged port, the bridge will always remove the VLAN tag from egress packets.
-
-- **VLAN-ids** - Under the `/interface/bridge/vlan` menu, you can specify an entry in which certain VLANs are allowed on a specific port. The VLAN ID is checked on the egress port. If the packet contains a VLAN ID that does not exist in the bridge VLAN table for the egress port, then the packet is dropped before it gets sent out.
-
-- **PVID** - The Port VLAN ID is used for access ports to tag all ingress traffic with a specific VLAN ID. A dynamic entry is added in the bridge VLAN table for every PVID used, and the port is automatically added as an untagged port.
-
-- **Ingress filtering** - By default, VLANs that don't exist in the bridge VLAN table are dropped before they are sent out (egress), but this property allows you to drop the packet when they are received (ingress).
-
-- **Management access** - The bridge is supposed to simply forward packets between bridge ports, and it would seem to other devices that there is simply a wire between them. With bridge VLAN filtering, you can limit which packets are allowed to access the device that has the bridge configured. The most common practice is to allow access to the device only by using a very specific VLAN ID, but there are other ways you can grant access to the device. Management access is a great way to add another layer of security when accessing the device through a bridge port; this type of access is sometimes called the management port. For devices that support VLAN Filtering with hardware offloading, it is also related to the CPU port of a bridge.
-
-- **CPU port** - Every device with a switch chip has a special-purpose port called the CPU port, and it is used to communicate with the device's CPU. For devices that support VLAN filtering with hardware offloading, this port is the bridge interface itself. This port is mostly used to create management access but can be used for other purposes, for example, to route traffic between VLANs, to mark packets, and to apply queue.
-
-- **frame-type** - You can filter out packets based on whether they have a VLAN tag or not; this is useful to add an extra layer of security for your bridge ports.
-
-- **EtherType** - By default, a VLAN-aware bridge will filter VLANs by checking the C-TAG (0x8100); all other VLAN tags types are considered as untagged packets (without a VLAN tag). The selected EtherType will be used for VLAN filtering and VLAN tagging/untagging.
-
-- **VLAN Tunnelling** - If the EtherType of the packet does not match with the EtherType configured for the bridge, then ingress packets are considered as untagged packets; this behavior gives a possibility to encapsulate VLANs into another, different VLAN. This also gives a possibility to divert specific traffic through different devices in your network.
-
-- **Tag stacking** - If a packet has a VLAN tag that matches the EtherType, then the packet is considered as a tagged packet, but you can force another VLAN tag regardless of the packet's content. By setting `tag-stacking=yes` on a bridge port, you will add another VLAN tag with the PVID value on top of any other tag for all ingress packets.
+- **Tagged and untagged** - An entry in the `/interface/bridge/vlan` menu lists tagged and untagged ports. In general, tagged ports are trunk ports and untagged ports are access ports. The bridge sends frames out of a tagged port with a VLAN tag (egress), and removes the VLAN tag from frames it sends out of an untagged port.
+- **VLAN IDs** - An entry in the `/interface/bridge/vlan` menu allows certain VLANs on certain ports. The VLAN ID is checked on the egress port: if the bridge VLAN table has no entry that allows the VLAN ID of a frame on the egress port, the frame is dropped before it is sent out.
+- **PVID** - The port VLAN ID is used on access ports to tag all untagged ingress traffic with a specific VLAN ID. For every PVID in use, RouterOS adds a dynamic entry to the bridge VLAN table with the port as an untagged member.
+- **Ingress filtering** - Without ingress filtering, frames in VLANs that are not allowed on a port are only dropped before they are sent out (egress). Ingress filtering drops them already when they are received (ingress).
+- **Management access** - A bridge forwards frames between its ports, so to other devices it looks like a wire between them. With bridge VLAN filtering, you can limit which frames are allowed to reach the device that has the bridge configured. The most common practice is to allow access to the device only in a specific VLAN, but there are other ways to grant access. Management access adds another layer of security when the device is accessed through a bridge port; such a port is sometimes called the management port. On devices that support VLAN filtering with hardware offloading, management access is also related to the CPU port of the bridge.
+- **CPU port** - Every device with a switch chip has a special-purpose port called the CPU port, which is used to communicate with the CPU of the device. On devices that support VLAN filtering with hardware offloading, this port is the bridge interface itself. The CPU port is mostly used for management access, but also, for example, to route traffic between VLANs, to mark packets and to apply queues.
+- **Frame types** - The `frame-types` property filters frames by whether they have a VLAN tag or not. Use it to add an extra layer of security on bridge ports.
+- **EtherType** - By default, a VLAN-aware bridge filters VLANs by checking the C-TAG (`0x8100`). All other VLAN tag types are treated as untagged (without a VLAN tag). The selected EtherType is used for VLAN filtering and for tagging and untagging.
+- **VLAN tunnelling** - If the EtherType of a frame does not match the EtherType configured for the bridge, the bridge treats the ingress frame as untagged. This makes it possible to encapsulate VLANs into another VLAN, and to divert specific traffic through other devices in your network.
+- **Tag stacking** - A frame whose VLAN tag matches the EtherType is treated as tagged, but you can add another VLAN tag regardless of the frame contents. With `tag-stacking=yes` on a bridge port, the bridge adds another VLAN tag with the PVID value on top of any tag of all ingress frames.
 
 ## Trunk/Access port setup
 
----
-
 For the configuration of a trunk port and access ports without the explanations, see [VLAN Example: Trunk and Access Ports](./docs/bridging-and-switching/#vlan-example-trunk-and-access-ports). This section builds such a setup step by step and explains the caveats along the way.
 
-Below you can find a very common diagram for a very typical type of setup that consists of a trunk port and multiple access ports:
+A typical setup consists of a trunk port and several access ports:
 
-![Trunk and Access Setup](./img/bridge-vlan-table-01.webp)
+![A router connected to the switch trunk port ether1 with tagged VLAN 20 and VLAN 30, and two workstations on the untagged access ports ether2 and ether3](./img/bridge-vlan-table-01.webp)
 
-This setup is very common since it gives the possibility to divide your network into multiple segments while using a single switch and maybe a single router. Such a requirement is very common for companies that want to separate multiple departments. With VLANs you can use different DHCP Servers, which can give out an IP address from a different subnet based on the VLAN ID, which makes creating Firewall rules and QoS a lot easier.
+This setup divides a network into several segments with a single switch and a single router. Companies use it to separate departments. With VLANs, you can run a DHCP server per VLAN that gives out addresses from a different subnet in each VLAN, which makes firewall rules and QoS easier to create.
 
-In such a setup you would connect some generic devices like Desktop PCs to **ether2** and **ether3**. These can be considered as workstations and they generally only use untagged traffic (it is possible to force a VLAN tag for all traffic that is sent out a generic workstation, though it is not very common). To isolate some workstations from other workstations you must add a VLAN tag to all packets that enter **ether2** or **ether3**, but to decide what VLAN ID the packet should get, you need to use a concept called **Port-based VLANs**. In this concept, packets get a VLAN tag with a VLAN ID based on the bridge port to which the device is connected. For example, in this setup the device on **ether2** will get a VLAN tag with **VLAN20** and the device on **ether3** will get a VLAN tag with **VLAN30**. This concept is very scalable as long as you have enough bridge ports. This should give you the understanding that traffic between the bridge and devices behind **ether2/ether3** is untagged (since there is no VLAN tag, hence the name).
+In such a setup, generic devices such as desktop PCs are connected to **ether2** and **ether3**. These workstations generally use only untagged traffic (a workstation can tag all its traffic, but this is not common). To isolate the workstations from each other, the switch adds a VLAN tag to all frames that enter **ether2** or **ether3**. The VLAN ID depends on the port: this concept is called **port-based VLANs**. In this setup, frames from the device on **ether2** get a tag with **VLAN20**, and frames from the device on **ether3** get a tag with **VLAN30**. The concept scales as long as you have enough bridge ports. Traffic between the bridge and the devices behind **ether2** and **ether3** is untagged, hence the name untagged ports.
 
-When we have determined our untagged ports, we can now determine our tagged ports. Tagged ports are going to be the trunk ports (the port that carries multiple VLANs) and usually, this port is connected to a router or another switch/bridge. You can have multiple trunk ports as well. Tagged ports are always carrying packets with a VLAN tag (hence the name) and you must **ALWAYS** specify the tagged ports for each VLAN ID you want this port to forward. It is possible that a port is a tagged port for one VLAN ID and the same port is an untagged port for a different VLAN ID, but this is for a different type of setup (Hybrid port setup).
+After the untagged ports, determine the tagged ports. Tagged ports are the trunk ports that carry several VLANs, and they are usually connected to a router or to another switch or bridge. You can have several trunk ports. Tagged ports always carry frames with a VLAN tag, hence the name, and you must **always** specify the tagged ports for each VLAN ID that the port forwards. A port can be a tagged port for one VLAN ID and an untagged port for another VLAN ID at the same time, but that is a different type of setup (a hybrid port).
 
-A special note must be added for the PVID property. This property should be used on access ports, but it can be used for trunk ports as well (in a Hybrid port setup). By using the PVID property you are adding a new VLAN tag with a VLAN ID that is specified in the PVID to all **UNTAGGED** packets that are received on that specific bridge port. The PVID does not have any effect on tagged packets, this means that, for example, if a packet with a VLAN tag of **VLAN40** is received on **ether2** that has `PVID=20`, then the VLAN tag is **NOT** changed and forwarding will depend on the entries from the bridge VLAN table.
+The PVID property is meant for access ports, but trunk ports can use it as well (in a hybrid port setup). The PVID adds a VLAN tag with the VLAN ID from the PVID to all **untagged** frames received on that bridge port. The PVID has no effect on tagged frames: if, for example, **ether2** with `pvid=20` receives a frame tagged with **VLAN40**, the tag is **not** changed, and forwarding depends on the entries of the bridge VLAN table.
 
-To configure the trunk/access port setup, you need to first create a bridge:
+To configure the trunk/access port setup, first create a bridge:
 
 ```ros
 /interface/bridge
 add name=bridge1
 ```
 
-:::danger
-Don't enable VLAN filtering yet as you might get locked out of the device because of the lack of management access, which is configured at the end.
+:::warning
+Do not enable VLAN filtering yet: without the management access configured at the end of this section, you can lose access to the device.
 :::
 
-Add the bridge ports and specify PVID for each access port:
+Add the bridge ports and specify the PVID for each access port:
 
 ```ros
 /interface/bridge/port
@@ -73,10 +58,10 @@ add bridge=bridge1 interface=ether3 pvid=30
 ```
 
 :::warning
-PVID has no effect until VLAN filtering is enabled.
+The PVID has no effect until VLAN filtering is enabled.
 :::
 
-Add appropriate entries in the bridge VLAN table:
+Add the entries to the bridge VLAN table:
 
 ```ros
 /interface/bridge/vlan
@@ -84,86 +69,85 @@ add bridge=bridge1 tagged=ether1 untagged=ether2 vlan-ids=20
 add bridge=bridge1 tagged=ether1 untagged=ether3 vlan-ids=30
 ```
 
-You might think that you could simplify these entries with a single entry, similar to this:
+You might think that a single entry could replace these two entries:
 
 ```ros
 /interface/bridge/vlan
 add bridge=bridge1 tagged=ether1 untagged=ether2,ether3 vlan-ids=20,30
 ```
 
-Do **NOT** use multiple VLAN IDs on access ports. This will unintentionally allow both **VLAN20** and **VLAN30** on both access ports. In the example above, **ether3** is supposed to set a VLAN tag for all ingress packets to use **VLAN30** (since `PVID=30`), but this does not limit the allowed VLANs on this port when VLANs are being sent out through this port. The bridge VLAN table is responsible for deciding whether a VLAN is allowed to be sent through a specific port or not. The entry above specifies that both **VLAN20** and **VLAN30** are allowed to be sent out through **ether2** and **ether3** and on top of that the entry specifies that packets should be sent out without a VLAN tag (packets are sent out as untagged packets). As a result, you may create a packet leak from VLANs to ports that are not even supposed to receive such traffic, see the image below.
+Do **not** use several VLAN IDs on access ports. This entry allows both **VLAN20** and **VLAN30** on both access ports. **ether3** tags all ingress frames with **VLAN30** (because of `pvid=30`), but the PVID does not limit which VLANs the port sends out. The bridge VLAN table decides whether a VLAN is allowed out of a port, and the entry above allows both **VLAN20** and **VLAN30** out of **ether2** and **ether3**, without a VLAN tag. As a result, traffic leaks from VLANs to ports that are not supposed to receive it:
 
-![Trunk and Access Setup Bad](./img/bridge-vlan-table-02.webp)
+![The single entry for VLAN 20 and VLAN 30 sends VLAN20 traffic out of ether3 and VLAN30 traffic out of ether2](./img/bridge-vlan-table-02.webp)
 
-A misconfigured VLAN table allows VLAN20 to be sent through ether3; it will also allow VLAN30 through ether2
+A misconfigured VLAN table sends VLAN20 out of ether3, and VLAN30 out of ether2.
 
 :::danger
-Don't use more than one VLAN ID specified in a bridge VLAN table entry for access ports; you should only specify multiple VLAN IDs for trunk ports.
+Do not specify more than one VLAN ID in a bridge VLAN table entry for access ports. Specify several VLAN IDs only for trunk ports.
 :::
 
-It is not necessary to add a bridge port as an untagged port, because each bridge port is added as an untagged port dynamically with a VLAN ID that is specified in the PVID property. This is because of a feature that automatically will add an appropriate entry in the bridge VLAN table for convenience and performance reasons. This feature does have some caveats that you must be aware of. All ports that have the same PVID will be added to a single entry for the appropriate VLAN ID as untagged ports, but note that the **Bridge interface** also has a VLAN ID.
+You do not have to add a bridge port as an untagged port yourself: RouterOS adds each bridge port as an untagged port of the VLAN ID in its PVID with a dynamic entry in the bridge VLAN table. This feature has caveats. All ports that have the same PVID are added as untagged ports to a single entry for that VLAN ID. The **bridge interface** is a bridge port too, and it also has a PVID.
 
-For testing purposes, we are going to enable VLAN filtering, but note that it might make you lose access to the device since it does not have management access configured yet (we will configure it later). It is always recommended to configure VLAN filtering while using a serial console, though you can also configure a device through a port that is not added to a bridge. Make sure you are using a serial console or connected through a different port (that is not in a bridge) and enable VLAN filtering:
+To see the result, enable VLAN filtering. This can make you lose access to the device, because management access is not configured yet (it is configured later in this section). Configure VLAN filtering from a serial console, or connect through a port that is not in the bridge, and enable VLAN filtering:
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
 :::warning
-You might not lose access to the device as soon as you enable VLAN filtering, but you might get disconnected since the bridge must reset itself in order for VLAN filtering to take any effect, which will force you to reconnect (this is mostly relevant when using MAC-telnet). There is a chance you might be able to access your device using untagged traffic. This scenario is described below.
+You might not lose access to the device as soon as you enable VLAN filtering, but you might get disconnected, because the bridge must reset itself for VLAN filtering to take effect, which forces you to reconnect (this is mostly relevant when using MAC-Telnet). You might still be able to access the device with untagged traffic, as described below.
 :::
 
-If you have enabled VLAN filtering now and printed out the current VLAN table, you would see such a table:
+The bridge VLAN table now looks like this:
 
 ```text
 [admin@MikroTik] > /interface/bridge/vlan/print
-Flags: X - disabled, D - dynamic 
- #   BRIDGE                     VLAN-IDS  CURRENT-TAGGED       CURRENT-UNTAGGED
- 0   bridge1                    20        ether1               ether2
- 1   bridge1                    30        ether1               ether3
- 2 D bridge1                    1                              bridge1
-                                                               ether1
+Flags: D - DYNAMIC
+Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
+#   BRIDGE   VLAN-IDS  CURRENT-TAGGED  CURRENT-UNTAGGED
+0   bridge1        20  ether1          ether2
+1   bridge1        30  ether1          ether3
+;;; added by pvid
+2 D bridge1         1                  bridge1
+                                       ether1
 ```
 
-There is a dynamic entry added for **VLAN1** since `PVID=1` is set by default to all bridge ports (including our trunk port, **ether1**), but you should also notice that the **bridge1** interface (the CPU port) is also added dynamically. You should be aware that **bridge1** is also a bridge port and therefore might get added to the bridge VLAN table dynamically. There is a chance that you might unintentionally allow access to the device because of this feature. For example, if you have followed this guide and left **PVID=1** set for the trunk port (**ether1**) and did not change the PVID for the CPU port (**bridge1**) as well, then access through **ether1** to the device using untagged traffic is allowed. This is also visible when you print out the bridge VLAN table. This scenario is illustrated in the image below:
+The dynamic entry for **VLAN1** exists because all bridge ports have `pvid=1` by default, including the trunk port **ether1**. The **bridge1** interface (the CPU port) is added to it dynamically as well: **bridge1** is also a bridge port, so the bridge VLAN table can include it dynamically. This can allow access to the device that you did not intend. In this example, the trunk port **ether1** and the CPU port **bridge1** both have `pvid=1`, so untagged traffic from **ether1** can reach the device. The bridge VLAN table shows this as well:
 
-![Trunk and Access Setup Unintentional Management](./img/bridge-vlan-table-03.webp)
+![Untagged management access through the trunk port ether1 is allowed, because ether1 and bridge1 both have PVID 1](./img/bridge-vlan-table-03.webp)
 
-Unintentionally allowed management access using untagged traffic through the trunk port
+Unintentionally allowed management access with untagged traffic through the trunk port.
 
 :::danger
-Always check the bridge VLAN table if you have not unintentionally allowed certain VLANs or untagged traffic to specific ports, especially the CPU port (bridge).
+Always check the bridge VLAN table for VLANs or untagged traffic that you allowed on ports without intending to, especially on the CPU port (the bridge).
 :::
 
-There is a simple way to prevent the bridge (CPU port) from being added as an untagged port. You can simply set the PVID on the trunk port to be different than the bridge's PVID (or change the bridge's PVID), but there is another option, which is more intuitive and recommended. Since you are expecting that the trunk port is only supposed to receive tagged traffic (in this example, it should only receive **VLAN20/VLAN30**), but no untagged traffic, you can use ingress-filtering along with frame-type to filter out unwanted packets, but to fully understand the behavior of ingress filtering, we must first understand the details of management access.
+To keep the bridge (the CPU port) from being added as an untagged port, set the PVID of the trunk port to a value different from the PVID of the bridge, or change the PVID of the bridge. A more intuitive and recommended option exists: the trunk port is expected to receive only tagged traffic (**VLAN20** and **VLAN30** in this example) and no untagged traffic, so you can use `ingress-filtering` and `frame-types` to drop unwanted frames. To understand ingress filtering, first look at management access.
 
-Management access is used to create a way to access a device through a bridge that has VLAN filtering enabled. You could simply allow untagged access and doing that is fairly simple. Let us say you wanted the workstation behind **ether3** to be able to access the device. We assumed before that the workstation is a generic computer that will not use tagged packets and therefore will only send out untagged packets. This means that we should add the CPU port (**bridge1**) as an untagged interface to the bridge VLAN table, to do so, simply use the same PVID value for the **bridge1** and **ether3** ports and set both ports as untagged members for the VLAN ID. In this case, you are going to connect from **ether3** that has `PVID=30`, so you change the configuration accordingly:
+Management access lets you reach the device through a bridge that has VLAN filtering enabled. The simplest form is untagged access. Assume that the workstation behind **ether3** needs to reach the device. It is a generic computer that sends only untagged frames, so the CPU port (**bridge1**) must be an untagged member of the VLAN of **ether3**. Give **bridge1** the same PVID as **ether3**:
 
 ```ros
 /interface/bridge/set [find name=bridge1] pvid=30
-/interface/bridge/vlan/set [find vlan-ids=30] untagged=bridge1,ether3
 ```
 
-:::warning
-You can use the feature that dynamically adds untagged ports with the same PVID value, or you can simply change the PVID to match between **ether3** and **bridge1**.
-:::
+RouterOS adds **bridge1** dynamically as an untagged member of **VLAN30** with the feature that adds untagged ports for their PVID. Instead, you can also add **bridge1** to the `untagged` list of the static **VLAN30** entry.
 
-Allowing access to the device using untagged traffic is not considered a good security practice. A much better way is to allow access to the device using a very specific VLAN sometimes called the management VLAN. In our case, this is going to be **VLAN99**. This adds a significant layer of security since an attacker must guess the VLAN ID that is being used for management purposes and then guess the login credentials. On top of this, you can even add another layer of security by allowing access to the device using only certain IP addresses. The purpose of this guide is to provide an in-depth explanation. For that reason, we are adding a level of complexity to our setup to understand some possible caveats that you must take into account. We are going to allow access from an access port using tagged traffic (illustrated in the image below). To allow access to the device using **VLAN99** from **ether3**, we must add a proper entry in the bridge VLAN table. Additionally, a network device connected to ether3 must support VLAN tagging.
+Allowing access to the device with untagged traffic is not a good security practice. A better way is to allow access only in a specific VLAN, sometimes called the management VLAN. In this example, it is **VLAN99**. An attacker then has to guess the VLAN ID used for management and then the login credentials. You can add another layer of security by allowing access to the device only from certain IP addresses. To show the caveats, this example first allows access from an access port with tagged traffic (illustrated in the image below). To allow access to the device in **VLAN99** from **ether3**, add an entry to the bridge VLAN table. The network device connected to **ether3** must support VLAN tagging.
 
 ```ros
 /interface/bridge/vlan
 add bridge=bridge1 tagged=bridge1,ether3 vlan-ids=99
 ```
 
-![Trunk and Access Setup Management Access](./img/bridge-vlan-table-04.webp)
+![Management access in VLAN 99 from the access port ether3, which makes ether3 a hybrid port](./img/bridge-vlan-table-04.webp)
 
-Management access using tagged traffic through an access port (which makes it a hybrid port)
+Management access with tagged traffic through an access port (which makes it a hybrid port).
 
 :::warning
-If PVID for ether1 and bridge1 match (by default, it does match with 1), then access to the device is allowed using untagged traffic from ether1 because of the feature that dynamically adds untagged ports to the bridge VLAN table.
+If the PVID of ether1 and bridge1 match (they do by default, both are 1), untagged traffic from ether1 can reach the device, because RouterOS adds untagged ports to the bridge VLAN table dynamically.
 :::
 
-But you might notice that access using **VLAN99** does not work at this point. This is because you need a VLAN interface that listens for tagged traffic. You can simply create this interface for the appropriate VLAN ID and you can set an IP address for the interface as well:
+Access in **VLAN99** does not work yet: the device needs a VLAN interface that receives the tagged traffic. Create the interface for the VLAN ID and give it an IP address:
 
 ```ros
 /interface/vlan
@@ -173,95 +157,105 @@ add address=192.168.99.2/24 interface=VLAN99
 ```
 
 :::warning
-Our access port (**ether3**) at this point expects tagged and untagged traffic at the same time; such a port is called a **hybrid port**.
+The access port **ether3** now expects tagged and untagged traffic at the same time. Such a port is called a **hybrid port**.
 :::
 
-At this point, we can benefit from using `ingress-filtering` and `frame-type`. First, we are going to focus on `frame-type`, which limits the allowed packet types (tagged, untagged, both), but for `frame-type` to work properly, `ingress-filtering` must be enabled, otherwise it will not have any effect. In our example, where we wanted to allow access from **ether3** using tagged traffic (**VLAN99**) and at the same time allow a generic workstation to access the network, we can conclude that this port needs to allow tagged and untagged packets, but **ether1** and **ether2** are supposed to receive only specific types of packets, for these reasons we can enhance our network's security. Since **ether1** is our trunk port, it is only supposed to carry tagged packets, but **ether2** is our access port so it should not carry any tagged packets, based on these conclusions we can drop invalid packets:
+Now use `ingress-filtering` and `frame-types`. `frame-types` limits the allowed frame types (tagged, untagged or both). In this example, **ether3** must accept tagged traffic (**VLAN99**) for access to the device and untagged traffic from the workstation, so it accepts both. **ether1** and **ether2** need only one type each: **ether1** is the trunk port and carries only tagged frames, and **ether2** is an access port and carries no tagged frames. Drop the invalid frames:
 
 ```ros
 /interface/bridge/port
-set [find where interface=ether1] ingress-filtering=yes frame-types=admit-only-vlan-tagged
-set [find where interface=ether2] ingress-filtering=yes frame-types=admit-only-untagged-and-priority-tagged
+set [find where interface=ether1] ingress-filtering=yes \
+    frame-types=admit-only-vlan-tagged
+set [find where interface=ether2] ingress-filtering=yes \
+    frame-types=admit-only-untagged-and-priority-tagged
 ```
 
-Let's say that you forgot to enable ingress-filtering and change the frame-type property on **ether1**, this would unintentionally add access to the device through **ether1** using untagged traffic since PVID matches for **bridge1** and **ether1**, but you are expecting only tagged traffic to be able to access the device. It is possible to drop all untagged packets that are destined for the **CPU port**:
+If you forget to set `frame-types` and `ingress-filtering` on **ether1**, untagged traffic from **ether1** can reach the device, because **bridge1** and **ether1** have the same PVID, although you expect only tagged traffic to reach the device. To drop all untagged frames destined for the **CPU port**, set the frame types of the bridge interface:
 
 ```ros
 /interface/bridge
 set bridge1 frame-types=admit-only-vlan-tagged ingress-filtering=yes
 ```
 
-This not only drops untagged packets, but disables the feature that dynamically adds untagged ports to the bridge VLAN table. If you print out the current bridge VLAN table, you will notice that **bridge1** is not dynamically added as an untagged port:
+This drops untagged frames, and it also stops RouterOS from adding the bridge interface as a dynamic untagged port. **bridge1** is no longer an untagged port in the bridge VLAN table:
 
 ```text
-[admin@MikroTik] > /interface/bridge/vlan/print 
-Flags: X - disabled, D - dynamic 
- #   BRIDGE       VLAN-IDS  CURRENT-TAGGED        CURRENT-UNTAGGED
- 0   bridge1      20        ether1
- 1   bridge1      30        ether1                ether3
- 2 D bridge1      1                               ether1
- 3   bridge1      99        bridge1
-                            ether3  
+[admin@MikroTik] > /interface/bridge/vlan/print
+Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
+# BRIDGE   VLAN-IDS  CURRENT-TAGGED  CURRENT-UNTAGGED
+0 bridge1        20  ether1          ether2
+1 bridge1        30  ether1          ether3
+2 bridge1        99  bridge1
+                     ether3
 ```
 
 :::warning
-When `frame-type=admit-only-vlan-tagged` is used on a port, then the port is not dynamically added as an untagged port for the PVID.
+A port with `frame-types=admit-only-vlan-tagged` is not added dynamically as an untagged port for its PVID.
 :::
 
-While `frame-type` can be used to drop a certain type of packet, the `ingress-filtering` can be used to filter out packets before they can be sent out. To fully understand the need for ingress filtering, consider the following scenario: **VLAN99** is allowed on **ether3** and **bridge1**, but you can still send **VLAN99** traffic from **ether1** to **ether3**. This is because the bridge VLAN table checks if a port is allowed to carry a certain VLAN only on egress ports. In our case, **ether3** is allowed to carry **VLAN99** and for this reason, it is forwarded. To prevent this, you **MUST** use ingress-filtering. With ingress filtering, ingress packets are also checked. In our case, the bridge VLAN table does not contain an entry that **VLAN99** is allowed on **ether1**, and therefore the packet will be dropped immediately. Of course, in our scenario without ingress filtering, the connection cannot be established since **VLAN99** can be forwarded only from **ether1** to **ether3**, but not from **ether3** to **ether1**, though there are still possible attacks that can be used in such a misconfiguration (for example, ARP poisoning). The packet dropping behavior is illustrated in the image below:
+While `frame-types` drops a certain type of frame, `ingress-filtering` drops frames in VLANs that are not allowed on the ingress port. Consider this scenario: **VLAN99** is allowed on **ether3** and **bridge1**, but **VLAN99** traffic from **ether1** can still reach **ether3**. Without ingress filtering, the bridge VLAN table is checked only on the egress port: **ether3** is allowed to carry **VLAN99**, so the frame is forwarded. With ingress filtering, the bridge also checks the ingress port. The bridge VLAN table has no entry that allows **VLAN99** on **ether1**, so the frame is dropped as soon as it is received. In this scenario, a connection cannot be established without ingress filtering either, because **VLAN99** is forwarded only from **ether1** to **ether3**, but not from **ether3** to **ether1**. This misconfiguration still allows attacks such as ARP poisoning. The image below shows the dropping behaviour:
 
-![Trunk and Access Setup Ingress](./img/bridge-vlan-table-05.webp)
+![VLAN 99 frames from ether1 reach ether3 without ingress filtering, and are dropped on ether1 with ingress filtering](./img/bridge-vlan-table-05.webp)
 
-Trunk/access port setup with and without ingress filtering. Ingress filtering can prevent unwanted traffic from being forwarded. Note that ether1 is not allowed to carry VLAN99 in the bridge VLAN table.
+Trunk/access port setup with and without ingress filtering. Ingress filtering stops unwanted traffic from being forwarded. ether1 is not allowed to carry VLAN99 in the bridge VLAN table.
 
 :::danger
-Always try to use `ingress-filtering` wherever it is possible. It adds a significant layer of security.
+Use `ingress-filtering` wherever possible. It adds a significant layer of security.
 :::
 
-The ingress-filtering can be used on the **CPU port**(bridge) as well. This can be used to prevent some possible attack vectors and limit the allowed VLANs that can access the CPU. It is better to drop a packet on an ingress port, rather than on an egress port. This reduces the CPU load, which is quite crucial when you are using hardware offloading with bridge VLAN filtering.
+You can use `ingress-filtering` on the **CPU port** (the bridge) as well, to block some attack vectors and to limit the VLANs that can reach the CPU. Dropping a frame on the ingress port is better than dropping it on the egress port: it reduces the CPU load, which matters when you use hardware offloading with bridge VLAN filtering.
 
-:::warning
-The `ingress-filtering` property only affects ingress traffic, but `frame-type` affects both egress and ingress traffic.
+:::note
+`ingress-filtering` affects only ingress traffic. `frame-types` filters ingress traffic, and it also affects egress: a port that admits only tagged frames is not added as a dynamic untagged port for its PVID.
 :::
 
-Even though you can limit the allowed VLANs and packet types on a port, it is never a good security practice to allow access to a device through access ports since an attacker could sniff packets and extract the management VLAN's ID. You should only allow access to the device from the trunk port (**ether1**) since trunk ports usually have better physical security. You should remove the previous entry and allow access to the device through the port that is connected to your router (illustrated in the image below):
+Even with the allowed VLANs and frame types limited on a port, allowing access to the device through access ports is not a good security practice: an attacker can sniff packets and learn the ID of the management VLAN. Allow access to the device only from the trunk port (**ether1**), because trunk ports usually have better physical security. Remove the previous entry and allow access to the device through the port that is connected to your router (illustrated in the image below):
 
 ```ros
 /interface/bridge/vlan
+remove [find vlan-ids=99]
 add bridge=bridge1 tagged=bridge1,ether1 vlan-ids=99
 ```
 
-![Basic VLAN Switching](./img/bridge-vlan-table-06.webp)
+![Management access in VLAN 99 through the trunk port ether1](./img/bridge-vlan-table-06.webp)
+
+The bridge VLAN table now allows **VLAN99** only between the trunk port and the device:
+
+```text
+[admin@MikroTik] > /interface/bridge/vlan/print
+Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
+# BRIDGE   VLAN-IDS  CURRENT-TAGGED  CURRENT-UNTAGGED
+0 bridge1        20  ether1          ether2
+1 bridge1        30  ether1          ether3
+2 bridge1        99  bridge1
+                     ether1
+```
 
 ## VLAN Tunnelling setup
 
----
+Sometimes already tagged traffic must be forwarded through certain switches. This setup is common in backbone networks: it encapsulates the traffic from, for example, your edge routers and forwards it over your backbone to another edge router. Below is an example of a VLAN tunnelling topology:
 
-In some cases, you might want to forward already tagged traffic through certain switches. This is a quite common setup for backbone infrastructures since it provides a possibility to encapsulate traffic from, for example, your edge routers and seamlessly forward it over your backbone to another edge router. Below you can find an example of a VLAN tunneling topology:
+![Provider bridge topology: R1 and R2 on ether1 and ether2 of SW1, R3 and R4 on ether1 and ether2 of SW2, and SW1 and SW2 connected on ether3 with service VLANs 200 and 300](./img/bridge-vlan-table-07.webp)
 
-![Provider Bridge](./img/bridge-vlan-table-07.webp)
-
-Provider bridge topology
-
-SVID stands for Service VID, indicating the tag type along with the VID.
+Provider bridge topology. SVID stands for service VID: the tag type together with the VID.
 
 :::warning
-To fully understand how to configure VLAN tunneling properly, you should first read the Trunk/Access port setup section before proceeding any further.
+Read the Trunk/Access port setup section before you configure VLAN tunnelling.
 :::
 
-There are two possible ways to achieve this, one is the standardized IEEE 802.1ad way, and the other way is using **Tag stacking**. We will first review the standardized way since the same principles apply to both ways and only a couple of parameters must be changed to use the other method. The way VLAN tunneling works is that the bridge checks if the outer VLAN tag is using the same VLAN tag as specified in ether-type. If the VLAN tag matches, the packet is considered as a tagged packet, otherwise, it is considered as an untagged packet.
+There are two ways to do this: the standard IEEE 802.1ad way and **tag stacking**. The same principles apply to both, and only a couple of parameters differ, so this section describes the standard way first. For VLAN tunnelling, the bridge checks whether the outer VLAN tag uses the EtherType set in `ether-type`. If it does, the frame is tagged, otherwise it is untagged.
 
 :::warning
-The bridge checks only the outer tag (closest to the MAC address); any other tag is ignored anywhere in a bridge configuration. The bridge is not aware of the packet contents; even though there might be another VLAN tag, only the first VLAN tag is checked.
+The bridge checks only the outer tag (closest to the MAC addresses), and ignores any other tag everywhere in the bridge configuration. The bridge is not aware of the frame contents: even if there is another VLAN tag, only the first VLAN tag is checked.
 :::
 
-The ether-type property allows you to select the following EtherTypes for the VLAN tag:
+The `ether-type` property selects one of these EtherTypes for the VLAN tag:
 
-- 0x88a8 - IEEE 802.1ad, Service Tag.
-- 0x8100 - IEEE 802.1Q, Customer VLAN (regular VLAN tag).
-- 0x9100 - Unofficial tag type (rarely used).
+- `0x88a8` - IEEE 802.1ad, service tag.
+- `0x8100` - IEEE 802.1Q, customer VLAN (regular VLAN tag).
+- `0x9100` - Unofficial tag type (rarely used).
 
-To properly configure bridge VLAN filtering, you must understand how the bridge distinguishes between tagged and untagged packets. As mentioned before, the bridge will check if EtherType matches with the outer VLAN tag in the packet. For example, consider the following packet:
+To configure bridge VLAN filtering properly, understand how the bridge tells tagged frames from untagged frames. The bridge checks whether the EtherType of the outer VLAN tag matches `ether-type`. For example, consider the following frame:
 
 ```text
 FFFFFFFFFFFF 6C3B6B7C413E 8100 6063 9999
@@ -274,7 +268,7 @@ VLAN ID = 99 (HEX = 63)
 Inner EtherType = 9999
 ```
 
-Let us assume that we have set **`ether-type=0x88a8`**, in this case, the packet above will be considered untagged since the bridge is looking for a different VLAN tag. Let's now consider the following packet:
+With **`ether-type=0x88a8`**, the bridge treats the frame above as untagged, because it looks for a different VLAN tag. Now consider the following frame:
 
 ```text
 FFFFFFFFFFFF 6C3B6B7C413E 88A8 6063 8100 5062 9999
@@ -290,9 +284,9 @@ VLAN ID = 98 (HEX = 62)
 Inner EtherType 2 = 9999
 ```
 
-This time let us assume that we have set **`ether-type=0x8100`**. In this case, the packet above is considered as untagged as well since the outer tag is using an IEEE 802.1ad VLAN tag. The same principles apply to other VLAN-related functions, for example, the `PVID` property will add a new VLAN tag on access ports and the VLAN tag will be using the EtherType specified in ether-type.
+With **`ether-type=0x8100`**, the bridge treats this frame as untagged as well, because the outer tag is an IEEE 802.1ad tag. The same principle applies to the other VLAN functions: for example, the PVID adds a new VLAN tag on access ports, and the tag uses the EtherType set in `ether-type`.
 
-Both **SW1** and **SW2** are using the same configuration:
+**SW1** and **SW2** use the same configuration:
 
 ```ros
 /interface/bridge
@@ -306,15 +300,17 @@ add bridge=bridge1 tagged=ether3 untagged=ether1 vlan-ids=200
 add bridge=bridge1 tagged=ether3 untagged=ether2 vlan-ids=300
 ```
 
-In this example, we are assuming that all routers are passing traffic that is using a regular/customer VLAN tag. Such traffic on switches will be considered as untagged traffic based on the principle described above. Switches will encapsulate this traffic using a Service VLAN tag (the outer 802.1ad tag) and traffic between **SW1** and **SW2** will be considered as tagged. Before traffic reaches its destination, the switches will decapsulate the outer tag and forward the original 802.1Q tagged frame. See a packet example below:
+In this example, all routers send traffic with a regular (customer) VLAN tag. The switches treat this traffic as untagged, by the principle described above. They encapsulate it with a service VLAN tag (the outer 802.1ad tag), and traffic between **SW1** and **SW2** is tagged. Before the traffic reaches its destination, the switches remove the outer tag and forward the original 802.1Q tagged frame. A frame from the router on **ether1** with customer VLAN 10 crosses the link between **SW1** and **SW2** with the service tag 200 (EtherType `0x88a8`) outside and the customer tag 10 (EtherType `0x8100`) inside. See a packet example below:
 
-![Service VLAN 802.1ad](./img/bridge-vlan-table-08.webp)A packet example before and after 802.1ad VLAN encapsulation
+![A packet before and after the 802.1ad encapsulation](./img/bridge-vlan-table-08.webp)
+
+A packet example before and after 802.1ad VLAN encapsulation.
 
 :::warning
-All principles that apply to the regular trunk/access port setup using IEEE 802.1Q also apply to VLAN tunneling setups. Make sure you are limiting VLANs and packet type properly using the bridge VLAN table and ingress filtering.
+All principles of the regular IEEE 802.1Q trunk/access port setup apply to VLAN tunnelling setups as well. Limit the VLANs and frame types properly with the bridge VLAN table and ingress filtering.
 :::
 
-In case you want to create management access from, let's say, **ether3** to the device and want to use **VLAN99**, then you would use such commands:
+To create management access in **VLAN99** from **ether3** to the device, use these commands:
 
 ```ros
 /interface/bridge/vlan
@@ -325,23 +321,23 @@ add interface=bridge1 name=VLAN99 use-service-tag=yes vlan-id=99
 add address=192.168.99.2/24 interface=VLAN99
 ```
 
-As you may notice, the only difference is that the VLAN interface is using `use-service-tag=yes`; this sets the VLAN interface to listen to IEEE 802.1ad VLAN tags. This will require you to use the IEEE 802.1ad VLAN tag to access the device using the management VLAN - you will not be able to connect to the device using a regular VLAN tag while bridge VLAN filtering is enabled. The ether-type is set globally and will affect all bridge VLAN filtering functions.
+The only difference is that the VLAN interface uses `use-service-tag=yes`, which makes it receive and send IEEE 802.1ad VLAN tags. You must then use the IEEE 802.1ad VLAN tag to reach the device in the management VLAN: while bridge VLAN filtering is enabled, you cannot connect to the device with a regular VLAN tag. The `ether-type` property is set per bridge and affects all bridge VLAN filtering functions.
 
 :::danger
-Devices with switch chip Marvell-98DX3257 (e.g. CRS354 series) do not support VLAN filtering on 1Gbps Ethernet interfaces for other VLAN types (`0x88a8` and `0x9100`).
+Devices with the Marvell-98DX3257 switch chip (for example, the CRS354 series) do not support VLAN filtering on 1 Gbps Ethernet interfaces for the other VLAN types (`0x88a8` and `0x9100`).
 :::
 
-### Tag Stacking
+### Tag stacking
 
-In the VLAN Tunnelling setup, we were adding a new VLAN tag that was different from the VLAN tag, but it is possible to add a new VLAN tag regardless of the packet contents. The difference from the regular VLAN tunneling setup is that the bridge does not check if the packet is tagged or untagged, it assumes that all packets that are received on a specific port are all untagged packets and will add a new VLAN tag regardless of whether a VLAN tag is present or not. This is called **Tag Stacking** since it "stacks" VLAN tags on top of the previous tag, regardless of the VLAN tag type. This is a very common setup for networks that do not support the IEEE 802.1ad standard, but still want to encapsulate VLAN traffic into a new VLAN.
+In the VLAN tunnelling setup, the bridge added a new VLAN tag of a type different from the existing tag. You can also add a new VLAN tag regardless of the frame contents. Unlike the regular VLAN tunnelling setup, the bridge does not check whether a frame is tagged or untagged: it treats all frames received on the port as untagged and adds a new VLAN tag whether a tag is present or not. This is called **tag stacking**, because it stacks VLAN tags on top of the previous tag, regardless of the tag type. It is a common setup in networks that do not support the IEEE 802.1ad standard but still need to encapsulate VLAN traffic into a new VLAN.
 
-The VLAN tag that is going to be added depends on `ether-type` and `PVID`. For example, if you have `ether-type=0x8100` and `PVID=200` on a port, then the bridge will add a new IEEE 802.1Q VLAN tag right on top of any other tag (if such is present). The same VLAN filtering principles still apply. You have to determine which ports are going to be your trunk ports and mark them as tagged ports, determine your access ports, and add them as untagged ports.
+The added VLAN tag depends on `ether-type` and the PVID. For example, with `ether-type=0x8100` and `pvid=200` on a port, the bridge adds a new IEEE 802.1Q VLAN tag on top of any other tag (if one is present). The same VLAN filtering principles apply: determine which ports are your trunk ports and mark them as tagged ports, determine your access ports and add them as untagged ports.
 
-To explain how VLAN tagging and untagging works with tag stacking, let us use the same network topology as before:
+To show how tagging and untagging work with tag stacking, use the same network topology as before:
 
-![Basic VLAN Switching 2](./img/bridge-vlan-table-09.webp)
+![A router on the trunk port ether1 of the switch with VLAN 20, 30 and 99, and two devices on the access ports ether2 and ether3](./img/bridge-vlan-table-09.webp)
 
-What we want to achieve is that regardless of what is being received on **ether2** and **ether3**, a new VLAN tag will be added to encapsulate the traffic that is coming from those ports. `Tag-stacking` forces a new VLAN tag, so we can use this property to achieve our desired setup. We are going to be using the same configuration as in the Trunk/Access port setup, but with `tag-stacking` enabled on the access ports:
+The goal is that whatever is received on **ether2** and **ether3**, a new VLAN tag encapsulates the traffic from those ports. `tag-stacking` forces a new VLAN tag, so it achieves this setup. Use the same configuration as in the Trunk/Access port setup, with `tag-stacking` enabled on the access ports:
 
 ```ros
 /interface/bridge
@@ -356,15 +352,17 @@ add bridge=bridge1 tagged=ether1 untagged=ether3 vlan-ids=30
 ```
 
 :::warning
-The added VLAN tag will use the specified `ether-type`. The selected EtherType will also be used for VLAN filtering. Only the outer tag is checked, but with tag-stacking in place, the tag checking is skipped, and it is assumed that a new tag must be added either way.
+The added VLAN tag uses the configured `ether-type`, and the same EtherType is used for VLAN filtering. Only the outer tag is checked, but with tag stacking the check is skipped, and a new tag is added either way.
 :::
 
-Let us assume that the devices behind **ether2** and **ether3** are sending tagged **VLAN40** traffic. With this configuration, **ALL** packets will get encapsulated with a new VLAN tag, but you must make sure that you have added the VLAN ID from the outer tag to the bridge VLAN table. **VLAN40** is not added to the bridge VLAN table since it is the inner tag and it is not checked; we are only concerned about the outer tag, which is either **VLAN20** or **VLAN30** depending on the port.
+Assume that the devices behind **ether2** and **ether3** send traffic tagged with **VLAN40**. With this configuration, **all** frames get a new outer VLAN tag. Add the VLAN ID of the outer tag to the bridge VLAN table. **VLAN40** is not in the bridge VLAN table: it is the inner tag, and it is not checked. Only the outer tag matters, which is **VLAN20** or **VLAN30**, depending on the port.
 
-Similar to other setups, the bridge VLAN table is going to be used to determine if the VLAN tag needs to be removed or not. For example, when **ether1** receives tagged **VLAN20** packets, the bridge checks that **ether2** is allowed to carry **VLAN20** so it is about to send it out through **ether2**, but it also checks the bridge VLAN table whether the VLAN tag should be removed and since **ether2** is marked as an untagged port, the bridge will forward these packets from **ether1** to **ether2** without the **VLAN20** VLAN tag.
+As in other setups, the bridge VLAN table decides whether the VLAN tag is removed. For example, when **ether1** receives frames tagged with **VLAN20**, the bridge checks that **ether2** is allowed to carry **VLAN20** and sends the frames out of **ether2**. It also checks in the bridge VLAN table whether to remove the tag: **ether2** is an untagged port, so the bridge forwards the frames from **ether1** to **ether2** without the **VLAN20** tag.
 
-From the access port perspective, the same principles as in the Trunk/Access port setup apply. All packets that are received on **ether2** will get a new VLAN tag with the VLAN ID that is specified in PVID, in this case, a new VLAN tag will be added with **VLAN20** and this VLAN will be subjected to VLAN filtering. See a packet example below:
+On the access ports, the same principles as in the Trunk/Access port setup apply. All frames received on **ether2** get a new VLAN tag with the VLAN ID from the PVID (**VLAN20** in this case), and this VLAN is subject to VLAN filtering. A frame tagged with **VLAN40** from the device on **ether2** leaves **ether1** with two IEEE 802.1Q tags: the outer tag **VLAN20** and the inner tag **VLAN40**. See a packet example below:
 
-![Tag Stacking](./img/bridge-vlan-table-10.webp)
+![A packet before and after tag stacking](./img/bridge-vlan-table-10.webp)
 
-A packet example before and after tag stacking
+A packet example before and after tag stacking.
+
+All bridge VLAN table properties are described in the [CLI reference](./docs/cli-reference/interface/bridge/vlan/).

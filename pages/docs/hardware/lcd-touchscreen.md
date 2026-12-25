@@ -16,19 +16,20 @@ This sub-menu provides configuration options for the LCD touchscreen.
 
 | Property | Description |
 | :-- | :-- |
-| **backlight-timeout** (*time interval: 5m..2h \| never*; Default: **30m**) | Specifies the duration of inactivity before the LCD touchscreen backlight turns off. Set to "never" to keep the backlight always on. |
+| **backlight-timeout** (*time interval: 30s..2h \| never*; Default: **30m**) | Specifies the duration of inactivity before the LCD touchscreen backlight turns off. Set to "never" to keep the backlight always on. |
 | **color-scheme** (*dark \| light*; Default: depends on RouterBoard model) | Sets the color scheme for the LCD display, choosing between a dark or light background. |
-| **default-screen** (*informative-slideshow\|interface\|log\|main-menu\|stat-slideshow\|stats\|stats-all*; Default: **main-menu**) | Defines the default screen displayed on the LCD after the router boots up. |
-| **enabled** (*yes \| no*; Default: **yes**) | Enables or disables the LCD touchscreen. When disabled, the touchscreen stops functioning, statistics gathering resets, and the LCD program closes. |
-| **read-only-mode** (*yes \| no*; Default: **yes**) | Enables or disables Read-Only mode. When enabled, menus that allow configuration changes are hidden from the LCD interface. |
-| **time-interval** (*min \| hour \| daily \| weekly*; Default: **min**) | Sets the time interval for displayed interface statistics in the Stats screen. |
-| **touch-screen** (*enabled \| disabled*, Default: **enabled**) | Enables or disables touch screen input functionality. |
+| **default-screen** (*informative-slideshow \| interfaces \| log \| main-menu \| stat-slideshow \| stats \| stats-all \| wireless-info*; Default: **main-menu**) | Defines the default screen displayed on the LCD after the router boots up. |
+| **enabled** (*yes \| no*; Default: **yes**) | Enables or disables the LCD touchscreen. When disabled, the touchscreen stops functioning, statistics gathering resets, and the LCD program closes. The `backlight`, `recalibrate`, `show`, and `take-screenshot` commands then fail with `lcd is disabled`. |
+| **flip-screen** (*yes \| no*; Default: **no**) | Rotates the picture by 180 degrees. Touch input follows the rotation. |
+| **read-only-mode** (*yes \| no*; Default: **no** on RB2011 devices) | Enables or disables Read-Only mode. When enabled, menus that allow configuration changes are hidden from the LCD interface: the main menu does not show **Reboot** and **Reset Configuration**. |
+| **time-interval** (*min \| hour \| daily \| weekly*; Default: **min**) | Sets the time interval for displayed interface statistics in the Stats screen. A tap on the top right corner of the Stats screen changes this setting too. |
+| **touch-screen** (*enabled \| disabled*; Default: **enabled**) | Enables or disables touch screen input functionality. With `disabled`, the screen stays on and ignores touches. |
 
 ### Available Functions
 
 The LCD touchscreen supports the following functions:
 
-- **backlight** - Turns the LCD backlight on or off. The LCD program continues running.
+- **backlight** - Turns the LCD backlight on or off. The LCD program continues running, and a touch turns the backlight on again.
 - **recalibrate** - Starts the LCD touchscreen calibration process.
 - **show** - Specifies which screen is displayed on the LCD.
 - **take-screenshot** - Creates a screenshot of the currently displayed LCD screen.
@@ -41,12 +42,12 @@ During calibration or recalibration, you must touch four points displayed on the
 
 ### Take LCD Screenshot
 
-The take-screenshot function captures the current LCD screen as a BMP image and saves it to the File List using the specified file name. Screenshots without a file name are not saved. If a file with the specified name already exists, it will be overwritten.
+The take-screenshot function captures the current LCD screen as a BMP image and saves it to the File List using the specified file name. The file name is required, and the file is saved under exactly this name: add `.bmp` yourself if you want the extension. If a file with the specified name already exists, it is overwritten.
 
 Example:
 
 ```ros
-[admin@MikroTik] /lcd/take-screenshot file-name=screen-1
+[admin@MikroTik] > /lcd/take-screenshot file-name=screen-1.bmp
 Screenshot taken
 [admin@MikroTik] >
 ```
@@ -57,11 +58,7 @@ Screenshot taken
 
 The Interfaces submenu configures how individual interface statistics are displayed in the Stat Slideshow. Up to 10 additional (non-physical) interfaces can be added to the LCD for monitoring purposes.
 
-| Property | Description |
-| :-- | :-- |
-| **disabled** (*yes | no*; Default: **no**) | Controls whether the interface appears in the Stat Slideshow rotation |
-| **max-speed** (*integer | auto*; Default:) | Sets the maximum interface speed used for calculating bandwidth usage in All Interface graphs and Interface screens. The "auto" value can only be assigned to physical interfaces. |
-| **timeout** (*time interval: 1s..1m*; Default: **10s**) | Specifies how long each interface slide displays during the slideshow |
+Each entry has a slideshow time (`timeout`, 1 s to 1 min) and a `max-speed`, the speed used to calculate bandwidth usage in the All Interface graphs and Interface screens. The entries of physical interfaces are built in and cannot be removed. When you add another interface, `max-speed` is required. The [`/lcd/interface`](./docs/cli-reference/lcd/interface/) reference lists the properties and flags.
 
 - **display** - Displays the interface in the Stats screen.
 
@@ -71,9 +68,7 @@ The Interfaces submenu configures how individual interface statistics are displa
 
 A Page is a screen that can contain up to 12 interface bar graphs. The Sub-menu allows configuring which interfaces are shown in a page. Up to 5 pages can be added to the All Interface Graph Screen and up to 12 interfaces per page. To add an interface to a page, it first must be added under `/lcd/interface` sub-menu.
 
-| Property | Description |
-| :-- | :-- |
-| **interfaces** (interface names; Default:) | Interfaces that are shown on the screen. Must have at least 1 interface. |
+The [`/lcd/interface/pages`](./docs/cli-reference/lcd/interface/pages/) reference describes the page properties.
 
 ## LCD Informative Screens
 
@@ -81,10 +76,7 @@ A Page is a screen that can contain up to 12 interface bar graphs. The Sub-menu 
 
 The Screens menu allows you to configure the display timing for each slide in the Informative Slideshow.
 
-| Property | Description |
-| :-- | :-- |
-| **disabled** (*yes | no*; Default: **no**) | Defines whether the item is ignored or used in the Informative Slideshow |
-| **timeout** (*time interval: 1s..1m*; Default: **10s**) | Duration that each informative slide is displayed |
+Each slide has a `timeout` of 1 s to 1 min (10 s by default) and can be disabled, which leaves it out of the slideshow. At least one slide stays enabled: RouterOS refuses to disable the last one. See the [`/lcd/screen`](./docs/cli-reference/lcd/screen/) reference.
 
 ## LCD PIN Code
 
@@ -94,10 +86,7 @@ The Screens menu allows you to configure the display timing for each slide in th
 
 The PIN code protects sensitive menus on the LCD screen. The PIN is requested when Read-Only mode is disabled and you attempt to add an IP address, reset, or reboot the router. The default PIN is **1234**.
 
-| Property | Description |
-| :-- | :-- |
-| **pin-number** (*number*; Default: **1234**) | PIN protection code |
-| **hide-pin-number** (*yes | no*; Default: **no**) | Whether to show the typed digits on the LCD screen or hide them with asterisks |
+The PIN is exactly four digits. Set `hide-pin-number=yes` to show asterisks instead of the typed digits. See the [`/lcd/pin`](./docs/cli-reference/lcd/pin/) reference.
 
 ## LCD screens/modes
 
@@ -128,7 +117,7 @@ The Stats screen shows single interface graphs for RX and TX. Values are updated
 
 ![LCD graph of ether1 tx and rx bandwidth from 50Mbps to 200Mbps](./img/lcd-touchscreen-03.webp)
 
-The interface name is shown at the top right; it is trimmed if it's too long (last characters are cut off). The top right corner shows the time interval for the values. The following time values are available:
+The interface name is shown at the top left, after the tx and rx legend; it is trimmed if it's too long (last characters are cut off). The top right corner shows the time interval for the values. The following time values are available:
 
 - **Min (Minute)** - shows values for the last minute. Unit = second. Vertical line separates the first 30 seconds. Total values: 30 + 24.
 - **Hour** - shows values for the last hours. Unit = 5 minutes. Vertical lines separate 1 hour. Total values: 12 + 12 + 3.
@@ -138,7 +127,7 @@ The interface name is shown at the top right; it is trimmed if it's too long (la
 #### Motions
 
 - Tap - tapping the finger against the touch screen without moving it too much.
-  - If a tap lands in the top right corner of the screen (square box 1/4 of the screen height), info time interval is changed: Min -> Hour -> Daily -> Weekly -> Min...
+  - If a tap lands in the top right corner of the screen (square box 1/4 of the screen height), info time interval is changed: Min -> Hour -> Daily -> Weekly -> Min... The new interval is saved as `time-interval` in `/lcd`.
   - Otherwise a tap cycles through graph info: rate -> packets -> rate...
 - Swipe/Drag - while holding the finger down, move in any direction. The changes should be highlighted during the drag.
   - Up - Go to Main menu.
@@ -185,4 +174,4 @@ The Log screen shows the 5 last log entries where log action=echo.
 
 ### Reboot and Reset Configuration
 
-These screens are only available when Read-Only mode is disabled. To access any of the screens, the Pin number must be entered. If the Pin authentication is successful, the user must confirm the desired action by pressing the "Yes" button, or cancel by pressing "No".
+These screens are only available when Read-Only mode is disabled. To access any of the screens, the PIN must be entered. If the PIN is correct, confirm the action with **Yes**, or cancel with **No**.

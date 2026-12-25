@@ -26,6 +26,6 @@ Scans for access points and lists the ones it finds, with SSID, channel, securit
 <ArgTableRow arg="security" typ="multi { array-id, auth-type: enum (wpa2-eap | wpa2-psk | ft-eap | ft-wpa2-psk | wpa3-eap | wpa2-psk-sha2 | wpa3-psk | wpa3-psk-gd | ft-wpa3-psk | ft-wpa3-psk-gd | wpa3-eap-192 | ft-wpa3-eap-192 | owe | wpa-eap | wpa-psk | dpp)
  }">Authentication types the AP offers.</ArgTableRow>
 <ArgTableRow arg="signal" typ="num">Signal strength of the AP's beacons in dBm.</ArgTableRow>
-<ArgTableRow arg="nf" typ="num"></ArgTableRow>
+<ArgTableRow arg="nf" typ="num">Noise floor of the channel in dBm.</ArgTableRow>
 <ArgTableRow arg="sta-count" typ="num">Number of clients associated with the AP. Shown only when the AP includes it in its beacons.</ArgTableRow>
 </ArgTable>

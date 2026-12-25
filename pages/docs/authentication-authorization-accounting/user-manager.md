@@ -85,7 +85,7 @@ Sessions are listed only when the NAS sends accounting. `/user-manager/router/mo
 
 User Manager can also serve the router it runs on. Add a router entry and a `/radius` entry with the address 127.0.0.1. The L2TP/IPsec example near the end of this page is a complete configuration of this kind.
 
-The connection to a NAS can be encrypted with RadSec: see [RADIUS](./docs/authentication-authorization-accounting/radius/). With RadSec, User Manager sends the change and disconnect requests inside the TLS connection, and `coa-port` is not used.
+The connection to a NAS can be encrypted with RadSec: see [RADIUS](./docs/authentication-authorization-accounting/radius/). With RadSec, User Manager sends the change and disconnect requests inside the TLS connection, and `coa-port` is not used. The NAS accepts them also with `accept=no` in `/radius/incoming`.
 
 ## Send RADIUS attributes to the NAS
 
@@ -209,7 +209,7 @@ The IPsec service of RouterOS does not apply rate limits.
 ```
 
 - The limits count all sessions of the user together, not each session.
-- User Manager checks the limits when the NAS sends the counters of a session, and when a limitation changes. The NAS must send accounting with interim updates, and it must accept disconnect requests (`/radius/incoming/set accept=yes`).
+- User Manager checks the limits when the NAS sends the counters of a session, and when a limitation changes. The NAS must send accounting with interim updates, and it must accept disconnect requests (over UDP, `/radius/incoming/set accept=yes`).
 - When a limit is reached and the user has no other profile, User Manager disconnects the session. The session has `terminate-cause=um-limits-reached`, and the next logins are refused. When the user has another profile, the user stays connected and gets that profile, as the next section shows.
 - `reset-counters-interval` clears the counters of the users every hour, day, week or month, counted from `reset-counters-start-time`.
 
@@ -245,7 +245,7 @@ When the validity time is over, User Manager disconnects the session and the sta
 
 ## Change a plan while the user is connected
 
-User Manager changes a running session with a Change of Authorization (CoA) request to the NAS, and the user stays connected. The NAS must accept these requests (`/radius/incoming/set accept=yes`). The examples in this section use a PPPoE server as the NAS.
+User Manager changes a running session with a Change of Authorization (CoA) request to the NAS, and the user stays connected. The NAS must accept these requests (over UDP, `/radius/incoming/set accept=yes`). The examples in this section use a PPPoE server as the NAS.
 
 This moves mario from the `home` profile to a faster profile at once:
 
@@ -342,8 +342,8 @@ The counters of the NAS add up, so `requests` and `acks` grow by one:
 
 User Manager sends a request three times, five seconds apart. When the NAS does not answer, the change does not reach the user: the user stays connected on the NAS with the old settings. `/user-manager/router/monitor` does not count an ACK or a NAK for the request. Check:
 
-- `accept=yes` in `/radius/incoming` of the NAS, and the same port in `port` there and in `coa-port` of the router entry. The default is 3799.
-- The firewall of the NAS accepts UDP on that port from User Manager.
+- Over UDP: `accept=yes` in `/radius/incoming` of the NAS, and the same port in `port` there and in `coa-port` of the router entry. The default is 3799.
+- Over UDP: the firewall of the NAS accepts that port from User Manager.
 - The NAS has User Manager in `/radius` with the address that the requests come from. The NAS checks a request with the secret of the first `/radius` entry whose address is the source address of the request, and does not answer requests from other addresses.
 - User Manager sends the requests from the address that its routing selects for the NAS. When the User Manager router has several addresses, make sure the route to the NAS uses the address that the NAS has in `/radius`.
 

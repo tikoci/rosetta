@@ -286,13 +286,15 @@ The `delete` command removes communities from a route. Besides community values 
   - `regexp "<pattern>"` - Remove the large communities that match the regexp.
   - `<community-large-list name>` - Remove the large communities of the list, including the ones that match `regexp` entries of the list.
 
-You can give several values separated by commas. For example, delete all site of origin values, the other types of extended communities, and the route targets from a `community-ext-list`:
+Each `delete` command takes one kind of argument: community values, a list name, a `regexp`, or keywords. You can give several keywords separated by commas, but you cannot combine keywords with a list name. Use a separate `delete` command for each kind. The `filter` command does not support the keywords.
+
+For example, delete all site of origin values, the other types of extended communities, and the route targets from a `community-ext-list`:
 
 ```ros
 /routing/filter/community-ext-list
 add list=myRTList communities="rt:1.1.1.1:222"
 /routing/filter/rule
-add chain=myChain rule="delete bgp-ext-communities soo,other,myRTList;"
+add chain=myChain rule="delete bgp-ext-communities soo,other; delete bgp-ext-communities myRTList;"
 ```
 
 Delete all large communities of the administrative domain 65551, whatever the other two parts are:

@@ -1,0 +1,75 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/management-tools/><span>Management Tools</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Branding</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Branding</h1></header>
+<p class=cli-reference-links><span class=cli-reference-links__label>CLI reference:</span><a href=/docs/cli-reference/ip/hotspot/><code>/ip/hotspot</code></a></p>
+<p>RouterOS allows slight system customization with the help of a branding package (modify default configuration, LCD logo, WebFig homepage, etc.).</p>
+<p>This is a special system package, which you can generate from within your <a href=https://mikrotik.com target=_blank rel="noopener noreferrer" class="">mikrotik.com</a> account, in the account section "Branding maker". The resulting file will have a .dpk extension and can be installed by all the same means as an .npk package.</p>
+<p>To install the package on a router, the branding package has to be uploaded to it and then the router has to reboot. The Netinstall tool can be used for the same effect.</p>
+<p>The generated package can be installed in any RouterOS version.</p>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>info</div><div class=admonitionContent_BuS1><p>Note that specific branding features are available starting from specific RouterOS versions.</div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=options>Options<a href=#options class=hash-link aria-label="Direct link to Options" title="Direct link to Options" translate=no>​</a></h2>
+<p>Options that can be configured using a branding package:</p>
+<ul>
+<li class=""><strong>Router name</strong> - Branding package name, device identity and <a class="" href=/docs/diagnostics-monitoring-and-troubleshooting/resource/>platform name</a> in RouterOS, can only be one word, don't use spaces or special characters.</li>
+<li class=""><strong>Company URL</strong>- Value that appears in the console when you connect to a RouterOS device.</li>
+<li class=""><strong>Manual URL</strong>- Documentation link, which can be opened in <a class="" href=/docs/management-tools/webfig/>WebFig</a>.</li>
+<li class=""><strong>ASCII Logo</strong> - A text logo that is shown when logging into the command line interface, i.e., Telnet, SSH, WinBox Terminal. A logo can be created in the <a href=https://mikrotik.com/client/branding target=_blank rel="noopener noreferrer" class="">branding maker</a> or copied from any other plaintext editor. A logo height cannot be larger than 8 lines, width is not limited, but note that in a narrow terminal window a logo might be distorted.</li>
+<li class=""><strong>Hide "MikroTik" from SNMP information</strong> - The MikroTik name will be hidden in SNMP information.</li>
+<li class=""><strong>Do not run script on install</strong> - Do not run Default configuration script on branding package install.</li>
+<li class=""><strong>Hide Default configuration prompt</strong>- Hide the Default configuration prompt after configuration reset <em>(available starting from RouterOS 7.15)</em>.</li>
+<li class=""><strong>Hide default caps-mode-script</strong> - Hide default caps-mode-script <em>(available starting from RouterOS 7.15)</em>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=custom-files>Custom files<a href=#custom-files class=hash-link aria-label="Direct link to Custom files" title="Direct link to Custom files" translate=no>​</a></h2>
+<p>Custom files such as the WebFig login page, WebFig logo, hotspot, skins, Default configuration, LCD logo and CAPs mode script can be included in the branding package.</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>warning</div><div class=admonitionContent_BuS1><p>Any reset button mode will restore the default configuration from the branding package.</div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=webfig-login-page>WebFig login page<a href=#webfig-login-page class=hash-link aria-label="Direct link to WebFig login page" title="Direct link to WebFig login page" translate=no>​</a></h3>
+<p>The WebFig login page is a customized default RouterOS login interface that appears when accessing the router's IP address. This page can be customized to meet branding or functional requirements.</p>
+<ul>
+<li class="">
+<p><strong>Customization Files:</strong></p>
+<ul>
+<li class=""><strong><code>/index2.html</code></strong>: Main template for the login page.</li>
+<li class=""><strong><code>/assets/style.css</code></strong>:  MikroTik RouterOS stylesheet.</li>
+<li class=""><strong><code>/assets/script.js</code></strong> is responsible for handling the login functionality and contains code that gives the button interactivity.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Required Elements for the <code>script.js</code>:</strong></p>
+<ol>
+<li class=""><strong>Form for Login:</strong><br/>
+<code>&lt;form id="login"></code></li>
+<li class=""><strong>Username Field:</strong><br/>
+<code>&lt;input id="name" data-defaultuser="admin"></code>
+<ul>
+<li class="">The <code>admin</code> value can be changed to another username or left blank.</li>
+</ul>
+</li>
+<li class=""><strong>Password Field:</strong><br/>
+<code>&lt;input id="password"></code></li>
+<li class=""><strong>Error Display Section:</strong><br/>
+<code>&lt;div id="error">&lt;/div></code></li>
+</ol>
+</li>
+<li class="">
+<p>Here is an example of a user-customized login page with a "Show Password" button, achieved using a modified <a href=pathname:///assets/295239801_index2.html><code>index2.html</code></a> along with additional <a href=/assets/295239803_toggle_button.css target=_blank rel="noopener noreferrer" class="">toggle_button.css</a> and <a href=/assets/295239802_show_password.js target=_blank rel="noopener noreferrer" class="">show_password.js</a> files.<br/>
+<!-- -->The HTML file must be named "index2.html" and should use properly nested HTML to ensure compatibility with all browsers.</p>
+</li>
+<li class="">
+<p>The uploaded images or JavaScript files must reference the same path as the index file. No custom folder names can be used.</p>
+</li>
+</ul>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=webfig-logo>WebFig logo<a href=#webfig-logo class=hash-link aria-label="Direct link to WebFig logo" title="Direct link to WebFig logo" translate=no>​</a></h3>
+<p>RouterOS WebFig page (configuration page) logo. To overwrite the MikroTik logo on the WebFig login page, upload your custom logo named "mikrotik_logo.png".</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=hotspot>hotspot<a href=#hotspot class=hash-link aria-label="Direct link to hotspot" title="Direct link to hotspot" translate=no>​</a></h3>
+<p>Hotspot login page logo. The file must be named "logobottom.png".</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=skins>skins<a href=#skins class=hash-link aria-label="Direct link to skins" title="Direct link to skins" translate=no>​</a></h3>
+<p>A skin file with the name "your_file_name.json". To apply a particular skin to a specific user group, you don't need to log into the router. You can do it with branding by uploading a Default configuration file.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=default-configuration>Default configuration<a href=#default-configuration class=hash-link aria-label="Direct link to Default configuration" title="Direct link to Default configuration" translate=no>​</a></h3>
+<p>A RouterOS default configuration file that will override the RouterOS default configuration. This configuration will persist even after a RouterOS reset. Factory passwords can be reapplied using the read-only variables <em>$defconfPassword</em> and <em>$defconfWifiPassword</em> (access to factory passwords is available starting RouterOS 7.10).</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>warning</div><div class=admonitionContent_BuS1><p>If a Default configuration or CAPs mode script execution takes more than 2 minutes, the script will fail, and LOG will contain <em>"runtime limit exceeded"</em> or in rare cases <em>"std failure: timeout"</em> error.</div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=lcd-logo>LCD logo<a href=#lcd-logo class=hash-link aria-label="Direct link to LCD logo" title="Direct link to LCD logo" translate=no>​</a></h3>
+<p>The LCD logo will be displayed on devices equipped with an LCD screen. The logo size cannot be larger than 160px width and 72px height. The CCR1xxx series has a white (0xffffff) background, the 2011 series have a black (0x000000) background.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=other-files>Other files<a href=#other-files class=hash-link aria-label="Direct link to Other files" title="Direct link to Other files" translate=no>​</a></h3>
+<p>Custom files will be copied into a folder named "branding" and will be accessible from within RouterOS.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=caps-mode-script>CAPs mode script<a href=#caps-mode-script class=hash-link aria-label="Direct link to CAPs mode script" title="Direct link to CAPs mode script" translate=no>​</a></h3>
+<p>A RouterOS CAPs mode script that will override the RouterOS default CAPs mode script. It is possible to reapply the factory passwords by utilizing the read-only variables <em>$defconfPassword</em> and <em>$defconfWifiPassword</em> (available starting from RouterOS 7.15).</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>warning</div><div class=admonitionContent_BuS1><p>The CAPs mode script can only be applied via the GUI or CLI by performing a <a class="" href=/docs/getting-started/configuration-management/#reset-the-configuration>configuration reset</a> after the device has fully booted.</div></div></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/branding/>branding</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/webfig/>webfig</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/customization/>customization</a></ul></div></div></footer></article>

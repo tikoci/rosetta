@@ -85,35 +85,44 @@ The second egress mirroring analyzer port or trunk and mirroring format.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="type" typ="enum"></ArgTableRow>
+<ArgTableRow arg="type" typ="enum">Model of the switch chip.</ArgTableRow>
 </ArgTable>
 
 ## interface/ethernet/switch 
 **Syscap:** rbswitch
 **Type:** Directory
 
-Global parameters for switches with Marwell Prestera chips.
+The switch chips of the device, one entry per chip, with the mirroring and Layer 3 hardware offloading settings. Which properties a chip has depends on its model, see [Switch chip features](./docs/bridging-and-switching/switch-chip-features/) and [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string"></ArgTableRow>
-<ArgTableRow arg="mirror-source" typ="iface_enum { none:0 }" syscap="switch-mirror1">Selects a single mirroring source port. Ingress and egress traffic will be sent to the `mirror-target` port. Note that the `mirror-target` port has to belong to the same switch.</ArgTableRow>
-<ArgTableRow arg="mirror-target" typ="iface_enum { none:0, cpu:0xffffffff }" syscap="switch-mirror-prestera">Selects a single mirroring target port. Mirrored packets from [`mirror-egress`](./docs/cli-reference/interface/ethernet/switch/port.md#mirror-egress), [`mirror-ingress`](./docs/cli-reference/interface/ethernet/switch/port.md#mirror-ingress) and [`mirror`](./docs/cli-reference/interface/ethernet/switch/rule.md#mirror) will be sent to the selected port.</ArgTableRow>
-<ArgTableRow arg="mirror-egress-target" typ="enum (none) { none:0 }" syscap="switch-mv88e6xxx">Selects a single mirroring egress target port. Mirrored packets from `mirror-egress` (see the property in the port menu) will be sent to the selected port.</ArgTableRow>
-<ArgTableRow arg="rspan" typ="bool" syscap="switch-mirror-prestera">Enables the Remote Switch Port Analyzer (RSPAN) feature on `mirror-target`. Traffic marked for ingress or egress mirroring is carried over a specified remote analyzer VLAN - `rspan-egress-vlan-id` and `rspan-ingress-vlan-id`.</ArgTableRow>
-<ArgTableRow arg="rspan-ingress-vlan-id" typ="num" syscap="switch-mirror-prestera">Selects the VLAN ID for marked ingress traffic. Only applies when `rspan` is enabled.</ArgTableRow>
-<ArgTableRow arg="rspan-egress-vlan-id" typ="num" syscap="switch-mirror-prestera">Selects the VLAN ID for marked egress traffic. Only applies when `rspan` is enabled.</ArgTableRow>
-<ArgTableRow arg="switch-all-ports" typ="bool">Changes the ether1 switch group only on RB450G/RB435G/RB850Gx2 devices. `yes` - ether1 is part of the switch and supports all advanced features including extended statistics. `no` - ether1 is not part of the switch, effectively making it a stand-alone ethernet port, increasing throughput but removing switching capability.</ArgTableRow>
-<ArgTableRow arg="cpu-flow-control" typ="bool" syscap="switch-mv88e6xxx">Disables or enables the CPU Flow Control feature. The switch chip ensures the CPU port is not congested by sending out Pause Frames when link capacity is exceeded. Without this feature, packets crucial for routing or management may be dropped.</ArgTableRow>
-<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Layer 3 hardware offloading. Allows offloading routing features onto the switch chip to reach wire speeds.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">Name of the switch chip, for example `switch1`. Other switch menus refer to the chip by this name (`switch=switch1`).</ArgTableRow>
+<ArgTableRow arg="mirror-source" typ="iface_enum { none:0 }" syscap="switch-mirror1">Selects a single mirroring source port. Ingress and egress traffic will be sent to the `mirror-target` port. The `mirror-target` port has to belong to the same switch. Marvell Prestera switch chips do not have this property: select the source ports with `mirror-ingress` and `mirror-egress` in `/interface/ethernet/switch/port`. Default: `none`.</ArgTableRow>
+<ArgTableRow arg="mirror-target" typ="iface_enum { none:0, cpu:0xffffffff }" syscap="switch-mirror-prestera">
+Selects a single mirroring target port. Mirrored packets from [`mirror-egress`](./docs/cli-reference/interface/ethernet/switch/port.md#mirror-egress), [`mirror-ingress`](./docs/cli-reference/interface/ethernet/switch/port.md#mirror-ingress), `mirror-source` and [`mirror`](./docs/cli-reference/interface/ethernet/switch/rule.md#mirror) will be sent to the selected port.
+- `none` (default) - Do not send mirrored packets.
+- `cpu` - Send the mirrored packets to the CPU port of the switch chip.
+- Port name - Send the mirrored packets out of this port. The port has to belong to the same switch chip. It can be a standalone port or a bridge port that also carries other traffic.
+</ArgTableRow>
+<ArgTableRow arg="mirror-egress-target" typ="enum (none) { none:0 }" syscap="switch-mv88e6xxx">Selects a single mirroring egress target port. Mirrored packets from `mirror-egress` (see the property in the port menu) will be sent to the selected port. Only on the 88E6393X, 88E6191X and 88E6190 switch chips. Default: `none`.</ArgTableRow>
+<ArgTableRow arg="rspan" typ="bool" syscap="switch-mirror-prestera">Enables the Remote Switch Port Analyzer (RSPAN) feature on `mirror-target`. Traffic marked for ingress or egress mirroring is carried over a specified remote analyzer VLAN - `rspan-egress-vlan-id` and `rspan-ingress-vlan-id`. The mirrored packets leave `mirror-target` with a VLAN tag that has this VLAN ID. Default: `no`.</ArgTableRow>
+<ArgTableRow arg="rspan-ingress-vlan-id" typ="num" syscap="switch-mirror-prestera">Selects the VLAN ID for marked ingress traffic. Only applies when `rspan` is enabled. Range: 1..4095. Default: `1`.</ArgTableRow>
+<ArgTableRow arg="rspan-egress-vlan-id" typ="num" syscap="switch-mirror-prestera">Selects the VLAN ID for marked egress traffic. Only applies when `rspan` is enabled. Range: 1..4095. Default: `1`.</ArgTableRow>
+<ArgTableRow arg="switch-all-ports" typ="bool">
+Changes the ether1 switch group, only on RB450G, RB435G and RB850Gx2 devices.
+- `yes` (default) - ether1 is part of the switch and supports switch grouping and all other advanced Atheros8316 and Atheros8327 features, including extended statistics (`/interface/ethernet/print stats`).
+- `no` - ether1 is not part of the switch. It works as a stand-alone Ethernet port, with more throughput to other ports in bridged and routed mode, but without switching on this port.
+</ArgTableRow>
+<ArgTableRow arg="cpu-flow-control" typ="bool" syscap="switch-mv88e6xxx">Disables or enables the CPU Flow Control feature. The switch chip ensures the CPU port is not congested by sending out Pause Frames when link capacity is exceeded. Without this feature, packets crucial for routing or management may be dropped. Can be disabled on the QCA8337, Atheros8227, Atheros8327, Atheros7240, Atheros8316, 88E6191X and 88E6393X switch chips; other switch chips always use it. Default: `yes`.</ArgTableRow>
+<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Enables Layer 3 hardware offloading (hardware routing) on the switch chip. With `no`, the CPU routes all packets. Hardware routing between two ports also needs `l3-hw-offloading=yes` on both switch ports. See [L3 Hardware Offloading](./docs/bridging-and-switching/l3-hardware-offloading/). Default: `no`.</ArgTableRow>
 <ArgTableRow arg="qos-hw-offloading" typ="bool" deprecated="1" syscap="crs_prestera">Quality of Service hardware offloading. Deprecated and always enabled on supported switch chips. The value is kept for backward compatibility.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="type" typ="enum"></ArgTableRow>
+<ArgTableRow arg="type" typ="enum">Model of the switch chip, for example `Marvell-98DX3236` or `Atheros-8327`.</ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="driver-rx-packet" typ="multi { counter: num

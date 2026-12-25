@@ -18,16 +18,7 @@ Global Positioning System (GPS) is used for determining the precise location of 
 
 ## Configuration Properties
 
-| Property | Description |
-| :-- | :-- |
-| **channel** (*integer [0..4294967295]*; Default: **0**) | Port channel used by the device |
-| **coordinate-format** (*dd \| dms \| ddmm*; Default: **dms**) | Which coordinate format to use, "Decimal Degrees", "Degrees Minutes Seconds" or "NMEA format DDDMM.MM[MM]" |
-| **enabled** (*yes \| no*; Default: **no**) | Whether GPS is enabled |
-| **gps-antenna-select** (*external \| internal*; Default: **internal**) | Depending on the model. The internal antenna can be selected, if the device has one installed. |
-| **init-channel** (*integer [0..4294967295]*; Default: ) | Channel for init-string execution |
-| **init-string** (*string*; Default: ) | AT init string for GPS initialization |
-| **port** (*string*; Default: ) | Name of the USB/Serial port where the GPS receiver is connected |
-| **set-system-time** (*yes \| no*; Default: **no**) | Whether to set the router's date and time to the one received from GPS. |
+GPS is disabled by default. Set the port that the receiver is connected to and enable GPS; the basic examples below show the steps. With `set-system-time=yes`, RouterOS sets the router's date and time from GPS. Coordinates are shown in the NMEA format by default (`coordinate-format=ddmm`); `dd` selects decimal degrees and `dms` degrees, minutes, and seconds. The [`/system/gps`](./docs/cli-reference/system/gps/) reference describes all properties.
 
 ## Monitoring Status
 
@@ -35,27 +26,7 @@ Global Positioning System (GPS) is used for determining the precise location of 
 
 This command is used for monitoring the data received from a GPS receiver.
 
-**Parameters:**
-
-:::warning
-Starting with the 7.1rc3 firmware release, a new parameter was added, called "data-age" (measured in seconds). This parameter displays the time that has passed since the device received the last NMEA message.
-:::
-
-| Property | Description |
-| :-- | :-- |
-| **date-and-time** (*date*) | Date and time received from GPS |
-| **latitude** (*none \| string*) | Latitude in DM (Degrees Minutes decimal) format |
-| **longitude** (*none \| string*) | Longitude in DM (Degrees Minutes decimal) format |
-| **altitude** (*none \| string*) | Altitude based on GPS data |
-| **speed** (*none \| string*) | The current moving speed of the GPS unit |
-| **destination-bearing** (*none \| string*) | The bearing from the current position toward a configured destination waypoint |
-| **true-bearing** (*none \| string*) | Current heading relative to true north |
-| **magnetic-bearing** (*none \| string*) | Current heading relative to magnetic north |
-| **valid** (*yes \| no*) |  |
-| **satellites** (*integer*) | Number of satellites seen by the device. |
-| **fix-quality** (*integer*) | Quality of the signal |
-| **horizontal-dilution** (*decimal*) | Horizontal dilution of precision (HDOP); |
-| **data-age** (integer) | The time that has passed since the device received the last NMEA message |
+`data-age` shows the time that has passed since the device received the last NMEA message. Without a position fix, `valid` is `no`, and `latitude` and `longitude` are `none`. The [`/system/gps/monitor`](./docs/cli-reference/system/gps/monitor/) reference describes all values.
 
 ## Basic examples
 
@@ -121,12 +92,10 @@ Monitor status:
 
 ## Port and GPS settings for **LtAP**
 
-```ros
-/port/set serial1 baud-rate=115200
-```
+The GPS receiver of the LtAP is on the port named `gps`, which is preset to a baud rate of 115200. Select the port and enable GPS:
 
 ```ros
-/system/gps/set port=serial1 channel=0 enabled=yes
+/system/gps/set port=gps channel=0 enabled=yes
 ```
 
 We have also created an in-depth article about live GPS tracking, using scripting and a web server: [GPS-tracking](./docs/mobile-networking/gps/gps-tracking-using-http-post.md).

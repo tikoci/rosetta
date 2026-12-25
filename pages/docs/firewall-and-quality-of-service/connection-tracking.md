@@ -275,6 +275,8 @@ When the router has FastTracked connections, the filter, mangle and RAW tables s
 
 The `ipv4-fasttrack-active`, `ipv4-fasttrack-packets` and `ipv4-fasttrack-bytes` values of `/ip/settings` show the same for the whole router.
 
+To check the FastTrack counters of one connection, print it with `print detail` and compare `orig-fasttrack-packets` and `repl-fasttrack-packets` with `orig-packets` and `repl-packets`. Only packets that take the fast path increase the FastTrack counters. A connection entry created from a packet in the reverse direction has its original and reply sides reversed, and its counters start from zero.
+
 ### Prerequisites
 
 IPv4 FastTrack is active when all of these conditions are met:

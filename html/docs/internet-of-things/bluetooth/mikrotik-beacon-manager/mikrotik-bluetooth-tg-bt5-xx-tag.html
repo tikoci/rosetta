@@ -1,0 +1,60 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/internet-of-things/><span>Internet of Things</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/internet-of-things/bluetooth/><span>Bluetooth</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/><span>MikroTik Beacon Manager</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>MikroTik Bluetooth TG-BT5-XX tag changelog</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">MikroTik Bluetooth TG-BT5-XX tag changelog</h1></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=250>2.5.0<a href=#250 class=hash-link aria-label="Direct link to 2.5.0" title="Direct link to 2.5.0" translate=no>​</a></h2>
+<ul>
+<li class="">Added new advertisement type "Device Name".</li>
+<li class="">Reduce device power consumption during activities. For short-interval advertisements will result in a noticeable reduction.</li>
+<li class="">Reduce power consumption if beacons with temperature data are enabled.</li>
+<li class="">Reduce WDT (watchdog timer) power consumption. This will have an effect if any beacon with advertising interval less than 7s is enabled.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=240>2.4.0<a href=#240 class=hash-link aria-label="Direct link to 2.4.0" title="Direct link to 2.4.0" translate=no>​</a></h2>
+<ul>
+<li class="">Include ad flags field in all advertisements.</li>
+<li class="">Added functionality to disable password protection.</li>
+<li class="">Added possibility to disable accelerometer.</li>
+<li class="">Added an option for MikroTik format payload to detect disabled accelerometer (flags field now can indicate disabled accelerometer state).</li>
+<li class="">Allow setting non-standard advertising intervals.</li>
+<li class="">Added configuration option to disable an advertising channel.</li>
+<li class="">Implemented configurable connectable advertisements, allowing to connect to the tag in a configurable state, without holding the magnet.</li>
+<li class="">Add configuration option for accelerometer to set filter type: HPF, LPF (high pass or low pass filters).</li>
+<li class="">Improvements to logging.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=231>2.3.1<a href=#231 class=hash-link aria-label="Direct link to 2.3.1" title="Direct link to 2.3.1" translate=no>​</a></h2>
+<ul>
+<li class="">Improved device performance.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=230>2.3.0<a href=#230 class=hash-link aria-label="Direct link to 2.3.0" title="Direct link to 2.3.0" translate=no>​</a></h2>
+<ul>
+<li class="">Upgraded Bluetooth stack version.</li>
+<li class="">Improved device performance.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=220>2.2.0<a href=#220 class=hash-link aria-label="Direct link to 2.2.0" title="Direct link to 2.2.0" translate=no>​</a></h2>
+<ul>
+<li class="">Added support for non-standard advertising intervals.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=210>2.1.0<a href=#210 class=hash-link aria-label="Direct link to 2.1.0" title="Direct link to 2.1.0" translate=no>​</a></h2>
+<ul>
+<li class="">Fixed timing inconsistencies after wake-up from the factory sleep mode.</li>
+<li class="">Improved LED behavior before the device enters the configuration mode.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=200>2.0.0<a href=#200 class=hash-link aria-label="Direct link to 2.0.0" title="Direct link to 2.0.0" translate=no>​</a></h2>
+<ul>
+<li class="">Restriction to set the wake-up threshold to 0g.</li>
+<li class="">Added Write Protection feature.</li>
+<li class="">Increase the minimal valid value of the wake-up threshold.</li>
+<li class="">Upgraded Bluetooth stack version.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=160>1.6.0<a href=#160 class=hash-link aria-label="Direct link to 1.6.0" title="Direct link to 1.6.0" translate=no>​</a></h2>
+<ul>
+<li class="">Improved Data Log stability.</li>
+<li class="">Added an option to allow users to manually calibrate the sensor's temperature (offset).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=150>1.5.0<a href=#150 class=hash-link aria-label="Direct link to 1.5.0" title="Direct link to 1.5.0" translate=no>​</a></h2>
+<ul>
+<li class="">Added a new trigger Impact.</li>
+<li class="">Added Data Logs.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=140>1.4.0<a href=#140 class=hash-link aria-label="Direct link to 1.4.0" title="Direct link to 1.4.0" translate=no>​</a></h2>
+<ul>
+<li class="">Added an option to reset the device back into the advertising mode.</li>
+<li class="">Added an option to clear saved log messages.</li>
+<li class="">Added a Unix Time parameter.</li>
+</ul></div></article>

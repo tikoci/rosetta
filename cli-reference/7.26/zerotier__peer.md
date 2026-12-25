@@ -1,6 +1,6 @@
 # peer
 
-> ZeroTier's peer is an informative section with a list of nodes that your node knows about. Nodes can not talk to each other unless they are joined and authorized on the same network.
+> ZeroTier's peer is an informative section with a list of nodes that your node knows about. ZeroTier's root servers have the role PLANET. Nodes cannot talk to each other unless they are joined and authorized on the...
 
 -----------
 
@@ -8,18 +8,20 @@
 **Package:** zerotier
 **Type:** Directory
 
-ZeroTier's peer is an informative section with a list of nodes that your node knows about. Nodes can not talk to each other unless they are joined and authorized on the same network.
+ZeroTier's peer is an informative section with a list of nodes that your node knows about. ZeroTier's root servers have the role `PLANET`. Nodes cannot talk to each other unless they are joined and authorized on the same network. See [ZeroTier](./docs/virtual-private-networks/zerotier.md) for an example.
 
 ```ros
-[admin@Home] > `/zerotier/peer/print` 
-Columns: INSTANCE, ZT-ADDRESS, LATENCY, ROLE, PATH
-# INSTANCE  ZT-ADDRESS  LATENCY  ROLE    PATH
-0 zt1       61d294b9cb  186ms    PLANET  active,preferred,50.7.73.34/9993,recvd:4s526ms                  
-1 zt1       62f865ae71  270ms    PLANET  active,preferred,50.7.252.138/9993,recvd:4s440ms,sent:9s766ms   
-2 zt1       778cde7190  132ms    PLANET  active,preferred,103.195.103.66/9993,recvd:4s579ms,sent:9s766ms 
-3 zt1       992fcf1db7  34ms     PLANET  active,preferred,195.181.173.159/9993,recvd:4s675ms,sent:4s712ms
-4 zt1       159924d630  130ms    LEAF    active,preferred,34.121.192.xx/21002,recvd:3s990ms,sent:3s990ms
+[admin@MikroTik] > /zerotier/peer/print
+Columns: INSTANCE, ZT-ADDRESS, LATENCY, ROLE
+# INSTANCE  ZT-ADDRESS  LATENCY  ROLE
+0 zt1       778cde7190  138ms    PLANET
+1 zt1       cafe04eba9  29ms     PLANET
+2 zt1       cafe80ed74  161ms    PLANET
+3 zt1       cafefd6717  250ms    PLANET
+4 zt1       e47058aa3e  15ms     LEAF
 ```
+
+In a wider terminal, the list also has the `PATH` column: the path to each peer, with its flags (for example `active,preferred`), the IP address and UDP port of the peer (for example `50.7.73.34/9993`) and the time since a packet was received from and sent to the peer (for example `recvd:4s526ms,sent:9s766ms`).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="B" typ="bonded">Whether the peer is bonded.</ArgTableRow>

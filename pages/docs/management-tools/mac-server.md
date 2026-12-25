@@ -42,11 +42,17 @@ Press F1 for help
 
 MAC Telnet logs in with a user name and password; SSH keys do not apply. The user's group needs the `telnet` policy. After you log in, correct the IP settings, for example in [`/ip/address`](./docs/cli-reference/ip/address/). When the target does not answer or refuses the connection, for example because MAC Telnet is not allowed on the interface the request arrives on, the client prints `Trying ...` and returns to the local prompt without an error message.
 
-Without `interface`, the client sends its connection attempts out of every interface of the router. To send them out of one interface only:
+Without `interface`, the client sends its connection attempts out of every interface of the router. To send them out of one interface, or only out of the interfaces in an interface list:
 
 ```ros
 /tool/mac-telnet FE:F1:E6:82:D5:B6 interface=ether1
 ```
+
+```ros
+/tool/mac-telnet FE:F1:E6:82:D5:B6 interface=<list>
+```
+
+`interface=none` blocks client traffic, and `interface=all` allows all interfaces, the same as omitting `interface`.
 
 The router you connect to lists the open MAC Telnet sessions, with the interface the session arrived on and the MAC address of the client:
 

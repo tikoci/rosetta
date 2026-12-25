@@ -18,5 +18,5 @@ Obsolete. The command ends with an error that points to `/certificate/add-acme`.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="progress" typ="string"></ArgTableRow>
+<ArgTableRow arg="progress" typ="string">Progress of the command.</ArgTableRow>
 </ArgTable>

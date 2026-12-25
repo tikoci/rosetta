@@ -1,6 +1,6 @@
 # ip
 
-> Matches DSCP values to QoS profiles.
+> Matches DSCP values to QoS profiles. A profile with automap=yes adds a dynamic entry (D flag) for its DSCP value; a static entry for the same value replaces it.
 
 -----------
 
@@ -8,14 +8,14 @@
 **Syscap:** rbswitch and crs_prestera
 **Type:** Directory
 
-Matches DSCP values to QoS profiles.
+Matches DSCP values to QoS profiles. A profile with `automap=yes` adds a dynamic entry (`D` flag) for its DSCP value; a static entry for the same value replaces it.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="*" typ="default"></ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="I" typ="inactive"></ArgTableRow>
-<ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
+<ArgTableRow arg="*" typ="default">Built-in default entry.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">The entry was created automatically.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">The entry is inactive.</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-offloaded">The entry is offloaded to the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

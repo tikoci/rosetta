@@ -92,9 +92,9 @@ You can copy the script below. Copy the script below into a "notepad" and copy i
 
 ```ros
 #### User params
-:local addressRegex    "DC:2C:6E:91:D6:F3"
-:local urlNotInRange   "https://maker.ifttt.com/trigger/{The_tag_is_NOT_in_range}/json/with/key/-xxxx"
-:local urlInRange      "https://maker.ifttt.com/trigger/{The_tag_IS_within_range}/json/with/key/-xxxx"
+:local addressRegex    "DC:2C:6E:91:D6:F3"
+:local urlNotInRange   "https://maker.ifttt.com/trigger/{The_tag_is_NOT_in_range}/json/with/key/-xxxx"
+:local urlInRange      "https://maker.ifttt.com/trigger/{The_tag_IS_within_range}/json/with/key/-xxxx"
 :local missingInterval 60000
 
 ###Time
@@ -125,25 +125,25 @@ You can copy the script below. Copy the script below into a "notepad" and copy i
 :local counterOUT
 
 :if ($ts<=$clockmin) do={
-    :set $counterIN 0;
-    :if ($counterOUT=0 or $counterOUT=null) do={
-        :set $counterOUT 0;
-        /tool fetch http-method=get output=user url=$urlNotInRange;
-        :set counterOUT ($counterOUT+1);
-        :log info "IFTTT notification - the tag is OUT OF range!"
-    } else={
-        :log info "Tag is OUT of range! Notification was already sent before!"
-    }
+    :set $counterIN 0;
+    :if ($counterOUT=0 or $counterOUT=null) do={
+        :set $counterOUT 0;
+        /tool fetch http-method=get output=user url=$urlNotInRange;
+        :set counterOUT ($counterOUT+1);
+        :log info "IFTTT notification - the tag is OUT OF range!"
+    } else={
+        :log info "Tag is OUT of range! Notification was already sent before!"
+    }
 } else={
-    :set $counterOUT 0;
-    :if ($counterIN=0 or $counterIN=null) do={
-        :set $counterIN 0;
-        /tool fetch http-method=get output=user url=$urlInRange;
-        :set $counterIN ($counterIN+1);
-        :log info "IFTTT notification - tag IS WITHIN range!"
-    } else={
-        :log info "Tag is WITHIN the range! Notification was already sent before!"
-    }
+    :set $counterOUT 0;
+    :if ($counterIN=0 or $counterIN=null) do={
+        :set $counterIN 0;
+        /tool fetch http-method=get output=user url=$urlInRange;
+        :set $counterIN ($counterIN+1);
+        :log info "IFTTT notification - tag IS WITHIN range!"
+    } else={
+        :log info "Tag is WITHIN the range! Notification was already sent before!"
+    }
 }
 ```
 

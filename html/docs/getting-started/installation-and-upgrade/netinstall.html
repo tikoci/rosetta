@@ -1,0 +1,63 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/><span>Installation and Upgrade</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Netinstall</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Netinstall</h1></header>
+<p class=cli-reference-links><span class=cli-reference-links__label>CLI reference:</span><a href=/docs/cli-reference/system/routerboard/settings/><code>/system/routerboard/settings</code></a></p>
+<p>Netinstall installs RouterOS over the network. Use it to recover a device that no longer starts or
+cannot be reached, to make a clean installation, or to reinstall RouterOS when the system is damaged
+or misconfigured. It works with MikroTik devices and with x86 computers.</p>
+<p>Netinstall runs on a computer or on another router in the same Layer 2 network as the device. The
+device starts from the network (on MikroTik hardware this is called Etherboot mode), gets an IP
+address from Netinstall, loads a small installer from it, and Netinstall then formats the device's
+system storage and installs the packages you selected.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=choose-a-netinstall-version>Choose a Netinstall version<a href=#choose-a-netinstall-version class=hash-link aria-label="Direct link to Choose a Netinstall version" title="Direct link to Choose a Netinstall version" translate=no>​</a></h2>
+<ul>
+<li class=""><a class="" href=/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows/>Netinstall for Windows</a>: a program with a graphical interface.</li>
+<li class=""><a class="" href=/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux/>Netinstall for Linux</a>: <code>netinstall-cli</code>, a command-line program.</li>
+<li class=""><a class="" href=/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package/>Netinstall package</a>: a RouterOS package that makes a router the Netinstall
+server for other devices. It exists for all architectures except SMIPS.</li>
+</ul>
+<p>Download Netinstall and the RouterOS packages from the <a href=https://mikrotik.com/download target=_blank rel="noopener noreferrer" class="">MikroTik download page</a>.
+The packages must be for the architecture of the device you install, for example <code>arm64</code> or x86 (the
+x86 package has no architecture suffix in its name).</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=what-netinstall-erases-and-keeps>What Netinstall erases and keeps<a href=#what-netinstall-erases-and-keeps class=hash-link aria-label="Direct link to What Netinstall erases and keeps" title="Direct link to What Netinstall erases and keeps" translate=no>​</a></h2>
+<div class="theme-admonition theme-admonition-danger admonition_xJq3 alert alert--danger"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 12 16"><path fill-rule=evenodd d="M5.05.31c.81 2.17.41 3.38-.52 4.31C3.55 5.67 1.98 6.45.9 7.98c-1.45 2.05-1.7 6.53 3.53 7.7-2.2-1.16-2.67-4.52-.3-6.61-.61 2.03.53 3.33 1.94 2.86 1.39-.47 2.3.53 2.27 1.67-.02.78-.31 1.44-1.13 1.81 3.42-.59 4.78-3.42 4.78-5.56 0-2.84-2.53-3.22-1.25-5.61-1.52.13-2.03 1.13-1.89 2.75.09 1.08-1.02 1.8-1.86 1.33-.67-.41-.66-1.19-.06-1.78C8.18 5.31 8.68 2.45 5.05.32L5.03.3l.02.01z"/></svg></span>danger</div><div class=admonitionContent_BuS1><p>Netinstall formats the system storage of the device. This erases all files on the device.</div></div>
+<ul>
+<li class="">By default, Netinstall keeps the configuration: it reads the configuration from the device before
+it formats the storage and restores it after the installation. Files on the device (for example
+User Manager or The Dude databases) are not kept. You can
+instead apply the default configuration or start with an empty configuration.</li>
+<li class="">Netinstall does not remove the RouterOS license key.</li>
+<li class="">Netinstall does not reset the RouterBOOT settings. For example, the CPU frequency stays as it was.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=install-a-device-with-netinstall>Install a device with Netinstall<a href=#install-a-device-with-netinstall class=hash-link aria-label="Direct link to Install a device with Netinstall" title="Direct link to Install a device with Netinstall" translate=no>​</a></h2>
+<p>The workflow is the same for all Netinstall versions.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=prepare-the-netinstall-host>Prepare the Netinstall host<a href=#prepare-the-netinstall-host class=hash-link aria-label="Direct link to Prepare the Netinstall host" title="Direct link to Prepare the Netinstall host" translate=no>​</a></h3>
+<p>Start Netinstall on a computer or MikroTik router connected to the same Layer 2 network segment as
+the device. For best results, use a dedicated network interface and a simple switch, or a direct
+cable, to avoid IP, DHCP or BOOTP conflicts with other devices.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=boot-the-device-into-etherboot-mode>Boot the device into Etherboot mode<a href=#boot-the-device-into-etherboot-mode class=hash-link aria-label="Direct link to Boot the device into Etherboot mode" title="Direct link to Boot the device into Etherboot mode" translate=no>​</a></h3>
+<p>Etherboot mode is a boot state of MikroTik devices in which the device starts from the network and
+waits for Netinstall. An x86 computer uses network boot (PXE) in UEFI mode instead; see
+<a class="" href=/docs/getting-started/installation-and-upgrade/install/x86-installation/>x86 installation</a>.</p>
+<p>There are two ways to start Etherboot, with the regular RouterBOOT loader or with the backup loader.
+If one does not work, try the other.</p>
+<ul>
+<li class=""><strong>Regular booter:</strong> On the serial console, press and hold <kbd>Control</kbd>+<kbd>E</kbd> while
+the device starts. Alternatively, press the <strong>Reset</strong> button 1–2 seconds after you power on the
+device and hold it until the device enters Etherboot mode (see
+<a class="" href=/docs/getting-started/installation-and-upgrade/routerboot/>RouterBOOT</a> for the button functions).</li>
+<li class=""><strong>Backup booter:</strong> Power off the device. Press and hold the <strong>Reset</strong> button, then power on the
+device. Wait for the LED sequence (blinking, then steady, then off), then release the button. The
+device starts in BOOTP mode, ready for Netinstall. Depending on the model, the <strong>USR</strong>, <strong>USER</strong>,
+<strong>System</strong> or <strong>ACT</strong> LED, or the SFP port LED, shows this.</li>
+</ul>
+<p>The device can also start Etherboot by itself on every boot for a few seconds, see
+<a class="" href=/docs/hardware/routerboard/#preboot-etherboot>Preboot Etherboot</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=install-the-device>Install the device<a href=#install-the-device class=hash-link aria-label="Direct link to Install the device" title="Direct link to Install the device" translate=no>​</a></h3>
+<p>When the device appears in Netinstall, install RouterOS with the packages, configuration options and
+scripts you need. The steps are on the page of each Netinstall version.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=additional-references>Additional references<a href=#additional-references class=hash-link aria-label="Direct link to Additional references" title="Direct link to Additional references" translate=no>​</a></h2>
+<ul>
+<li class=""><a class="" href=/docs/getting-started/configuration-management/>RouterOS configuration management</a></li>
+<li class=""><a class="" href=/docs/getting-started/installation-and-upgrade/packages/>RouterOS packages</a></li>
+<li class=""><a class="" href=/docs/getting-started/installation-and-upgrade/routerboot/>RouterBOOT</a></li>
+<li class=""><a href=https://mikrotik.com/download target=_blank rel="noopener noreferrer" class="">MikroTik download page</a></li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/netinstall/>netinstall</a></ul></div></div></footer></article>

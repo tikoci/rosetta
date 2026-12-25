@@ -1,6 +1,6 @@
 # activate
 
-> RouterOS command reference for /partitions/activate.
+> Make another partition the active one, which the router boots from. Available when partitions is enabled in device mode. See Partitions.
 
 -----------
 
@@ -8,3 +8,5 @@
 **Conditions:** !i386, !smips, !mmips
 **Syscap:** partitions
 **Type:** Command
+
+Make another partition the active one, which the router boots from. Available when `partitions` is enabled in device mode. See [Partitions](./docs/system-information-and-utilities/partitions/).

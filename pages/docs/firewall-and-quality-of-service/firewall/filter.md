@@ -268,32 +268,29 @@ set [find comment="defconf: drop all not coming from LAN"] log=no
 
 A drop rule that you add after the rules that accept established connections stops only new connections: connections that are already open keep working until they end.
 
-To stop open connections too, put the drop rule before the rules that accept or FastTrack established connections, and then remove the connections from the connection list. This example blocks the address 203.0.113.10 for all hosts behind the router:
+To stop open connections too, put the drop rules before the rules that accept or FastTrack established connections, and then remove the connections from the connection list. A filter rule matches each packet separately, so a rule for one direction stops only the packets in that direction. To block the address completely, add a drop rule for packets sent to the address and a drop rule for packets received from it. This example blocks the address 203.0.113.10 for all hosts behind the router:
 
 ```ros
 /ip/firewall/filter
 add chain=forward action=drop dst-address=203.0.113.10 \
     comment="Block 203.0.113.10" \
     place-before=[find comment="defconf: fasttrack"]
+add chain=forward action=drop src-address=203.0.113.10 \
+    comment="Block 203.0.113.10" \
+    place-before=[find comment="defconf: fasttrack"]
 /ip/firewall/connection
 remove [find dst-address=203.0.113.10]
+remove [find src-address=203.0.113.10]
 ```
 
-The packets of a FastTracked connection that take the fast path bypass the filter rules. When the connection is removed from the list, its next packets go through the rules again and reach the drop rule.
+The packets of a FastTracked connection that take the fast path bypass the filter rules. When the connection is removed from the list, its next packets go through the rules again. A drop rule for one direction only does not match a packet in the other direction. With the default `loose-tcp-tracking=yes` setting, the router creates a new connection entry from that packet. If a FastTrack rule selects the new connection, the packets that take the fast path bypass the filter rules, including the drop rule for the other direction. Drop rules for both directions prevent this. The next packet in either direction matches a drop rule before it reaches the FastTrack rule.
 
-Removing a connection without the drop rule does not stop it: with the default `loose-tcp-tracking=yes` setting, the router adds the connection to the list again when its next packet arrives. See [Connection tracking](./docs/firewall-and-quality-of-service/connection-tracking/).
+Removing a connection without the drop rules does not stop it: with the default `loose-tcp-tracking=yes` setting, the router adds the connection to the list again when its next packet arrives. See [Connection tracking](./docs/firewall-and-quality-of-service/connection-tracking/).
 
-To check, look at the counters of the rule, and make sure that the connection list has no entry for the address: `/ip/firewall/connection/print where dst-address=203.0.113.10`.
+To check, look at the counters of the rules, and make sure the connection list has no entry for the address in either direction: `/ip/firewall/connection/print where dst-address=203.0.113.10 or src-address=203.0.113.10`.
 
 ```ros
 /ip/firewall/filter/print stats where comment~"Block"
-```
-
-```text
-Columns: CHAIN, ACTION, BYTES, PACKETS
-# CHAIN    ACTION   BYTES  PACKETS
-;;; Block 203.0.113.10
-0 forward  drop    38 532       17
 ```
 
 ## Build an IPv4 firewall

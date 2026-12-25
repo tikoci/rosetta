@@ -25,7 +25,7 @@ If the access point uses the same network name, security and passphrase as the m
 - Connect your computer to another LAN port of the access point, and log in with [WinBox](./docs/management-tools/winbox/) to its MAC address from the **Neighbors** tab. The last step removes the address `192.168.88.1` from the access point, and a MAC connection keeps working when the address changes.
 - Know the network name (SSID) and the passphrase of the main router's Wi-Fi.
 
-On devices whose default configuration uses the `/interface/wifi/network` menu, such as the hAP be³ Media, set the network name, the passphrase and any extra network in that menu instead of on the interfaces, see [First steps with the hAP be³ Media](./docs/wireless/wifi/first-steps-hap-be3-media/).
+If the Wi-Fi interfaces have the flag `D` in `/interface/wifi/print`, the `/interface/wifi/network` menu created them. Set the network name, the passphrase and any extra network in that menu instead of on the interfaces. For the hAP be³ Media, see [First steps with the hAP be³ Media](./docs/wireless/wifi/first-steps-hap-be3-media/).
 
 ## Set up the Wi-Fi
 

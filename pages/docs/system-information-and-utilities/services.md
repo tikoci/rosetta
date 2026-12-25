@@ -84,12 +84,24 @@ A client from another address can still open the TCP connection, and the router 
 
 ## Run management services in a VRF
 
-A management VRF keeps management access apart from the networks the router serves. To make WinBox and SSH available only through a dedicated management port, `ether5`, which has the management address (for example 10.99.0.1/24):
+A management VRF keeps management access apart from the networks the router serves. This example makes WinBox and SSH available only through a dedicated management port, `ether5`.
+
+On a router with the default configuration, `ether5` is a port of the bridge. A bridge port cannot be in a VRF, so remove it from the bridge. Then add it to the `LAN` list, because the default firewall drops connections from interfaces that are not in this list. Give it the management address:
+
+```ros
+/interface/bridge/port/remove [find interface=ether5]
+/interface/list/member/add list=LAN interface=ether5
+/ip/address/add address=10.99.0.1/24 interface=ether5
+```
+
+Then create the VRF and move the services to it:
 
 ```ros
 /ip/vrf/add name=mgmt interfaces=ether5
 /ip/service/set winbox,ssh vrf=mgmt
 ```
+
+There is no DHCP server on this port: give the management computer an address from the same network, for example 10.99.0.2/24.
 
 A service listens only in its VRF. After this change, the router refuses WinBox and SSH connections to its addresses in the main routing table and serves them only through `ether5`. For more about VRFs, see [VRF](./docs/user-guides/routing-and-networking-protocols/vrf/).
 
@@ -155,6 +167,7 @@ The following tables list the ports and IP protocols that RouterOS uses. Most po
 | 546 | [DHCPv6 client](./docs/network-management/dhcp/dhcpv6-client/) (client port) |
 | 547 | [DHCPv6 server](./docs/network-management/dhcp/dhcpv6-server/) |
 | 646 | [LDP](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/) hello messages |
+| 1194 | [OpenVPN](./docs/virtual-private-networks/openvpn/) server with `protocol=udp` |
 | 1701 | [L2TP](./docs/virtual-private-networks/l2tp/) |
 | 1900 | [UPnP](./docs/firewall-and-quality-of-service/upnp/) discovery (SSDP), on the internal interfaces |
 | 3799 | [RADIUS](./docs/authentication-authorization-accounting/radius/) incoming requests (CoA and disconnect) |
@@ -188,5 +201,6 @@ MAC Telnet, MAC WinBox and MAC ping work on layer 2: the packets are addressed t
 | 89 | [OSPF](./docs/user-guides/routing-and-networking-protocols/unicast/ospf/) |
 | 103 | PIM ([PIM-SM](./docs/user-guides/routing-and-networking-protocols/multicast/pim-sm/)) |
 | 112 | [VRRP](./docs/high-availability-solutions/vrrp/) |
+| 115 | L2TPv3 without UDP, see [L2TP](./docs/virtual-private-networks/l2tp/) |
 
 For all properties, see [`/ip/service`](./docs/cli-reference/ip/service/) and [`/ip/service/webserver`](./docs/cli-reference/ip/service/webserver/) in the CLI reference.

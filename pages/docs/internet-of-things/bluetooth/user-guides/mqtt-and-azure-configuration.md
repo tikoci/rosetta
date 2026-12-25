@@ -73,20 +73,20 @@ In our example, we are using [KNOT](https://mikrotik.com/product/knot) as a gate
 
 ### Certificates
 
-Since we are using an SSL connection, we will require the previously generated device certificate and its private key. We will also be using [Baltimore CyberTrust Root certificate](https://learn.microsoft.com/en-us/azure/security/fundamentals/azure-certificate-authority-details?tabs=root-and-subordinate-cas-list).
+Since we are using an SSL connection, we will require the previously generated device certificate and its private key. Azure IoT Hub uses certificates issued under *DigiCert Global Root G2*, and Microsoft recommends to trust *Microsoft RSA Root Certificate Authority 2017* too. Download both root certificates from the [list of Azure certificate authorities](https://learn.microsoft.com/en-us/azure/security/fundamentals/azure-ca-details).
 
-Go to the "Files" menu and add there the following certificates - *Baltimore CyberTrust Root certificate, previously generated device certificate, and its private key*.
+Go to the "Files" menu and add there the following certificates - *the two root certificates, previously generated device certificate, and its private key*. The screenshots show the Baltimore CyberTrust Root certificate, which Azure IoT Hub does not use any more.
 
 ![WinBox File List with the Baltimore CyberTrust root certificate and the device certificate and key files](../../img/image2021-6-1_10-34-22.webp)
 
-Go to System>Certificates and import all 3 files (via the "Import" button - one by one):
+Go to System>Certificates and import all the files (via the "Import" button - one by one):
 
 ![WinBox Certificates list with the imported root and device certificates](../../img/image2021-6-1_10-36-54.webp)
 
 :::info
 *Double-check that the "Common Name" matches the Device ID that was configured for the device on the Azure portal. In our case, the Device ID is "testor" and it matches the "Common Name" field.*
 :::
-Make sure that both certificates are trusted (T) and that the private key (K) was added to the device certificate.
+Make sure that the certificates are trusted (T) and that the private key (K) was added to the device certificate.
 
 ### MQTT Broker
 
@@ -149,7 +149,7 @@ Every line that begins with the symbol `#` is instructional and it describes the
 :local freeMemory [/system resource get free-memory]
 :local usedMemory ([/system resource get total-memory] - $freeMemory)
 :local rosVersion [/system package get value-name=version \
-    [/system package find where name ~ "^routeros"]]
+    [/system package find where name ~ "^routeros"]]
 :local model [/system routerboard get value-name=model]
 :local serialNumber [/system routerboard get value-name=serial-number]
 ## Health is a bit iffy since '/system health' does not have 'find' in ROS6
@@ -157,25 +157,25 @@ Every line that begins with the symbol `#` is instructional and it describes the
 :local supplyVoltage 0
 :local boardTemp 0
 :foreach entry in=$health do={
-    :if ($entry->"name" = "voltage") do={:set $supplyVoltage ($entry->"value")}
-    :if ($entry->"name" = "board-temperature1") do={:set $boardTemp ($entry->"value")}
+    :if ($entry->"name" = "voltage") do={:set $supplyVoltage ($entry->"value")}
+    :if ($entry->"name" = "board-temperature1") do={:set $boardTemp ($entry->"value")}
 }
 
 ################################## Bluetooth ##################################
 :put ("[*] Gathering Bluetooth info...")
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # First time this script has been run since booting, need to initialize
+    # persistent variables
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local btProcessingStart [/system clock get time]
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex and \
-        data ~ $advertisingDataRegex and \
-        rssi > $rssiThreshold
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex and \
+        data ~ $advertisingDataRegex and \
+        rssi > $rssiThreshold
 ]
 :local advJson ""
 :local advCount 0
@@ -183,67 +183,69 @@ Every line that begins with the symbol `#` is instructional and it describes the
 :local lastAdvTimestamp 0
 ## Remove semicolons from MAC/Bluetooth addresses
 :local minimizeMac do={
-    :local minimized
-    :local lastIdx ([:len $address] - 1)
-    :for idx from=0 to=$lastIdx step=1 do={
-        :local char [:pick $address $idx]
-        :if ($char != ":") do={
-            :set $minimized "$minimized$char"
-        }
-    }
-    :return $minimized
+    :local minimized
+    :local lastIdx ([:len $address] - 1)
+    :for idx from=0 to=$lastIdx step=1 do={
+        :local char [:pick $address $idx]
+        :if ($char != ":") do={
+            :set $minimized "$minimized$char"
+        }
+    }
+    :return $minimized
 }
 
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local ts ($adv->"epoch")
-    :local rssi ($adv->"rssi")
-    :local ad ($adv->"data")
-    :local obj "\
-        {\
-            \"id\":\"$[$minimizeMac address=$address]\",\
-            \"ts\":$ts,\
-            \"rssi\":$rssi,\
-            \"ed\":{\
-                \"ad\":\"$ad\"\
-            }\
-        }"
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $ts
-    # Ensure that the last object is not terminated by a comma
-    :set $advJson "$advJson$advSeparator$obj"
-    :if ($advSeparator = "") do={
-        :set $advSeparator ","
-    }
+    :local address ($adv->"address")
+    :local ts ($adv->"epoch")
+    :local rssi ($adv->"rssi")
+    :local ad ($adv->"data")
+    :local obj "\
+        {\
+            \"id\":\"$[$minimizeMac address=$address]\",\
+            \"ts\":$ts,\
+            \"rssi\":$rssi,\
+            \"ed\":{\
+                \"ad\":\"$ad\"\
+            }\
+        }"
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $ts
+    # Ensure that the last object is not terminated by a comma
+    :set $advJson "$advJson$advSeparator$obj"
+    :if ($advSeparator = "") do={
+        :set $advSeparator ","
+    }
 }
 
-:set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+:if ($advCount > 0) do={
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+}
 :put ("[*] Found $advCount new advertisements \
-    (processing time: $[([/system clock get time] - $btProcessingStart)])")
+    (processing time: $[([/system clock get time] - $btProcessingStart)])")
 
 #################################### MQTT #####################################
 :local message \
-    "{\
-        \"clientId\":\"$[/iot mqtt brokers get value-name=client-id \
-            [/iot mqtt brokers find name=$broker]]\",\
-        \"t\":0,\
-        \"v\":1,\
-        \"OldestAdvertisementTimestamp\":$btOldestAdvertisementTimestamp,\
-        \"locs\":[{\
-            \"id\":\"$[$minimizeMac address=$ifaceMac]\",\
-            \"tags\":[$advJson],\
-            \"ed\":{\
-                \"model\":\"$model\",\
-                \"sn\":\"$serialNumber\",\
-                \"ros\":\"$rosVersion\",\
-                \"cpu\":$cpuLoad,\
-                \"umem\":$usedMemory,\
-                \"fmem\":$freeMemory,\
-                \"psu\":$supplyVoltage,\
-                \"temp\":$boardTemp\
-            }\
-        }]\
-    }"
+    "{\
+        \"clientId\":\"$[/iot mqtt brokers get value-name=client-id \
+            [/iot mqtt brokers find name=$broker]]\",\
+        \"t\":0,\
+        \"v\":1,\
+        \"OldestAdvertisementTimestamp\":$btOldestAdvertisementTimestamp,\
+        \"locs\":[{\
+            \"id\":\"$[$minimizeMac address=$ifaceMac]\",\
+            \"tags\":[$advJson],\
+            \"ed\":{\
+                \"model\":\"$model\",\
+                \"sn\":\"$serialNumber\",\
+                \"ros\":\"$rosVersion\",\
+                \"cpu\":$cpuLoad,\
+                \"umem\":$usedMemory,\
+                \"fmem\":$freeMemory,\
+                \"psu\":$supplyVoltage,\
+                \"temp\":$boardTemp\
+            }\
+        }]\
+    }"
 :log info "$message";
 :put ("[*] Total message size: $[:len $message] bytes")
 :put ("[*] Sending message to MQTT broker...")

@@ -4,7 +4,9 @@
 
 # GPIO
 
-***note**: In order to access GPIO settings, make sure that the **iot** [package](./docs/getting-started/installation-and-upgrade/packages/) is installed beforehand.*
+:::note
+To access the GPIO settings, install the **iot** [package](./docs/getting-started/installation-and-upgrade/packages/).
+:::
 
 For more about GPIO, see [General-purpose input/output on Wikipedia](https://en.wikipedia.org/wiki/General-purpose_input/output).
 
@@ -42,32 +44,29 @@ In our examples, we are using [KNOT](https://mikrotik.com/product/knot) as a ref
 
 **Sub-menu:** `/iot/gpio/analog`
 
-***note**:* please check on a product page whether your hardware supports analog input or not.
+Check the product page to see whether your hardware has analog inputs.
 
 In the "analog" setting you can measure voltages on the analog input/ADC input pins:
 
 ```ros
-[admin@device] /iot/gpio/analog> print
- # NAME                                                                                     VALUE       OFFSET
- 0 pin2                                                                                       0mV          0mV
- 1 pin3                                                                                      32mV          0mV
+[admin@MikroTik] > /iot/gpio/analog/print
+Columns: NAME, VALUE, OFFSET
+#  NAME  VALUE  OFFSET
+0  pin2  0mV    0mV   
+1  pin3  0mV    0mV   
 ```
 
 "OFFSET" can be used to manually compensate for voltage drop on the wires. "VALUE" is measured with `value = adc_input + offset`, where adc\_input is the voltage on the pin.
 
-"OFFSET" configuration example is shown below:
+The offset is a whole number of millivolts and can be negative. For example, with nothing connected to pin2:
 
 ```ros
-[admin@device] /iot/gpio/analog> set pin2 offset  
-
-Offset ::= [-]Num[mV]
-  Num ::= -2147483648..2147483647    (integer number)
-
-[admin@device] /iot/gpio/analog> set pin2 offset 2   
-[admin@device] /iot/gpio/analog> print            
- # NAME                                                                                           VALUE       OFFSET
- 0 pin2                                                                                             2mV          2mV
- 1 pin3                                                                                             0mV          0mV 
+[admin@MikroTik] > /iot/gpio/analog/set pin2 offset=2
+[admin@MikroTik] > /iot/gpio/analog/print
+Columns: NAME, VALUE, OFFSET
+#  NAME  VALUE  OFFSET
+0  pin2  2mV    2mV   
+1  pin3  0mV    0mV   
 ```
 
 ### Digital pin
@@ -77,12 +76,12 @@ Offset ::= [-]Num[mV]
 In the "digital" section you can send/receive a logical 0 or 1 signal using the digital output/input pins (output pins are "open drain"):
 
 ```ros
-[admin@device] /iot/gpio/digital> print             
-Flags: X - disabled 
- #   NAME                                        DIRECTION OUTPUT INPUT SCRIPT                                   
- 0   pin5                                        input     0      0    
- 1   pin4                                        output    0     
- 2   pin6                                        output    0     
+[admin@MikroTik] > /iot/gpio/digital/print
+Columns: NAME, DIRECTION, OUTPUT, INPUT
+# NAME  DIRECTION  OUTPUT  INPUT
+0 pin4  output          1       
+1 pin5  input           0      0
+2 pin6  output          1       
 ```
 
 "DIRECTION" for the pin can be either "input" (a pin that can receive the signal) or "output" (a pin that can send the signal).
@@ -91,34 +90,32 @@ Flags: X - disabled
 [KNOT](https://mikrotik.com/product/knot) pins' "DIRECTION" for pin4 and pin6 cannot be changed. Both pins are meant to be used only as "output" pins.
 :::
 
-When the pin's direction is set to "output", you can configure the "OUTPUT" value. Changing the "OUTPUT" value sends the signal to the pin.
+When the pin's direction is set to "output", you can configure the "OUTPUT" value, `0` or `1`. Changing the "OUTPUT" value sends the signal to the pin.
 
 ```ros
-[admin@device] /iot/gpio/digital> set pin4 output=
-
-Output ::= 0 | 1
-
-[admin@device] /iot/gpio/digital> set pin4 output=1        
-[admin@device] /iot/gpio/digital> print            
-Flags: X - disabled 
- #   NAME                                        DIRECTION OUTPUT INPUT SCRIPT                                      
- 0   pin5                                        input     0      0    
- 1   pin4                                        output    1     
- 2   pin6                                        output    0     
+[admin@MikroTik] > /iot/gpio/digital/set pin4 output=0
+[admin@MikroTik] > /iot/gpio/digital/print
+Columns: NAME, DIRECTION, OUTPUT, INPUT
+# NAME  DIRECTION  OUTPUT  INPUT
+0 pin4  output          0       
+1 pin5  input           0      0
+2 pin6  output          1       
 ```
 
 The "script" field allows you to configure a script that will be initiated whenever the "INPUT" or "OUTPUT" value changes (from 0 to 1 or from 1 to 0).
 
 ```ros
-[admin@device] /iot/gpio/digital> set pin4 script=script1
-[admin@device] /iot/gpio/digital> set pin5 script="/system .."   
-[admin@device] /iot/gpio/digital> print                       
-Flags: X - disabled 
- #   NAME                                        DIRECTION OUTPUT INPUT SCRIPT                                      
- 0   pin5                                        input     0      0     /system ..                                  
- 1   pin4                                        output    1            script1                                     
- 2   pin6                                        output    0     
+[admin@MikroTik] > /iot/gpio/digital/set pin4 script=script1
+[admin@MikroTik] > /iot/gpio/digital/set pin5 script="/log info \"pin5 changed\""
+[admin@MikroTik] > /iot/gpio/digital/print
+Columns: NAME, DIRECTION, OUTPUT, INPUT, SCRIPT
+# NAME  DIRECTION  OUTPUT  INPUT  SCRIPT                  
+0 pin4  output          0         script1                 
+1 pin5  input           0      0  /log info "pin5 changed"
+2 pin6  output          1                                 
 ```
+
+The field takes either the commands themselves or the name of a script from `/system/script`. A script that you refer to by name needs `dont-require-permissions=yes`; without it the script does not run, and the log shows `executing script script1 from gpio failed, please check it manually (not enough permissions)`.
 
 ## Different scenarios
 
@@ -169,13 +166,13 @@ Another scenario is to "monitor input signal" using the digital input pins. You 
 After creating a script, apply/set it to the "input" pin:
 
 ```ros
-[admin@device] /iot/gpio/digital> set pin5 script=script1 
-[admin@device] /iot/gpio/digital> print                  
-Flags: X - disabled 
- #   NAME                     DIRECTION OUTPUT INPUT SCRIPT                    
- 0   pin5                     input     0      0     script1                   
- 1   pin4                     output    0            script1                   
- 2   pin6                     output    0     
+/iot/gpio/digital/set pin5 script=script1
+```
+
+The script needs `dont-require-permissions=yes`, because the pin refers to it by name:
+
+```ros
+/system/script/set script1 dont-require-permissions=yes
 ```
 
 In the example above, the e-mail notification script is named "script1".
@@ -195,7 +192,7 @@ Configure the actual e-mail address that you use. You can also change the subjec
 ```ros
 :local broker "name"
 :local topic "topic"
-:local message "\{\"inputVALUE\":$[/iot/gpio/digital/get pin5 input]}"  
+:local message "{\"inputVALUE\":$[/iot/gpio/digital/get pin5 input]}"  
 /iot/mqtt/publish broker=$broker topic=$topic message=$message
 ```
 
@@ -221,11 +218,11 @@ If the mechanical switch is used to send the signal to the GPIO pin, it is sugge
 
 ```ros
 :global gpioscriptrunning;  
-if (!$gpioscriptrunning) do=\{:set $gpioscriptrunning true;  
+if (!$gpioscriptrunning) do={:set $gpioscriptrunning true;  
 :log info "script started - GPIO changed";  
-:do \{if ([/iot/gpio/digital/get pin5 input] = "0") do=\{/tool/e-mail/send to="config@mydomain.com" subject="$[/system/identity/get name]" body="pin5 received logical 0"} else \{/tool/e-mail/send to="config@mydomain.com" subject="$[/system/identity/get name]"  body="pin5 received logical 1"};  
+:do {if ([/iot/gpio/digital/get pin5 input] = "0") do={/tool/e-mail/send to="config@mydomain.com" subject="$[/system/identity/get name]" body="pin5 received logical 0"} else {/tool/e-mail/send to="config@mydomain.com" subject="$[/system/identity/get name]"  body="pin5 received logical 1"};  
 :delay 1s;  
-:set $gpioscriptrunning false} on-error=\{:set $gpioscriptrunning false;  
+:set $gpioscriptrunning false} on-error={:set $gpioscriptrunning false;  
 :log info "e-mail error, resetting script state..."}}
 ```
 
@@ -240,7 +237,7 @@ Create a script, as shown below. In this example, we will be using MQTT publish 
 ```ros
 :local broker "name"
 :local topic "topic"
-:local message "\{\"voltage(mV)\":$[/iot/gpio/analog/get pin3 value]}"  
+:local message "{\"voltage(mV)\":$[/iot/gpio/analog/get pin3 value]}"  
 /iot/mqtt/publish broker=$broker topic=$topic message=$message
 ```
 

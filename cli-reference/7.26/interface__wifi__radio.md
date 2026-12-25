@@ -14,7 +14,7 @@ Radios of this router (and of CAPs on a CAPsMAN) and their capabilities: bands, 
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="cap" typ="string"></ArgTableRow>
+<ArgTableRow arg="cap" typ="string">On a CAPsMAN, the CAP that the radio belongs to.</ArgTableRow>
 <ArgTableRow arg="radio-mac" typ="macAddr">MAC address of the radio. Provisioning rules and interfaces use it to match the radio.</ArgTableRow>
 <ArgTableRow arg="tx-chains" typ="ubit ()">Chains of the radio that can transmit.</ArgTableRow>
 <ArgTableRow arg="rx-chains" typ="ubit ()">Chains of the radio that can receive.</ArgTableRow>
@@ -33,7 +33,7 @@ Radios of this router (and of CAPs on a CAPsMAN) and their capabilities: bands, 
 <ArgTableRow arg="6g-channels" typ="multi { array-id, frequency: num
  }" unset="1">Frequencies the radio supports in the 6 GHz band.</ArgTableRow>
 <ArgTableRow arg="60g-channels" typ="multi { array-id, frequency: num
- }" unset="1"></ArgTableRow>
+ }" unset="1">Frequencies the radio supports in the 60 GHz band.</ArgTableRow>
 <ArgTableRow arg="s1g-channels" typ="multi { array-id, frequency: num
  }" unset="1"></ArgTableRow>
 <ArgTableRow arg="max-vlans" typ="num" unset="1">Maximum number of different per-client VLANs.</ArgTableRow>
@@ -51,13 +51,13 @@ Features the radio firmware supports, for example:
 - `spectral` - Run `spectral-scan` and `spectral-history`.
 </ArgTableRow>
 <ArgTableRow arg="ml-group" typ="string" unset="1">Multi-link group of the radio: radios with the same group can be links of one MLD interface.</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum" unset="1"></ArgTableRow>
-<ArgTableRow arg="current-country" typ="enum" unset="1"></ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" unset="1">Wi-Fi interface that uses the radio.</ArgTableRow>
+<ArgTableRow arg="current-country" typ="enum" unset="1">Regulatory domain in use.</ArgTableRow>
 <ArgTableRow arg="current-halow-regdom" typ="string" unset="1"></ArgTableRow>
 <ArgTableRow arg="current-channels" typ="multi { array-id, channel: string
- }" unset="1"></ArgTableRow>
+ }" unset="1">Channels that the radio can use with the current country, with the standard and the position of the extension channels.</ArgTableRow>
 <ArgTableRow arg="current-gopclasses" typ="multi { array-id, gopclass: num
- }" unset="1"></ArgTableRow>
-<ArgTableRow arg="current-max-reg-power" typ="num" unset="1"></ArgTableRow>
+ }" unset="1">Global operating classes of the current channels.</ArgTableRow>
+<ArgTableRow arg="current-max-reg-power" typ="num" unset="1">Highest power (EIRP) in dBm that the current country permits on the channels of the radio.</ArgTableRow>
 <ArgTableRow arg="afc-deployment" typ="string" unset="1"></ArgTableRow>
 </ArgTable>

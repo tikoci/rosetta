@@ -17,12 +17,12 @@ Gets authentication information from a WPS-enabled AP and connects to it. Takes 
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="status" typ="string"></ArgTableRow>
-<ArgTableRow arg="ssid" typ="string"></ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr"></ArgTableRow>
-<ArgTableRow arg="manufacturer" typ="string"></ArgTableRow>
-<ArgTableRow arg="model" typ="string"></ArgTableRow>
-<ArgTableRow arg="passphrase" typ="string"></ArgTableRow>
-<ArgTableRow arg="authentication" typ="string"></ArgTableRow>
-<ArgTableRow arg="encryption" typ="string"></ArgTableRow>
+<ArgTableRow arg="status" typ="string">State of the WPS exchange.</ArgTableRow>
+<ArgTableRow arg="ssid" typ="string">SSID that the AP sent.</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">MAC address of the AP.</ArgTableRow>
+<ArgTableRow arg="manufacturer" typ="string">Manufacturer that the AP reports.</ArgTableRow>
+<ArgTableRow arg="model" typ="string">Model that the AP reports.</ArgTableRow>
+<ArgTableRow arg="passphrase" typ="string">Passphrase that the AP sent.</ArgTableRow>
+<ArgTableRow arg="authentication" typ="string">Authentication type that the AP sent.</ArgTableRow>
+<ArgTableRow arg="encryption" typ="string">Cipher that the AP sent.</ArgTableRow>
 </ArgTable>

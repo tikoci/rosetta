@@ -1,0 +1,101 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/><span>Routing and Networking Protocols</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>MPLS</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">MPLS</h1></header>
+<p class=cli-reference-links><span class=cli-reference-links__label>CLI reference:</span><a href=/docs/cli-reference/mpls/settings/><code>/mpls/settings</code></a><a href=/docs/cli-reference/mpls/interface/><code>/mpls/interface</code></a><a href=/docs/cli-reference/mpls/forwarding-table/><code>/mpls/forwarding-table</code></a></p>
+<p>MPLS (Multiprotocol Label Switching) forwards packets by a label attached to the packet instead of by the
+destination address in the IP header. The forwarding decision (outgoing interface and next-hop router) is a
+lookup of the label, which is simpler than a routing lookup (the longest matching prefix).</p>
+<p>A router that label-switches a packet does not process its network layer header. Firewall rules and
+queues that work on IP packets do not see label-switched packets: a filter rule in the <code>forward</code> chain of a
+transit router does not match a packet that the router receives and sends with a label, and a simple queue
+does not count it. Apply IP-based actions, such as filtering and NAT, at the edges of the MPLS network,
+where packets enter or leave it. The ingress is the better place: traffic you drop there does not cross the
+MPLS backbone. MPLS packets can be marked by their EXP bits and queued with a queue tree, see
+<a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/>EXP bit and MPLS queuing</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=label-switched-paths>Label switched paths<a href=#label-switched-paths class=hash-link aria-label="Direct link to Label switched paths" title="Direct link to Label switched paths" translate=no>​</a></h2>
+<p>A label switched path (LSP) carries packets from one edge of the MPLS network to the other. RouterOS builds
+LSPs in two ways:</p>
+<ul>
+<li class=""><a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/ldp/>LDP</a> distributes labels for active routes. A labeled packet takes the same path that an unlabeled
+packet takes along the routing table. When a router routes an unlabeled packet along a route for which it
+has a label from the next hop, it adds that label and sends the packet to the next hop. When a router
+receives a packet with a label it assigned to a route, it replaces the label with the label of the next
+hop for that route and sends the packet on. By default, the egress router advertises the implicit null
+label, and the last router before the egress removes the label (penultimate hop popping). With
+<code>use-explicit-null=yes</code> on the egress router, and on TE tunnels, the packet keeps a label (explicit null,
+label 0) up to the egress router.</li>
+<li class=""><a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng/>Traffic engineering tunnels</a> (RSVP-TE) set up an LSP along an explicit path or along a
+path that the head-end router calculates from link constraints, such as available bandwidth (CSPF).</li>
+</ul>
+<p>Services run on top of the LSPs: <a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/vpls/>VPLS</a> carries Ethernet segments between sites, and MPLS IP VPNs
+carry the routes of customer VRFs, see <a class="" href=/docs/user-guides/routing-and-networking-protocols/vrf/>VRF</a>.</p>
+<p>MPLS adds protocols and concepts to routed and bridged networks. Learn the MPLS concepts before you use
+MPLS in a production network, for example from these sources:</p>
+<ul>
+<li class=""><a href=https://en.wikipedia.org/wiki/Multiprotocol_Label_Switching target=_blank rel="noopener noreferrer" class="">Multiprotocol Label Switching</a> on Wikipedia.</li>
+<li class=""><a href=https://www.rfc-editor.org/rfc/rfc3031 target=_blank rel="noopener noreferrer" class="">RFC 3031</a>, Multiprotocol Label Switching Architecture.</li>
+<li class="">MPLS Fundamentals by Luc De Ghein (Cisco Press).</li>
+</ul>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>info</div><div class=admonitionContent_BuS1><p>MPLS is not supported on SMIPS devices (hAP lite, hAP lite TC and hAP mini).</div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=mpls-menus>MPLS menus<a href=#mpls-menus class=hash-link aria-label="Direct link to MPLS menus" title="Direct link to MPLS menus" translate=no>​</a></h2>
+<table><thead><tr><th style=text-align:left>Menu<th style=text-align:left>Purpose<tbody><tr><td style=text-align:left><a class="" href=/docs/cli-reference/mpls/settings/><code>/mpls/settings</code></a><td style=text-align:left>Dynamic label range and TTL propagation.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/mpls/interface/><code>/mpls/interface</code></a><td style=text-align:left>MPLS MTU of an interface.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/mpls/forwarding-table/><code>/mpls/forwarding-table</code></a><td style=text-align:left>Label switching entries of LDP, VPLS, VPN and TE.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/mpls/ldp/><code>/mpls/ldp</code></a><td style=text-align:left>LDP instances, interfaces, neighbors, label mappings and filters, see <a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/ldp/>LDP</a>.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/mpls/traffic-eng/><code>/mpls/traffic-eng</code></a><td style=text-align:left>RSVP-TE interfaces, paths, tunnels and flows, see <a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng/>Traffic engineering</a>.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/mpls/mangle/><code>/mpls/mangle</code></a><td style=text-align:left>Packet marks and EXP rewrite, see <a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/>EXP bit and MPLS queuing</a>.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/interface/vpls/><code>/interface/vpls</code></a><td style=text-align:left>LDP-signalled and dynamic VPLS interfaces, see <a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/vpls/>VPLS</a>.<tr><td style=text-align:left><a class="" href=/docs/cli-reference/routing/bgp/vpls/><code>/routing/bgp/vpls</code></a><td style=text-align:left>BGP-signalled VPLS, see <a class="" href=/docs/user-guides/routing-and-networking-protocols/mpls/vpls/>VPLS</a>.</table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=label-and-ttl-settings>Label and TTL settings<a href=#label-and-ttl-settings class=hash-link aria-label="Direct link to Label and TTL settings" title="Direct link to Label and TTL settings" translate=no>​</a></h2>
+<p>Dynamic labels come from <code>dynamic-label-range</code> in <code>/mpls/settings</code>, 16-1048575 by default. Labels 0 to 15
+are reserved. If you configure static labels, change the range so that it does not include them.</p>
+<p>With <code>propagate-ttl=yes</code> (the default), the router copies the IP TTL into the label when it adds one, and a
+traceroute shows each router of the LSP. With <code>propagate-ttl=no</code> on the ingress router, the routers inside
+the MPLS network do not appear in a traceroute that starts there.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=supported-features>Supported features<a href=#supported-features class=hash-link aria-label="Direct link to Supported features" title="Direct link to Supported features" translate=no>​</a></h2>
+<p>RouterOS supports the following MPLS features:</p>
+<ul>
+<li class="">MPLS switching with penultimate hop popping.</li>
+<li class="">Static local and remote label bindings for IPv4 and IPv6.</li>
+<li class="">Label Distribution Protocol (<a href=https://www.rfc-editor.org/rfc/rfc3036 target=_blank rel="noopener noreferrer" class="">RFC 3036</a>,
+<a href=https://www.rfc-editor.org/rfc/rfc5036 target=_blank rel="noopener noreferrer" class="">RFC 5036</a> and <a href=https://www.rfc-editor.org/rfc/rfc7552 target=_blank rel="noopener noreferrer" class="">RFC 7552</a>)
+for IPv4 and IPv6:<!-- -->
+<ul>
+<li class="">Downstream unsolicited label advertisement.</li>
+<li class="">Independent label distribution control.</li>
+<li class="">Liberal label retention.</li>
+<li class="">Targeted sessions.</li>
+<li class="">TCP MD5 authentication of LDP sessions (<a href=https://www.rfc-editor.org/rfc/rfc2385 target=_blank rel="noopener noreferrer" class="">RFC 2385</a>).</li>
+<li class="">Optional loop detection.</li>
+<li class="">ECMP.</li>
+</ul>
+</li>
+<li class="">Virtual Private LAN Service (VPLS):<!-- -->
+<ul>
+<li class="">VPLS LDP signaling (<a href=https://www.rfc-editor.org/rfc/rfc4762 target=_blank rel="noopener noreferrer" class="">RFC 4762</a>).</li>
+<li class="">Cisco-style static VPLS pseudowires (<a href=https://www.rfc-editor.org/rfc/rfc4447 target=_blank rel="noopener noreferrer" class="">RFC 4447</a> FEC type 0x80).</li>
+<li class="">VPLS pseudowire fragmentation and reassembly (<a href=https://www.rfc-editor.org/rfc/rfc4623 target=_blank rel="noopener noreferrer" class="">RFC 4623</a>).</li>
+<li class="">VPLS MP-BGP autodiscovery and signaling (<a href=https://www.rfc-editor.org/rfc/rfc4761 target=_blank rel="noopener noreferrer" class="">RFC 4761</a>).</li>
+<li class="">Cisco VPLS BGP-based autodiscovery
+(<a href=https://datatracker.ietf.org/doc/html/draft-ietf-l2vpn-signaling-08 target=_blank rel="noopener noreferrer" class="">draft-ietf-l2vpn-signaling-08</a>).</li>
+<li class="">Several import and export route targets for BGP-based VPLS (RFC 4761 and
+draft-ietf-l2vpn-signaling-08).</li>
+</ul>
+</li>
+<li class="">RSVP-TE tunnels:<!-- -->
+<ul>
+<li class="">Tunnel head-end.</li>
+<li class="">Explicit paths.</li>
+<li class="">OSPF extensions for TE tunnels.</li>
+<li class="">CSPF path selection.</li>
+<li class="">VPLS and MPLS IP VPN traffic over TE tunnels.</li>
+<li class="">Ingress rate limit and automatic adjustment of the reserved bandwidth of a tunnel.</li>
+<li class="">Bandwidth settings in bits per second.</li>
+</ul>
+</li>
+<li class="">MP-BGP based MPLS IP VPN, with per-prefix and per-VRF label allocation.</li>
+<li class="">OSPF and RIP as CE-PE protocols.</li>
+<li class="">Ping and traceroute in a VRF.</li>
+<li class="">Control over TTL propagation.</li>
+<li class="">Per-VRF BGP redistribution settings.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=unsupported-features>Unsupported features<a href=#unsupported-features class=hash-link aria-label="Direct link to Unsupported features" title="Direct link to Unsupported features" translate=no>​</a></h2>
+<p>RouterOS does not support these MPLS features:</p>
+<ul>
+<li class="">LDP: downstream on-demand label advertisement, ordered label distribution control and conservative label
+retention.</li>
+<li class="">Traffic engineering: fast reroute, link protection and node protection.</li>
+<li class="">BGP as a label distribution protocol (labeled unicast).</li>
+</ul>
+<section class=row><article class="docCardListItem_W1sv col col--6"><a class="card padding--lg theme-doc-card-container cardContainer_KhuF" href=/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/><h2 class="theme-doc-card-heading cardTitle_mcqP" title="EXP bit and MPLS queuing"><span class="theme-doc-card-icon cardTitleIcon_GcdP">📄️</span><span class="text--truncate theme-doc-card-title cardTitleText_nuEl">EXP bit and MPLS queuing</span></h2><p class="text--truncate theme-doc-card-description cardDescription_L2fP" title="The EXP bits of an MPLS label and how RouterOS handles them: priority and ingress priority on label push, swap, penultimate hop popping and local delivery, and MPLS mangle rules that mark packets by EXP and rewrite EXP for queuing with a queue tree.">The EXP bits of an MPLS label and how RouterOS handles them: priority and ingress priority on label push, swap, penultimate hop popping and local delivery, and MPLS mangle rules that mark packets by EXP and rewrite EXP for queuing with a queue tree.</p></a></article><article class="docCardListItem_W1sv col col--6"><a class="card padding--lg theme-doc-card-container cardContainer_KhuF" href=/docs/user-guides/routing-and-networking-protocols/mpls/ldp/><h2 class="theme-doc-card-heading cardTitle_mcqP" title=LDP><span class="theme-doc-card-icon cardTitleIcon_GcdP">📄️</span><span class="text--truncate theme-doc-card-title cardTitleText_nuEl">LDP</span></h2><p class="text--truncate theme-doc-card-description cardDescription_L2fP" title="Configure LDP in RouterOS: loopback addresses and IGP prerequisites, a four-router example with label mappings and the forwarding table, session authentication, traceroute in MPLS networks, label binding filters, and LDP on IPv6 and dual-stack links.">Configure LDP in RouterOS: loopback addresses and IGP prerequisites, a four-router example with label mappings and the forwarding table, session authentication, traceroute in MPLS networks, label binding filters, and LDP on IPv6 and dual-stack links.</p></a></article><article class="docCardListItem_W1sv col col--6"><a class="card padding--lg theme-doc-card-container cardContainer_KhuF" href=/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng/><h2 class="theme-doc-card-heading cardTitle_mcqP" title="Traffic engineering"><span class="theme-doc-card-icon cardTitleIcon_GcdP">📄️</span><span class="text--truncate theme-doc-card-title cardTitleText_nuEl">Traffic engineering</span></h2><p class="text--truncate theme-doc-card-description cardDescription_L2fP" title="Configure RSVP-TE traffic engineering tunnels in RouterOS: OSPF TE extensions, TE interfaces, CSPF and explicit paths, a tunnel with a primary and a secondary path, VPLS over the tunnel, how to check the tunnel and the RSVP flows, and reoptimization.">Configure RSVP-TE traffic engineering tunnels in RouterOS: OSPF TE extensions, TE interfaces, CSPF and explicit paths, a tunnel with a primary and a secondary path, VPLS over the tunnel, how to check the tunnel and the RSVP flows, and reoptimization.</p></a></article><article class="docCardListItem_W1sv col col--6"><a class="card padding--lg theme-doc-card-container cardContainer_KhuF" href=/docs/user-guides/routing-and-networking-protocols/mpls/vpls/><h2 class="theme-doc-card-heading cardTitle_mcqP" title=VPLS><span class="theme-doc-card-icon cardTitleIcon_GcdP">🗃</span><span class="text--truncate theme-doc-card-title cardTitleText_nuEl">VPLS</span></h2><p class="text--truncate theme-doc-card-description cardDescription_L2fP" title="1 item">1 item</p></a></article></section></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/mpls/>mpls</a></ul></div></div></footer></article>

@@ -1,0 +1,118 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/routeros-licensing/><span>RouterOS Licensing</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>MikroTik Hardware Licensing</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">MikroTik Hardware Licensing</h1></header>
+<p>MikroTik hardware that runs RouterOS comes with a license preinstalled. If you bought a RouterOS-based
+device, no license steps are needed.</p>
+<p>The license is bound to the device storage through the <strong>Software ID</strong>. It cannot be moved to another
+device, and a license level upgrade applied to the router stays with that router.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=routeros-license-key-levels>RouterOS License Key Levels<a href=#routeros-license-key-levels class=hash-link aria-label="Direct link to RouterOS License Key Levels" title="Direct link to RouterOS License Key Levels" translate=no>​</a></h2>
+<p>The <a class="" href=/docs/cli-reference/system/license/><code>/system/license</code></a> menu shows the Software ID and the
+license level number (<code>nlevel</code>); see
+<a class="" href=/docs/getting-started/routeros-licensing/#check-the-license-of-a-router>Check the license of a router</a> for an example.</p>
+<p>Level 2 was a transitional license from the legacy (pre-2.8) license format. These licenses are no
+longer available. Existing Level 2 licenses keep working, but an upgrade needs a new license. Level 3
+licenses are for wireless station (client or CPE) use only.</p>
+<div class=wideTableInline><div class=wideTableToolbar><button aria-label="Open table full width">Open table full width</button></div><table><thead><tr><th style=text-align:left><strong>Level Number</strong><th style=text-align:left><strong>0 (Trial Mode)</strong><th style=text-align:left><strong>1 (Free Demo)</strong><th style=text-align:left><strong>3 (WISP CPE)</strong><th style=text-align:left><strong>4 (WISP)</strong><th style=text-align:left><strong>5 (WISP)</strong><th style=text-align:left><strong>6 (Controller)</strong><tbody><tr><td style=text-align:left><strong>Price</strong><td style=text-align:left><a href=https://www.mikrotik.com/download.html>no key</a><td style=text-align:left><a href=https://mikrotik.com/client/ target=_blank rel="noopener noreferrer" class="">Free (Registration Required)</a><td style=text-align:left>not for sale<td style=text-align:left>$45<td style=text-align:left>$95<td style=text-align:left>$250<tr><td style=text-align:left><strong>Wireless4 AP mode (PtMP)</strong><td style=text-align:left>24h trial<td style=text-align:left>-<td style=text-align:left>no<td style=text-align:left>yes<td style=text-align:left>yes<td style=text-align:left>yes<tr><td style=text-align:left><strong>Wireless6 AP mode</strong><td style=text-align:left>-<td style=text-align:left>-<td style=text-align:left>yes<td style=text-align:left>yes<td style=text-align:left>yes<td style=text-align:left>yes<tr><td style=text-align:left><strong>PPPoE tunnels</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>200<td style=text-align:left>200<td style=text-align:left>500<td style=text-align:left>unlimited<tr><td style=text-align:left><strong>PPTP tunnels</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>200<td style=text-align:left>200<td style=text-align:left>500<td style=text-align:left>unlimited<tr><td style=text-align:left><strong>L2TP tunnels</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>200<td style=text-align:left>200<td style=text-align:left>500<td style=text-align:left>unlimited<tr><td style=text-align:left><strong>OVPN tunnels</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>200<td style=text-align:left>200<td style=text-align:left>unlimited<td style=text-align:left>unlimited<tr><td style=text-align:left><strong>HotSpot active users</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>1<td style=text-align:left>200<td style=text-align:left>500<td style=text-align:left>unlimited<tr><td style=text-align:left><strong>User Manager active sessions</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>10<td style=text-align:left>20<td style=text-align:left>50<td style=text-align:left>unlimited</table></div>
+<p>A feature that the table does not list is not restricted by the license.</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></span>note</div><div class=admonitionContent_BuS1><p>Devices with the <strong>wifi-qcom</strong> driver support point-to-multipoint operation at every license level:
+<strong>mode=ap</strong> is available on all <strong>wifi-qcom</strong> devices and accepts connections from several client
+stations.</div></div>
+<p>All licenses:</p>
+<ul>
+<li class="">Never expire: a running, licensed router can be used without time limit.</li>
+<li class="">Support an unlimited number of interfaces.</li>
+<li class="">Are valid for one installation each.</li>
+<li class="">Include unlimited software upgrades.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=custom-wireless-channels>Custom wireless channels<a href=#custom-wireless-channels class=hash-link aria-label="Direct link to Custom wireless channels" title="Direct link to Custom wireless channels" translate=no>​</a></h3>
+<p>The <code>features</code> field of <code>/system/license</code> lists extra licensed features. The custom wireless channels
+feature (<code>extra-channels</code>, only for Atheros 92xx devices) extends the wireless interface
+configuration:</p>
+<ul>
+<li class=""><strong>Expanded scan lists</strong>: cover several frequency bands and channel widths at once.</li>
+<li class=""><strong>Custom frequencies</strong>: non-standard channel center frequencies, set with kHz granularity, on
+hardware that supports them.</li>
+<li class=""><strong>Custom channel widths</strong>: non-standard channel widths, set with kHz granularity, on hardware that
+supports them.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=upgrade-the-license-level>Upgrade the license level<a href=#upgrade-the-license-level class=hash-link aria-label="Direct link to Upgrade the license level" title="Direct link to Upgrade the license level" translate=no>​</a></h2>
+<p>To raise the license level of a device, buy a higher-level license, either as a prepaid key or
+directly as a RouterOS license key for the device <strong>Software ID</strong>.</p>
+<p>The license key is a block of characters. Copy it from your MikroTik account or from the email you
+received after the purchase, and paste it into the router: directly into the terminal, or with
+<strong>Paste Key</strong> in the WinBox License menu. The router needs a reboot for the license to take effect.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=buy-a-license-key>Buy a license key<a href=#buy-a-license-key class=hash-link aria-label="Direct link to Buy a license key" title="Direct link to Buy a license key" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Go to <a href=https://mikrotik.com target=_blank rel="noopener noreferrer" class="">mikrotik.com</a> and log in to your account.</p>
+</li>
+<li class="">
+<p>Open the <strong>Purchase a RouterOS License Key</strong> section.</p>
+</li>
+<li class="">
+<p>Select the license key level.</p>
+</li>
+<li class="">
+<p>Set the key type to <strong>License key</strong>.</p>
+</li>
+<li class="">
+<p>In the License Key Information field, paste the Software ID of your device.</p>
+</li>
+<li class="">
+<p>Select any optional key features you need.</p>
+</li>
+<li class="">
+<p>Select <strong>Place key in the cart</strong>.</p>
+</li>
+<li class="">
+<p>Select <strong>Proceed to checkout</strong>.</p>
+<p><img decoding=async loading=lazy alt="Purchase a RouterOS License Key form" src=/assets/images/purchase-prepaid-01-638d9b3c9d6588b66bd778d27863f934.png width=924 height=863 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Review the order and pay by credit card or PayPal.</p>
+<p><img decoding=async loading=lazy alt="Order review and payment" src=/assets/images/purchase-prepaid_02-ae9b33ac39baad14412c30ca0fcf09c7.png width=895 height=610 class=img_ev3q /></p>
+</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=convert-a-prepaid-key-to-a-license-key>Convert a prepaid key to a license key<a href=#convert-a-prepaid-key-to-a-license-key class=hash-link aria-label="Direct link to Convert a prepaid key to a license key" title="Direct link to Convert a prepaid key to a license key" translate=no>​</a></h3>
+<p>A prepaid key is a license bought in advance, without assigning it to a device. It can upgrade a CHR
+instance, or be converted into a license key for the Software ID of a RouterBOARD device or an x86
+system.</p>
+<ol>
+<li class="">
+<p>Log in to your <a href=https://mikrotik.com target=_blank rel="noopener noreferrer" class="">mikrotik.com</a> account. Buy a RouterOS prepaid key if you do
+not have one.</p>
+</li>
+<li class="">
+<p>Open the <strong>Make a key from prepaid key</strong> section.</p>
+</li>
+<li class="">
+<p>Select the prepaid key and enter the <strong>Software ID</strong> of the router whose license level you want to
+upgrade.</p>
+<p><img decoding=async loading=lazy alt="Make a key from prepaid key form" src=/assets/images/convert-prepaid_01-914f489ba485ea90e9b8975869be3637.png width=1180 height=589 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Select <strong>Generate</strong>. The confirmation "Successfully converted prepaid key to a new licence!" is
+shown.</p>
+<p><img decoding=async loading=lazy alt="Confirmation of the converted prepaid key" src=/assets/images/convert-prepaid_02-e3ed4e8913cbc199fae917e431604338.png width=934 height=358 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Copy the generated license key and paste it into the router.</p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=lost-license>Lost license<a href=#lost-license class=hash-link aria-label="Direct link to Lost license" title="Direct link to Lost license" translate=no>​</a></h2>
+<p>If a router has lost its license, upgrade it to the latest available RouterOS version and use the
+<strong>Request license key</strong> option in your <a href=https://mikrotik.com target=_blank rel="noopener noreferrer" class="">mikrotik.com</a> account. The request needs
+the Software ID (<code>/system/license/print</code>) and the serial number (<code>serial-number</code> in
+<code>/system/routerboard/print</code>). Apply the license key you receive to the router. If the request
+feature does not work, contact <a href=mailto:support@mikrotik.com target=_blank rel="noopener noreferrer" class="">support@mikrotik.com</a>.</p>
+<p>Replacement keys are available only for x86, not for MikroTik hardware.</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>warning</div><div class=admonitionContent_BuS1><p>If the license was lost because of repairs that a distributor did not do under warranty, you have to
+buy a new RouterOS license at full price.</div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=transfer-a-license>Transfer a license<a href=#transfer-a-license class=hash-link aria-label="Direct link to Transfer a license" title="Direct link to Transfer a license" translate=no>​</a></h2>
+<p>A MikroTik hardware license is embedded in the device and cannot be transferred to another device,
+to an x86 system or to a CHR, under any circumstances. This also applies to license upgrades applied
+to the router.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=related-guides>Related guides<a href=#related-guides class=hash-link aria-label="Direct link to Related guides" title="Direct link to Related guides" translate=no>​</a></h2>
+<ul>
+<li class=""><a class="" href=/docs/getting-started/installation-and-upgrade/install/x86-installation/>x86 installation</a>: x86 installation from
+a USB drive or with Netinstall.</li>
+<li class=""><a class="" href=/docs/getting-started/routeros-licensing/x86/>x86 licensing</a> and <a class="" href=/docs/getting-started/routeros-licensing/chr/chr-licensing/>CHR licensing</a>.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/licensing/>licensing</a></ul></div></div></footer></article>

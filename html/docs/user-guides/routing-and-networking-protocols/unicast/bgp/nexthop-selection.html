@@ -1,0 +1,65 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/><span>Routing and Networking Protocols</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/unicast/><span>Unicast</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/unicast/bgp/><span>BGP</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Nexthop selection</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Nexthop selection</h1></header>
+<p>The NEXT_HOP attribute of a BGP route is the address to which the receiving router forwards the traffic. This page
+describes how RouterOS reads the next hop of received routes, and how it chooses the next hop it sends.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=received-routes>Received routes<a href=#received-routes class=hash-link aria-label="Direct link to Received routes" title="Direct link to Received routes" translate=no>​</a></h2>
+<p>RouterOS does not reject a received route because its next hop is unreachable. It stores the route, and the routing table
+decides whether the next hop can be used. A route whose next hop cannot be resolved stays in the table with the <code>U</code>
+(unreachable) flag and is not used. Checks on the next hop are up to the <a class="" href=/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/>routing filters</a>
+you create.</p>
+<p>What happens on input:</p>
+<ul>
+<li class="">The router reads the next hop from the NEXT_HOP attribute.</li>
+<li class="">For multiprotocol NLRI (IPv6, VPN and other address families), it checks that the next hop has a valid length:<!-- -->
+<ul>
+<li class="">If the length is invalid, the router sends an UPDATE error NOTIFICATION and stops processing the message.</li>
+<li class="">Otherwise it stores the next hop.</li>
+<li class="">If the update also carries a link-local next hop, the router determines the interface of the connection
+and stores the link-local address with that interface.</li>
+</ul>
+</li>
+<li class="">The input routing filter can change the next hop (<code>set gw</code>, <code>set gw-ll</code>).</li>
+<li class="">The route goes to the routing table, where the reachability of the next hop is determined.</li>
+</ul>
+<p>The next hop is resolved through other routes as described in
+<a class="" href=/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup>Nexthop lookup</a>. Routes from single-hop eBGP peers have target scope 10:
+their next hop must be on a connected network. Routes from iBGP peers, and from eBGP peers with
+<a class="" href=/docs/cli-reference/routing/bgp/connection/#multihop><code>multihop</code></a> set to <code>yes</code>, have target scope 30, so
+their next hop can also be resolved through IGP and static routes.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=advertised-routes>Advertised routes<a href=#advertised-routes class=hash-link aria-label="Direct link to Advertised routes" title="Direct link to Advertised routes" translate=no>​</a></h2>
+<p>The next hop the router sends depends on the session type and on
+<a class="" href=/docs/cli-reference/routing/bgp/connection/#nexthop-choice><code>nexthop-choice</code></a>. The usual results:</p>
+<table><thead><tr><th style=text-align:left>Session<th style=text-align:left>Next hop sent<tbody><tr><td style=text-align:left>eBGP, <code>nexthop-choice</code> not set<td style=text-align:left>The router's local address of the session.<tr><td style=text-align:left>eBGP, <code>nexthop-choice=propagate</code><td style=text-align:left>The route's next hop, or the value an output filter set with <code>set gw</code>.<tr><td style=text-align:left>iBGP, route originated by the router (<code>output.network</code>)<td style=text-align:left>The router's local address of the session.<tr><td style=text-align:left>iBGP route reflector, reflected route<td style=text-align:left>The route's next hop, unchanged.<tr><td style=text-align:left>iBGP or route reflector, <code>nexthop-choice=force-self</code><td style=text-align:left>The router's local address of the session.<tr><td style=text-align:left>IPv6 route on a session between IPv4 addresses<td style=text-align:left>The local IPv4 address as an IPv4-mapped IPv6 address, for example <code>::ffff:10.0.12.2</code>.<tr><td style=text-align:left>IPv4 route on an unnumbered session<td style=text-align:left>The router's IPv6 link-local address.</table>
+<p>The router decides in this order:</p>
+<ul>
+<li class="">If <a class="" href=/docs/cli-reference/routing/bgp/connection/#nexthop-choice><code>nexthop-choice</code></a> is not <code>force-self</code>, or
+the route's address family is not IPv4 or IPv6:<!-- -->
+<ul>
+<li class="">If the peer is a route reflector, or <code>nexthop-choice</code> is <code>propagate</code>, or the peer is not eBGP:<!-- -->
+<ul>
+<li class="">Check the next hop's address family and try to set the outgoing link-local next hop.</li>
+<li class="">Check the next hop's address family and try to set the outgoing next hop.</li>
+</ul>
+</li>
+<li class="">If the outgoing next hop is still not set and the peer is not multihop:<!-- -->
+<ul>
+<li class="">Go through the available immediate next hops and try to set the outgoing next hop and the link-local next hop.</li>
+</ul>
+</li>
+<li class="">If the outgoing next hop equals the peer's <a class="" href=/docs/cli-reference/routing/bgp/instance/#router-id><code>router-id</code></a>,
+unset it.</li>
+<li class="">If the outgoing next hop equals the peer's address, unset it.</li>
+<li class="">If the interface of the peer's address is not the interface of the link-local next hop, unset the outgoing
+link-local next hop.</li>
+<li class="">If the outgoing link-local next hop equals the peer's address, unset it.</li>
+</ul>
+</li>
+<li class="">If the outgoing next hop is still not set, check the address family and use the local address of the session.</li>
+<li class="">If the outgoing next hop is still not set and the route's address family is IPv6 or L2VPN:<!-- -->
+<ul>
+<li class="">If the local address of the session is IPv4, use it as an IPv4-mapped IPv6 address.</li>
+</ul>
+</li>
+</ul>
+<p>A next hop set by an output routing filter (<code>set gw</code>) is sent on a session with <code>nexthop-choice=propagate</code>. On an
+eBGP session without it, the router sends its local address whatever the filter set. When the filter sets the
+peer's own address, the router sends its local address instead.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/routing/>routing</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/bgp/>bgp</a></ul></div></div></footer></article>

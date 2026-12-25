@@ -1,26 +1,32 @@
 # Basic VLAN switching
 
-> This page provides an overview of basic VLAN switching configuration on MikroTik RouterOS, covering setup for devices with Marvell Prestera and RTL8367/CRS series switch chips, including hardware-offloaded VLAN...
+> Basic VLAN switching in RouterOS: one trunk port, two access ports and a management VLAN, configured with bridge VLAN filtering or with the switch chip menus, depending on the device.
 
 # Basic VLAN switching
 
----
+Many MikroTik devices have a built-in switch chip that switches VLANs in hardware, at wire speed, when the configuration uses the method that the switch chip supports. The method differs between models. This guide shows, for each type of device, how to configure a basic setup: one trunk port, two access ports, and management access to the device from the trunk port, with the configuration that gives the best performance on that hardware.
 
-Many MikroTik devices come with built-in switch chips that support hardware-level VLAN switching. This enables wire-speed performance when using VLANs, provided the appropriate configuration method is employed. Since the configuration method varies across different models, this guide focuses on setting up a basic trunk/access port with a management port from the trunk port using different devices with the right configuration to achieve the best performance and to fully utilize the available hardware components.
+![A router on the trunk port ether1 of the switch with VLAN 20, 30 and 99, and two devices on the access ports ether2 (VLAN 20) and ether3 (VLAN 30)](./img/basic-vlan-switching-01.webp)
 
-![Basic VLAN Switching](./img/basic-vlan-switching-01.webp)
+In all examples, **ether1** is the trunk port with VLAN 20, VLAN 30 and the management VLAN 99 tagged, **ether2** is the access port for VLAN 20, **ether3** is the access port for VLAN 30, and the device has the management address 192.168.99.1 in VLAN 99.
 
-## MikroTik devices with Marvell Prestera switch and RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531 and EN7523 switch chips
+After the last command of an example, the device accepts management connections only in VLAN 99 through the trunk port.
 
----
+:::warning
+You can lose access to the device. Make sure that the router on the trunk port has VLAN 99, or connect through the serial port. Use [Safe Mode](./docs/getting-started/configuration-management/#work-safely-with-safe-mode) while you make the changes.
+:::
+
+## MikroTik devices with Marvell Prestera switch and RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, EN7523 and QCA8386 switch chips
 
 ```ros
 /interface/bridge
 add name=bridge1 frame-types=admit-only-vlan-tagged
 /interface/bridge/port
 add bridge=bridge1 interface=ether1 frame-types=admit-only-vlan-tagged
-add bridge=bridge1 interface=ether2 pvid=20 frame-types=admit-only-untagged-and-priority-tagged
-add bridge=bridge1 interface=ether3 pvid=30 frame-types=admit-only-untagged-and-priority-tagged
+add bridge=bridge1 interface=ether2 pvid=20 \
+    frame-types=admit-only-untagged-and-priority-tagged
+add bridge=bridge1 interface=ether3 pvid=30 \
+    frame-types=admit-only-untagged-and-priority-tagged
 /interface/bridge/vlan
 add bridge=bridge1 tagged=ether1 vlan-ids=20
 add bridge=bridge1 tagged=ether1 vlan-ids=30
@@ -33,19 +39,19 @@ add address=192.168.99.1/24 interface=MGMT
 set bridge1 vlan-filtering=yes
 ```
 
-More detailed examples are in [Bridge VLAN Filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering).
+The access ports do not need a static VLAN entry: RouterOS adds each of them as an untagged port of its `pvid` VLAN with a dynamic entry (comment `added by pvid`). The trunk port and the bridge admit only tagged frames, so untagged traffic from the trunk port cannot reach the device.
+
+More detailed examples are in [Bridge VLAN Filtering](./docs/bridging-and-switching/#bridge-vlan-filtering) and the [Bridge VLAN table](./docs/bridging-and-switching/user-guides/bridge-vlan-table/) guide.
 
 :::info
-RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, and EN7523 switch chips can use hardware-offloaded VLAN filtering starting in RouterOS v7.
+The RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, EN7523 and QCA8386 switch chips support hardware-offloaded VLAN filtering.
 :::
 
 :::warning
-Bridge ports with `frame-types` set to `admit-all` or `admit-only-untagged-and-priority-tagged` will be automatically added as untagged ports for the `pvid` VLAN.
+Bridge ports with `frame-types` set to `admit-all` or `admit-only-untagged-and-priority-tagged` are added automatically as untagged ports for their `pvid` VLAN.
 :::
 
 ## CRS1xx/CRS2xx series switches
-
----
 
 ```ros
 /interface/bridge
@@ -70,14 +76,13 @@ add interface=bridge1 vlan-id=99 name=MGMT
 /ip/address
 add address=192.168.99.1/24 interface=MGMT
 /interface/ethernet/switch
-set drop-if-invalid-or-src-port-not-member-of-vlan-on-ports=ether1,ether2,ether3
+set \
+    drop-if-invalid-or-src-port-not-member-of-vlan-on-ports=ether1,ether2,ether3
 ```
 
-More detailed examples are in the [VLAN section of the CRS1xx/2xx series switch examples](./docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md#vlan).
+More detailed examples are in the [VLAN section of the CRS1xx/2xx series switch examples](./docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples/#vlan).
 
 ## Other devices with a built-in switch chip
-
----
 
 ```ros
 /interface/bridge
@@ -101,34 +106,34 @@ set ether3 vlan-mode=secure vlan-header=always-strip default-vlan-id=30
 set switch1-cpu vlan-header=leave-as-is vlan-mode=secure
 ```
 
-More detailed examples are in the [Switch Chip Features setup examples](./docs/bridging-and-switching/switch-chip-features.md#setup-examples).
+More detailed examples are in the [Switch Chip Features setup examples](./docs/bridging-and-switching/switch-chip-features/#setup-examples).
 
-:::info Applicability & Scope
-This configuration is intended for RouterBOARD series devices (RB4xx, RB9xx, RB2011, RB3011, hAP, hEX, cAP, etc.).
+:::info Applicability and scope
+This configuration is meant for RouterBOARD series devices (RB4xx, RB9xx, RB2011, RB3011, hAP, hEX, cAP and others).
 
-Not all devices with a switch chip support hardware-level VLAN switching. If a device has `VLAN table` support, it can use the built-in switch chip. Check your chip's capability using `/interface/ethernet/switch/print` or the [compatibility table](./docs/bridging-and-switching/switch-chip-features.md).
+Not all devices with a switch chip support VLAN switching in hardware. A device that has `VLAN table` support can use the built-in switch chip. Check the capabilities of your chip with `/interface/ethernet/switch/print` or in the [compatibility table](./docs/bridging-and-switching/switch-chip-features/).
 :::
 
-:::warning Hardware Limitations & Configuration Rules
+:::warning Hardware limitations and configuration rules
 
-* **Multiple Switch Chips:** On devices with multiple chips (e.g., RB2011, RB3011, RB1100), VLAN traffic is only hardware-switched between ports on the *same* chip. Bridging ports across different chips means VLANs will not be filtered at the hardware level. To bypass this, either connect a physical cable between the chips, or use Bridge VLAN Filtering (which disables hardware offloading).
-* **QCA8337 & Atheros8327 Chips:** You must leave the default `vlan-header=leave-as-is` property. The switch chip uses the `default-vlan-id` property (which should only be applied to access/hybrid ports) to assign untagged ingress traffic to a VLAN.
-* **RSTP Conflict:** By default, bridge interfaces use `protocol-mode=rstp`. On certain devices, this disables hardware offloading. Check the [Bridge Hardware Offloading](./docs/bridging-and-switching/#bridge-hardware-offloading) section for supported features.
+- **Several switch chips:** On devices with several switch chips (for example, RB2011, RB3011 and RB1100), VLAN traffic is switched in hardware only between ports of the *same* chip. When a bridge has ports on different chips, VLANs are not filtered in hardware. To bypass this, either connect a physical cable between the chips, or use bridge VLAN filtering (which disables hardware offloading).
+- **QCA8337 and Atheros8327 chips:** With `vlan-mode=secure`, these chips ignore `vlan-header`, so the example works on them, and you can leave `vlan-header` out. The switch chip uses the `default-vlan-id` property (set it only on access and hybrid ports) to assign untagged ingress traffic to a VLAN.
+- **RSTP conflict:** By default, bridge interfaces use `protocol-mode=rstp`. On some devices, this disables hardware offloading. See the [Bridge Hardware Offloading](./docs/bridging-and-switching/#bridge-hardware-offloading) section for the supported features.
 :::
 
 ## Other devices without a built-in switch chip
 
----
-
-It is possible to do VLAN filtering using the CPU; there are multiple ways to do it, but it is highly recommended to use bridge VLAN filtering.
+Without a switch chip, the CPU filters VLANs. There are several ways to configure it, but use bridge VLAN filtering:
 
 ```ros
 /interface/bridge
 add name=bridge1 frame-types=admit-only-vlan-tagged
 /interface/bridge/port
 add bridge=bridge1 interface=ether1 frame-types=admit-only-vlan-tagged
-add bridge=bridge1 interface=ether2 pvid=20 frame-types=admit-only-untagged-and-priority-tagged
-add bridge=bridge1 interface=ether3 pvid=30 frame-types=admit-only-untagged-and-priority-tagged
+add bridge=bridge1 interface=ether2 pvid=20 \
+    frame-types=admit-only-untagged-and-priority-tagged
+add bridge=bridge1 interface=ether3 pvid=30 \
+    frame-types=admit-only-untagged-and-priority-tagged
 /interface/bridge/vlan
 add bridge=bridge1 tagged=ether1 vlan-ids=20
 add bridge=bridge1 tagged=ether1 vlan-ids=30
@@ -141,4 +146,6 @@ add address=192.168.99.1/24 interface=MGMT
 set bridge1 vlan-filtering=yes
 ```
 
-More detailed examples are in [Bridge VLAN Filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering).
+With this configuration, the device on **ether2** reaches the router on the trunk port in VLAN 20, the device on **ether3** in VLAN 30, and the router reaches the management address 192.168.99.1 in VLAN 99. The devices on **ether2** and **ether3** cannot reach each other at Layer 2, even with addresses from the same subnet.
+
+More detailed examples are in [Bridge VLAN Filtering](./docs/bridging-and-switching/#bridge-vlan-filtering).

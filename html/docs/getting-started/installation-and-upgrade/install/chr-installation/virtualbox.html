@@ -1,0 +1,95 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/><span>Installation and Upgrade</span></a><li class=breadcrumbs__item><span class=breadcrumbs__link>Install</span><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/install/chr-installation/><span>CHR: Installation</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>CHR: VirtualBox Installation</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">CHR: VirtualBox Installation</h1></header>
+<p>The MikroTik video "CHR: installing on VirtualBox" shows the installation:</p>
+<p><a href="https://www.youtube.com/watch?v=oHXkaHkSVVo" target=_blank rel="noopener noreferrer" class=""><img decoding=async loading=lazy alt="Thumbnail of the MikroTik video CHR: installing on VirtualBox" src=/assets/images/chr_video-fb770c075447237ef0a059d3e675a42b.png width=1280 height=720 class=img_ev3q /></a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=before-you-start>Before you start<a href=#before-you-start class=hash-link aria-label="Direct link to Before you start" title="Direct link to Before you start" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Install the latest version of <a href=https://www.virtualbox.org/ target=_blank rel="noopener noreferrer" class="">VirtualBox</a>.</p>
+</li>
+<li class="">
+<p>Download the CHR <strong>VDI</strong> image (the x86 one; the arm64 image is for computers with an ARM CPU)
+of the release channel you want from the
+<a href=https://mikrotik.com/download/chr target=_blank rel="noopener noreferrer" class="">MikroTik download page</a>, and extract the archive.</p>
+<p><img decoding=async loading=lazy alt="The CHR section of the MikroTik download page with the release channels, the version and the install images, with the VDI image marked" src=/assets/images/chr_install_virtualbox_01-c0fdb2321e1c26d27fa6d88afded186f.png width=1483 height=1022 class=img_ev3q /></p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=step-1-create-a-new-virtual-machine>Step 1: Create a new virtual machine<a href=#step-1-create-a-new-virtual-machine class=hash-link aria-label="Direct link to Step 1: Create a new virtual machine" title="Direct link to Step 1: Create a new virtual machine" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Start VirtualBox and select <strong>New</strong>.</p>
+<p><img decoding=async loading=lazy alt="The VirtualBox Manager window with the New button marked" src=/assets/images/chr_install_virtualbox_02-8f8dfd907ceca10ec364ed01de30b3b7.png width=1084 height=626 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Enter the name and the operating system:</p>
+<ul>
+<li class=""><strong>VM Name</strong>: a name for the virtual machine, for example <code>MikroTik_CHR</code></li>
+<li class=""><strong>OS</strong>: Linux</li>
+<li class=""><strong>OS Distribution</strong>: Other Linux</li>
+<li class=""><strong>OS Version</strong>: Other Linux (64-bit)</li>
+</ul>
+<p><img decoding=async loading=lazy alt="The New Virtual Machine dialog with the name MikroTik_CHR and the operating system Linux, Other Linux, Other Linux (64-bit) marked" src=/assets/images/chr_install_virtualbox_03-52b22a3d0cb7cd2b395cbe6e2b7b5ca4.png width=786 height=559 class=img_ev3q /></p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=step-2-set-the-memory-and-the-cpus>Step 2: Set the memory and the CPUs<a href=#step-2-set-the-memory-and-the-cpus class=hash-link aria-label="Direct link to Step 2: Set the memory and the CPUs" title="Direct link to Step 2: Set the memory and the CPUs" translate=no>​</a></h2>
+<ul>
+<li class="">Give the virtual machine at least <strong>256 MB</strong> of memory; 512 MB is recommended (see the system
+requirements in <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/>CHR: Installation</a>).</li>
+<li class="">Choose the number of CPUs.</li>
+</ul>
+<p><img decoding=async loading=lazy alt="The Specify virtual hardware part of the dialog with 512 MB base memory and 1 CPU" src=/assets/images/chr_install_virtualbox_04-8414df38214472492a3b9ae18b6696d8.png width=786 height=559 class=img_ev3q /></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=step-3-add-the-virtual-hard-disk>Step 3: Add the virtual hard disk<a href=#step-3-add-the-virtual-hard-disk class=hash-link aria-label="Direct link to Step 3: Add the virtual hard disk" title="Direct link to Step 3: Add the virtual hard disk" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Select <strong>Use an Existing Virtual Hard Disk File</strong>.</p>
+</li>
+<li class="">
+<p>Choose the extracted <code>.vdi</code> image.</p>
+<p><img decoding=async loading=lazy alt="The Specify virtual hard disk part of the dialog with Use an Existing Virtual Hard Disk File and a CHR .vdi image of 128 MB selected" src=/assets/images/chr_install_virtualbox_05-d005b3f8015a2cffcb1bf84e857c8373.png width=786 height=559 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Select <strong>Finish</strong> to create the virtual machine.</p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=step-4-configure-the-virtual-machine>Step 4: Configure the virtual machine<a href=#step-4-configure-the-virtual-machine class=hash-link aria-label="Direct link to Step 4: Configure the virtual machine" title="Direct link to Step 4: Configure the virtual machine" translate=no>​</a></h2>
+<p>Select the virtual machine and then <strong>Settings</strong>.</p>
+<p><img decoding=async loading=lazy alt="The VirtualBox Manager with the MikroTik_CHR machine selected and the Settings button marked; the details show the CHR disk on the SATA controller" src=/assets/images/chr_install_virtualbox_06-6d69375b41e7655c9089d7336c272fed.png width=1084 height=626 class=img_ev3q /></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=system>System<a href=#system class=hash-link aria-label="Direct link to System" title="Direct link to System" translate=no>​</a></h3>
+<p>In the boot order, clear <strong>Floppy</strong> and <strong>Optical</strong>, so that the virtual machine starts from the
+hard disk.</p>
+<p><img decoding=async loading=lazy alt="The System settings with Hard Disk as the only selected boot device" src=/assets/images/chr_install_virtualbox_06_1-fdf3f04bbb1d4972cc357f59ee5eb241.png width=781 height=518 class=img_ev3q /></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=processor>Processor<a href=#processor class=hash-link aria-label="Direct link to Processor" title="Direct link to Processor" translate=no>​</a></h3>
+<p>Set the number of CPUs if you want to change it.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=network>Network<a href=#network class=hash-link aria-label="Direct link to Network" title="Direct link to Network" translate=no>​</a></h3>
+<p>For <strong>Adapter 1</strong>:</p>
+<ul>
+<li class="">Select <strong>Enable Network Adapter</strong>.</li>
+<li class="">In <strong>Attached to</strong>, select <strong>Bridged Adapter</strong> or <strong>NAT</strong>, depending on how the router connects to
+your network. With <strong>NAT</strong>, computers outside the virtual machine, your own computer included,
+cannot reach the CHR unless you set up port forwarding in VirtualBox. To connect with WinBox from
+your network, use <strong>Bridged Adapter</strong>.</li>
+<li class="">To use the faster paravirtualized adapter, select <strong>Paravirtualized Network (virtio-net)</strong> as the
+<strong>Adapter Type</strong>.</li>
+</ul>
+<p><img decoding=async loading=lazy alt="The Network settings with Adapter 1 enabled, attached to a bridged adapter, with the adapter type Intel PRO/1000 MT Desktop" src=/assets/images/chr_install_virtualbox_07-62959f4b57706f86e440209defcd798e.png width=781 height=518 class=img_ev3q /></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=step-5-start-the-virtual-machine>Step 5: Start the virtual machine<a href=#step-5-start-the-virtual-machine class=hash-link aria-label="Direct link to Step 5: Start the virtual machine" title="Direct link to Step 5: Start the virtual machine" translate=no>​</a></h2>
+<p>Select <strong>Start</strong>.</p>
+<p><img decoding=async loading=lazy alt="The VirtualBox Manager with the Start button marked" src=/assets/images/chr_install_virtualbox_08-5cf68d8c5045a5877920a0013180f534.png width=1084 height=626 class=img_ev3q /></p>
+<p>The console of the virtual machine shows the RouterOS login prompt. Log in as <code>admin</code> with no
+password. RouterOS asks whether to show the software license, then asks you to set a new password.</p>
+<p><img decoding=async loading=lazy alt="The console of the running virtual machine with the MikroTik login prompt" src=/assets/images/chr_install_virtualbox_09-9c49d39f40c0e81ff08dff89e3fedab0.png width=722 height=486 class=img_ev3q /></p>
+<p>Continue with the configuration in the console, WinBox or WebFig (see
+<a class="" href=/docs/getting-started/first-time-configuration/>First Time Configuration</a> and
+<a class="" href=/docs/getting-started/securing-your-router/>Securing your router</a>).</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=supported-network-adapters-and-disk-controllers>Supported network adapters and disk controllers<a href=#supported-network-adapters-and-disk-controllers class=hash-link aria-label="Direct link to Supported network adapters and disk controllers" title="Direct link to Supported network adapters and disk controllers" translate=no>​</a></h2>
+<p>Network adapters:</p>
+<ul>
+<li class="">Intel PRO/1000 (E1000)</li>
+<li class="">Paravirtualized network adapter (virtio-net)</li>
+</ul>
+<p>Disk controllers:</p>
+<ul>
+<li class="">IDE</li>
+<li class="">SATA</li>
+</ul>
+<p>The paravirtualized adapter (virtio-net) performs better than the E1000 adapter. Use E1000 only when
+virtio-net is not an option.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/virtualbox/>virtualbox</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/routeros-configuration/>routeros-configuration</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/network-adapters/>network-adapters</a></ul></div></div></footer></article>

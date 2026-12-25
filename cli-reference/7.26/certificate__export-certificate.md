@@ -1,11 +1,13 @@
 # export-certificate
 
-> RouterOS command reference for /certificate/export-certificate.
+> Exports a certificate, and its private key if export-passphrase is set, to files on the router.
 
 -----------
 
 ## certificate/export-certificate 
 **Type:** Command
+
+Exports a certificate, and its private key if `export-passphrase` is set, to files on the router.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="export-passphrase" typ="string">Passphrase that encrypts the exported private key. Without it, only the certificate is exported.</ArgTableRow>

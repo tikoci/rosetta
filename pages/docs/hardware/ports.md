@@ -1,98 +1,97 @@
 # Ports
 
-> This page documents MikroTik RouterOS port configuration options, covering serial and USB ports for initial setup, 3G modem connections, remote access via RFC 2217, and detailed port properties like baud rate, flow...
+> Serial and USB ports in RouterOS: the /port list, releasing the serial console, serial line settings (baud rate, data bits, parity, flow control), and remote access to a serial device over TCP with RFC 2217, as a TCP...
 
 # Ports
 
-## Summary
-
-The router provides multiple options for utilizing its ports. The most common use is the serial port, which is used for the initial RouterOS configuration after installation. By default, serial0 is used by the serial terminal.
+The `/port` menu lists the router's serial ports: the built-in serial port and the ports of USB serial adapters and modems. The most common use of the serial port is the serial console, which gives access to RouterOS for the initial configuration after installation. By default, `serial0` is used by the serial console.
 
 Serial and USB ports can also be used to:
 
 - Connect 3G modems.
 - Connect to another device through a serial cable.
-- Access the device connected to a serial cable remotely.
+- Access the device connected to a serial cable remotely, over the network.
 
-## General
+## View the ports
 
-**Sub-menu:** `/port`
+:::warning
+The port list is maintained automatically by RouterOS: you cannot add or remove ports, only change their settings.
+:::
 
-This menu displays all available serial and USB ports on the router and allows you to configure port parameters such as baud-rate, flow-control, and other settings.
-
-The following example shows the default port configuration on an LtAP device:
+The `USED-BY` column shows which service uses the port and channel:
 
 ```ros
-[admin@LtAP] > /port/print                 
+[admin@MikroTik] > /port/print
+Columns: NAME, CHANNELS, USED-BY, BAUD-RATE
+#  NAME     CHANNELS  USED-BY             BAUD-RATE
+0  serial0         1  Serial Console(#0)     115200
+```
+
+A device with more ports lists one line per port. On an LtAP, the GPS module has its own port:
+
+```ros
+/port/print
+```
+
+```text
 Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 # DEVICE  NAME     CHANNELS  USED-BY                                     BAUD-RATE
 0         serial0         1  Serial Console(#0)                          auto     
 1         gps             1  GPS(#0)                                     115200   
 ```
 
-:::warning
-The port list is maintained automatically by RouterOS.
+## Release the serial console
 
+A port that a service uses cannot be changed or given to another service: with the serial console on `serial0`, `/port/set serial0` fails with `Cannot change port while in use!`.
+
+:::warning
+By default, `serial0` is used by the serial console. Release the port before you use it for remote access or another service. Console access on that port stops until you enable the console again.
 :::
 
-## Properties
-
-| Property | Description |
-| :-- | :-- |
-| **baud-rate** (*integer \| auto*; Default: **auto**) | Baud rate (speed) used by the port. If set to **auto**, then RouterOS tries to detect baud rate automatically. |
-| **data-bits** (*7 \| 8*; Default: ) | The number of data bits in each character.7 - true ASCII8 - any data (matches the size of a byte) |
-| **dtr** (*on \| off*; Default: ) | Whether to enable RS-232 DTR signal circuit used by flow control. |
-| **flow-control** (*hardware \| none \| xon-xoff*; Default: ) | Method of flow control to pause and resume the transmission of data. |
-| **name** (*string*; Default: ) | Name of the port. |
-| **parity** (*even \| none \| odd*; Default: ) | Error detection method. If enabled, an extra bit is sent to detect the communication errors. In most cases parity is set to **none** and errors are handled by the communication protocol. |
-| **rts** (*on \| off*; Default: ) | Whether to enable RS-232 RTS signal circuit used by flow control. |
-| **stop-bits** (*1 \| 2*; Default: ) | Stop bits sent after each character. Electronic devices usually use 1 stop bit. |
-
-### Read-only properties
-
-| Property | Description |
-| :-- | :-- |
-| **channels** (*integer*) | Number of channels supported by the port. |
-| **inactive** (*yes \| no*) | Shows current port state, **inactive=yes** - device to which the port was previously connected, but currently is not present |
-| **line-state** () |  |
-| **used-by** (*string*) | Shows who is currently using port and channel (#).  For example, by default **Serial0** is used by serial-console. |
-
-## Remote Access
-
-**Sub-menu:** `/port/remote-access`
-
-The remote access feature allows you to connect to a serial device that communicates via a COM port and is located behind the router. Using RFC 2217, RouterOS can transfer data to and from a serial device over a TCP connection.
-
-Enabling remote access on RouterOS is straightforward:
+Disable the console on the port to release it:
 
 ```ros
-/port/remote-access/add port=serial0 protocol=rfc2217 tcp-port=9999
+/system/console/disable [find port=serial0]
 ```
 
-:::warning
-By default, serial0 is used by the serial terminal. The port must be released before it can be used by remote-access or other services.
+The `USED-BY` column of `/port/print` is then empty. To give the port back to the console, remove the service that uses it and enable the console again with `/system/console/enable [find port=serial0]`.
 
-:::
+## Set the serial line parameters
 
-### Properties
+Match the port settings to the device on the other end of the cable. Most devices use 8 data bits, no parity and 1 stop bit, and only the speed differs:
 
-| Property | Description |
-| :-- | :-- |
-| **allowed-addresses** (*IP address range*; Default: **0.0.0.0/0**) | Range of IP addresses allowed to access port remotely. |
-| **channel** (*integer [0..4294967295]*; Default: **0**) | Port channel that will be used. If the port has only one channel then the channel number should always be **0**. |
-| **disabled** (*yes \| no*; Default: **no**) |  |
-| **local-address** (*IP address*; Default: ) | IP address used as source address. |
-| **log-file** (*string*; Default: **""**) | Name of the file, where communication will be logged. By default logging is disabled. |
-| **port** (*string*; Default: ) | Name of the port from the Port list. |
-| **protocol** (*raw \| rfc2217*; Default: **rfc2217**) | RFC 2217 defines a protocol to transfer data from/to a serial device over TCP. If set to **raw**, then data is sent to serial as is. |
-| **tcp-port** (*integer [0..65535]*; Default: **0**) | TCP port on which to listen for incoming connections. |
+```ros
+/port/set serial0 baud-rate=9600 data-bits=8 parity=none stop-bits=1
+```
 
-### Read-only properties
+A port refuses settings that its hardware does not support. The built-in serial port of a CRS326-24G-2S+, for example, rejects `flow-control=hardware` (`port does not support hardware flow control`), and `latency-timer` works only on ports of FTDI USB serial adapters.
 
-| Property | Description |
-| :-- | :-- |
-| **active** (*yes \| no*) | Whether remote access is active and ready to accept a connection. |
-| **busy** (*yes \| no*) | Whether the port is currently busy. |
-| **inactive** (*yes \| no*) |  |
-| **logging-active** (*yes \| no*) | Whether logging to file is currently running |
-| **remote-address** (*IP address*) | IP address of the remote location that is currently connected. |
+## Access a serial device remotely
+
+The remote access feature connects a serial device that is attached to the router's serial port with a client in the network. With RFC 2217 (the default protocol), RouterOS transfers the data to and from the serial device over a TCP connection.
+
+In this example, the console cable of a switch is connected to `serial0`. The router releases the port from its own console, sets the switch's console speed, and accepts connections on TCP port 9999 from the management network 192.168.99.0/24 only:
+
+```ros
+/system/console/disable [find port=serial0]
+/port/set serial0 baud-rate=9600
+/port/remote-access/add port=serial0 ip-port=9999 \
+    remote-addresses=192.168.99.0/24
+```
+
+Connect to the router's address on TCP port 9999 with an RFC 2217 client. The `protocol` property selects other modes, among them:
+
+- `tcp-server` - The router accepts TCP connections on `ip-port`, as with `rfc2217`.
+- `tcp-client` - The router connects to the address and port in `remote-addresses` (for example, `remote-addresses=192.168.99.10@7777`), and keeps retrying while the peer refuses the connection.
+
+While a client is connected, the remote access entry has the `A` (active) flag, and `active-peer` and `active-peer-port` show the client's address and port. `/port/print` shows `remote-access(#0)` in the `USED-BY` column.
+
+### Check and troubleshoot remote access
+
+Remote access logs with the `sertcp` topic. The router logs when it starts listening (`listening on :::9999 for port serial0`), each accepted connection (`connection to serial remote-access`), each connection from an address outside `remote-addresses` (`connection from forbidden IP`), and in `tcp-client` mode each failed connection attempt.
+
+To keep a record of the data, set `log-file` to a file name. While the file is written, the entry has the `L` (logging-active) flag.
+
+By default, the service listens on all addresses of the router. Limit the clients with `remote-addresses` and protect the port with the firewall like any other service.
+
+All port and remote access properties are described in the CLI reference: [`/port`](./docs/cli-reference/port/) and [`/port/remote-access`](./docs/cli-reference/port/remote-access/).

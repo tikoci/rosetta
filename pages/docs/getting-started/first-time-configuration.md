@@ -125,7 +125,7 @@ Set the password of the `admin` user in the CLI:
 /user/set admin password="Replace-With-Your-Own-Password"
 ```
 
-In the CLI, a `$` inside quotes starts a variable name, and the command fails with a syntax error. Put a backslash in front of each `$` in a password, for example `password="Abc-123\$xyz"` sets the password `Abc-123$xyz`.
+In the CLI, put a backslash in front of each `$`, `"` and `\` in a password. For example, `password="Abc-123\$xyz"` sets the password `Abc-123$xyz`. Without the backslash, `$` starts a variable name. If a letter or a digit follows it, the router replaces the `$` and the name with the value of the variable, usually nothing, and sets a shorter password without an error. If another character follows it, the command fails with a syntax error.
 
 Or change the password of the user you are logged in as. The `/password` command asks for the old password and the new one twice:
 
@@ -357,27 +357,39 @@ Source NAT changes only the outgoing connections and the replies to them. It is 
 
 ### Port Forwarding
 
-Sometimes a local device must be reachable from the internet on a specific port. Give the device a [static DHCP lease](./docs/network-management/dhcp/server/#give-a-device-a-fixed-address), so that its address does not change. For example, a computer with the address `192.168.88.254` should accept Remote Desktop (RDP) connections, which use TCP port 3389. A destination NAT rule sends these connections to the computer:
+Sometimes a local device must be reachable from the internet on a specific port.
+
+:::warning
+A forwarded port is open to everyone on the internet. Forward only a service that encrypts its connections, asks for a password and gets security updates. Do not forward Remote Desktop, file sharing or the management page of a device. To reach those from outside, connect to your network with a VPN, for example [Back To Home](./docs/network-management/cloud/back-to-home/) or [WireGuard](./docs/virtual-private-networks/wireguard/).
+:::
+
+Port forwarding needs a public address on the router. Look at the address of the internet interface in `/ip/address/print`. If it starts with `10.`, `192.168.`, `172.16.` to `172.31.`, or `100.64.` to `100.127.`, there is another NAT in front of the router, and the rule alone is not enough. Forward the port on that device too, or ask your provider for a public address.
+
+Give the device a [static DHCP lease](./docs/network-management/dhcp/server/#give-a-device-a-fixed-address), so that its address does not change. For example, a web server with the address `192.168.88.254` should accept HTTPS connections, which use TCP port 443. A destination NAT rule sends these connections to the server:
 
 ```ros
 /ip/firewall/nat/add chain=dstnat action=dst-nat protocol=tcp \
-    dst-port=3389 in-interface-list=WAN to-addresses=192.168.88.254 \
-    to-ports=3389
+    dst-port=443 in-interface-list=WAN to-addresses=192.168.88.254 \
+    to-ports=443
 ```
 
-`in-interface-list=WAN` limits the rule to connections that come in from the internet. Without it, the rule also catches local devices that connect to port 3389 of any server on the internet and sends them to `192.168.88.254` instead. If you did not create the `WAN` list, use `in-interface=ether1`.
+If only certain addresses need access, add `src-address=` with the address or network of the clients to the rule.
 
-`dst-port` is the port on the public address of the router, and `to-ports` is the port on the device, so they can differ. For example, with `dst-port=13389`, RDP clients on the internet connect to port 13389 and reach port 3389 on `192.168.88.254`.
+`in-interface-list=WAN` limits the rule to connections that come in from the internet. Without it, the rule also catches local devices that connect to port 443 of any server on the internet and sends them to `192.168.88.254` instead. The default configuration has the `WAN` list. If your router does not have it, use the internet interface instead, for example `in-interface=ether1` or `in-interface=pppoe-out1`.
 
-When a client on the internet connects to port 3389 of the router, the counter of the rule grows:
+`dst-port` is the port on the public address of the router, and `to-ports` is the port on the device, so they can differ. For example, with `dst-port=8443`, clients on the internet connect to port 8443 and reach port 443 on `192.168.88.254`.
+
+Test the rule from outside your network, for example from a phone that uses mobile data: open `https://` followed by the public address of the router. When a client on the internet connects to port 443 of the router, the counter of the rule grows:
 
 ```ros
 [admin@MikroTik] > /ip/firewall/nat/print stats
 Columns: CHAIN, ACTION, BYTES, PACKETS
 # CHAIN   ACTION      BYTES  PACKETS
-0 srcnat  masquerade     56        1
+0 srcnat  masquerade      0        0
 1 dstnat  dst-nat        60        1
 ```
+
+If the counter stays at 0, the connection does not reach the router. If it grows and the page does not open, check that the server runs, that it has the address from the rule, and that its own firewall accepts the connection. To open the public address from inside the local network, you also need a [hairpin NAT](./docs/firewall-and-quality-of-service/firewall/nat/#hairpin-nat) rule.
 
 :::tip
 If your firewall drops forwarded traffic by default, it must also accept the forwarded connections. The default configuration accepts connections that a `dst-nat` rule translated.
@@ -510,6 +522,8 @@ Ping only tells you that a destination is **unreachable**, not why. If a compute
 4. If not, check DNS: the computer needs a working DNS server, or the router must answer DNS requests (`allow-remote-requests=yes` in [`/ip/dns`](./docs/cli-reference/ip/dns/)). Then check that the router has a source NAT (masquerade) rule.
 5. If DNS and NAT are in order, can the computer ping the gateway of the ISP? If not, go back to step 2.
 6. If it can, run `/tool/traceroute` to the destination. If the trace times out in the network of the ISP, contact your ISP.
+
+For more checks, and for a connection that works but is slow, see [Internet is slow or down](./docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down/).
 
 :::tip
 If you are not sure how to configure your router, MikroTik [consultants](https://mikrotik.com/consultants) can help.

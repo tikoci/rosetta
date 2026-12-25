@@ -115,6 +115,8 @@ More examples (for 24 octet's value):
 
 \* - can vary
 
+Tags include the Flags field in all advertisements since tag firmware 2.4.0. A tag with older firmware sends the MikroTik payload without it: the payload is 22 octets long and starts with `15ff4f09`, and every octet in the table above moves three positions up. RouterOS decodes both forms.
+
 #### Example
 
 An example of the payload configured in MikroTik's format (non-encrypted) would be:
@@ -152,7 +154,7 @@ An example of the payload configured in MikroTik's format (non-encrypted) would 
 **5f** (25th octet) → battery percentage of the tag = **95 %**. 0x**5f** from hex to dec is 95.
 
 :::info
-Starting with v**7.11**, you can use the Peripheral Device section or/and Decode-ad feature to view decoded values!
+RouterOS decodes these values for you: see the `peripheral-devices` list and the `decode-ad` command on the [Bluetooth](./docs/internet-of-things/bluetooth/) page.
 :::
 
 #### Script for decoding
@@ -176,62 +178,62 @@ Add a new script under the "**System>Scripts**" tab and import the script there 
 
 ################################## Bluetooth ##################################
 :global invertU16 do={
-    :local inverted 0
-    :for idx from=0 to=15 step=1 do={
-        :local mask (1 << $idx)
-        :if ($1 & $mask = 0) do={
-            :set $inverted ($inverted | $mask)
-        }
-    }
-    return $inverted
+    :local inverted 0
+    :for idx from=0 to=15 step=1 do={
+        :local mask (1 << $idx)
+        :if ($1 & $mask = 0) do={
+            :set $inverted ($inverted | $mask)
+        }
+    }
+    return $inverted
 }
 :global le16ToHost do={
-    :local lsb [:pick $1 0 2]
-    :local msb [:pick $1 2 4]
-    :return [:tonum "0x$msb$lsb"]
+    :local lsb [:pick $1 0 2]
+    :local msb [:pick $1 2 4]
+    :return [:tonum "0x$msb$lsb"]
 }
 :local le32ToHost do={
-    :local lsb [:pick $1 0 2]
-    :local midL [:pick $1 2 4]
-    :local midH [:pick $1 4 6]
-    :local msb [:pick $1 6 8]
-    :return [:tonum "0x$msb$midH$midL$lsb"]
+    :local lsb [:pick $1 0 2]
+    :local midL [:pick $1 2 4]
+    :local midH [:pick $1 4 6]
+    :local msb [:pick $1 6 8]
+    :return [:tonum "0x$msb$midH$midL$lsb"]
 }
 :local from88 do={
-    :global invertU16
-    :global le16ToHost
-    :local num [$le16ToHost $1]
-    # Handle negative numbers
-    :if ($num & 0x8000) do={
-        :set num (-1 * ([$invertU16 $num] + 1))
-    }
-    # Convert from 8.8. Scale by 1000 since floating point is not supported
-    :return (($num * 125) / 32)
+    :global invertU16
+    :global le16ToHost
+    :local num [$le16ToHost $1]
+    # Handle negative numbers
+    :if ($num & 0x8000) do={
+        :set num (-1 * ([$invertU16 $num] + 1))
+    }
+    # Convert from 8.8. Scale by 1000 since floating point is not supported
+    :return (($num * 125) / 32)
 }
 :local flagStr do={
-    :local str ""
-    :if ($1 & 0x01) do={ :set $str " switch" }
-    :if ($1 & 0x02) do={ :set $str "$str tilt" }
-    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
-    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
-    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
-    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
-    :if ([:len $str] = 0) do={ :return "" }
-    :return [:pick $str 1 [:len $str]]
+    :local str ""
+    :if ($1 & 0x01) do={ :set $str " switch" }
+    :if ($1 & 0x02) do={ :set $str "$str tilt" }
+    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
+    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
+    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
+    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
+    :if ([:len $str] = 0) do={ :return "" }
+    :return [:pick $str 1 [:len $str]]
 }
 # Find fresh Bluetooth advertisements
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # First time this script has been run since booting, need to initialize
+    # persistent variables
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex and \
-        data ~ $advertisingDataRegex and \
-        rssi > $rssiThreshold
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex and \
+        data ~ $advertisingDataRegex and \
+        rssi > $rssiThreshold
 ]
 :local advCount 0
 :local lastAdvTimestamp 0
@@ -239,51 +241,51 @@ Add a new script under the "**System>Scripts**" tab and import the script there 
 :local advSeparator ""
 # Remove semicolons from MAC/Bluetooth addresses
 :local minimizeMac do={
-    :local minimized
-    :local lastIdx ([:len $address] - 1)
-    :for idx from=0 to=$lastIdx step=1 do={
-        :local char [:pick $address $idx]
-        :if ($char != ":") do={
-            :set $minimized "$minimized$char"
-        }
-    }
-    :return $minimized
+    :local minimized
+    :local lastIdx ([:len $address] - 1)
+    :for idx from=0 to=$lastIdx step=1 do={
+        :local char [:pick $address $idx]
+        :if ($char != ":") do={
+            :set $minimized "$minimized$char"
+        }
+    }
+    :return $minimized
 }
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local rssi ($adv->"rssi")
-    :local epoch ($adv->"epoch")
-    :local ad ($adv->"data")
-    :local version [:tonum "0x$[:pick $ad 14 16]"]
-    :local encrypted [:tonum "0x$[:pick $ad 16 18]"]
-    :local salt [$le16ToHost [:pick $ad 18 22]]
-    :local accelX [$from88 [:pick $ad 22 26]]
-    :local accelY [$from88 [:pick $ad 26 30]]
-    :local accelZ [$from88 [:pick $ad 30 34]]
-    :local temp [$from88 [:pick $ad 34 38]]
-    :local uptime [$le32ToHost [:pick $ad 38 46]]
-    :local flags [:tonum "0x$[:pick $ad 46 48]"]
-    :local bat [:tonum "0x$[:pick $ad 48 50]"]
-    :put ("$advCount: \
-        address=$address \
-        ts=$epoch \
-        rssi=$rssi \
-        version=$version \
-        encrypted=$encrypted \
-        salt=$salt \
-        accelX=$accelX \
-        accelY=$accelY \
-        accelZ=$accelZ \
-        temp=$temp \
-        uptime=$uptime \
-        flags=\"$[$flagStr $flags]\" \
-        bat=$bat" \
-    )
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $epoch
+    :local address ($adv->"address")
+    :local rssi ($adv->"rssi")
+    :local epoch ($adv->"epoch")
+    :local ad ($adv->"data")
+    :local version [:tonum "0x$[:pick $ad 14 16]"]
+    :local encrypted [:tonum "0x$[:pick $ad 16 18]"]
+    :local salt [$le16ToHost [:pick $ad 18 22]]
+    :local accelX [$from88 [:pick $ad 22 26]]
+    :local accelY [$from88 [:pick $ad 26 30]]
+    :local accelZ [$from88 [:pick $ad 30 34]]
+    :local temp [$from88 [:pick $ad 34 38]]
+    :local uptime [$le32ToHost [:pick $ad 38 46]]
+    :local flags [:tonum "0x$[:pick $ad 46 48]"]
+    :local bat [:tonum "0x$[:pick $ad 48 50]"]
+    :put ("$advCount: \
+        address=$address \
+        ts=$epoch \
+        rssi=$rssi \
+        version=$version \
+        encrypted=$encrypted \
+        salt=$salt \
+        accelX=$accelX \
+        accelY=$accelY \
+        accelZ=$accelZ \
+        temp=$temp \
+        uptime=$uptime \
+        flags=\"$[$flagStr $flags]\" \
+        bat=$bat" \
+    )
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $epoch
 }
 :if ($advCount > 0) do={
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 }
 ```
 
@@ -294,6 +296,8 @@ The only line that you need to alter is the:
 ```
 
 line, where you need to input the MAC address of the tag.
+
+The script reads the octets at fixed positions of a 25-octet MikroTik payload. If the tag also sends iBeacon or Eddystone payloads, set `advertisingDataRegex` to `"^02010615ff4f09"`, so that the script reads only the MikroTik payloads.
 
 Save the script with whichever name you like, for example, **decode**.
 

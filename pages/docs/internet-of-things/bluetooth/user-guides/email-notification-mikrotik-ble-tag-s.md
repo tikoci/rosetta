@@ -99,18 +99,18 @@ You can copy the script below. Copy the script below into a "notepad" and copy i
 #Script:
 ################################## Bluetooth ##################################
 :local flagStr do={
-    :local str ""
+    :local str ""
 
-    :if ($1 & 0x01) do={ :set $str " switch" }
-    :if ($1 & 0x02) do={ :set $str "$str tilt" }
-    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
-    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
-    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
-    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
+    :if ($1 & 0x01) do={ :set $str " switch" }
+    :if ($1 & 0x02) do={ :set $str "$str tilt" }
+    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
+    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
+    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
+    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
 
-    :if ([:len $str] = 0) do={ :return "" }
+    :if ([:len $str] = 0) do={ :return "" }
 
-    :return [:pick $str 1 [:len $str]]
+    :return [:pick $str 1 [:len $str]]
 }
 
 :local triggernameF "free_fall"
@@ -123,14 +123,14 @@ You can copy the script below. Copy the script below into a "notepad" and copy i
 ## Find fresh Bluetooth advertisements
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # First time this script has been run since booting, need to initialize
+    # persistent variables
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex
 ]
 :local advCount 0
 :local lastAdvTimestamp 0
@@ -153,17 +153,17 @@ You can copy the script below. Copy the script below into a "notepad" and copy i
 :local 21st ""
 
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local rssi ($adv->"rssi")
-    :local epoch ($adv->"epoch")
-    :local rtime ($adv->"time")
-    :local ad ($adv->"data")
-    :local flags [:tonum "0x$[:pick $ad 40 42]"]
-    :local obj "$[$flagStr $flags]"
+    :local address ($adv->"address")
+    :local rssi ($adv->"rssi")
+    :local epoch ($adv->"epoch")
+    :local rtime ($adv->"time")
+    :local ad ($adv->"data")
+    :local flags [:tonum "0x$[:pick $ad 40 42]"]
+    :local obj "$[$flagStr $flags]"
 
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $epoch
-    :set $triggerlist "$triggerlist$obj"
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $epoch
+    :set $triggerlist "$triggerlist$obj"
 
 :set triggerF [:pick $triggerlist ([find $triggerlist "free_fall"]-0) ([find $triggerlist "free_fall"]+9)]
 :if ($triggerF=$triggernameF) do={:set messageF "$triggernameF";:set 21st "not00";}
@@ -180,7 +180,7 @@ You can copy the script below. Copy the script below into a "notepad" and copy i
 
 }
 :if ($advCount > 0) do={
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 }
 
 #Message structure:
@@ -271,18 +271,18 @@ When script **(a)** is initiated, RouterOS is going to check every received/stor
 #Script:
 ################################## Bluetooth ##################################
 :local flagStr do={
-    :local str ""
+    :local str ""
 
-    :if ($1 & 0x01) do={ :set $str " switch" }
-    :if ($1 & 0x02) do={ :set $str "$str tilt" }
-    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
-    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
-    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
-    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
+    :if ($1 & 0x01) do={ :set $str " switch" }
+    :if ($1 & 0x02) do={ :set $str "$str tilt" }
+    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
+    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
+    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
+    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
 
-    :if ([:len $str] = 0) do={ :return "" }
+    :if ([:len $str] = 0) do={ :return "" }
 
-    :return [:pick $str 1 [:len $str]]
+    :return [:pick $str 1 [:len $str]]
 }
 
 :local triggernameF "free_fall"
@@ -295,16 +295,16 @@ When script **(a)** is initiated, RouterOS is going to check every received/stor
 ## Find fresh Bluetooth advertisements
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # First time this script has been run since booting, need to initialize
+    # persistent variables
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex and \
-        data ~ $advertisingDataRegex and \
-        rssi > $rssiThreshold
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex and \
+        data ~ $advertisingDataRegex and \
+        rssi > $rssiThreshold
 ]
 :local advCount 0
 :local lastAdvTimestamp 0
@@ -327,23 +327,23 @@ When script **(a)** is initiated, RouterOS is going to check every received/stor
 :local 21st ""
 
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local rssi ($adv->"rssi")
-    :local epoch ($adv->"epoch")
-    :local rtime ($adv->"time")
-    :local ad ($adv->"data")
-    :local flags [:tonum "0x$[:pick $ad 40 42]"]
-    :local fflags "$[$flagStr $flags]"
-    :if ($fflags="") do={:set $fflags "none - periodically broadcasted payload"}
+    :local address ($adv->"address")
+    :local rssi ($adv->"rssi")
+    :local epoch ($adv->"epoch")
+    :local rtime ($adv->"time")
+    :local ad ($adv->"data")
+    :local flags [:tonum "0x$[:pick $ad 40 42]"]
+    :local fflags "$[$flagStr $flags]"
+    :if ($fflags="") do={:set $fflags "none - periodically broadcasted payload"}
 
-    :local obj "# $advCount:
-                             time: $rtime
-                             trigger: $fflags
+    :local obj "# $advCount:
+                             time: $rtime
+                             trigger: $fflags
 
 "
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $epoch
-    :set $triggerlist "$triggerlist$obj"
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $epoch
+    :set $triggerlist "$triggerlist$obj"
 
 :set triggerF [:pick $triggerlist ([find $triggerlist "free_fall"]-0) ([find $triggerlist "free_fall"]+9)]
 :if ($triggerF=$triggernameF) do={:set messageF "$triggernameF";:set 21st "not00";}
@@ -360,7 +360,7 @@ When script **(a)** is initiated, RouterOS is going to check every received/stor
 
 }
 :if ($advCount > 0) do={
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 }
 
 :if ($21st="not00") do={/tool e-mail send to=$emailaddress subject="$emailsubject" body="$triggerlist"} else={:put "21st octet does not have triggers detected!"}

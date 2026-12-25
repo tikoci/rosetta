@@ -1,0 +1,300 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/routeros-licensing/><span>RouterOS Licensing</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/routeros-licensing/chr/><span>Cloud Hosted Router, CHR</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>CHR: Licensing</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">CHR: Licensing</h1></header>
+<p>A Cloud Hosted Router (CHR) runs at the free license level after installation. The paid levels raise
+the interface speed limit, and a paid perpetual license adds the cloud services; all other RouterOS
+features work at every level. A license is bound to the
+CHR System ID, and trial and paid licenses are managed through a <a href=https://mikrotik.com/ target=_blank rel="noopener noreferrer" class="">MikroTik.com</a>
+account.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=chr-license-levels>CHR License Levels<a href=#chr-license-levels class=hash-link aria-label="Direct link to CHR License Levels" title="Direct link to CHR License Levels" translate=no>​</a></h2>
+<table><thead><tr><th style=text-align:left>License<th style=text-align:left>Speed limit per interface (sent traffic)<th style=text-align:left>Price<tbody><tr><td style=text-align:left>Free<td style=text-align:left>1 Mbit/s<td style=text-align:left>Free<tr><td style=text-align:left>P1 (Perpetual-1)<td style=text-align:left>1 Gbit/s<td style=text-align:left>$45<tr><td style=text-align:left>P10 (Perpetual-10)<td style=text-align:left>10 Gbit/s<td style=text-align:left>$95<tr><td style=text-align:left>P-Unlimited (Perpetual-Unlimited)<td style=text-align:left>No limit<td style=text-align:left>$250<tr><td style=text-align:left>60-day trial of P1, P10 or P-Unlimited<td style=text-align:left>As the level on trial<td style=text-align:left>Free</table>
+<ul>
+<li class=""><strong>Free</strong>: CHR runs at this level without time limit. Each interface sends at most 1 Mbit/s; received
+traffic is not limited. The <a class="" href=/docs/network-management/cloud/>cloud services</a> need a paid
+perpetual license and are not available at the free level or during a trial. To start, download the disk image and deploy
+it as a virtual machine or cloud instance.</li>
+<li class=""><strong>P1, P10 and P-Unlimited</strong> are perpetual licenses: you buy one once and use it without time limit.
+The speed limit applies to the traffic each interface sends (upload). P1 can be upgraded to P10 or
+P-Unlimited, and P10 to P-Unlimited. P-Unlimited is the highest level and has no enforced
+limitations.</li>
+<li class=""><strong>60-day trial</strong>: every paid level can be tested free of charge for 60 days. The trial needs a
+registered MikroTik.com account and links the CHR System ID to it; this also enables license
+management and purchases for that instance.</li>
+</ul>
+<p>The free level shows only the System ID and the level:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">[admin@MikroTik] > /system/license/print</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">  system-id: HDlXorQ3f7L</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">      level: free</span><br/></div></code></pre></div></div>
+<p>On the free level, the cloud services menu says that they are not available:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">[admin@MikroTik] > /ip/cloud/print</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">                    ;;; Cloud services not supported on CHR free license</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">          ddns-enabled: auto</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">  ddns-update-interval: none</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">           update-time: no</span><br/></div></code></pre></div></div>
+<p>The properties of the license menu are described in the
+<a class="" href=/docs/cli-reference/system/license/><code>/system/license</code></a> CLI reference.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=start-a-trial>Start a trial<a href=#start-a-trial class=hash-link aria-label="Direct link to Start a trial" title="Direct link to Start a trial" translate=no>​</a></h2>
+<p>A new CHR instance runs at the free level. To get a trial of a paid level, register the instance with
+your MikroTik.com account: run
+<a class="" href=/docs/cli-reference/system/license/renew/><code>/system/license/renew</code></a> (or <strong>Renew License</strong> in
+WinBox) on the CHR. This links the CHR System ID to the account and starts a 60-day trial of the
+level you select; it does not start by itself. The command asks for the MikroTik.com account name and password (a
+<a class="" href=/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters/>sensitive</a> parameter).</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=start-a-trial-in-winbox>Start a trial in WinBox<a href=#start-a-trial-in-winbox class=hash-link aria-label="Direct link to Start a trial in WinBox" title="Direct link to Start a trial in WinBox" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Open WinBox and connect to your CHR instance.</p>
+</li>
+<li class="">
+<p>Open <strong>System > License</strong> and select <strong>Renew License</strong>.</p>
+<p><img decoding=async loading=lazy alt="WinBox License window of a free CHR with the Renew License button" src=/assets/images/chr_free_to_trial_01-805b2a8bb866f715cd2b7fc71639503a.png width=536 height=244 class=img_ev3q />
+<img decoding=async loading=lazy alt="WinBox Renew License dialog" src=/assets/images/chr_free_to_trial_02-faf57b7a7976e0bac05485d430941da4.png width=439 height=225 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Enter your MikroTik.com account name and password, and select the license level.</p>
+<p><img decoding=async loading=lazy alt="WinBox Renew License dialog with the account, password and level fields" src="data:image/png;base64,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" width=293 height=197 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Confirm the upgrade.</p>
+<p><img decoding=async loading=lazy alt="WinBox License window after the trial started" src=/assets/images/chr_free_to_trial_04_1-d121013376fc5b2aa4ddf2717ecd55af.png width=438 height=225 class=img_ev3q /></p>
+</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=start-a-trial-from-the-command-line>Start a trial from the command line<a href=#start-a-trial-from-the-command-line class=hash-link aria-label="Direct link to Start a trial from the command line" title="Direct link to Start a trial from the command line" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Check the current license level:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">[admin@MikroTik] > /system/license/print</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">  system-id: HDlXorQ3f7L</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">      level: free</span><br/></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Run <a class="" href=/docs/cli-reference/system/license/renew/><code>renew</code></a> and enter your account name,
+password and the level:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">[admin@MikroTik] > /system/license/renew</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">account: mymikrotikcomaccount</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">password: *********************</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">level: p1</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">  status: done</span><br/></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Check the result:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">[admin@MikroTik] > /system/license/print</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">         system-id: HDlXorQ3f7L</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">             level: p1</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">  limited-upgrades: no</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">   next-renewal-at: 2026-06-11 10:55:29</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">       deadline-at: 2026-07-11 10:55:29</span><br/></div></code></pre></div></div>
+<p>The license level is now P1, with the next renewal time and the renewal deadline.</p>
+</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=check-the-registration-in-your-account>Check the registration in your account<a href=#check-the-registration-in-your-account class=hash-link aria-label="Direct link to Check the registration in your account" title="Direct link to Check the registration in your account" translate=no>​</a></h3>
+<ol>
+<li class="">Log in to <a href=https://mikrotik.com/client/ target=_blank rel="noopener noreferrer" class="">mikrotik.com/client</a> with your MikroTik.com account.</li>
+<li class="">In the <strong>CHR LICENCES</strong> section, select <strong>All CHR keys</strong>.</li>
+<li class="">The list shows your CHR instances by System ID, with their license levels.</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=trial-rules>Trial rules<a href=#trial-rules class=hash-link aria-label="Direct link to Trial rules" title="Direct link to Trial rules" translate=no>​</a></h3>
+<ul>
+<li class="">The trial is valid for 60 days from activation. All paid levels are available for trial.</li>
+<li class="">The trial changes only the license level. The System ID stays the same, and the cloud services
+stay unavailable until a paid license is bought.</li>
+<li class="">The trial level of an instance cannot be raised. To try a higher level, deploy a new CHR instance
+and select that level when you register it.</li>
+<li class="">When the trial ends, the license expires and its status changes to <strong>limited upgrades</strong> (see
+"Expired license"): CHR keeps running at the same level, but RouterOS cannot be upgraded. Buy the
+license before the trial ends if you intend to keep the instance.</li>
+<li class="">If no license is bought within two months after the trial ended, the instance is removed from your
+MikroTik.com account, and a new CHR installation is needed.</li>
+<li class="">A cloned or copied CHR keeps the trial status of the original, so a copy does not extend the
+trial. Each copy can still be licensed on its own. To start a new trial, install a fresh CHR and
+configure RouterOS again.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=license-renewal>License renewal<a href=#license-renewal class=hash-link aria-label="Direct link to License renewal" title="Direct link to License renewal" translate=no>​</a></h2>
+<p>A CHR with a trial or paid license contacts the MikroTik license server, <code>licence.mikrotik.com</code>, to
+renew its license. The <a class="" href=/docs/cli-reference/system/license/><code>/system/license</code></a> menu shows two
+times:</p>
+<ul>
+<li class=""><strong>next-renewal-at</strong>: the next time the router contacts the license server.</li>
+<li class=""><strong>deadline-at</strong>: the latest time by which the license server must be reached.</li>
+</ul>
+<p>After the <code>next-renewal-at</code> time, the router tries to renew the license once an hour until the
+server answers. A successful renewal updates both times.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=expired-license>Expired license<a href=#expired-license class=hash-link aria-label="Direct link to Expired license" title="Direct link to Expired license" translate=no>​</a></h3>
+<p>If the router cannot reach the license server before <code>deadline-at</code>, or when the 60-day trial ends,
+the license expires:</p>
+<ul>
+<li class="">The router keeps running at its current license level.</li>
+<li class=""><code>limited-upgrades</code> changes to <code>yes</code>: RouterOS cannot be upgraded, and packages cannot be enabled,
+disabled, installed or removed.</li>
+</ul>
+<p>To license an expired CHR instance, use a prepaid key (see "Buy a prepaid key"); a perpetual
+license cannot be transferred to an expired instance. Expired instances that do not contact the license
+server for a certain time are removed from your MikroTik.com account.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=upgrade-a-trial-to-a-paid-license>Upgrade a trial to a paid license<a href=#upgrade-a-trial-to-a-paid-license class=hash-link aria-label="Direct link to Upgrade a trial to a paid license" title="Direct link to Upgrade a trial to a paid license" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Go to the <a href=https://www.mikrotik.com/client target=_blank rel="noopener noreferrer" class="">MikroTik account server</a>.</p>
+</li>
+<li class="">
+<p>In the <strong>CHR LICENCES</strong> section, select <strong>All CHR keys</strong>.</p>
+<p><img decoding=async loading=lazy alt="CHR LICENCES section of the MikroTik account with the All CHR keys link" src=/assets/images/payment01-efb3062a7d5ba88344c48dcfd15cce72.png width=1184 height=681 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>The list shows your CHR instances and their license levels.</p>
+<p><img decoding=async loading=lazy alt="List of CHR instances in the MikroTik account" src=/assets/images/license_trial_to_paid_02-de926675e1b353e7d321921f3959d864.png width=873 height=329 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Select <strong>Upgrade</strong> next to the instance.</p>
+</li>
+<li class="">
+<p>Select the license level. It can differ from the level of the trial.</p>
+<p><img decoding=async loading=lazy alt="License level selection for a CHR upgrade" src=/assets/images/payment02-9bf6e774e2bd10e4adbca193d0272a66.png width=886 height=371 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Select <strong>Upgrade</strong> to confirm.</p>
+</li>
+<li class="">
+<p>If you have prepaid keys, select <strong>Pay using Prepaid key</strong>. Otherwise, select
+<strong>Proceed to checkout</strong> and pay by credit card or PayPal.</p>
+<p><img decoding=async loading=lazy alt="Pay using Prepaid key option" src=/assets/images/payment03-91bafc35068db27e40909badb9c48ba4.png width=902 height=361 class=img_ev3q />
+<img decoding=async loading=lazy alt="Checkout with the credit card and PayPal options" src=/assets/images/payment04-c51720063ec6277667954a71f07cbaa4.png width=895 height=606 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>On the CHR, run <a class="" href=/docs/cli-reference/system/license/renew/><code>renew</code></a> (<strong>Renew License</strong> in
+WinBox) with your account. The router applies the paid license only when it renews: a reboot does
+not apply it.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">[admin@MikroTik] > /system/license/renew</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">account: mymikrotikcomaccount</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">password: *********************</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">level: p1</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">  status: done</span><br/></div></code></pre></div></div>
+</li>
+</ol>
+<p>The System ID stays the same. In <strong>All CHR keys</strong>, the level changes from <em>P1-Perpetual (Trial)</em> to
+<em>P1-Perpetual</em>, and <strong>Expires</strong> shows <code>---</code>. The router keeps <code>next-renewal-at</code> and <code>deadline-at</code> and
+contacts the license server each month (see "License renewal"). After the renewal, the cloud services
+work.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=upgrade-a-perpetual-license-level>Upgrade a perpetual license level<a href=#upgrade-a-perpetual-license-level class=hash-link aria-label="Direct link to Upgrade a perpetual license level" title="Direct link to Upgrade a perpetual license level" translate=no>​</a></h2>
+<p>These upgrades are available:</p>
+<ul>
+<li class="">P1 to P10 or P-Unlimited.</li>
+<li class="">P10 to P-Unlimited.</li>
+</ul>
+<p>P-Unlimited is the highest level and cannot be upgraded further.</p>
+<p>Before you start, have your MikroTik.com account name and password, and a prepaid key of the level you
+want, or pay at checkout.</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></span>note</div><div class=admonitionContent_BuS1><p>Prepaid keys cannot be combined to reach a higher level. A higher level needs a prepaid key of that
+level at full price: two P1 prepaid keys and an extra payment do not make one P10 license.</div></div>
+<ol>
+<li class="">
+<p>Log in to your MikroTik account and open <strong>All CHR keys</strong>.</p>
+</li>
+<li class="">
+<p>Select the CHR instance you want to upgrade.</p>
+</li>
+<li class="">
+<p>Select <strong>Upgrade</strong>.</p>
+<p><img decoding=async loading=lazy alt="All CHR keys list with the Upgrade button" src=/assets/images/license_upgade_level_01-c5f6e97909e6b840327cb1a87b60c7d7.png width=860 height=334 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Choose the level (P10 or P-Unlimited) and select <strong>Upgrade</strong>.</p>
+<p><img decoding=async loading=lazy alt="Target license level selection" src=/assets/images/license_upgrade02-20ea3dca3f00965b158493a432fae882.png width=891 height=535 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Select a payment option:</p>
+<ul>
+<li class="">
+<p><strong>Pay using Prepaid key</strong>, if you have prepaid keys.</p>
+<p><img decoding=async loading=lazy alt="Pay using Prepaid key option for a level upgrade" src=/assets/images/license_upgade_level_03-f7bd521817ebce1402761e8ffbeee89e.png width=873 height=356 class=img_ev3q /></p>
+</li>
+<li class="">
+<p><strong>Proceed to checkout</strong>, to pay another way.</p>
+<p><img decoding=async loading=lazy alt="Proceed to checkout option for a level upgrade" src=/assets/images/license_upgade_level_04-268a8453b4cfa95cbe25db7ec2f02391.png width=873 height=356 class=img_ev3q /></p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Choose the payment method: credit card or PayPal.</p>
+<p><img decoding=async loading=lazy alt="Payment method selection" src=/assets/images/license_upgade_level_05-adf92400bccc18f0b32334d70373efff.png width=890 height=632 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Complete the payment.</p>
+</li>
+</ol>
+<p>The CHR license is upgraded to the selected level. Run <code>/system/license/renew</code> on the CHR to apply
+the new level.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=transfer-a-license>Transfer a license<a href=#transfer-a-license class=hash-link aria-label="Direct link to Transfer a license" title="Direct link to Transfer a license" translate=no>​</a></h2>
+<p>You can transfer a perpetual license to another CHR instance when both instances are registered under
+the <strong>same</strong> MikroTik.com account.</p>
+<table><thead><tr><th style=text-align:left>License type<th style=text-align:left>Transferable<th style=text-align:left>Notes<tbody><tr><td style=text-align:left>Perpetual license<td style=text-align:left>Yes<td style=text-align:left>Only to another CHR instance under the same account<tr><td style=text-align:left>Prepaid key (bought)<td style=text-align:left>Yes<td style=text-align:left>To another account with <strong>Transfer prepaid keys</strong><tr><td style=text-align:left>Prepaid key (from a training)<td style=text-align:left>No<td style=text-align:left>These keys cannot be transferred</table>
+<p>After the transfer, the instance the license was transferred from goes back to its trial, with the
+end date of the original 60-day trial. When that trial ends, its status changes to <strong>limited
+upgrades</strong> (see "Expired license"): it keeps running at the same level, but RouterOS cannot be
+upgraded.</p>
+<p>A perpetual license cannot be transferred to an expired instance; license an expired instance with a
+prepaid key.</p>
+<p>Before the transfer, you need:</p>
+<ul>
+<li class="">The CHR instance that has the license.</li>
+<li class="">A target CHR instance registered under the same MikroTik.com account. If you do not have one,
+create it and register it first.</li>
+</ul>
+<p>To transfer the license:</p>
+<ol>
+<li class="">
+<p>Register the new CHR instance under the account of the old one with
+<a class="" href=/docs/cli-reference/system/license/renew/><code>renew</code></a>:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">/system/license/renew</span><br/></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Check that both instances are listed in the <strong>All CHR keys</strong> section of your account.</p>
+</li>
+<li class="">
+<p>In <strong>All CHR keys</strong>, select <strong>Transfer</strong> for the System ID that has the license.</p>
+<p><img decoding=async loading=lazy alt="Transfer button in the All CHR keys list" src=/assets/images/chr_transfer01-f79cc7aa4546dc6058e4eda4510440b8.png width=864 height=383 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Choose the System ID that receives the license.</p>
+<p><img decoding=async loading=lazy alt="Selection of the target CHR instance" src=/assets/images/chr_transfer02-2710162e39277360065ac0e298fd1ef4.png width=908 height=288 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Select <strong>Transfer subscription</strong>.</p>
+<p><img decoding=async loading=lazy alt="Transfer subscription confirmation" src=/assets/images/chr_transfer03-7364aabb6f8d4976121c2e0a1be756b1.png width=895 height=356 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Run <code>/system/license/renew</code> (<strong>Renew License</strong> in WinBox) on both instances. Each router applies
+the change only when it renews.</p>
+</li>
+</ol>
+<p>If the transfer fails with <em>"This key is not eligible for transfer as there is no other valid CHR key
+that could be upgraded to the license level of this key."</em>, there is no CHR instance in trial mode to
+receive the license. Create a new CHR instance, register it with your account, and transfer the
+license to it.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=buy-a-prepaid-key>Buy a prepaid key<a href=#buy-a-prepaid-key class=hash-link aria-label="Direct link to Buy a prepaid key" title="Direct link to Buy a prepaid key" translate=no>​</a></h2>
+<p>A prepaid key is a license bought in advance, without assigning it to a device. Use it to upgrade a
+CHR System ID, or convert it into a license key for the Software ID of a MikroTik device or an x86
+system.</p>
+<ol>
+<li class="">
+<p>Go to <a href=https://mikrotik.com/ target=_blank rel="noopener noreferrer" class="">mikrotik.com</a> and log in to your account.</p>
+</li>
+<li class="">
+<p>Open the <strong>Purchase a RouterOS License Key</strong> section.</p>
+</li>
+<li class="">
+<p>Select the license level.</p>
+</li>
+<li class="">
+<p>Choose <strong>Prepaid key</strong> as the key type.</p>
+</li>
+<li class="">
+<p>Enter the number of prepaid keys.</p>
+</li>
+<li class="">
+<p>Optionally, select additional key features.</p>
+</li>
+<li class="">
+<p>Select <strong>Place key in the cart</strong>.</p>
+</li>
+<li class="">
+<p>Select <strong>Proceed to checkout</strong>.</p>
+<p><img decoding=async loading=lazy alt="Purchase a RouterOS License Key form with the Prepaid key type" src=/assets/images/purchase-prepaid_01-127d39ceb17437fdae79275e8d283efe.png width=909 height=883 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Review the order and pay by credit card or PayPal.</p>
+<p><img decoding=async loading=lazy alt="Order review and payment" src=/assets/images/purchase-prepaid_02-ae9b33ac39baad14412c30ca0fcf09c7.png width=895 height=610 class=img_ev3q /></p>
+</li>
+</ol>
+<p>The prepaid key is now in your account.</p>
+<p><img decoding=async loading=lazy alt="Prepaid key in the MikroTik account" src=/assets/images/prepaid_key_01-d6be7ae638778d9e009054af8ab93033.png width=862 height=336 class=img_ev3q /></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=deploy-several-chr-instances>Deploy several CHR instances<a href=#deploy-several-chr-instances class=hash-link aria-label="Direct link to Deploy several CHR instances" title="Direct link to Deploy several CHR instances" translate=no>​</a></h2>
+<p>A license belongs to one System ID, so each CHR instance needs its own. To run several instances:</p>
+<ol>
+<li class="">Download the CHR disk image from the MikroTik website.</li>
+<li class="">Make a separate copy of the image for each virtual machine.</li>
+<li class="">Deploy each copy as a separate virtual machine in your hypervisor or cloud platform.</li>
+</ol>
+<p>Make the copies <strong>before</strong> you boot or register the image.</p>
+<p>Some cloud providers (for example, Linode) can give the same System ID to several machines deployed
+from one disk image. To prevent this, run
+<a class="" href=/docs/cli-reference/system/license/generate-new-id/><code>/system/license/generate-new-id</code></a> after
+the first boot and before you request a trial license.</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>warning</div><div class=admonitionContent_BuS1><p>Use <code>generate-new-id</code> only on a CHR at the free level. Do not use it after a trial or paid license
+has been applied: it can prevent further license updates.</div></div></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/licensing/>licensing</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/chr/>chr</a></ul></div></div></footer></article>

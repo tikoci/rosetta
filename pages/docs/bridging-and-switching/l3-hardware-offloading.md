@@ -1,40 +1,40 @@
 # L3 Hardware Offloading
 
-> L3 Hardware Offloading enables routing at wire speed by offloading CPU-intensive tasks to the switch chip. This page details how to configure L3HW for entire switches, individual ports, and global settings like IPv6...
+> L3 hardware offloading (L3HW) routes packets at wire speed in the switch chip of Marvell Prestera devices. This page covers enabling it per switch, port and VLAN, route suppression, FastTrack and VRF offloading,...
 
 # L3 Hardware Offloading
 
-**Layer 3 Hardware Offloading** (**L3HW**, otherwise known as IP switching or HW routing) allows offloading some router features onto the switch chip. This allows reaching wire speeds when routing packets, which would simply not be possible with the CPU.
+**Layer 3 hardware offloading** (**L3HW**, also known as IP switching or hardware routing) offloads some router features to the switch chip. Routing then reaches wire speed, which is not possible with the CPU.
 
-## Switch Configuration
+## Switch configuration
 
-To enable Layer 3 Hardware Offloading, set `l3-hw-offloading=yes` for the switch:
+To enable Layer 3 hardware offloading, set [`l3-hw-offloading=yes`](./docs/cli-reference/interface/ethernet/switch/#l3-hw-offloading) on the switch:
 
 ```ros
 /interface/ethernet/switch/set 0 l3-hw-offloading=yes
 ```
 
-### Switch Port Configuration
+### Switch port configuration
 
-Layer 3 Hardware Offloading can be configured for each physical switch port. For example:
+Layer 3 hardware offloading can also be set for each physical switch port with the [`l3-hw-offloading`](./docs/cli-reference/interface/ethernet/switch/port/#l3-hw-offloading) port property (default `yes`). For example:
 
 ```ros
 /interface/ethernet/switch/port/set sfp-sfpplus1 l3-hw-offloading=yes
 ```
 
-Note that l3hw settings for switch and ports are different:
+The switch setting and the port setting work differently:
 
-- Setting `l3-hw-offloading``=no` for the switch completely disables offloading - all packets will be routed by the CPU.
-- However, setting `l3-hw-offloading``=no` for a switch port only disables hardware routing from/to this particular port. Moreover, the port can still participate in Fasttrack connection offloading.
+- `l3-hw-offloading=no` on the switch disables offloading completely: the CPU routes all packets.
+- `l3-hw-offloading=no` on a switch port disables hardware routing only from and to this port. The port can still take part in FastTrack connection offloading.
 
-To enable full hardware routing, enable l3hw on all switch ports:
+To enable full hardware routing, enable L3HW on all switch ports:
 
 ```ros
 /interface/ethernet/switch/set 0 l3-hw-offloading=yes
 /interface/ethernet/switch/port/set [find] l3-hw-offloading=yes
 ```
 
-To make all packets go through the CPU first, and offload only the Fasttrack connections, disable l3hw on all ports but keep it enabled on the switch chip itself:
+To send all packets through the CPU first and offload only the FastTrack connections, disable L3HW on all ports, but keep it enabled on the switch chip itself:
 
 ```ros
 /interface/ethernet/switch/set 0 l3-hw-offloading=yes
@@ -42,14 +42,14 @@ To make all packets go through the CPU first, and offload only the Fasttrack con
 ```
 
 :::info
-**Packets are routed by hardware when both the ingress and egress ports have `l3-hw-offloading=yes`.**
+**The hardware routes packets when both the ingress and the egress port have `l3-hw-offloading=yes`.**
 
-If both ingress and egress ports have `l3-hw-offloading=no`, packets will go through the CPU/Firewall while offloading only the Fasttrack connections.
+If both the ingress and the egress port have `l3-hw-offloading=no`, packets go through the CPU and firewall, and only the FastTrack connections are offloaded.
 
-It is possible to direct packets to go through the CPU/Firewall by setting `l3-hw-offloading=no` on just the egress port. However, setting `l3-hw-offloading=no` only the ingress port may cause unpredictable behavior, for example, packets might still be routed by hardware and completely bypass the CPU/firewall.
+To send packets through the CPU and firewall, setting `l3-hw-offloading=no` on the egress port alone is enough. However, `l3-hw-offloading=no` on the ingress port alone can cause unpredictable behavior: for example, the hardware can still route the packets, and they bypass the CPU and firewall completely.
 :::
 
-The next example enables hardware routing on all ports but the upstream port (sfp-sfpplus16). Packets going to/from sfp-sfpplus16 will enter the CPU and, therefore, be subject to Firewall/NAT processing.
+The next example enables hardware routing on all ports except the upstream port (sfp-sfpplus16). Packets to and from sfp-sfpplus16 go to the CPU, so the firewall and NAT process them.
 
 ```ros
 /interface/ethernet/switch/set 0 l3-hw-offloading=yes
@@ -58,42 +58,44 @@ The next example enables hardware routing on all ports but the upstream port (sf
 ```
 
 :::warning
-The existing connections may be unaffected by the `l3-hw-offloading` setting change.
+A change of the `l3-hw-offloading` setting might not affect existing connections.
 :::
 
-### L3HW Settings
+### L3HW settings
 
-Settings menu [`/interface/ethernet/switch/l3hw-settings`](./docs/cli-reference/interface/ethernet/switch/l3hw-settings.md) can be used to tweak L3HW behavior according to setup needs.
+Use the [`/interface/ethernet/switch/l3hw-settings`](./docs/cli-reference/interface/ethernet/switch/l3hw-settings/) menu to adjust L3HW to the needs of your setup.
 
-The `fasttrack-hw` setting controls whether FastTrack connections are programmed into the switch chip. With `fasttrack-hw=no` the connections keep the "F" flag and stay FastTracked in software, so they still bypass the firewall, but they no longer occupy the hardware connection and NAT tables, leaving that memory for [switch rules](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#switch-rules-acl). The read-only `hw-supports-fasttrack` shows whether the switch chip supports it at all.
+The `fasttrack-hw` setting controls whether FastTrack connections are programmed into the switch chip. With `fasttrack-hw=no`, the connections keep the "F" flag and stay FastTracked in software, so they still bypass the firewall, but they do not occupy the hardware connection and NAT tables, and that memory is left for [switch rules](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/#switch-rules-acl). The read-only `hw-supports-fasttrack` shows whether the switch chip supports FastTrack offloading at all.
 
-### Interface Lists
+### Interface lists
 
-It is impossible to use interface lists directly to control `l3-hw-offloading` because an interface list may contain virtual interfaces (such as VLAN) while the `l3-hw-offloading` setting must be applied to physical switch ports only. To disable hardware routing for individual VLAN interfaces on a port, use the per-VLAN `l3-hw-offloading` setting in the `/interface/vlan` menu (see [Per-VLAN offloading](./docs/bridging-and-switching/l3-hardware-offloading/#per-vlan-offloading)).
+Interface lists cannot control `l3-hw-offloading` directly: an interface list can contain virtual interfaces (such as VLANs), while `l3-hw-offloading` applies to physical switch ports only. To disable hardware routing for individual VLAN interfaces on a port, use the per-VLAN `l3-hw-offloading` setting in the `/interface/vlan` menu (see [Per-VLAN offloading](./docs/bridging-and-switching/l3-hardware-offloading/#per-vlan-offloading)).
 
-However, an interface list may be used as a port selector. The following example demonstrates how to enable hardware routing on LAN ports (ports that belong to the "LAN" interface list) and disable it on WAN ports:
+However, an interface list can select the ports. The following example enables hardware routing on the LAN ports (members of the "LAN" interface list) and disables it on the WAN ports:
 
 ```ros
 :foreach i in=[/interface/list/member/find where list=LAN] do={
-    /interface/ethernet/switch/port/set [/interface/list/member/get $i interface] l3-hw-offloading=yes
+    /interface/ethernet/switch/port/set \
+        [/interface/list/member/get $i interface] l3-hw-offloading=yes
 }
 
 :foreach i in=[/interface/list/member/find where list=WAN] do={
-    /interface/ethernet/switch/port/set [/interface/list/member/get $i interface] l3-hw-offloading=no
+    /interface/ethernet/switch/port/set \
+        [/interface/list/member/get $i interface] l3-hw-offloading=no
 }
 ```
 
-Please take into account that since interface lists are not directly used in hardware routing control, **modifying the interface list also does not automatically reflect in l3hw changes**. For instance, adding a switch port to the "LAN" interface list does not automatically enable `l3-hw-offloading` on it. The user has to rerun the above script to apply the changes.
+Interface lists do not control hardware routing directly, so **changes to the interface list do not change L3HW automatically**. For example, adding a switch port to the "LAN" interface list does not enable `l3-hw-offloading` on it. Run the script again to apply the changes.
 
 ### MTU
 
-The hardware supports up to 8 MTU profiles, meaning that the user can set up to 8 different MTU values for interfaces: the default 1500 + seven custom ones.
+The hardware supports up to 8 MTU profiles, so interfaces can use up to 8 different MTU values: the default 1500 and seven custom values.
 
 :::tip
-It is recommended to disable `l3-hw-offloading` while changing the MTU/L2MTU values on the interfaces.
+Disable `l3-hw-offloading` while you change the MTU and L2MTU values of the interfaces.
 :::
 
-**MTU Change Example**
+Change the MTU of three ports:
 
 ```ros
 /interface/ethernet/switch/set 0 l3-hw-offloading=no
@@ -103,34 +105,33 @@ It is recommended to disable `l3-hw-offloading` while changing the MTU/L2MTU val
 /interface/ethernet/switch/set 0 l3-hw-offloading=yes
 ```
 
-### Layer 2 Dependency
+### Layer 2 dependency
 
-Layer 3 hardware processing lies on top of Layer 2 hardware processing. Therefore, L3HW offloading requires L2HW offloading on the underlying interfaces. The latter is enabled by default, but there are some exceptions. For example, MikroTik devices with Marvell Prestera switch support only one hardware bridge. If there are multiple bridges, others are processed by the CPU and are not subject to L3HW.
+Layer 3 hardware processing works on top of Layer 2 hardware processing, so L3HW offloading requires L2HW offloading on the underlying interfaces. L2HW offloading is enabled by default, with some exceptions. For example, MikroTik devices with a Marvell Prestera switch chip support only one hardware bridge. If there are several bridges, the CPU processes the others, and L3HW does not apply to them.
 
-Another example is ACL rules. If a rule redirects traffic to the CPU for software processing, then hardware routing (L3HW) is not triggered:
+Switch rules are another example. If a rule redirects traffic to the CPU for software processing, hardware routing (L3HW) does not take place.
 
-#### ACL rule to disable hardware processing on a specific port
+A switch rule that disables hardware processing on a specific port:
 
 ```ros
-/interface/ethernet/switch/rule/add switch=switch1 ports=ether1 redirect-to-cpu=yes
+/interface/ethernet/switch/rule/add switch=switch1 ports=ether1 \
+    redirect-to-cpu=yes
 ```
 
 :::tip
-It is recommended to turn off L3HW offloading during L2 configuration.
+Turn off L3HW offloading while you change the Layer 2 configuration.
 :::
 
-To make sure that Layer 3 is in sync with Layer 2 on both the software and hardware sides, we recommend disabling L3HW while configuring Layer 2 features. The recommendation applies to the following configuration:
+To keep Layer 3 in sync with Layer 2 in both software and hardware, disable L3HW while you configure Layer 2 features. This applies to:
 
-- Adding/removing/enabling/disabling bridges.
-- Adding/removing switch ports to/from the bridge.
-- Bonding switch ports / removing bonds.
+- Adding, removing, enabling or disabling bridges.
+- Adding switch ports to the bridge or removing them.
+- Bonding switch ports or removing bonds.
 - Changing VLAN settings.
-- Changing MTU/L2MTU on switch ports.
-- Changing ethernet (MAC) addresses.
+- Changing the MTU or L2MTU of switch ports.
+- Changing Ethernet (MAC) addresses.
 
-In short, disable `l3-hw-offloading` while making changes under `/interface/bridge/` and `/interface/vlan/`:
-
-#### Layer 2 Configuration Template
+In short, disable `l3-hw-offloading` while you make changes under `/interface/bridge/` and `/interface/vlan/`. A template for Layer 2 changes:
 
 ```ros
 /interface/ethernet/switch/set 0 l3-hw-offloading=no
@@ -143,35 +144,37 @@ In short, disable `l3-hw-offloading` while making changes under `/interface/brid
 /interface/ethernet/switch/set 0 l3-hw-offloading=yes
 ```
 
-### MAC telnet
+### MAC Telnet
 
-There is a limitation for MAC telnet when L3HW offloading is enabled on **98DX8xxx**, **98DX4xxx,** or **98DX325x** switch chips. Packets from MAC Telnet are dropped and do not reach the CPU, thus access to the device will fail.
+MAC Telnet has a limitation when L3HW offloading is enabled on **98DX8xxx**, **98DX4xxx** or **98DX325x** switch chips: MAC Telnet packets are dropped and do not reach the CPU, so access to the device fails.
 
-If MAC telnet is desired in combination with L3HW, a certain ACL rule can be created to force these packets to the CPU.
+To use MAC Telnet together with L3HW, create a switch rule that sends these packets to the CPU.
 
-For example, if MAC telnet access on sfp-sfpplus1 and sfp-sfpplus2 is needed, you will need to add this ACL rule. It is possible to select even more interfaces with the `ports` setting.
+For example, for MAC Telnet access on sfp-sfpplus1 and sfp-sfpplus2, add this switch rule. Select more interfaces with the `ports` setting if needed.
 
 ```ros
 /interface/ethernet/switch/rule
-add dst-port=20561 ports=sfp-sfpplus1,sfp-sfpplus2 protocol=udp redirect-to-cpu=yes switch=switch1
+add dst-port=20561 ports=sfp-sfpplus1,sfp-sfpplus2 protocol=udp \
+    redirect-to-cpu=yes switch=switch1
 ```
 
-### Inter-VLAN Routing
+### Inter-VLAN routing
 
-Since L3HW depends on L2HW, and L2HW is the one that does VLAN processing, Inter-VLAN *hardware* routing typically requires a hardware bridge underneath. Even if a particular VLAN has only one tagged port member, the port must be a bridge member, and the VLAN interface must be assigned to the bridge.
+L3HW depends on L2HW, and L2HW does the VLAN processing, so inter-VLAN *hardware* routing usually requires a hardware bridge underneath. Even if a VLAN has only one tagged port member, the port must be a bridge member, and the VLAN interface must be created on the bridge.
 
-Devices with Marvell 98DX7xxx series switch chips are an exception — they also support hardware routing between VLAN interfaces created directly on Ethernet switch ports, without a bridge:
+Devices with Marvell 98DX7xxx series switch chips are an exception: they also support hardware routing between VLAN interfaces created directly on Ethernet switch ports, without a bridge:
 
 `/interface/vlan/add interface=ether2 name=vlan20 vlan-id=20`
 
-On all other L3HW devices, do not assign a VLAN interface directly to a switch port — such an interface does not get offloaded and its traffic is routed by the CPU. Assign the VLAN interface to the bridge instead. This way, VLAN configuration gets offloaded to the hardware, and, with L3HW enabled, the traffic is subject to inter-VLAN hardware routing.
+On all other L3HW devices, do not create a VLAN interface directly on a switch port: such an interface is not offloaded, and the CPU routes its traffic. Create the VLAN interface on the bridge instead. The VLAN configuration is then offloaded to the hardware, and with L3HW enabled, the hardware routes the traffic between VLANs.
 
-#### VLAN Configuration Example
+A VLAN configuration example:
 
 ```ros
 /interface/ethernet/switch/set 0 l3-hw-offloading=no
 /interface/bridge/port/add bridge=bridge interface=ether2
-/interface/bridge/vlan/add bridge=bridge tagged=bridge,ether2 vlan-ids=20
+/interface/bridge/vlan/add bridge=bridge tagged=bridge,ether2 \
+    vlan-ids=20
 /interface/vlan/add interface=bridge name=vlan20 vlan-id=20
 /ip/address/add address=192.0.2.1/24 interface=vlan20
 /interface/bridge/set bridge vlan-filtering=yes
@@ -179,73 +182,84 @@ On all other L3HW devices, do not assign a VLAN interface directly to a switch p
 ```
 
 :::info
-For Inter-VLAN routing, the bridge interface must be a tagged member of every routable `/interface/bridge/vlan/` entry.
+For inter-VLAN routing, the bridge interface must be a tagged member of every routable `/interface/bridge/vlan/` entry.
 :::
 
 ### Per-VLAN offloading
 
-It is possible to configure L3HW offloading per individual VLAN interface using the `l3-hw-offloading=yes|no` setting in the `/interface/vlan` menu. This provides finer control over which VLANs (and their related routes) are offloaded to the switch chip, and which are processed by the CPU. It is no longer necessary to disable L3HW on a switch port in order to disable L3HW routing for specific VLANs.
+L3HW offloading can be set for each VLAN interface with the [`l3-hw-offloading`](./docs/cli-reference/interface/vlan/#l3-hw-offloading) setting in the `/interface/vlan` menu. It controls which VLANs (and their routes) the switch chip offloads and which the CPU processes, without disabling L3HW on a switch port.
 
-VLAN interface gets offloaded (receives the H flag) only when ALL the following conditions are met:
+A VLAN interface is offloaded (gets the H flag) only when all of these conditions are met:
 
-- VLAN interface has `l3-hw-offloading=yes`.
-- VLAN interface is created on a hardware-offloaded, vlan-filtering bridge, or, on 98DX7xxx switches, directly on an Ethernet switch port.
-- All involved switch ports have l3-hw-offloading=yes — all member ports of the VLAN for the bridge case, or the parent port for a VLAN interface created directly on a switch port.
+- The VLAN interface has `l3-hw-offloading=yes`.
+- The VLAN interface is created on a hardware-offloaded bridge with VLAN filtering, or, on 98DX7xxx switches, directly on an Ethernet switch port.
+- All involved switch ports have `l3-hw-offloading=yes`: all member ports of the VLAN for a bridge VLAN, or the parent port for a VLAN interface created directly on a switch port.
 
-For inter-VLAN routing, both ingress and egress VLANs must be hw-offloaded, otherwise, packets are sent to the CPU.
+For inter-VLAN routing, both the ingress and the egress VLAN must be offloaded; otherwise, packets are sent to the CPU.
 
 :::info
-If a switch port carries multiple VLANs with different L3HW settings, keep the port's `l3-hw-offloading=yes`.
+If a switch port carries several VLANs with different L3HW settings, keep `l3-hw-offloading=yes` on the port.
 :::
 
-### L3HW MAC Address Range Limitation (DX2000/DX3000 series only)
+### L3HW MAC address range limitation (DX2000/DX3000 series only)
 
-Marvell Prestera DX2000 and DX3000 switch chips have a hardware limitation that allows configuring only the last (least significant) octet of the MAC address for each interface. The other five (most significant) octets are configured globally and, therefore, must be equal for all interfaces (switch ports, bridge, VLANs). In other words, the MAC addresses must be in the format "**XX:XX:XX:XX:XX:??**", where:
+Marvell Prestera DX2000 and DX3000 switch chips have a hardware limitation: only the last (least significant) octet of the MAC address can be set per interface. The other five (most significant) octets are set globally, so they must be the same on all interfaces (switch ports, bridge, VLANs). The MAC addresses must have the format "**XX:XX:XX:XX:XX:??**", where:
 
-- "**XX:XX:XX:XX:XX**" part is common for all interfaces.
-- "**??**" is a variable part.
+- The "**XX:XX:XX:XX:XX**" part is common to all interfaces.
+- "**??**" is the variable part.
 
-**This requirement applies only to Layer 3 (routing).** Layer 2 (bridging) does not use the switch's ethernet addresses. Moreover, it does not apply to bridge ports because they use the bridge's MAC address.
+**This requirement applies only to Layer 3 (routing).** Layer 2 (bridging) does not use the Ethernet addresses of the switch. It also does not apply to bridge ports, because they use the MAC address of the bridge.
 
-The requirement for common five octets applies to:
+The five common octets are required on:
 
 - Standalone switch ports (not bridge members) with hardware routing enabled (`l3-hw-offloading=yes`).
-- Bridge itself.
-- VLAN interfaces (those that use the bridge's MAC address by default).
+- The bridge itself.
+- VLAN interfaces (they use the MAC address of the bridge by default).
 
-## Route Configuration
+## Route configuration
 
----
+### Suppressing HW offload
 
-### Suppressing HW Offload
+By default, all routes are candidates for hardware offloading. To choose which traffic to offload, set **`suppress-hw-offload`** on each route.
 
-By default, all the routes are hardware candidate routes. To further fine-tune which traffic to offload, there is an option for each route to disable/enable **`suppress-hw-offload`**.
-
-For example, if we know that the majority of traffic flows to the network where servers are located, we can enable offloading only to that specific destination:
-
-```ros
-/ip/route/set [find where static && dst-address!="192.168.3.0/24"] suppress-hw-offload=yes
-```
-
-Now only the route to 192.168.3.0/24 has H-flag, indicating that it will be the only one eligible to be selected for HW offloading:
+For example, if most of the traffic goes to the network of the servers, enable offloading only for that destination. Before the change, all static routes have the H flag:
 
 ```ros
 [admin@MikroTik] > /ip/route/print where static
-Flags: A - ACTIVE; s - STATIC, y - COPY; H - HW-OFFLOADED
-Columns: DST-ADDRESS, GATEWAY, DISTANCE
-#     DST-ADDRESS       GATEWAY         D
-0 As  0.0.0.0/0         172.16.2.1      1
-1 As  10.0.0.0/8        10.155.121.254  1
-2 AsH 192.168.3.0/24    172.16.2.1      1
+Flags: A - ACTIVE; s - STATIC; H - HW-OFFLOADED
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#     DST-ADDRESS      GATEWAY         ROUTING-TABLE  DISTANCE
+1 AsH 192.168.3.0/24   192.168.99.254  main                  1
+2 AsH 198.51.100.0/24  192.168.99.254  main                  1
+3 AsH 203.0.113.0/24   192.168.99.254  main                  1
+```
+
+Suppress hardware offloading of all other static routes:
+
+```ros
+/ip/route/set [find where static && dst-address!="192.168.3.0/24"] \
+    suppress-hw-offload=yes
+```
+
+Now only the route to 192.168.3.0/24 has the H flag, so it is the only route that can be selected for hardware offloading:
+
+```ros
+[admin@MikroTik] > /ip/route/print where static
+Flags: A - ACTIVE; s - STATIC; H - HW-OFFLOADED
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#     DST-ADDRESS      GATEWAY         ROUTING-TABLE  DISTANCE
+1 AsH 192.168.3.0/24   192.168.99.254  main                  1
+2 As  198.51.100.0/24  192.168.99.254  main                  1
+3 As  203.0.113.0/24   192.168.99.254  main                  1
 ```
 
 :::danger
-H-flag does not indicate that the route is actually HW offloaded; it indicates only that the route can be selected to be HW offloaded.
+The H flag does not mean that the route is actually offloaded to the hardware; it only means that the route can be selected for hardware offloading.
 :::
 
-### Routing Filters
+### Routing filters
 
-For dynamic routing protocols like OSPF and BGP, it is possible to suppress HW offloading using [routing filters](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering.md). For example, to suppress HW offloading on all OSPF instance routes, use the "**`suppress-hw-offload yes`**" property:
+For dynamic routing protocols such as OSPF and BGP, suppress hardware offloading with [routing filters](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/). For example, to suppress hardware offloading of all routes of an OSPF instance, use the "**`suppress-hw-offload yes`**" property:
 
 ```ros
 /routing/ospf/instance
@@ -254,94 +268,95 @@ set [find name=instance1] in-filter-chain=ospf-input
 add chain="ospf-input" rule="set suppress-hw-offload yes; accept"
 ```
 
-### Offloading Fasttrack Connections
+### Offloading FastTrack connections
 
-Firewall filter rules have the **`hw-offload`** option for Fasttrack, allowing fine-tuning connection offloading. Since the hardware memory for Fasttrack connections is very limited, we can choose what type of connections to offload and, therefore, benefit from near-the-wire-speed traffic. The next example offloads only TCP connections while UDP packets are routed via the CPU and do not occupy HW memory:
+Firewall filter rules have the **`hw-offload`** option for FastTrack, which selects the connections to offload. The hardware memory for FastTrack connections is very limited, so choose which type of connections to offload to get near wire-speed traffic for them. The next example offloads only TCP connections, while the CPU routes UDP packets, and they do not occupy hardware memory:
 
 ```ros
 /ip/firewall/filter
-add action=fasttrack-connection chain=forward connection-state=established,related hw-offload=yes protocol=tcp
-add action=fasttrack-connection chain=forward connection-state=established,related hw-offload=no
+add action=fasttrack-connection chain=forward \
+    connection-state=established,related hw-offload=yes protocol=tcp
+add action=fasttrack-connection chain=forward \
+    connection-state=established,related hw-offload=no
 add action=accept chain=forward connection-state=established,related
 ```
 
-### Stateless Hardware Firewall
+### Stateless hardware firewall
 
-While connection tracking and stateful firewalling can be performed only by the CPU, the hardware can perform stateless firewalling via [switch rules (ACL)](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#switch-rules-acl). The next example prevents (on a hardware level) accessing a MySQL server from ether1, and redirects packets from ether2 and ether3 to the CPU/Firewall:
+Only the CPU can do connection tracking and stateful firewalling, but the hardware can do stateless firewalling with [switch rules (ACL)](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/#switch-rules-acl). The next example blocks access to a MySQL server from ether1 in hardware, and redirects such packets from ether2 and ether3 to the CPU and firewall:
 
 ```ros
 /interface/ethernet/switch/rule
-add switch=switch1 dst-address=10.0.1.2/32 dst-port=3306 ports=ether1 new-dst-ports=""
-add switch=switch1 dst-address=10.0.1.2/32 dst-port=3306 ports=ether2,ether3 redirect-to-cpu=yes
+add switch=switch1 dst-address=10.0.1.2/32 dst-port=3306 ports=ether1 \
+    new-dst-ports=""
+add switch=switch1 dst-address=10.0.1.2/32 dst-port=3306 \
+    ports=ether2,ether3 redirect-to-cpu=yes
 ```
 
-### Switch Rules (ACL) vs. Fasttrack HW Offloading
+### Switch rules (ACL) vs. FastTrack HW offloading
 
-Some firewall rules may be implemented via both [switch rules (ACL)](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#switch-rules-acl) and CPU [Firewall Filter](./docs/firewall-and-quality-of-service/firewall/filter.md) + Fasttrack HW Offloading. Both options grant near-the-wire-speed performance. So the question is which one to use?
+Some firewall rules can be implemented both with [switch rules (ACL)](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/#switch-rules-acl) and with the CPU [firewall filter](./docs/firewall-and-quality-of-service/firewall/filter/) plus FastTrack hardware offloading. Both give near wire-speed performance. Which one to use?
 
-First, [not all devices support Fasttrack HW Offloading](./docs/bridging-and-switching/l3-hardware-offloading.md#l3hw-device-support), and without HW offloading, Firewall Filter uses only software routing, which is dramatically slower than its hardware counterpart. Second, even if Fasttrack HW Offloading is an option, a rule of thumb is:
+First, [not all devices support FastTrack hardware offloading](./docs/bridging-and-switching/l3-hardware-offloading/#l3hw-device-support), and without hardware offloading, the firewall filter uses only software routing, which is dramatically slower than hardware routing. Second, even where FastTrack hardware offloading is available, the rule of thumb is:
 
 :::tip
-Always use Switch Rules (ACL), if possible.
+Always use switch rules (ACL), if possible.
 :::
 
-Switch rules share the hardware memory with Fasttrack connections. However, hardware resources are allocated for each Fasttrack connection while a single ACL rule can match multiple connections. For example, if you have a guest WiFi network connected to sfp-sfpplus1 VLAN 10 and you don't want it to access your internal network, simply create an ACL rule:
+Switch rules share the hardware memory with FastTrack connections. However, each FastTrack connection takes hardware resources, while a single switch rule can match many connections. For example, if a guest Wi-Fi network is connected to sfp-sfpplus1 VLAN 10 and must not reach your internal network, create a switch rule:
 
 ```ros
 /interface/ethernet/switch/rule
-add switch=switch1 ports=sfp-sfpplus1 vlan-id=10 dst-address=10.0.0.0/8 new-dst-ports=""
+add switch=switch1 ports=sfp-sfpplus1 vlan-id=10 \
+    dst-address=10.0.0.0/8 new-dst-ports=""
 ```
 
-The matched packets will be dropped on the hardware level. It is much better than letting *all* guest packets go to the CPU for Firewall filtering.
+The hardware drops the matched packets. This is much better than sending *all* guest packets to the CPU for firewall filtering.
 
-Of course, ACL rules cannot match everything. For instance, ACL rules cannot filter connection states: accept established, drop others. That is where Fasttrack HW Offloading gets into action - redirect the packets to the CPU by default for firewall filtering, then offload the established Fasttrack connections. However, disabling `l3-hw-offloading` for the entire switch or port is not the only option.
+Switch rules cannot match everything. For example, they cannot filter by connection state (accept established, drop others). That is where FastTrack hardware offloading helps: packets go to the CPU for firewall filtering by default, and the established FastTrack connections are offloaded. To send traffic to the CPU, you do not have to disable `l3-hw-offloading` on the whole switch or port.
 
 :::info
-Define ACL rules with `redirect-to-cpu=yes` instead of setting `l3-hw-offloading=no` on the switch port for narrowing down the traffic that goes to the CPU.
+To narrow down the traffic that goes to the CPU, define switch rules with `redirect-to-cpu=yes` instead of setting `l3-hw-offloading=no` on the switch port.
 :::
 
-### Hardware-Offloaded VRF
+### Hardware-offloaded VRF
 
-Hardware-offloaded VRF is supported on [98DX8xxx, 98DX4xxx, 98DX325x, 98CX8410](./docs/bridging-and-switching/l3-hardware-offloading/#ccr2xxx-crs3xx-crs5xx-switch-98dx8xxx-and-98dx4xxx-series) and [98DX7xxx](./docs/bridging-and-switching/l3-hardware-offloading/#crs8xx-switch-98dx7xxx-series) switch chips. It is not supported on [98DX3xxx and 98DX2xxx](./docs/bridging-and-switching/l3-hardware-offloading/#crs3xx-switch-98dx3xxx-and-98dx2xxx-series) series.
+Hardware-offloaded VRF is supported on [98DX8xxx, 98DX4xxx, 98DX325x, 98CX8410](./docs/bridging-and-switching/l3-hardware-offloading/#ccr2xxx-crs3xx-crs5xx-switch-98dx8xxx-and-98dx4xxx-series) and [98DX7xxx](./docs/bridging-and-switching/l3-hardware-offloading/#crs8xx-switch-98dx7xxx-series) switch chips. It is not supported on the [98DX3xxx and 98DX2xxx](./docs/bridging-and-switching/l3-hardware-offloading/#crs3xx-switch-98dx3xxx-and-98dx2xxx-series) series.
 
-If routes are in a VRF and the egress interface is L3HW-capable the switch chip will route the packet. You can associate any L3HW-capable interface (Ethernet, bonding, bridge, VLAN) with a VRF. Always associate the master interface with the VRF, not an interface marked with the `S` (slave) flag, such as a bridge or bonding port. Fasttrack and NAT offloading are limited to the `main` routing table. VXLAN-VRF offload is supported on switches that run the [switch-marvell package](./docs/getting-started/installation-and-upgrade/packages.md#extra-packages); on other switch chips, keep VXLAN underlays in `main` unless the device support matrix explicitly lists VXLAN-VRF support.
+If routes are in a VRF and the egress interface is L3HW-capable, the switch chip routes the packet. Any L3HW-capable interface (Ethernet, bonding, bridge, VLAN) can be added to a VRF. Always add the master interface to the VRF, not an interface with the `S` (slave) flag, such as a bridge or bonding port. FastTrack and NAT offloading work only in the `main` routing table. VXLAN-VRF offload is supported on switches that run the [switch-marvell package](./docs/getting-started/installation-and-upgrade/packages/#extra-packages); on other switch chips, keep VXLAN underlays in `main` unless the device support matrix explicitly lists VXLAN-VRF support.
 
 VRFs are configured under `/ip/vrf`. For more details, see the [VRF](./docs/user-guides/routing-and-networking-protocols/vrf/) manual.
 
-98DX8208, 98DX8212, 98DX8332, 98DX3257, 98DX3255 support up to 512 VRF tables. All other supported switch chips support up to 1024.
+The 98DX8208, 98DX8212, 98DX8332, 98DX3257 and 98DX3255 switch chips support up to 512 VRF tables. All other supported switch chips support up to 1024.
 
-#### VRF Assignment via ACL
+#### VRF assignment with switch rules
 
-L3HW supports assigning VRF to ingress traffic using ACL switch rules. The `new-vrf` option in `/interface/ethernet/switch/rule` allows directing matched packets into a specific VRF table.
+L3HW can assign ingress traffic to a VRF with switch rules. The [`new-vrf`](./docs/cli-reference/interface/ethernet/switch/rule/#new-vrf) option in `/interface/ethernet/switch/rule` sends the matched packets to a specific VRF table.
 
-On VRF-unaware switches (98DX3xxx and 98DX2xxx series), setting `new-vrf` to anything other than `main` will result in `redirect-to-cpu=yes`.
+On VRF-unaware switches (98DX3xxx and 98DX2xxx series), setting `new-vrf` to anything other than `main` results in `redirect-to-cpu=yes`.
 
-For more details on ACL rules, see [Switch Rules (ACL)](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#switch-rules-acl).
+For more about switch rules, see [Switch rules (ACL)](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/#switch-rules-acl).
 
-## Configuration Examples
+## Configuration examples
 
----
+### Inter-VLAN routing with the upstream port behind firewall and NAT
 
-### Inter-VLAN Routing with Upstream Port Behind Firewall/NAT
+This example gets near wire-speed inter-VLAN routing while the firewall and NAT keep working on the upstream port. FastTrack connections to the upstream port are offloaded to the hardware too, which brings their speed close to wire speed. The hardware routes all inter-VLAN traffic: it does not enter the CPU and firewall, so it does not occupy the hardware memory of FastTrack connections.
 
-This example demonstrates how to benefit from near-to-wire-speed inter-VLAN routing while keeping Firewall and NAT running on the upstream port. Moreover, Fasttrack connections to the upstream port get offloaded to hardware as well, boosting the traffic speed close to wire-level. Inter-VLAN traffic is fully routed by the hardware, not entering the CPU/Firewall, and, therefore, not occupying the hardware memory of Fasttrack connections.
-
-We use the **CRS317-1G-16S+** model with the following setup:
+The example uses a **CRS317-1G-16S+** with this setup:
 
 - sfp1-sfp4 - bridged ports, VLAN ID 20, untagged.
 - sfp5-sfp8 - bridged ports, VLAN ID 30, untagged.
 - sfp16 - the upstream port.
 - ether1 - management port.
 
-Set up interface lists for easy access:
-
-### Interface Lists
+Set up interface lists for easier configuration:
 
 ```ros
 /interface/list
 add name=LAN
 add name=WAN
-add name=MGMT 
+add name=MGMT
 
 /interface/list/member
 add interface=sfp-sfpplus1 list=LAN
@@ -353,10 +368,10 @@ add interface=sfp-sfpplus6 list=LAN
 add interface=sfp-sfpplus7 list=LAN
 add interface=sfp-sfpplus8 list=LAN
 add interface=sfp-sfpplus16 list=WAN
-add interface=ether1 list=MGMT 
+add interface=ether1 list=MGMT
 ```
 
-### Bridge Setup
+Set up the bridge:
 
 ```ros
 /interface/bridge
@@ -373,13 +388,13 @@ add bridge=bridge interface=sfp-sfpplus7 pvid=30
 add bridge=bridge interface=sfp-sfpplus8 pvid=30
 
 /interface/bridge/vlan
-add bridge=bridge tagged=bridge untagged=sfp-sfpplus1,sfp-sfpplus2,sfp-sfpplus3,sfp-sfpplus4 vlan-ids=20
-add bridge=bridge tagged=bridge untagged=sfp-sfpplus5,sfp-sfpplus6,sfp-sfpplus7,sfp-sfpplus8 vlan-ids=30
+add bridge=bridge tagged=bridge vlan-ids=20 \
+    untagged=sfp-sfpplus1,sfp-sfpplus2,sfp-sfpplus3,sfp-sfpplus4
+add bridge=bridge tagged=bridge vlan-ids=30 \
+    untagged=sfp-sfpplus5,sfp-sfpplus6,sfp-sfpplus7,sfp-sfpplus8
 ```
 
-Routing requires dedicated VLAN interfaces. For standard L2 VLAN bridging (without inter-VLAN routing), the next step can be omitted.
-
-#### VLAN Interface Setup for Routing
+Routing requires dedicated VLAN interfaces. For plain L2 VLAN bridging (without inter-VLAN routing), skip the next step. Create the VLAN interfaces for routing:
 
 ```ros
 /interface/vlan
@@ -391,9 +406,7 @@ add address=192.168.20.17/24 interface=vlan20 network=192.168.20.0
 add address=192.168.30.17/24 interface=vlan30 network=192.168.30.0
 ```
 
-Configure management and upstream ports, a basic firewall, NAT, and enable hardware offloading of Fasttrack connections:
-
-#### Firewall Setup
+Configure the management and upstream ports, a basic firewall and NAT, and enable hardware offloading of FastTrack connections:
 
 ```ros
 /ip/address
@@ -404,26 +417,40 @@ add address=10.0.0.17/24 interface=sfp-sfpplus16
 add gateway=10.0.0.1
 
 /ip/firewall/filter
-add action=fasttrack-connection chain=forward connection-state=established,related hw-offload=yes
-add action=accept chain=forward connection-state=established,related
+add chain=input action=accept connection-state=established,related
+add chain=input action=accept protocol=icmp
+add chain=input action=drop in-interface-list=WAN \
+    comment="drop access to the router from WAN"
+add chain=forward action=fasttrack-connection \
+    connection-state=established,related hw-offload=yes
+add chain=forward action=accept connection-state=established,related
+add chain=forward action=drop connection-state=invalid
+add chain=forward action=drop connection-state=new \
+    connection-nat-state=!dstnat in-interface-list=WAN \
+    comment="drop new connections from WAN"
+add chain=forward action=drop connection-state=new \
+    out-interface-list=MGMT comment="drop access to the management port"
 
 /ip/firewall/nat
 add action=masquerade chain=srcnat out-interface-list=WAN
 ```
 
-At this moment, all routing still is performed by the CPU. Enable hardware routing on the switch chip:
+The last filter rule keeps the VLANs away from the network of the management port. The VLANs can still open connections to the router itself: add `input` rules if they must not.
 
-#### Enable Layer 3 Hardware Offloading
+At this point, the CPU still does all routing. Enable hardware routing on the switch chip:
 
 ```ros
 # Enable full hardware routing on LAN ports
-:foreach i in=[/interface/list/member/find where list=LAN] do={ 
-    /interface/ethernet/switch/port/set [/interface/list/member/get $i interface] l3-hw-offloading=yes 
-} 
+:foreach i in=[/interface/list/member/find where list=LAN] do={
+    /interface/ethernet/switch/port/set \
+        [/interface/list/member/get $i interface] l3-hw-offloading=yes
+}
 
 # Disable full hardware routing on WAN or Management ports
-:foreach i in=[/interface/list/member/find where list=WAN or list=MGMT] do={ 
-    /interface/ethernet/switch/port/set [/interface/list/member/get $i interface] l3-hw-offloading=no 
+:foreach i in=[/interface/list/member/find \
+        where list=WAN or list=MGMT] do={
+    /interface/ethernet/switch/port/set \
+        [/interface/list/member/get $i interface] l3-hw-offloading=no
 }
 
 # Activate Layer 3 Hardware Offloading on the switch chip
@@ -432,15 +459,14 @@ At this moment, all routing still is performed by the CPU. Enable hardware routi
 
 Results:
 
-- Within the same VLAN (e.g., sfp1-sfp4), traffic is forwarded by the hardware on Layer 2 *(L2HW)*.
-- Inter-VLAN traffic (e.g. sfp1-sfp5) is routed by the hardware on Layer 3 *(L3HW).*
-- Traffic from/to the WAN port gets processed by the CPU/Firewall first. Then Fasttrack connections get offloaded to the hardware *(Hardware-Accelerated L4 Stateful Firewall).* NAT applies both on CPU- and HW-processed packets.
-- Traffic to the management port is protected by the Firewall.
+- Within the same VLAN (for example, sfp1-sfp4), the hardware forwards traffic on Layer 2 *(L2HW)*.
+- Between VLANs (for example, sfp1-sfp5), the hardware routes traffic on Layer 3 *(L3HW)*.
+- The CPU and firewall process traffic from and to the WAN port first. Then FastTrack connections are offloaded to the hardware *(hardware-accelerated L4 stateful firewall)*. NAT applies to both CPU-processed and hardware-processed packets.
+- The firewall drops new connections from the WAN port to the router and to the VLANs, and new connections from the VLANs to the network of the management port. It does not see the inter-VLAN traffic that the hardware routes.
 
-## Typical Misconfiguration
+## Typical misconfiguration
 
----
-Below are typical user errors in configuring Layer 3 Hardware Offloading.
+Typical mistakes in Layer 3 hardware offloading configurations:
 
 ### VLAN interface on a switch port or bond
 
@@ -450,50 +476,53 @@ add name=vlan10 vlan-id=10 interface=sfp-sfpplus1
 add name=vlan20 vlan-id=20 interface=bond1
 ```
 
-Due to Layer 2 dependency, on most devices only VLAN interfaces created on a hardware-offloaded, vlan-filtering bridge are capable of L3HW offloading. On 98DX7xxx switches, a VLAN interface created directly on an Ethernet switch port is also offloaded (see [Inter-VLAN Routing](./docs/bridging-and-switching/l3-hardware-offloading/#inter-vlan-routing)). The correct configuration is:
+Because of the Layer 2 dependency, on most devices only VLAN interfaces created on a hardware-offloaded bridge with VLAN filtering can be offloaded. On 98DX7xxx switches, a VLAN interface created directly on an Ethernet switch port is also offloaded (see [Inter-VLAN routing](./docs/bridging-and-switching/l3-hardware-offloading/#inter-vlan-routing)). The correct configuration is:
 
 ```ros
 /interface/bridge/port
-add bridge=bridge1 interface=sfp-sfpplus1 frame-types=admit-only-vlan-tagged
+add bridge=bridge1 interface=sfp-sfpplus1 \
+    frame-types=admit-only-vlan-tagged
 add bridge=bridge1 interface=bond1 frame-types=admit-only-vlan-tagged
- 
+
 /interface/bridge/vlan
 add bridge=bridge1 tagged=bridge1,sfp-sfpplus1 vlan-ids=10
 add bridge=bridge1 tagged=bridge1,bond1 vlan-ids=20
- 
+
 /interface/vlan
 add name=vlan10 vlan-id=10 interface=bridge1
 add name=vlan20 vlan-id=20 interface=bridge1
 ```
 
 :::info
-On devices that do not support offloading VLAN interfaces created directly on Ethernet or bonding interfaces (see [Inter-VLAN Routing](./docs/bridging-and-switching/l3-hardware-offloading/#inter-vlan-routing)), such interfaces are not offloaded and their traffic is routed by the CPU.
+On devices that do not support offloading VLAN interfaces created directly on Ethernet or bonding interfaces (see [Inter-VLAN routing](./docs/bridging-and-switching/l3-hardware-offloading/#inter-vlan-routing)), such interfaces are not offloaded, and the CPU routes their traffic.
 :::
 
 ### Not adding the bridge interface to /interface/bridge/vlan/
 
-For Inter-VLAN routing, the bridge interface itself needs to be added to the tagged members of the given VLANs. In the next example, Inter-VLAN routing works between VLAN 10 and 11, but packets are NOT routed to VLAN 20.
+For inter-VLAN routing, the bridge interface itself must be a tagged member of the VLANs. In the next example, inter-VLAN routing works between VLAN 10 and 11, but packets are NOT routed to VLAN 20.
 
 ```ros
 /interface/bridge/vlan
 add bridge=bridge1 vlan-ids=10 tagged=bridge1,sfp-sfpplus1
-add bridge=bridge1 vlan-ids=11 tagged=bridge1 untagged=sfp-sfpplus2,sfp-sfpplus3 
-add bridge=bridge1 vlan-ids=20 tagged=sfp-sfpplus1 untagged=sfp-sfpplus4,sfp-sfpplus5
+add bridge=bridge1 vlan-ids=11 tagged=bridge1 \
+    untagged=sfp-sfpplus2,sfp-sfpplus3
+add bridge=bridge1 vlan-ids=20 tagged=sfp-sfpplus1 \
+    untagged=sfp-sfpplus4,sfp-sfpplus5
 ```
 
-The above example does not always mean an error. Sometimes, you may want the device to act as a simple L2 switch in some/all VLANs. Just make sure you set such behavior on purpose, not due to a mistake.
+This is not always a mistake: you might want the device to work as a plain L2 switch in some or all VLANs. Make sure that you set it up this way on purpose.
 
 ### Creating multiple bridges
 
-The devices support only one hardware bridge. If there are multiple bridges created, only one gets hardware offloading. While for L2 that means software forwarding for other bridges, in the case of L3HW, multiple bridges may lead to undefined behavior.
+The devices support only one hardware bridge. If several bridges are created, only one gets hardware offloading. For L2, the other bridges are forwarded in software; for L3HW, several bridges can lead to undefined behavior.
 
 :::tip
-Instead of creating multiple bridges, create one and segregate L2 networks with VLAN filtering.
+Instead of creating several bridges, create one and separate the L2 networks with VLAN filtering.
 :::
 
 ### Using ports that do not belong to the switch
 
-Some devices have two switch chips or the management port directly connected to the CPU. For example, **CRS312-4C+8XG** has an **ether9** port connected to a separate switch chip. Trying to add this port to a bridge or involve it in the L3HW setup leads to unexpected results. Leave the management port for management!
+Some devices have two switch chips, or a management port connected directly to the CPU. For example, the **CRS312-4C+8XG** has an **ether9** port connected to a separate switch chip. Adding this port to a bridge or using it in the L3HW setup leads to unexpected results. Use the management port only for management.
 
 ```ros
 [admin@crs312] /interface/ethernet/switch> print
@@ -522,60 +551,60 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 14 switch2-cpu  switch2
 ```
 
-### Relying on Fasttrack HW Offloading too much
+### Relying on FastTrack HW offloading too much
 
-Since Fasttrack HW Offloading offers near-the-wire-speed performance at zero configuration overhead, users are tempted to use it as the default solution. However, the number of HW Fasttrack connections is very limited, leaving the other traffic for the CPU. Try using the hardware routing as much as possible, reduce the CPU traffic to the minimum via switch ACL rules, and then fine-tune which Fasttrack connections to offload with firewall filter rules.
+FastTrack hardware offloading gives near wire-speed performance without extra configuration, so it is tempting to use it as the default solution. However, the number of hardware FastTrack connections is very limited, and the CPU handles the rest of the traffic. Use hardware routing as much as possible, reduce the CPU traffic to a minimum with switch rules, and then choose which FastTrack connections to offload with firewall filter rules.
 
 ### Trying to offload slow-path connections
 
-Using certain configurations (e.g. enabling bridge "**use-ip-firewall**" setting, creating bridge nat/filter rules) or running specific features like sniffer or torch can disable RouterOS [FastPath](./docs/firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path), which will affect the ability to properly FastTrack and HW offload connections. If HW offloaded Fasttrack is required, make sure that there are no settings that disable the FastPath and verify that connections are getting the "H" flag or use the L3HW [monitor](./docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md) command to see the number of HW offloaded connections.
+Some configurations (for example, the bridge "**use-ip-firewall**" setting or bridge NAT and filter rules) and some features, such as the sniffer or Torch, disable RouterOS [FastPath](./docs/firewall-and-quality-of-service/packet-flow-in-routeros/#fast-path). Connections can then not be FastTracked and offloaded properly. If you need hardware-offloaded FastTrack, make sure that no setting disables FastPath, and check that connections get the "H" flag, or use the L3HW [monitor](./docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor/) command to see the number of offloaded connections.
 
-## L3HW Feature Support
+## L3HW feature support
 
 - **HW** - The feature is supported and offloaded to the hardware.
 - **CPU** - The feature is supported but performed by software (CPU).
 - **N/A** - The feature is not available together with L3HW. Layer 3 hardware offloading must be completely disabled (**switch** `l3-hw-offloading=no`) to make this feature work.
 - **FW** - The feature requires `l3-hw-offloading=no` for a given **switch port**. On the **switch** level, `l3-hw-offloading=yes`.
 
-| Feature | Support | Comments | Release |
-| :-- | :-- | :-- | :-- |
-| IPv4 Unicast Routing | **HW** |  | 7.1 |
-| IPv6 Unicast Routing | **HW** | `/interface/ethernet/switch/l3hw-settings/set ipv6-hw=yes` | 7.6 |
-| IPv4 Multicast Routing | **CPU** |  |  |
-| IPv6 Multicast Routing | **CPU** |  |  |
-| ECMP | **HW** | Multipath routing. L3HW uses the switch chip's own ECMP hash mask, which includes L4 ports for TCP/UDP; the configured hash policy is ignored for hardware-forwarded ECMP. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](./docs/firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) applies the `l4` policy to IPv4 and IPv6 traffic and does not read inner headers, so the `l3-inner` policy does not provide per-flow distribution for FastPath-cached traffic. An ECMP group is offloaded only when every path in it can be offloaded: if any nexthop is reached via a switch port with `l3-hw-offloading=no`, the whole group is routed by the CPU, so that hardware and software hashing cannot split the same flow differently. | 7.1 |
-| Blackholes | **HW** | `/ip/route/add dst-address=10.0.99.0/24 blackhole` | 7.1 |
-| `gateway=<interface_name>` | **CPU/HW** | `/ip/route/add dst-address=10.0.0.0/24 gateway=ether1` This works only for directly connected networks. Since HW does not know how to send ARP requests, CPU sends an ARP request and waits for a reply to find out the DST MAC address on the first received packet of the connection that matches a DST IP address. After DST MAC is determined, HW entry is added and all further packets will be processed by the switch chip. | 7.1 |
-| Bridge | **HW** | Routing from/to [hardware-offloaded bridge](./docs/bridging-and-switching/#bridge-hardware-offloading) interface. | 7.1 |
-| VLAN | **HW** | Routing between VLAN interfaces that are created on hardware-offloaded bridge interface with [vlan-filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering). On [98DX7xxx](./docs/bridging-and-switching/l3-hardware-offloading/#crs8xx-switch-98dx7xxx-series) switches, also between VLAN interfaces created directly on Ethernet switch ports. `/interface/vlan` | 7.1 |
-| Bonding | **HW** | Routing between bonding interfaces. `/interface/bonding` Only `802.3ad` and `balance-xor` bonding modes are hardware offloaded. | 7.1 |
-| IPv4 Firewall | **FW** | Users must choose either HW-accelerated routing or firewall. Firewall rules get processed by the CPU. ***Fasttrack*** connections get offloaded to HW. | 7.1 |
-| IPv4 NAT | **FW** | NAT rules applied to the offloaded ***Fasttrack*** connections get processed by HW too. | 7.1 |
-| MLAG | **N/A** |  |  |
-| VRF | **HW** | [Hardware-offloaded VRF](./docs/bridging-and-switching/l3-hardware-offloading/#hardware-offloaded-vrf). |  |
-| VRRP | **HW** | Only a VRRP instance in the master state is offloaded. Not supported on 98DX3236, 98DX224S, 98DX226S and 98DX2528 switches. |  |
-| Traffic-Flow | **N/A** | L3HW offloaded traffic is not reported through [Traffic Flow](./docs/diagnostics-monitoring-and-troubleshooting/traffic-flow.md). |  |
-| VXLAN | **HW** | Support for hardware-offloaded [VXLAN](./docs/bridging-and-switching/vxlan/) data plane, encapsulation and decapsulation, including static one-to-one untagged VLAN-to-VNI mappings and tagged VLAN-aware mappings within a VLAN-filtering bridge.  **Underlay (routing encapsulated VXLAN packets):**  1. VTEPs are not supported over ECMP  2. VTEPs are not supported over bond, bridge, VLAN interfaces (only stand-alone routed Ethernet interfaces are supported)  3. VTEPs are not supported over multicast  4. VXLAN-VRF offload is supported on switches that run the [switch-marvell package](./docs/getting-started/installation-and-upgrade/packages.md#extra-packages). On other switch chips, keep VTEPs in `main` unless the device support matrix explicitly lists VXLAN-VRF support  5. VTEPs are not supported with IPv6  **Overlay (forwarding between Ethernet and VXLAN):**  1. Tagged VLAN-aware mappings are supported  2. Routing between different VXLAN VNIs is not supported  3. VTEPs are isolated, and there is no mechanism to control "horizon" between them.  4. Bridged VXLAN interfaces do not support IGMP snooping. When snooping is enabled, MDB entries on VXLAN are not offloaded, and multicast traffic gets restricted between Ethernet and VXLAN.  5. Bridged VXLAN interfaces are not supported by MLAG. `/interface/vxlan` |  |
-| MTU | **HW** | The hardware supports up to 8 MTU profiles. | 7.1 |
-| QinQ Routing | **CPU** | Stacked routable VLAN interfaces will lose L3HW offloading, while routable VLAN interfaces created directly on the bridge interface can still use HW offloading. |  |
-| IPv4 routes with IPv6 nexthops or vice versa | **N/A** |  |  |
+| Feature | Support | Comments |
+| :-- | :-- | :-- |
+| IPv4 Unicast Routing | **HW** |  |
+| IPv6 Unicast Routing | **HW** | `/interface/ethernet/switch/l3hw-settings/set ipv6-hw=yes` |
+| IPv4 Multicast Routing | **CPU** |  |
+| IPv6 Multicast Routing | **CPU** |  |
+| ECMP | **HW** | Multipath routing. L3HW uses the switch chip's own ECMP hash mask, which includes L4 ports for TCP/UDP; the configured hash policy is ignored for hardware-forwarded ECMP. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](./docs/firewall-and-quality-of-service/packet-flow-in-routeros/#fast-path) applies the `l4` policy to IPv4 and IPv6 traffic and does not read inner headers, so the `l3-inner` policy does not provide per-flow distribution for FastPath-cached traffic. An ECMP group is offloaded only when every path in it can be offloaded: if any nexthop is reached through a switch port with `l3-hw-offloading=no`, the whole group is routed by the CPU, so that hardware and software hashing cannot split the same flow differently. |
+| Blackholes | **HW** | `/ip/route/add dst-address=10.0.99.0/24 blackhole` |
+| `gateway=<interface_name>` | **CPU/HW** | `/ip/route/add dst-address=10.0.0.0/24 gateway=ether1` This works only for directly connected networks. Since HW does not know how to send ARP requests, CPU sends an ARP request and waits for a reply to find out the DST MAC address on the first received packet of the connection that matches a DST IP address. After DST MAC is determined, HW entry is added and all further packets will be processed by the switch chip. |
+| Bridge | **HW** | Routing from/to [hardware-offloaded bridge](./docs/bridging-and-switching/#bridge-hardware-offloading) interface. |
+| VLAN | **HW** | Routing between VLAN interfaces that are created on hardware-offloaded bridge interface with [vlan-filtering](./docs/bridging-and-switching/#bridge-vlan-filtering). On [98DX7xxx](./docs/bridging-and-switching/l3-hardware-offloading/#crs8xx-switch-98dx7xxx-series) switches, also between VLAN interfaces created directly on Ethernet switch ports. `/interface/vlan` |
+| Bonding | **HW** | Routing between bonding interfaces. `/interface/bonding` Only `802.3ad` and `balance-xor` bonding modes are hardware offloaded. |
+| IPv4 Firewall | **FW** | Users must choose either HW-accelerated routing or firewall. Firewall rules get processed by the CPU. ***FastTrack*** connections get offloaded to HW. |
+| IPv4 NAT | **FW** | NAT rules applied to the offloaded ***FastTrack*** connections get processed by HW too. |
+| MLAG | **N/A** |  |
+| VRF | **HW** | [Hardware-offloaded VRF](./docs/bridging-and-switching/l3-hardware-offloading/#hardware-offloaded-vrf). |
+| VRRP | **HW** | Only a VRRP instance in the master state is offloaded. Not supported on 98DX3236, 98DX224S, 98DX226S and 98DX2528 switches. |
+| Traffic-Flow | **N/A** | L3HW offloaded traffic is not reported through [Traffic Flow](./docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/). |
+| VXLAN | **HW** | Support for hardware-offloaded [VXLAN](./docs/bridging-and-switching/vxlan/) data plane, encapsulation and decapsulation, including static one-to-one untagged VLAN-to-VNI mappings and tagged VLAN-aware mappings within a VLAN-filtering bridge.  **Underlay (routing encapsulated VXLAN packets):**  1. VTEPs are not supported over ECMP  2. VTEPs are not supported over bond, bridge, VLAN interfaces (only stand-alone routed Ethernet interfaces are supported)  3. VTEPs are not supported over multicast  4. VXLAN-VRF offload is supported on switches that run the [switch-marvell package](./docs/getting-started/installation-and-upgrade/packages/#extra-packages). On other switch chips, keep VTEPs in `main` unless the device support matrix explicitly lists VXLAN-VRF support  5. VTEPs are not supported with IPv6  **Overlay (forwarding between Ethernet and VXLAN):**  1. Tagged VLAN-aware mappings are supported  2. Routing between different VXLAN VNIs is not supported  3. VTEPs are isolated, and there is no mechanism to control "horizon" between them.  4. Bridged VXLAN interfaces do not support IGMP snooping. When snooping is enabled, MDB entries on VXLAN are not offloaded, and multicast traffic gets restricted between Ethernet and VXLAN.  5. Bridged VXLAN interfaces are not supported by MLAG. `/interface/vxlan` |
+| MTU | **HW** | The hardware supports up to 8 MTU profiles. |
+| QinQ Routing | **CPU** | Stacked routable VLAN interfaces will lose L3HW offloading, while routable VLAN interfaces created directly on the bridge interface can still use HW offloading. |
+| IPv4 routes with IPv6 nexthops or vice versa | **N/A** |  |
 
 :::warning
 Mixing hardware-forwarded and FastTrack/CPU-forwarded packets of the same flow can select different ECMP nexthops, causing asymmetric routing and connection resets.
 :::
 
-## L3HW Device Support
+## L3HW device support
 
-Only the devices listed in the table below support L3 HW Offloading.
+Only the devices listed below support L3 hardware offloading.
 
-### CRS3xx: Switch 98DX3xxx and 98DX2xxx Series
+### CRS3xx: switch 98DX3xxx and 98DX2xxx series
 
-The devices below are based on Marvell 98DX224S, 98DX226S, 98DX2528, or 98DX3236 switch chip models. The 98DX3255 and 98DX3257 models are exceptions, which have a feature set of the 98DX8xxx rather than the 98DX3xxx series.
+The devices below are based on the Marvell 98DX224S, 98DX226S, 98DX2528 or 98DX3236 switch chips. The 98DX3255 and 98DX3257 are exceptions: they have the feature set of the 98DX8xxx series rather than of the 98DX3xxx series.
 
 :::warning
-These devices are missing several features that other switch models support:
+These devices lack several features that other switch models support:
 
-- Fasttrack and NAT connection offloading
+- FastTrack and NAT connection offloading
 - per-VLAN packet and byte counters
 - VXLAN offloading
 - VRRP offloading
@@ -590,23 +619,21 @@ These devices are missing several features that other switch models support:
 | **98DX224S** | CRS318-1Fi-15Fr-2S-OUT (netPower 15FR) | 13312 | 3328 | 4K | 8 |
 | **98DX2528** | CRS304-4XG-IN | 13312 | 3328 | 4K | 8 |
 
----
-
-<sup>1</sup> Since the total number of routes that can be offloaded is limited, prefixes with higher netmask are preferred to be forwarded by hardware (e.g., /32, /30, /29, etc.). Any other prefixes that do not fit in the HW table will be processed by the CPU. Directly connected hosts are offloaded as /32 (IPv4) or /128 (IPv6) route prefixes. The number of hosts is also limited by max-neighbor-entries in [IP Settings](./docs/cli-reference/ip/settings.md) / [IPv6 Settings](./docs/cli-reference/ipv6/settings.md).  
+<sup>1</sup> Since the total number of routes that can be offloaded is limited, the hardware prefers prefixes with a longer netmask (for example /32, /30, /29). The CPU processes the prefixes that do not fit into the hardware table. Directly connected hosts are offloaded as /32 (IPv4) or /128 (IPv6) route prefixes. The number of hosts is also limited by max-neighbor-entries in [IP Settings](./docs/cli-reference/ip/settings/) / [IPv6 Settings](./docs/cli-reference/ipv6/settings/).  
 <sup>2</sup> IPv4 and IPv6 routing tables share the same hardware memory.  
 <sup>3</sup> If a route has more paths than the hardware ECMP limit (X), only the first X paths get offloaded.
 
 #### Partial offloading
 
-In the case of **98DX3xxx**, **98DX2xxx** switch chip series, it is quite simple: one RouterOS route entry (/ip/route/) reflects into one HW IPv4 route prefix entry. Connected hosts (/32 routes) also occupy the same table. As long as the total number of routes ("/ip/route/print count-only") + connected host count ("/ip/arp/print count-only where status=reachable or status=stale"), does not exceed **13312 (13k)**, everything gets offloaded. Exceeding the number, routes with *shorter* prefixes stay on the CPU.
+On the **98DX3xxx** and **98DX2xxx** switch chip series, it is simple: one RouterOS route entry (`/ip/route/`) becomes one hardware IPv4 route prefix entry. Connected hosts (/32 routes) use the same table. As long as the number of routes (`/ip/route/print count-only`) plus the number of connected hosts (`/ip/arp/print count-only where status=reachable or status=stale`) does not exceed **13312 (13k)**, everything is offloaded. Above that number, routes with *shorter* prefixes stay on the CPU.
 
-### CCR2xxx, CRS3xx, CRS5xx: Switch 98DX8xxx and 98DX4xxx Series
+### CCR2xxx, CRS3xx, CRS5xx: switch 98DX8xxx and 98DX4xxx series
 
-The devices below are based on **Marvell 98DX8xxx**, **98DX4xxx** switch chips, or **98DX325x** model.
+The devices below are based on the **Marvell 98DX8xxx** or **98DX4xxx** switch chips, or on the **98DX325x**.
 
 <WideTable>
 
-| Switch Chip | Models | IPv4 Routes <sup>1</sup> | IPv4 Hosts <sup>5</sup> | IPv6 Routes <sup>1</sup> | IPv6 Hosts <sup>5</sup> | Nexthops | IPv4 Fasttrack connections <sup>2, 3, 4</sup> | IPv4 NAT entries <sup>2, 4</sup> | IPv4 Fasttrack/NAT, VXLAN offloading Per-VLAN packet/byte counters |
+| Switch Chip | Models | IPv4 Routes <sup>1</sup> | IPv4 Hosts <sup>5</sup> | IPv6 Routes <sup>1</sup> | IPv6 Hosts <sup>5</sup> | Nexthops | IPv4 FastTrack connections <sup>2, 3, 4</sup> | IPv4 NAT entries <sup>2, 4</sup> | IPv4 FastTrack/NAT, VXLAN offloading Per-VLAN packet/byte counters |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **98DX8208** | CRS309-1G-8S+IN | up to 36K | up to 16K | up to 6K | up to 12K | 8K | 4.5K | 3.9K | + |
 | **98DX8212** | CRS312-4C+8XG-RM | up to 36K | up to 16K | up to 6K | up to 12K | 8K | 2.25K | 2.25K | + |
@@ -620,20 +647,20 @@ The devices below are based on **Marvell 98DX8xxx**, **98DX4xxx** switch chips, 
 
 </WideTable>
 
-<sup>1</sup> Depends on the complexity of the routing table. Whole-byte IP prefixes (/8, /16, /24, etc.) occupy less HW space than others (e.g., /22). When the Routing HW table gets full, only routes with longer subnet prefixes are offloaded (/30, /29, /28, etc.) while the CPU processes the shorter prefixes. Users can fine-tune what routes to offload via routing filters (for dynamic routes) or suppressing hardware offload per switch port, static route or VLAN. IPv4 and IPv6 routing tables share the same hardware memory.  
-<sup>2</sup> When the HW limit of Fasttrack or NAT entries is reached, other connections will fall back to the CPU. MikroTik's smart connection offload algorithm ensures that the connections with the most traffic are offloaded to the hardware.  
-<sup>3</sup> Fasttrack connections share the same HW memory with ACL rules. Depending on the complexity, one ACL rule may occupy the memory of 3-6 Fasttrack connections.  
-<sup>4</sup> If a Fasttrack connection requires Network Address Translation, a hardware NAT entry is created. The hardware supports both SRCNAT and DSTNAT.  
-<sup>5</sup> DX4000/DX8000 switch chips store directly connected hosts, IPv4 /32, and IPv6 /128 route entries in the FDB table rather than the routing table. The HW memory is shared between regular FDB L2 entries (MAC), IPv4, and IPv6 addresses. The number of hosts is also limited by max-neighbor-entries in [IP Settings](./docs/cli-reference/ip/settings.md) / [IPv6 Settings](./docs/cli-reference/ipv6/settings.md).  
+<sup>1</sup> Depends on the complexity of the routing table. Whole-byte IP prefixes (/8, /16, /24 and so on) take less hardware space than others (for example /22). When the hardware routing table is full, only routes with longer subnet prefixes are offloaded (/30, /29, /28 and so on), and the CPU processes the shorter prefixes. Choose which routes to offload with routing filters (for dynamic routes) or suppressing hardware offload per switch port, static route or VLAN. IPv4 and IPv6 routing tables share the same hardware memory.  
+<sup>2</sup> When the HW limit of FastTrack or NAT entries is reached, other connections will fall back to the CPU. MikroTik's smart connection offload algorithm ensures that the connections with the most traffic are offloaded to the hardware.  
+<sup>3</sup> FastTrack connections share the same HW memory with ACL rules. Depending on the complexity, one ACL rule may occupy the memory of 3-6 FastTrack connections.  
+<sup>4</sup> If a FastTrack connection requires Network Address Translation, a hardware NAT entry is created. The hardware supports both SRCNAT and DSTNAT.  
+<sup>5</sup> DX4000/DX8000 switch chips store directly connected hosts, IPv4 /32, and IPv6 /128 route entries in the FDB table rather than the routing table. The HW memory is shared between regular FDB L2 entries (MAC), IPv4, and IPv6 addresses. The number of hosts is also limited by max-neighbor-entries in [IP Settings](./docs/cli-reference/ip/settings/) / [IPv6 Settings](./docs/cli-reference/ipv6/settings/).  
 <sup>6</sup> The switch chip has a feature set of the DX8000 series.
 
 #### Partial offloading
 
-The **98DX8xxx**, **98DX4xxx** have entirely different routing tables. Instead of prefixes, we have to offload route indexes. The entire IPv4 address range (same for IPv6) must be indexed, i.e., 0.0.0.0 - 255.255.255.255. Adding new route entries causes an index rebuild, increasing hardware memory by 0-5 entries depending on the complexity of the routing table. That's why no exact numbers are given. For example, some routing tables containing 240K entries can be fully offloaded to CRS317 HW, while others with 160K entries barely fit. And you will never know until you try.
+The **98DX8xxx** and **98DX4xxx** have entirely different routing tables. Instead of prefixes, route indexes are offloaded. The entire IPv4 address range (and the same for IPv6) must be indexed, 0.0.0.0 - 255.255.255.255. Adding route entries rebuilds the index and uses 0-5 more hardware memory entries, depending on the complexity of the routing table. That is why no exact numbers are given. For example, some routing tables with 240K entries fit completely into the CRS317 hardware, while others with 160K entries barely fit. You only know after you try.
 
-When indexing the entire IP address range (0.0.0.0 - 255.255.255.255), you can offload as many routes as needed, as long as you also have a default route (0.0.0.0/0) using the same next-hop.
+Because the entire IP address range (0.0.0.0 - 255.255.255.255) is indexed, you can offload as many routes as needed, as long as there is also a default route (0.0.0.0/0) with the same next-hop.
 
-For example, on a CCR2216 router around 950k routes with a /30 prefix are created, all using the same next-hop along with a default route. As a result, all routes were offloaded, while the lpm-usage remained minimal.
+For example, on a CCR2216 router, about 950k routes with a /30 prefix were created, all with the same next-hop, together with a default route. All routes were offloaded, and the lpm-usage stayed minimal.
 
 ```routeros
 [admin@MikroTik] > /interface/ethernet/switch/l3hw-settings/advanced/monitor 
@@ -684,7 +711,7 @@ For example, on a CCR2216 router around 950k routes with a /30 prefix are create
                 nat-usage:      0
 ```
 
-However, if there are "gaps" in the address range, such as not using a default route or having multiple next-hops, this consumes HW table. When the routing HW table gets full, only routes with longer subnet prefixes are offloaded (/30, /29, /28, etc.) while the CPU processes the shorter prefixes. Here is what happens when the default route gets disabled or different next-hops are used: only 37k routes with a /30 prefix fit in the HW table. This is the worst-case scenario for the CCR2216.
+However, "gaps" in the address range, such as no default route or several next-hops, use up the hardware table. When the hardware routing table is full, only routes with longer subnet prefixes are offloaded (/30, /29, /28 and so on), and the CPU processes the shorter prefixes. When the default route is disabled or different next-hops are used, only 37k routes with a /30 prefix fit into the hardware table. This is the worst case for the CCR2216:
 
 ```routeros
 [admin@MikroTik] > /interface/ethernet/switch/l3hw-settings/advanced/monitor 
@@ -735,18 +762,18 @@ However, if there are "gaps" in the address range, such as not using a default r
                 nat-usage:      0
 ```
 
-In many cases, the default behavior "offloading only routes with longer subnet prefixes" is not optimal, especially if the ratio of CPU-handled routes to HW-offloaded routes is too high. When this happens, the chances of a packet being hardware-forwarded drop significantly.
+In many cases, the default behavior of offloading only the routes with longer subnet prefixes is not optimal, especially when the CPU handles many more routes than the hardware. The chance that the hardware forwards a packet then drops significantly.
 
-If HW memory is insufficient and partial offloading occurs, a better approach for you as a network administrator would be to offload only the routes that carry the most traffic while keeping less demanding routes on the CPU, and not letting the partial offloading happen.
+If the hardware memory is not enough and partial offloading happens, a better approach is to offload only the routes that carry the most traffic, keep less demanding routes on the CPU, and avoid partial offloading.
 
-Fortunately, there are several ways to manage this. There is per-switch-port and static route suppression, and [filtering dynamic routes using a wide range of attributes](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering.md). One example is to use as-path to filter most demanding prefixes (Google, Meta), while all other routes get L3HW suppressed.
+There are several ways to do this: suppression per switch port and per static route, and [filtering of dynamic routes by a wide range of attributes](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/). For example, use the AS path to select the most demanding prefixes (Google, Meta), and suppress L3HW for all other routes.
 
-### CRS8xx: Switch 98DX7xxx Series
+### CRS8xx: switch 98DX7xxx series
 
-The devices below are based on **Marvell 98DX7xxx** switch chip models.
+The devices below are based on **Marvell 98DX7xxx** switch chips.
 
 :::danger
-The software support for the following features is still in development and not available yet:
+Software support for the following features is not available yet:
 
 - FastTrack and NAT connection offloading
 - VXLAN offloading
@@ -755,14 +782,12 @@ The software support for the following features is still in development and not 
 
 <WideTable>
 
-| Switch Chip | Models | IPv4 Routes <sup>1</sup> | IPv4 Hosts <sup>2</sup> | IPv6 Routes <sup>1</sup> | IPv6 Hosts <sup>2</sup> | Nexthops | IPv4 Fasttrack connections | IPv4 NAT entries | VXLAN offloading | Per-VLAN packet/byte counters |
+| Switch Chip | Models | IPv4 Routes <sup>1</sup> | IPv4 Hosts <sup>2</sup> | IPv6 Routes <sup>1</sup> | IPv6 Hosts <sup>2</sup> | Nexthops | IPv4 FastTrack connections | IPv4 NAT entries | VXLAN offloading | Per-VLAN packet/byte counters |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **98DX7335** | CRS812-8DS-2DQ-2DDQ-RM | up to 240K | up to 64K | up to 40K | up to 48K | 16K | to be announced | to be announced | to be announced | + |
 | **98DX7335** | CRS804-4DDQ-hRM | up to 240K | up to 64K | up to 40K | up to 48K | 16K | to be announced | to be announced | to be announced | + |
 
 </WideTable>
 
----
-
-<sup>1</sup> Depends on the complexity of the routing table. Whole-byte IP prefixes (/8, /16, /24, etc.) occupy less HW space than others (e.g., /22). When the Routing HW table gets full, only routes with longer subnet prefixes are offloaded (/30, /29, /28, etc.) while the CPU processes the shorter prefixes. Users can fine-tune what routes to offload via routing filters (for dynamic routes) or suppressing hardware offload of static routes. IPv4 and IPv6 routing tables share the same hardware memory.  
-<sup>2</sup> 98DX7xxx switch chips store directly connected hosts, IPv4 /32 route entries, and IPv6 /128 route entries in the FDB table rather than the routing table. The HW memory is shared between regular FDB L2 entries (MAC), IPv4 addresses, and IPv6 addresses. The number of hosts is also limited by max-neighbor-entries in [IP Settings](./docs/cli-reference/ip/settings.md) / [IPv6 Settings](./docs/cli-reference/ipv6/settings.md).
+<sup>1</sup> Depends on the complexity of the routing table. Whole-byte IP prefixes (/8, /16, /24 and so on) take less hardware space than others (for example /22). When the hardware routing table is full, only routes with longer subnet prefixes are offloaded (/30, /29, /28 and so on), and the CPU processes the shorter prefixes. Choose which routes to offload with routing filters (for dynamic routes) or suppressing hardware offload of static routes. IPv4 and IPv6 routing tables share the same hardware memory.  
+<sup>2</sup> 98DX7xxx switch chips store directly connected hosts, IPv4 /32 route entries, and IPv6 /128 route entries in the FDB table rather than the routing table. The HW memory is shared between regular FDB L2 entries (MAC), IPv4 addresses, and IPv6 addresses. The number of hosts is also limited by max-neighbor-entries in [IP Settings](./docs/cli-reference/ip/settings/) / [IPv6 Settings](./docs/cli-reference/ipv6/settings/).

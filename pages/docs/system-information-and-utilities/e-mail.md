@@ -6,6 +6,8 @@
 
 The router sends email through an SMTP server: the server of your email provider or your own mail server. Scripts and the [scheduler](./docs/system-information-and-utilities/scheduler/) use it to send alerts, backups and configuration exports, and the [watchdog](./docs/diagnostics-monitoring-and-troubleshooting/watchdog/) uses it to send support output files.
 
+Email is not available when the [device mode](./docs/system-information-and-utilities/device-mode/) is `home`.
+
 The router logs in to the server with AUTH PLAIN. For encryption, it uses TLS from the start of the connection (`tls=yes`) or upgrades a plain connection with STARTTLS (`tls=starttls`). Without TLS, the user name and password cross the network unencrypted, so use TLS with every server that is not on your own network.
 
 ## Configure the SMTP server

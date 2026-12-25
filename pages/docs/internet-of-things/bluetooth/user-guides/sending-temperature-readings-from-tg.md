@@ -54,12 +54,12 @@ Paste in the script below (under **System>Scripts>Add**):
 
 ################################ Configuration ################################
 ## Name of an existing MQTT broker that should be used for publishing
- :local broker "tb"
+ :local broker "tb"
 
 ## MQTT topic where the message should be published
- :local topic "v1/devices/me/telemetry"
+ :local topic "v1/devices/me/telemetry"
 
- # Interface whose MAC should be used as 'Locator ID'
+ # Interface whose MAC should be used as 'Locator ID'
 :local locatorIface "ether1"
 
 ## POSIX regex for filtering advertisement Bluetooth addresses. E.g. "^BC:33:AC"
@@ -78,52 +78,52 @@ Paste in the script below (under **System>Scripts>Add**):
 
 ####The lines below are used for the data conversion from hex to dec###
 
-    :global invertU16 do={
-        :local inverted 0
-        :for idx from=0 to=15 step=1 do={
-            :local mask (1 << $idx)
-            :if ($1 & $mask = 0) do={
-                :set $inverted ($inverted | $mask)
-            }
-        }
-        return $inverted
-    }
+    :global invertU16 do={
+        :local inverted 0
+        :for idx from=0 to=15 step=1 do={
+            :local mask (1 << $idx)
+            :if ($1 & $mask = 0) do={
+                :set $inverted ($inverted | $mask)
+            }
+        }
+        return $inverted
+    }
 
-    :global le16ToHost do={
-        :local lsb [:pick $1 0 2]
-        :local msb [:pick $1 2 4]
+    :global le16ToHost do={
+        :local lsb [:pick $1 0 2]
+        :local msb [:pick $1 2 4]
 
-        :return [:tonum "0x$msb$lsb"]
-    }
-    :local from88 do={
-        :global invertU16
-        :global le16ToHost
-        :local num [$le16ToHost $1]
+        :return [:tonum "0x$msb$lsb"]
+    }
+    :local from88 do={
+        :global invertU16
+        :global le16ToHost
+        :local num [$le16ToHost $1]
 
-        # Handle negative numbers
-        :if ($num & 0x8000) do={
-            :set num (-1 * ([$invertU16 $num] + 1))
-        }
+        # Handle negative numbers
+        :if ($num & 0x8000) do={
+            :set num (-1 * ([$invertU16 $num] + 1))
+        }
 
-        # Convert from 8.8. Scale by 1000 since floating point is not supported
-        :return (($num * 125) / 32)
-    }
+        # Convert from 8.8. Scale by 1000 since floating point is not supported
+        :return (($num * 125) / 32)
+    }
 
 ################################## Bluetooth ##################################
 :put ("[*] Gathering Bluetooth info...")
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # First time this script has been run since booting, need to initialize
+    # persistent variables
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local btProcessingStart [/system clock get time]
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex and \
-        data ~ $advertisingDataRegex and \
-        rssi > $rssiThreshold
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex and \
+        data ~ $advertisingDataRegex and \
+        rssi > $rssiThreshold
 ]
 :local advJson ""
 :local advCount 0
@@ -131,61 +131,61 @@ Paste in the script below (under **System>Scripts>Add**):
 :local lastAdvTimestamp 0
 ## Remove semicolons from MAC/Bluetooth addresses
 :local minimizeMac do={
-    :local minimized
-    :local lastIdx ([:len $address] - 1)
-    :for idx from=0 to=$lastIdx step=1 do={
-        :local char [:pick $address $idx]
-        :if ($char != ":") do={
-            :set $minimized "$minimized$char"
-        }
-    }
-    :return $minimized
+    :local minimized
+    :local lastIdx ([:len $address] - 1)
+    :for idx from=0 to=$lastIdx step=1 do={
+        :local char [:pick $address $idx]
+        :if ($char != ":") do={
+            :set $minimized "$minimized$char"
+        }
+    }
+    :return $minimized
 }
 
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local ts ($adv->"epoch")
-    :local rssi ($adv->"rssi")
-    :local ad ($adv->"data")
-    :local tempf [:pick ($adv->"data") 28 32]
+    :local address ($adv->"address")
+    :local ts ($adv->"epoch")
+    :local rssi ($adv->"rssi")
+    :local ad ($adv->"data")
+    :local tempf [:pick ($adv->"data") 28 32]
 
 #The line below will set temperature in hexadecimal format, like "0x1950"
-    :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
+    :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
 
 #The line below will set temperature in decimal format, like "25313". It is commented with "#", so if you wish to use it instead of the hexadecimal format value, comment the line above and uncomment the line below > remove "#" from the line below and add "#" to the line above.
 
-##    :local temp [$from88 [:pick $ad 28 32]]
+##    :local temp [$from88 [:pick $ad 28 32]]
 
-    :local obj "{\
-        \
-           \"ts\":$ts,\
-           \"values\":{\
-            \"id\":\"$[$minimizeMac address=$address]\",\
-            \"rssi\":\"$rssi\",\
-            \"temp\":\"$temp\",\
-            \"ad\":\"$ad\"\
-            }\
-        }"
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $ts
-    # Ensure that the last object is not terminated by a comma
-    :set $advJson "$advJson$advSeparator$obj"
-    :if ($advSeparator = "") do={
-        :set $advSeparator ","}
+    :local obj "{\
+        \
+           \"ts\":$ts,\
+           \"values\":{\
+            \"id\":\"$[$minimizeMac address=$address]\",\
+            \"rssi\":\"$rssi\",\
+            \"temp\":\"$temp\",\
+            \"ad\":\"$ad\"\
+            }\
+        }"
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $ts
+    # Ensure that the last object is not terminated by a comma
+    :set $advJson "$advJson$advSeparator$obj"
+    :if ($advSeparator = "") do={
+        :set $advSeparator ","}
 }
 
 :if ($advCount > 0) do={
 
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 
 }
 
 :put ("[*] Found $advCount new advertisements \
-    (processing time: $[([/system clock get time] - $btProcessingStart)])")
+    (processing time: $[([/system clock get time] - $btProcessingStart)])")
 
 #################################### MQTT #####################################
 :local message \
-    "[$advJson]"
+    "[$advJson]"
 :log info "$message";
 :put ("[*] Total message size: $[:len $message] bytes")
 :put ("[*] Sending message to MQTT broker...")
@@ -196,13 +196,13 @@ Paste in the script below (under **System>Scripts>Add**):
 **Change the broker's name** that you have chosen for the MQTT broker within the quotation marks (in our example, we called it **tb**):
 
 ```ros
- :local broker "tb"
+ :local broker "tb"
 ```
 
 The default topic used by the ThingsBoard is (you do not have to change it):
 
 ```ros
- :local topic "v1/devices/me/telemetry"
+ :local topic "v1/devices/me/telemetry"
 ```
 
 **Change the MAC address** of the tag that you wish to monitor (in our example, we have the MAC address **2C:C8:1B:4B:BB:0A**):
@@ -214,15 +214,15 @@ The default topic used by the ThingsBoard is (you do not have to change it):
 The lines below will take the payload's 14th and 15th octets and "re-structure" the values from "ABCD" to "CDAB" (per our example from the **Introduction** section, from "**5019**" to "**1950**") → basically structure the message with temperature in **hexadecimal** format:
 
 ```ros
-    :local tempf [:pick ($adv->"data") 28 32]
-    :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
+    :local tempf [:pick ($adv->"data") 28 32]
+    :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
 ```
 
 Your second option is to convert the temperature from **hexadecimal** to **decimal** format using RouterOS (if you want to keep hexadecimal format - ignore this step). This can be achieved by "commenting" (adding `#`) to the previous line (or removing it altogether) and "uncommenting" (removing the `#`) from the upcoming line, like so:
 
 ```ros
-#  :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
-    :local temp [$from88 [:pick $ad 28 32]]
+#  :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
+    :local temp [$from88 [:pick $ad 28 32]]
 ```
 
 Because of the fact that floating point is not supported → every calculation behind a decimal point will be "rounded up" to a whole number. This is why the script will calculate the temperature **scaled by 1000** (multiplied by **1000**) and as a result, the temperature will look like "**25546**" (that would mean 25.546 C). You can add additional scripting to set up a decimal point (but remember that additional manipulations will load the device) and you can also do it on the server itself.
@@ -230,16 +230,16 @@ Because of the fact that floating point is not supported → every calculation b
 The MQTT message that we are posting is structured in the following section (you do not have to change it):
 
 ```ros
-    :local obj "{\
-        \
-           \"ts\":$ts,\
-           \"values\":{\
-            \"id\":\"$[$minimizeMac address=$address]\",\
-            \"rssi\":\"$rssi\",\
-            \"temp\":\"$temp\",\
-            \"ad\":\"$ad\"\
-            }\
-        }"
+    :local obj "{\
+        \
+           \"ts\":$ts,\
+           \"values\":{\
+            \"id\":\"$[$minimizeMac address=$address]\",\
+            \"rssi\":\"$rssi\",\
+            \"temp\":\"$temp\",\
+            \"ad\":\"$ad\"\
+            }\
+        }"
 ```
 
 The message that is structured per the example above will be displayed in JSON (the only real value we are going to focus on are "timestamp"→ "ts" and "temperature"→ "temp", so feel free to remove additional parameters). If the temperature is calculated in **hexadecimal** format, the message would look like this:

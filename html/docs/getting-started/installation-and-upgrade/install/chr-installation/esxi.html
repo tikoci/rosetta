@@ -1,0 +1,29 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/><span>Installation and Upgrade</span></a><li class=breadcrumbs__item><span class=breadcrumbs__link>Install</span><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/installation-and-upgrade/install/chr-installation/><span>CHR: Installation</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>CHR: VMware ESXi Installation</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">CHR: VMware ESXi Installation</h1></header>
+<p>Create the virtual machine as described in <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/>CHR: Installation</a>, with the VMDK image or the OVA
+appliance from the download page, and the network adapters and disk controller from this page.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=supported-network-adapters-and-disk-controllers>Supported network adapters and disk controllers<a href=#supported-network-adapters-and-disk-controllers class=hash-link aria-label="Direct link to Supported network adapters and disk controllers" title="Direct link to Supported network adapters and disk controllers" translate=no>​</a></h2>
+<p>Network adapters:</p>
+<ul>
+<li class="">vmxnet3</li>
+<li class="">E1000</li>
+</ul>
+<p>Disk controllers:</p>
+<ul>
+<li class="">IDE</li>
+<li class="">VMware Paravirtual SCSI</li>
+<li class="">LSI Logic SAS</li>
+<li class="">LSI Logic Parallel</li>
+</ul>
+<p>Prefer vmxnet3 to E1000.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=vlans>VLANs<a href=#vlans class=hash-link aria-label="Direct link to VLANs" title="Direct link to VLANs" translate=no>​</a></h2>
+<p>To use VLAN interfaces on the CHR, enable promiscuous mode in the port group or the virtual switch
+that the virtual machine uses. See the VMware article
+<a href="https://knowledge.broadcom.com/external/article?legacyId=1004099" target=_blank rel="noopener noreferrer" class="">Configuring promiscuous mode on a virtual switch or on specific port group</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=jumbo-frames>Jumbo frames<a href=#jumbo-frames class=hash-link aria-label="Direct link to Jumbo frames" title="Direct link to Jumbo frames" translate=no>​</a></h2>
+<p>ESXi supports MTU values up to 9000 bytes. To use jumbo frames on the CHR, raise the MTU in the
+ESXi network configuration first.</p>
+<p>Only a virtual network adapter added <strong>after</strong> the MTU change supports jumbo frames. An adapter
+added before the change keeps the old MTU: remove it from the virtual machine and add it again.</p>
+<p>In this example, <code>ether1</code> was added after the MTU change and <code>ether2</code> before it:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">[admin@chr-vm] > interface ethernet print</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">Flags: X - disabled, R - running, S - slave</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"> #    NAME           MTU MAC-ADDRESS       ARP</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"> 0 R  ether1        9000 00:0C:29:35:37:5C enabled</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"> 1 R  ether2        1500 00:0C:29:35:37:66 enabled</span><br/></div></code></pre></div></div>
+<p>More hypervisor topics are on <a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting/>CHR: Troubleshooting</a>.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/vmware-esxi/>vmware-esxi</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/mtu/>mtu</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/jumbo-frames/>jumbo-frames</a></ul></div></div></footer></article>

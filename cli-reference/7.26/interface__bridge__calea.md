@@ -1,195 +1,316 @@
 # calea
 
-> RouterOS directory reference for /interface/bridge/calea.
+> Bridge CALEA rules sniff bridged traffic that matches the rule and send it to a capture target. The matchers are the same as in the bridge filter menu.
 
 -----------
 
 ## interface/bridge/calea 
 **Type:** Directory
 
+Bridge CALEA rules sniff bridged traffic that matches the rule and send it to a capture target. The matchers are the same as in the [bridge filter](./docs/cli-reference/interface/bridge/filter/) menu.
+
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="all" typ="switch"></ArgTableRow>
-<ArgTableRow arg="static" typ="switch"></ArgTableRow>
-<ArgTableRow arg="dynamic" typ="switch"></ArgTableRow>
-<ArgTableRow arg="chain" typ="enum (input | forward | output) { input:1, forward:2, output:3 }" mandatory="1"></ArgTableRow>
-<ArgTableRow arg="action" typ="enum (sniff | sniff-pc) { sniff:12, sniff-pc:13 }"></ArgTableRow>
-<ArgTableRow arg="sniff-target" typ="ipAddr"></ArgTableRow>
-<ArgTableRow arg="sniff-target-port" typ="num"></ArgTableRow>
-<ArgTableRow arg="sniff-id" typ="num"></ArgTableRow>
+<ArgTableRow arg="all" typ="switch">Shows all rule entries.</ArgTableRow>
+<ArgTableRow arg="static" typ="switch">Shows only the statically configured rules.</ArgTableRow>
+<ArgTableRow arg="dynamic" typ="switch">Shows only the dynamically created rules.</ArgTableRow>
+<ArgTableRow arg="chain" typ="enum (input | forward | output) { input:1, forward:2, output:3 }" mandatory="1">
+Bridge firewall chain the rule is placed in:
+
+- `input` - Packets destined to the bridge.
+- `forward` - Packets bridged between ports of the same bridge.
+- `output` - Packets sent from the bridge.
+
+</ArgTableRow>
+<ArgTableRow arg="action" typ="enum (sniff | sniff-pc) { sniff:12, sniff-pc:13 }">
+Action to take if a packet is matched by the rule:
+
+- `sniff` - sniff the packet.
+- `sniff-pc` - sniff the packet and send it to the specified Packet Capturer target.
+
+</ArgTableRow>
+<ArgTableRow arg="sniff-target" typ="ipAddr">IP address to send the sniffed packet to.</ArgTableRow>
+<ArgTableRow arg="sniff-target-port" typ="num">Port to send the sniffed packet to.</ArgTableRow>
+<ArgTableRow arg="sniff-id" typ="num">ID of the sniffing session.</ArgTableRow>
 <ArgTableRow arg="in-interface" typ="super { !
 , interface: iface_enum
- }"></ArgTableRow>
+ }">Physical interface (i.e., bridge port) through which the packet is coming in.</ArgTableRow>
 <ArgTableRow arg="in-bridge" typ="super { !
 , interface: iface_enum
- }"></ArgTableRow>
+ }">Bridge interface through which the packet is coming in.</ArgTableRow>
 <ArgTableRow arg="out-interface" typ="super { !
 , interface: iface_enum
- }"></ArgTableRow>
+ }">Interface that the packet is leaving the bridge through.</ArgTableRow>
 <ArgTableRow arg="out-bridge" typ="super { !
 , interface: iface_enum
- }"></ArgTableRow>
+ }">Outgoing bridge interface.</ArgTableRow>
 <ArgTableRow arg="in-interface-list" typ="super { !
 , interface-list: enum
- }"></ArgTableRow>
+ }">Set of interfaces defined in interface list. Works the same as `in-interface`.</ArgTableRow>
 <ArgTableRow arg="out-interface-list" typ="super { !
 , interface-list: enum
- }"></ArgTableRow>
+ }">Set of interfaces defined in [interface list](./docs/cli-reference/interface/list.md). Works the same as `out-interface`.</ArgTableRow>
 <ArgTableRow arg="in-bridge-list" typ="super { !
 , interface-list: enum
- }"></ArgTableRow>
+ }">Set of bridge interfaces defined in interface list. Works the same as `in-bridge`.</ArgTableRow>
 <ArgTableRow arg="out-bridge-list" typ="super { !
 , interface-list: enum
- }"></ArgTableRow>
+ }">Set of bridge interfaces defined in interface list. Works the same as `out-bridge`.</ArgTableRow>
 <ArgTableRow arg="src-mac-address" typ="super { !
 , address: macAddr
 , [mask] /macAddr
- }"></ArgTableRow>
+ }">Source MAC address.</ArgTableRow>
 <ArgTableRow arg="dst-mac-address" typ="super { !
 , address: macAddr
 , [mask] /macAddr
- }"></ArgTableRow>
+ }">Destination MAC address.</ArgTableRow>
 <ArgTableRow arg="mac-protocol" typ="super { !
 , protocol: alt { protocol-name: enum (length) { length:1 }
 , protocol-number: num [ .. 65535]
  }
- }"></ArgTableRow>
+ }">
+Ethernet payload type (MAC-level protocol). To match protocol type for VLAN encapsulated frames (0x8100 or 0x88a8), a vlan-encap property should be used.
+
+- 802.2 - 802.2 Frames (0x0004)
+- arp - Address Resolution Protocol (0x0806)
+- homeplug-av - HomePlug AV MME (0x88E1)
+- ip - Internet Protocol version 4 (0x0800)
+- ipv6 - Internet Protocol Version 6 (0x86DD)
+- ipx - Internetwork Packet Exchange (0x8137)
+- length - Packets with length field (0x0000-0x05DC)
+- lldp - Link Layer Discovery Protocol (0x88CC)
+- loop-protect - Loop Protect Protocol (0x9003)
+- mpls-multicast - MPLS multicast (0x8848)
+- mpls-unicast - MPLS unicast (0x8847)
+- mvrp - Multiple VLAN Registration protocol (0x88F5)
+- packing-compr - Encapsulated packets with compressed IP packing (0x9001)
+- packing-simple - Encapsulated packets with simple IP packing (0x9000)
+- pppoe - PPPoE Session Stage (0x8864)
+- pppoe-discovery - PPPoE Discovery Stage (0x8863)
+- rarp - Reverse Address Resolution Protocol (0x8035)
+- service-vlan - Provider Bridging (IEEE 802.1ad) & Shortest Path Bridging IEEE 802.1aq (0x88A8)
+- vlan - VLAN-tagged frame (IEEE 802.1Q) and Shortest Path Bridging IEEE 802.1aq with NNI compatibility (0x8100)
+
+</ArgTableRow>
 <ArgTableRow arg="src-address" typ="super { !
 , address: ipAddr
 , [netmask] /num [ .. 32]
- }"></ArgTableRow>
+ }">Source IP address (only if MAC protocol is set to IPv4).</ArgTableRow>
 <ArgTableRow arg="dst-address" typ="super { !
 , address: ipAddr
 , [netmask] /num [ .. 32]
- }"></ArgTableRow>
+ }">Destination IP address (only if MAC protocol is set to IP).</ArgTableRow>
 <ArgTableRow arg="src-address6" typ="super { !
 , address: ip6Prefix
- }"></ArgTableRow>
+ }">Source IPv6 address (only if MAC protocol is set to IPv6).</ArgTableRow>
 <ArgTableRow arg="dst-address6" typ="super { !
 , address: ip6Prefix
- }"></ArgTableRow>
+ }">Destination IPv6 address (only if MAC protocol is set to IPv6).</ArgTableRow>
 <ArgTableRow arg="src-port" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }"></ArgTableRow>
+ }">Source port number or range (only for TCP or UDP protocols).</ArgTableRow>
 <ArgTableRow arg="dst-port" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }"></ArgTableRow>
+ }">Destination port number or range (only for TCP or UDP protocols).</ArgTableRow>
 <ArgTableRow arg="ip-protocol" typ="super { !
 , protocol: enum ()
- }"></ArgTableRow>
+ }">
+IP protocol (only if MAC protocol is set to IPv4)
+
+- dccp - Datagram Congestion Control Protocol
+- ddp - Datagram Delivery Protocol
+- egp - Exterior Gateway Protocol
+- encap - Encapsulation Header
+- etherip - Ethernet-within-IP Encapsulation
+- ggp - Gateway-to-Gateway Protocol
+- gre - Generic Routing Encapsulation
+- hmp - Host Monitoring Protocol
+- icmp - IPv4 Internet Control Message Protocol
+- icmpv6 - IPv6 Internet Control Message Protocol
+- idpr-cmtp - Inter-Domain Policy Routing Control Message Transport Protocol
+- igmp - Internet Group Management Protocol
+- ipencap - IP in IP (encapsulation)
+- ipip - IP-within-IP Encapsulation Protocol
+- ipsec-ah - IPsec Authentication Header
+- ipsec-esp - IPsec Encapsulating Security Payload
+- ipv6 - Internet Protocol version 6
+- ipv6-frag - Fragment Header for IPv6
+- ipv6-nonxt - No Next Header for IPv6
+- ipv6-opts - Destination Options for IPv6
+- ipv6-route - Routing Header for IPv6
+- iso-tp4 - ISO Transport Protocol Class 4
+- l2tp - Layer Two Tunneling Protocol
+- ospf - Open Shortest Path First
+- pim - Protocol Independent Multicast
+- pup - PARC Universal Packet
+- rdp - Reliable Data Protocol
+- rspf - Radio Shortest Path First
+- rsvp - Reservation Protocol
+- sctp - Stream Control Transmission Protocol
+- st - Internet Stream Protocol
+- tcp - Transmission Control Protocol
+- udp - User Datagram Protocol
+- udp-lite - Lightweight User Datagram Protocol
+- vmtp - Versatile Message Transaction Protocol
+- vrrp - Virtual Router Redundancy Protocol
+- xns-idp - Xerox Network Systems Internet Datagram Protocol
+- xtp - Xpress Transport Protocol
+
+</ArgTableRow>
 <ArgTableRow arg="packet-mark" typ="super { !
 , mark: enum
- }"></ArgTableRow>
+ }">Match packets with a certain packet mark.</ArgTableRow>
 <ArgTableRow arg="packet-type" typ="super { !
 , type: enum (host | broadcast | multicast | other-host) { host:0, broadcast:1, multicast:2, other-host:3 }
- }"></ArgTableRow>
+ }">
+MAC frame type:
+
+- broadcast - broadcast MAC packet
+- host - packet is destined to the bridge itself
+- multicast - multicast MAC packet
+- other-host - packet is destined to some other unicast address, not to the bridge itself
+
+</ArgTableRow>
 <ArgTableRow arg="limit" typ="super { count: num
 , [time] [ /time]
 , [burst] ,num
- }"></ArgTableRow>
+ }">
+Matches packets up to a limited rate. A rule using this matcher will match until this limit is reached.
+
+- count - maximum average packet rate, measured in packets per second (pps), unless followed by Time option
+- time - specifies the time interval over which the packet rate is measured
+- burst - number of packets to match in a burst
+
+</ArgTableRow>
 <ArgTableRow arg="802.3-sap" typ="super { !
 , sap: num [ .. 0xff]
- }"></ArgTableRow>
+ }">DSAP (Destination Service Access Point) and SSAP (Source Service Access Point) are 2 one-byte fields, which identify the network protocol entities which use the link-layer service. These bytes are always equal. Two hexadecimal digits may be specified here to match an SAP byte.</ArgTableRow>
 <ArgTableRow arg="802.3-type" typ="super { !
 , type: num [ .. 0xffff]
- }"></ArgTableRow>
+ }">Ethernet protocol type, placed after the IEEE 802.2 frame header. Works only if 802.3-sap is 0xAA (SNAP - Sub-Network Attachment Point header). For example, AppleTalk can be indicated by the SAP code of 0xAA followed by a SNAP type code of 0x809B.</ArgTableRow>
 <ArgTableRow arg="arp-opcode" typ="super { !
 , opcode: alt { common-opcode: enum (request | reply | request-reverse | reply-reverse | drarp-request | drarp-reply | drarp-error | inarp-request | inarp-reply | arp-nak) { request:1, reply:2, request-reverse:3, reply-reverse:4, drarp-request:5, drarp-reply:6, drarp-error:7, inarp-request:8, inarp-reply:9, arp-nak:10 }
 , opcode-number: num [ .. 65535]
  }
- }"></ArgTableRow>
+ }">
+ARP opcode (packet type)
+
+- arp-nak - negative ARP reply (rarely used, mostly in ATM networks)
+- drarp-error - Dynamic RARP error code, saying that an IP address for the given MAC address can not be allocated
+- drarp-reply - Dynamic RARP reply, with a temporary IP address assignment for a host
+- drarp-request - Dynamic RARP request to assign a temporary IP address for the given MAC address
+- inarp-reply - InverseARP Reply
+- inarp-request - InverseARP Request
+- reply - standard ARP reply with a MAC address
+- reply-reverse - reverse ARP (RARP) reply with an IP address assigned
+- request - standard ARP request to a known IP address to find out unknown MAC address
+- request-reverse - reverse ARP (RARP) request to a known MAC address to find out the unknown IP address (intended to be used by hosts to find out their own IP address, similarly to DHCP service)
+
+</ArgTableRow>
 <ArgTableRow arg="arp-hardware-type" typ="super { !
 , type: num [ .. 0xffff]
- }"></ArgTableRow>
+ }">ARP hardware type. This is normally Ethernet (Type 1).</ArgTableRow>
 <ArgTableRow arg="arp-packet-type" typ="super { !
 , type: num [ .. 0xffff]
- }"></ArgTableRow>
+ }">ARP Packet Type.</ArgTableRow>
 <ArgTableRow arg="arp-src-address" typ="super { !
 , address: ipAddr
 , [netmask] /num [ .. 32]
- }"></ArgTableRow>
+ }">ARP source IP address.</ArgTableRow>
 <ArgTableRow arg="arp-dst-address" typ="super { !
 , address: ipAddr
 , [netmask] /num [ .. 32]
- }"></ArgTableRow>
+ }">ARP destination IP address.</ArgTableRow>
 <ArgTableRow arg="arp-src-mac-address" typ="super { !
 , address: macAddr
 , [mask] /macAddr
- }"></ArgTableRow>
+ }">ARP source MAC address.</ArgTableRow>
 <ArgTableRow arg="arp-dst-mac-address" typ="super { !
 , address: macAddr
 , [mask] /macAddr
- }"></ArgTableRow>
+ }">ARP destination MAC address.</ArgTableRow>
 <ArgTableRow arg="arp-gratuitous" typ="super { gratuitous: bool
- }"></ArgTableRow>
+ }">Matches ARP gratuitous packets.</ArgTableRow>
 <ArgTableRow arg="vlan-id" typ="super { !
 , type: num [ .. 4095]
- }"></ArgTableRow>
+ }">Matches the VLAN identifier field.</ArgTableRow>
 <ArgTableRow arg="vlan-priority" typ="super { !
 , type: num [ .. 7]
- }"></ArgTableRow>
+ }">Matches the VLAN priority (priority code point)</ArgTableRow>
 <ArgTableRow arg="vlan-encap" typ="super { !
 , protocol: alt { protocol-name: enum (length) { length:1 }
 , protocol-number: num [ .. 65535]
  }
- }"></ArgTableRow>
+ }">Matches the MAC protocol type encapsulated in the VLAN frame.</ArgTableRow>
 <ArgTableRow arg="stp-type" typ="super { !
 , type: alt { type-name: enum (config | tcn) { config:0, tcn:0x80 }
 , type-number: num [ .. 255]
  }
- }"></ArgTableRow>
+ }">
+The BPDU type:
+
+- config - configuration BPDU
+- tcn - topology change notification
+
+</ArgTableRow>
 <ArgTableRow arg="stp-flags" typ="super { !
 , type: alt { type-name: enum (topology-change | topology-change-ack) { topology-change:1, topology-change-ack:0x80 }
 , type-number: num [ .. 255]
  }
- }"></ArgTableRow>
+ }">
+The BPDU (Bridge Protocol Data Unit) flags. Bridges exchange configuration messages named BPDU periodically for preventing loops
+
+- topology-change - topology change flag is set when a bridge detects port state change, to force all other bridges to drop their host tables and recalculate network topology
+- topology-change-ack - topology change acknowledgment flag is sent in replies to the notification packets
+
+</ArgTableRow>
 <ArgTableRow arg="stp-root-priority" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }"></ArgTableRow>
+ }">Root bridge priority.</ArgTableRow>
 <ArgTableRow arg="stp-root-address" typ="super { !
 , address: macAddr
 , [mask] /macAddr
- }"></ArgTableRow>
+ }">Root bridge MAC address.</ArgTableRow>
 <ArgTableRow arg="stp-root-cost" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }"></ArgTableRow>
+ }">Root bridge cost.</ArgTableRow>
 <ArgTableRow arg="stp-sender-priority" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }"></ArgTableRow>
+ }">STP sender priority.</ArgTableRow>
 <ArgTableRow arg="stp-sender-address" typ="super { !
 , address: macAddr
 , [mask] /macAddr
- }"></ArgTableRow>
+ }">STP message sender MAC address.</ArgTableRow>
 <ArgTableRow arg="stp-port" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }"></ArgTableRow>
+ }">STP port identifier.</ArgTableRow>
 <ArgTableRow arg="stp-msg-age" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }"></ArgTableRow>
+ }">STP message age.</ArgTableRow>
 <ArgTableRow arg="stp-max-age" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }"></ArgTableRow>
+ }">Maximal STP message age.</ArgTableRow>
 <ArgTableRow arg="stp-hello-time" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }"></ArgTableRow>
+ }">STP hello packets time.</ArgTableRow>
 <ArgTableRow arg="stp-forward-delay" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }"></ArgTableRow>
+ }">Forward delay timer.</ArgTableRow>
 <ArgTableRow arg="ingress-priority" typ="super { !
 , priority: num [0 .. 63]
- }"></ArgTableRow>
+ }">Matches the priority of an ingress packet. Priority may be derived from VLAN, WMM, DSCP or MPLS EXP bit. [read more](./docs/bridging-and-switching/user-guides/wmm-and-vlan-priority.md)</ArgTableRow>
 <ArgTableRow arg="tls-host" typ="super { !
 , tls-host: string
- }"></ArgTableRow>
-<ArgTableRow arg="log" typ="bool"></ArgTableRow>
-<ArgTableRow arg="log-prefix" typ="string"></ArgTableRow>
+ }">Allows matching https traffic based on TLS SNI hostname. Accepts [GLOB syntax](https://en.wikipedia.org/wiki/Glob_(programming)) for wildcard matching. Note that the matcher will not be able to match the hostname if the TLS handshake frame is fragmented into multiple TCP segments (packets).</ArgTableRow>
+<ArgTableRow arg="log" typ="bool">Adds a message to the system log with the in-interface, out-interface, src-mac, dst-mac, eth-protocol, ip-protocol, src-ip:port to dst-ip:port and length of the packet.</ArgTableRow>
+<ArgTableRow arg="log-prefix" typ="string">The prefix printed before the logging information.</ArgTableRow>
 </ArgTable>

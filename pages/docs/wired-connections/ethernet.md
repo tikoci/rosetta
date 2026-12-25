@@ -1,23 +1,23 @@
 # Ethernet
 
-> MikroTik RouterOS supports diverse Ethernet interfaces from 10Mbps to 100Gbps, including copper and fiber options with combo interfaces. It enables control over link speed, duplex mode, auto-negotiation, and SFP/QSFP...
+> MikroTik RouterOS supports diverse Ethernet interfaces from 10Mbps to 400Gbps, including copper and fiber options with combo interfaces. It enables control over link speed, duplex mode, auto-negotiation, and SFP/QSFP...
 
 # Ethernet
 
-MikroTik RouterOS supports various types of Ethernet interfaces - ranging from 10Mbps to 10Gbps Ethernet over copper twisted pair, 1Gbps, 10Gbps, 25Gbps SFP/SFP+/SFP28 interfaces and 40Gbps, 100Gbps, 200Gbps, 400Gbps QSFP+/QSFP28/QSFP56/QSFP56-DD interfaces. Certain RouterBoard devices are equipped with a combo interface that simultaneously contains two interface types (e.g. Ethernet over twisted pair and SFP/SFP+ interface) allowing selection of the most suitable option or creation of a physical link failover. Through RouterOS, it is possible to control different Ethernet-related properties like link speed, auto-negotiation, duplex mode, etc, monitor transceiver diagnostic information and see a wide range of Ethernet-related statistics.
+MikroTik RouterOS supports various types of Ethernet interfaces - ranging from 10Mbps to 10Gbps Ethernet over copper twisted pair, 1Gbps, 10Gbps, 25Gbps SFP/SFP+/SFP28 interfaces and 40Gbps, 100Gbps, 200Gbps, 400Gbps QSFP+/QSFP28/QSFP56/QSFP56-DD interfaces. Certain RouterBoard devices are equipped with a combo interface that simultaneously contains two interface types (for example, Ethernet over twisted pair and an SFP/SFP+ interface), allowing selection of the most suitable option or creation of a physical link failover. RouterOS controls Ethernet properties such as link speed, auto-negotiation and duplex mode, shows transceiver diagnostic information and a wide range of Ethernet statistics.
 
 :::info
-For additional information about MikroTik SFP and QSFP type of interfaces and their compatibility, please refer to the [wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility.md) page.
+For MikroTik SFP and QSFP interfaces and their compatibility, see [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility.md).
 :::
 
-## Auto-negotiation and Forced Link Mode
+## Auto-negotiation and forced link mode
 
 Auto-negotiation lets the two ends of a link agree on a link mode: the speed and the duplex mode, and on some links also flow control and forward error correction (FEC). The `advertise` property lists the link modes that an interface offers. With `auto-negotiation=no` (forced mode), the interface uses only the link mode set in `speed`, and the other end must use the same link mode.
 
 How the two ends agree depends on the interface and on the cable or module:
 
 - **Ethernet over twisted pair (RJ45):** both ends exchange the link modes they advertise and use the fastest mode that both support.
-- **Direct attach copper (DAC) cables at 25 Gbit/s and faster on CRS8xx switches:** the ports use IEEE 802.3 Clause 73 auto-negotiation. Both ends exchange the link modes and FEC modes they advertise, use the fastest link mode that both advertise, and then tune the link with link training. The two ends do not need the same fastest mode. With `fec-mode=auto`, they also agree on the FEC mode. These ports negotiate only link modes of 25 Gbit/s and faster: for a 10 Gbit/s link, use forced mode on both ends (see [Forced Mode](./docs/wired-connections/ethernet/#forced-mode)).
+- **Direct attach copper (DAC) cables at 25 Gbit/s and faster on CRS8xx switches:** the ports use IEEE 802.3 Clause 73 auto-negotiation. Both ends exchange the link modes and FEC modes they advertise, use the fastest link mode that both advertise, and then tune the link with link training. The two ends do not need the same fastest mode. With `fec-mode=auto`, they also agree on the FEC mode. These ports negotiate only link modes of 25 Gbit/s and faster: for a 10 Gbit/s link, use forced mode on both ends (see [Forced mode](./docs/wired-connections/ethernet/#forced-mode)).
 - **Other SFP and QSFP links, and optical modules:** the two ends exchange no advertised link modes. Each end tries its fastest advertised link mode, so the link comes up only when both ends have the same fastest advertised mode.
 
 On a CRS8xx DAC link, negotiation and link training take a few seconds, longer for link modes with 50 Gbit/s per lane, such as `200G-baseCR4`. When no link follows, the port starts auto-negotiation again by itself.
@@ -75,12 +75,12 @@ With auto-negotiation enabled, the `advertise` property sets the link modes that
 :::info
 **Link Mode Naming Scheme**
 
-**Transmission Rates**: The first number followed by 'M' or 'G' (e.g., 10M, 100M, 1G) represents the data transmission rates in megabits or gigabits per second.
+**Transmission Rates**: The first number followed by 'M' or 'G' (for example, 10M, 100M, 1G) represents the data transmission rates in megabits or gigabits per second.
 
 **Interface Types**: The symbols after "base" indicate the interface types:
 
 - **T**: Stands for twisted pair cabling, followed by the duplex mode (either half or full).
-- **SR-LR**: Stands for "short-range" and "long-range" optical modules, including other variants like LRM, ER, ZR, etc. These link modes should be used with optical modules.
+- **SR-LR**: Stands for "short-range" and "long-range" optical modules, including other variants such as LRM, ER and ZR. These link modes should be used with optical modules.
 - **CR**: Stands for twin-axial copper and is used with direct attach cable (DAC). For 1Gbps DAC, the appropriate link mode is 1G-baseX.
 - **FX:** Stands for Fast Ethernet over Fiber optic cable. This also includes LX - long-wavelength standard.
 
@@ -92,7 +92,7 @@ With auto-negotiation enabled, the `advertise` property sets the link modes that
 
 :::
 
-Before manually configuring the advertise bits for your interface, first determine which bits are supported by executing the command `/interface/ethernet/monitor` and checking the "supported" list. You can also view the advertise bits supported by your transceiver under the "sfp-supported" field. Additionally, the "advertising" will show the bits that RouterOS has automatically set. The list is generated by comparing the maximum available link mode values on your interface and transceiver and selecting the ones that match.
+Before you set `advertise` by hand, check which link modes the interface supports with `/interface/ethernet/monitor`: `supported` lists the link modes of the interface, and `sfp-supported` the link modes of the module. `advertising` shows the link modes that RouterOS sets automatically: the link modes that both the interface and the module support.
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/monitor qsfp28-1-1
@@ -115,14 +115,14 @@ set [ find default-name=qsfp28-1-4 ] advertise=25G-baseCR
 ```
 
 :::warning
-**Note**: Multiple-channel interface link modes (50G-baseCR2, 50G-baseSR2-LR2 ) can not be configured for a single-channel interface (SFP28/SFP56).
+Multiple-channel link modes (`50G-baseCR2`, `50G-baseSR2-LR2`) cannot be configured on a single-channel interface (SFP28/SFP56).
 
-IEEE 802.3az Energy Efficient Ethernet (EEE) capabilities are disabled on all our products. There is no option to manually enable or disable EEE settings.
+IEEE 802.3az Energy Efficient Ethernet (EEE) is disabled on all MikroTik products, and there is no setting to enable it.
 :::
 
 ### Ethernet LED behavior
 
-#### Green LED (Link/Speed)  
+#### Green LED (Link/Speed)
 
 - On (solid) – max rate
 
@@ -132,11 +132,45 @@ IEEE 802.3az Energy Efficient Ethernet (EEE) capabilities are disabled on all ou
 - Off – No link.  
 - Blinking – Data is being transmitted.
 
-### Forced Mode
+### Forced mode
 
 With `auto-negotiation=no`, the interface uses only the link mode set in `speed` and the FEC mode set in `fec-mode`. Set the same link mode and FEC mode on both ends. Use forced mode when the two ends cannot negotiate a link mode, for example for a 10 Gbit/s DAC link on a CRS8xx switch port, or when the automatic configuration fails because of the cable or module.
 
-In the situation when a warning message appears in the log records after connecting the DAC cable or optical module, as an example:
+Do not force the link mode on one end only. In the following example, `ether2` is forced to 100 Mbit/s full duplex, and the other end of the cable, `ether3`, still uses auto-negotiation:
+
+```ros
+/interface/ethernet/set ether2 auto-negotiation=no speed=100M-baseT-full
+```
+
+The link comes up at 100 Mbit/s, but `ether3` runs in half duplex (`full-duplex: no`):
+
+```ros
+[admin@MikroTik] > /interface/ethernet/monitor ether3 once
+                      name: ether3
+                    status: link-ok
+          auto-negotiation: done
+                      rate: 100Mbps
+               full-duplex: no
+           tx-flow-control: no
+           rx-flow-control: no
+                 supported: 10M-baseT-half
+                            10M-baseT-full
+                            100M-baseT-half
+                            100M-baseT-full
+                            1G-baseT-half
+                            1G-baseT-full
+               advertising: 10M-baseT-half
+                            10M-baseT-full
+                            100M-baseT-half
+                            100M-baseT-full
+                            1G-baseT-half
+                            1G-baseT-full
+  link-partner-advertising: 100M-baseT-half
+```
+
+Set the same link mode on both ends, or keep auto-negotiation on both ends and limit the speed with `advertise`, for example `advertise=100M-baseT-full`. Gigabit and NBASE-T twisted-pair links are not supported with auto-negotiation disabled.
+
+When a warning like this appears in the log after a DAC cable or optical module is connected:
 
 ```ros
 10:20:47 interface,warning sfp-sfpplus1 module auto-initialization failed, try forced-mode
@@ -144,7 +178,7 @@ In the situation when a warning message appears in the log records after connect
 
 This may indicate that the connected cable or module has a corrupted or bad EEPROM checksum, which causes the automatic connection configuration to fail.
 
-In such cases, you can attempt to set the link mode manually, and this might help establish a working link. The following forced port setting examples are provided:
+In such cases, setting the link mode manually can help to establish a working link. Examples of forced port settings:
 
 - For DAC cables and connection speeds of 1G/10G/25G.
 
@@ -156,7 +190,7 @@ set [ find default-name=sfp-sfpplus1 ] auto-negotiation=no speed=25G-baseCR
 ```
 
 :::info
-Note: When selecting the interface speed setting, pay attention to what rates your DAC cable supports (check cable specification data)
+Choose a link mode that the DAC cable supports, see the cable specification.
 :::
 
 - For optical modules and connection speeds of 1G/10G/25G.
@@ -169,16 +203,16 @@ set [ find default-name=sfp-sfpplus1 ] auto-negotiation=no speed=25G-baseSR-LR
 ```
 
 :::warning
-Note: When selecting the interface speed setting, pay attention to what rates your optical module supports (check module specification data)
+Choose a link mode that the optical module supports, see the module specification.
 
-Modules with bad EEPROM checksum do not output any EEPROM information to the Ethernet monitor, which will also mean that the SFP DDM monitor does not work for such modules.
+Modules with a bad EEPROM checksum show no EEPROM information in the Ethernet monitor, so their DDM values are not shown either.
 :::
 
 ### FEC
 
 FEC (Forward Error Correction) is a digital signal processing method that improves the bit error rate of SFP28, QSFP+, and QSFP28 links by adding information (parity bits) to the data at the transmitter side. The receiver side then uses this information to detect and correct errors that may have been introduced during transmission.
 
-To ensure a successful link, the same *fec-mode* should be used on both ends of the link. The default, *auto*, disables FEC, except where the two ends negotiate the FEC mode: on DAC links at 25 Gbit/s and faster on CRS8xx switches (see [Auto-negotiation and Forced Link Mode](./docs/wired-connections/ethernet/#auto-negotiation-and-forced-link-mode)). It can be changed to *fec74* (also known as FC-FEC) or *fec91* (also known as RS-FEC). For more information on FEC mode options, refer to the [property](./docs/wired-connections/ethernet.md#properties) description. The table below shows link modes and supported FEC modes:
+To ensure a successful link, use the same `fec-mode` on both ends of the link. The default, `auto`, disables FEC, except where the two ends negotiate the FEC mode: on DAC links at 25 Gbit/s and faster on CRS8xx switches (see [Auto-negotiation and forced link mode](./docs/wired-connections/ethernet/#auto-negotiation-and-forced-link-mode)). It can be changed to `fec74` (also known as FC-FEC) or `fec91` (also known as RS-FEC). For more information on FEC mode options, see `fec-mode` in the [`/interface/ethernet` CLI reference](./docs/cli-reference/interface/ethernet/). The following table shows link modes and supported FEC modes:
 
 | Link Modes (for advertise and speed properties) | Supported FEC modes |
 | :-- | :-- |
@@ -200,116 +234,19 @@ To ensure a successful link, the same *fec-mode* should be used on both ends of 
 | 400G-baseCR8 | fec91 (required) |
 
 :::warning
-**Note**: The CCR2004-1G-2XS-PCIe device does not support fec91 on SFP28 interfaces.
+The CCR2004-1G-2XS-PCIe does not support `fec91` on SFP28 interfaces.
 :::
-
-## Properties
-
-**Sub-menu:** `/interface/ethernet`
-
-This section describes the Ethernet interface configuration options.
-
-| Property | Description |
-| :-- | :-- |
-| **advertise** (*link modes, see [Advertise](./docs/wired-connections/ethernet/#advertise)*; Default: ) | Link modes that the interface offers, only applies when auto-negotiation is enabled. How the two ends use them depends on the interface and the cable or module (see [Auto-negotiation and Forced Link Mode](./docs/wired-connections/ethernet/#auto-negotiation-and-forced-link-mode)). Advertising higher speeds than the actual interface supported speed can result in undefined behavior. Multiple options are allowed. |
-| **arp** (*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*; Default: **enabled**) | Address Resolution Protocol mode:disabled - the interface will not use ARPenabled - the interface will use ARPlocal-proxy-arp - the router performs proxy ARP on the interface and sends replies to the same interfaceproxy-arp - the router performs proxy ARP on the interface and sends replies to other interfacesreply-only - the interface will only reply to requests originated from matching IP address/MAC address combinations which are entered as static entries in the ARP table. No dynamic entries will be automatically stored in the ARP table. Therefore for communications to be successful, a valid static entry must already exist. |
-| **arp-timeout** (*auto \| integer*; Default: **auto**) | How long the ARP record is kept in the ARP table after no packets are received from IP. Value `auto` equals the value of `arp-timeout` in IP/Settings, default is 30s. |
-| **arp-accept** (*yes \| no*; Default: **no**) | Defines the behavior for accepting gratuitous ARP (GARP) frames received from devices that are not already present in the ARP table:no - new entries are not created in the ARP tableyes - new entries are created in the ARP table The setting is available since RouterOS version 7.25.1. |
-| **auto-negotiation** (*yes \| no*; Default: **yes**) | When enabled, the interface agrees on a link mode with the other end from the modes in `advertise` (see [Auto-negotiation and Forced Link Mode](./docs/wired-connections/ethernet/#auto-negotiation-and-forced-link-mode)). When disabled, the interface uses only the link mode set in `speed`.Note1: Auto-negotiation should not be disabled on one end only, otherwise Ethernet Interfaces may not work properly.Note2: Gigabit Ethernet and NBASE-T Ethernet links cannot work with auto-negotiation disabled. |
-| **bandwidth** (*integer/integer*; Default: **unlimited/unlimited**) | Sets max rx/tx bandwidth in kbps that will be handled by an interface. TX limit is supported on all Atheros [switch-chip](./docs/bridging-and-switching/switch-chip-features.md) ports. RX limit is supported only on Atheros8327/QCA8337 switch-chip ports. |
-| **cable-setting** (*default \| short \| standard*; Default: **default**) | Changes the cable length setting (only applicable to NS DP83815/6 cards) |
-| **combo-mode** (*auto \| copper \| sfp*; Default: **auto**) | When auto mode is selected, the port that was first connected will establish the link. In case this link fails, the other port will try to establish a new link. In case of a reboot, any of the two ports can be running, it depends on which port will successfully establish the link first. When sfp mode is selected, the interface will only work through SFP/SFP+ cage. When copper mode is selected, the interface will only work through RJ45 Ethernet port. |
-| **comment** (*string*; Default: ) | Descriptive name of an item |
-| **disable-running-check** (*yes \| no*; Default: **yes**) | Disable running check. If this value is set to 'no', the router automatically detects whether the NIC is connected with a device in the network or not. The default value is 'yes' because older NICs do not support it. (relevant only to CHR and x86) |
-| **fec-mode**(*auto \| fec74 \| fec91 \| off;* Default: **auto**) | Changes Forward Error Correction (FEC) mode for SFP28, QSFP+ and QSFP28 interfaces. The same mode should be used on both link ends, otherwise FEC mismatch could result in non-working link or even false link-ups.  **It is recommended to enable FEC, particularly when creating a link between CRS3xx, CRS5xx series switches. Some optical modules might rely on FEC functionality in MACs.** auto - the two ends negotiate the FEC mode on DAC links at 25 Gbit/s and faster on CRS8xx switches. Elsewhere, the same as offfec74 - enables IEEE 802.3 clause 74 FEC (aka FC-FEC), can be used with 25Gbps, 40Gbps and 50Gbps link modesfec91 - enables IEEE 802.3 clause 91 FEC (aka RS-FEC), can be used with 25Gbps, 50Gbps, 100Gbps, 200Gbps and 400Gbps link modesoff - disables FEC. |
-| **tx-flow-control** (*on \| off \| auto*; Default: **off**) | When set to on, the port will generate pause frames to the upstream device to temporarily stop the packet transmission. Pause frames are only generated when some router's output interface is congested and packets cannot be transmitted anymore. **auto** is the same as **on** except when auto-negotiation=yes flow control status is resolved by taking into account what the other end advertises. |
-| **rx-flow-control** (*on \| off \| auto*; Default: **off**) | When set to on, the port will process received pause frames and suspend transmission if required. **auto** is the same as **on** except when auto-negotiation=yes flow control status is resolved by taking into account what other end advertises. |
-| **l2mtu** (*integer [0..65536]*; Default: ) | Layer2 Maximum transmission unit. [Read more](./docs/hardware/mtu-in-routeros.md). |
-| **mac-address** (*MAC*; Default: ) | Media Access Control number of an interface. |
-| **mdix-enable** (*yes \| no*; Default: **yes**) | Whether the MDI/X auto cross over cable correction feature is enabled for the port (Hardware specific, e.g. ether1 on RB500 can be set to yes/no. Fixed to 'yes' on other hardware.) |
-| **mtu** (*integer [0..65536]*; Default: **1500**) | Layer3 Maximum transmission unit |
-| **name** (*string*; Default: ) | Name of an interface |
-| **orig-mac-address** (*read-only: MAC*; Default: ) | Original Media Access Control number of an interface. |
-| **passthrough-interface** (*interface*; Default: ) | Sets an interface in passthrough mode on the CCR2004-1G-2XS-PCIe device. By default, the PCIe interface will show up as four virtual Ethernet interfaces. Two interfaces in passthrough mode to the 25G SFP28 cages. The remaining two virtual Ethernet-PCIe interfaces are bridged with the Gigabit Ethernet port for management access. |
-| **poe-out** (*auto-on \| forced-on \| off*; Default: **off**) | Poe Out settings. [`Read more`](./docs/hardware/poe-out.md). |
-| **poe-priority** (*integer [0..99]*; Default: ) | Poe Out settings. [`Read more`](./docs/hardware/poe-out.md). |
-| **sfp-shutdown-temperature** (*integer*; Default: **95** \| **80**) | The temperature in Celsius at which the interface will be temporarily turned off due to too high detected SFP module temperature (introduced v6.48). The default value for SFP/SFP+/SFP28 interfaces is 95, and for QSFP+/QSFP28 interfaces 80 (introduced v7.6). |
-| **sfp-rate-select**(*high \| low*; Default: **high**) | Allows control of the rate select pin for SFP ports. |
-| **speed** (*link mode, see [Advertise](./docs/wired-connections/ethernet/#advertise)*; Default: ) | Sets the link mode of the interface, only applies when auto-negotiation is disabled. Setting higher speeds than the actual interface supported speed can result in undefined behavior. Single option is allowed. |
-
-**Read-only properties**
-
-| Property | Description |
-| :-- | :-- |
-| **running** (*yes \| no*) | Whether the interface is running. Note that some interfaces do not have running check and they are always reported as "running". |
-| **slave** (*yes \| no*) | Whether the interface is configured as a slave of another interface (for example [Bonding](./docs/high-availability-solutions/bonding.md) or [Bridge](./docs/bridging-and-switching.md) |
-| **switch** (*integer*) | ID to which the switch chip interface belongs. |
-
-## Menu specific commands
-
-| Property | Description |
-| :-- | :-- |
-| **blink** (*[id, name]*) | Blink Ethernet leds |
-| **monitor** (*[id, name]*) | Monitor ethernet status. [Read more](./docs/wired-connections/ethernet.md#monitor). |
-| **reset-counters** (*[id, name]*) | Reset stats counters. [Read more](./docs/wired-connections/ethernet.md#stats). |
-| **reset-mac-address** (*[id, name]*) | Reset MAC address to manufacturer's default. |
-| **cable-test** (*string*) | Shows detected problems with cable pairs. [`Read More`](./docs/wired-connections/ethernet.md#detect-cable-problems). |
 
 ## Monitor
 
-To print out the current link rate and other Ethernet-related properties or to see detailed diagnostic information for transceivers, use the `/interface/ethernet/monitor` command. The provided information can differ for different interface types (e.g. Ethernet over twisted pair or SFP interface) or for different transceivers (e.g. SFP and QSFP).
+To see the current link rate and other Ethernet properties, or detailed diagnostic information for transceivers, use the `/interface/ethernet/monitor` command. The information differs between interface types (for example, Ethernet over twisted pair or an SFP interface) and between transceivers (for example, SFP and QSFP).
 
-### Properties
-
-| Property | Description |
-| :-- | :-- |
-| **advertising** (*link modes*) | Link modes that the interface advertises. They apply only when auto-negotiation is enabled. |
-| **auto-negotiation** (*disabled \| done \| failed \| incomplete*) | Current auto-negotiation status:disabled - negotiation disableddone - negotiation completedfailed - negotiation failedincomplete - negotiation not completed yet |
-| **default-cable-settings** (*short \| standard*) | Default cable length setting (only applicable to NS DP83815/6 cards)short - supports short cablesstandard - supports standard cables |
-| **fec** (*fec74 \| fec91 \| off*) | Current FEC mode. |
-| **full-duplex** (*yes \| no*) | Whether transmission of data occurs in two directions simultaneously |
-| **link-partner-advertising** (*link modes*) | Link modes that the link partner advertises. They apply only when auto-negotiation is enabled. |
-| **rate** (*10Mbps \| 100Mbps \| 1Gbps \| 2.5Gbps \| 5Gbps \| 10Gbps \| 25Gbps \| 40Gbps \| 50Gbps \| 100Gbps \| 200Gbps \| 400Gbps*) | Actual data rate of the connection. |
-| **status** (*link-ok \| no-link \| unknown*) | Current link status of an interfacelink-ok - the card is connected to the networkno-link - the card is not connected to the networkunknown - the connection is not recognized (if the card does not report connection status) |
-| **tx-flow-control** (*yes \| no*) | Whether TX flow control is used |
-| **rx-flow-control** (*yes \| no*) | Whether RX flow control is used |
-| **combo-state** (*copper \| sfp*) | Used combo-mode for combo interfaces |
-| **sfp-module-present** (*yes \| no*) | Whether a transceiver is in the cage |
-| **sfp-rx-loss** (*yes \| no*) | Whether a receiver signal is lost |
-| **sfp-tx-fault** (*yes \| no*) | Whether a transceiver transmitter is in fault state |
-| **sfp-type** (*SFP/SFP+/SFP28/SFP56 \| DWDM-SFP/SFP+ \| QSFP \| QSFP+ \| QSFP28/QSFP56 \| QSFPDD*) | Used transceiver type |
-| **sfp-cmis-revision** *(string)* | Transceiver CMIS revision number |
-| **sfp-connector-type** (*SC \| LC \| optical-pigtail \| copper-pigtail \| multifiber-parallel-optic-1x12 \| multifiber-parallel-optic-1x16 \| no-separable-connector \| RJ45*) | Used transceiver connector type |
-| **sfp-link-length-9um** (*m*) | Transceiver supported link length for single mode 9/125um fiber |
-| **sfp-link-length-sm** *(km)* | Transceiver supported link length for single mode fiber |
-| **sfp-link-length-om3** *(m)* | Transceiver supported link length for multi mode (OM3) |
-| **sfp-link-length-om4** *(m)* | Transceiver supported link length for multi mode (OM4) |
-| **sfp-link-length-om5** *(m)* | Transceiver supported link length for multi mode (OM5) |
-| **sfp-link-length-om2** *(m)* | Transceiver supported link length for multi mode 50/125um fiber (OM2) |
-| **sfp-link-length-om1** *(m)* | Transceiver supported link length for multi mode 62.5/125um fiber (OM1) |
-| **sfp-link-length-copper** *(m)* | Supported link length of copper transceiver |
-| **sfp-vendor-name** (*string*) | Transceiver manufacturer |
-| **sfp-vendor-part-number** (*string*) | Transceiver part number |
-| **sfp-vendor-revision** (*string*) | Transceiver revision number |
-| **sfp-vendor-serial** (*string*) | Transceiver serial number |
-| **sfp-manufacturing-date** (*date*) | Transceiver manufacturing date |
-| **sfp-power-class** *(string)* | Transceiver power class |
-| **sfp-max-power** *(W)* | Transceiver maximum power consumption |
-| **sfp-wavelength** (*nm*) | Transceiver transmitter optical signal wavelength |
-| **sfp-temperature***(C)* | Transceiver temperature |
-| **sfp-supply-voltage** *(V)* | Transceiver supply voltage |
-| **sfp-tx-bias-current** *(mA)* | Transceiver Tx bias current |
-| **sfp-tx-power** *(dBm)* | Transceiver transmitted optical power |
-| **sfp-rx-power** *(dBm)* | Transceiver received optical power |
-| **sfp-supported**(*10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4 \| 50G-baseSR-LR \| 50G-baseCR \| 100G-baseSR2-LR2 \| 100G-baseCR2 \| 200G-baseSR4-LR4 \| 200G-baseCR4 \| 400G-baseSR8-LR8 \| 400G-baseCR8*) | Module supported link modes. This property only applies to certain devices. |
-| **supported** (*10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4 \| 50G-baseSR-LR \| 50G-baseCR \| 100G-baseSR2-LR2 \| 100G-baseCR2 \| 200G-baseSR4-LR4 \| 200G-baseCR4 \| 400G-baseSR8-LR8 \| 400G-baseCR8*) | Shows the supported interface hardware link mode capabilities. |
-| **eeprom-checksum** *(good \| bad)* | Whether EEPROM checksum is correct |
-| **eeprom** *(hex dump)* | Raw EEPROM of the transceiver |
+For the meaning of each value, see the [`/interface/ethernet/monitor` CLI reference](./docs/cli-reference/interface/ethernet/monitor/).
 
 Example output of an Ethernet status:
 
 ```ros
-[admin@MikroTik] > /interface/ethernet/monitor ether2 
+[admin@MikroTik] > /interface/ethernet/monitor ether2 once
                       name: ether2
                     status: link-ok
           auto-negotiation: done
@@ -317,9 +254,24 @@ Example output of an Ethernet status:
                full-duplex: yes
            tx-flow-control: no
            rx-flow-control: no
-                 supported: 10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full
-               advertising: 10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full
-  link-partner-advertising: 10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full
+                 supported: 10M-baseT-half
+                            10M-baseT-full
+                            100M-baseT-half
+                            100M-baseT-full
+                            1G-baseT-half
+                            1G-baseT-full
+               advertising: 10M-baseT-half
+                            10M-baseT-full
+                            100M-baseT-half
+                            100M-baseT-full
+                            1G-baseT-half
+                            1G-baseT-full
+  link-partner-advertising: 10M-baseT-half
+                            10M-baseT-full
+                            100M-baseT-half
+                            100M-baseT-full
+                            1G-baseT-half
+                            1G-baseT-full
 ```
 
 Example output of an SFP status:
@@ -374,7 +326,7 @@ Example output of an SFP status:
 
 ```
 
-## Detect Cable Problems
+## Detect cable problems
 
 A cable test can detect problems or measure the approximate cable length if the cable is unplugged on the other end and there is, therefore, "no-link". RouterOS will show:
 
@@ -382,7 +334,7 @@ A cable test can detect problems or measure the approximate cable length if the 
 - the distance to the problem
 - how exactly the cable is broken - short-circuited or open-circuited
 
-This also works if the other end is simply unplugged - in that case, the total cable length will be shown.
+This also works when the other end is unplugged: then the total cable length is shown.
 
 Here is an example output:
 
@@ -393,9 +345,9 @@ status: no-link
 cable-pairs: open:4,open:4,open:4,open:4
 ```
 
-In the above example, the cable is not shorted but “open” at 4 meters distance; all cable pairs are equally faulty at the same distance from the switch chip.
+In this example, the cable is not shorted but “open” at 4 meters distance; all cable pairs are equally faulty at the same distance from the switch chip.
 
-Currently `cable-test` is implemented on the following devices:
+`cable-test` is implemented on the following devices:
 
 | Devices |  |  |
 | :-- | :-- | :-- |
@@ -415,94 +367,14 @@ Currently `cable-test` is implemented on the following devices:
 | RB941-2nD | RBLDFG-5acD |  |
 
 :::warning
-Currently `cable-test` is not supported on Combo ports.
+`cable-test` is not supported on combo ports.
 :::
 
 ## Stats
 
-Using the `/interface/ethernet/print stats` command, it is possible to see a wide range of Ethernet-related statistics. The list of statistics can differ between RouterBoard devices due to different Ethernet drivers. The list below contains all available counters across all RouterBoard devices. Most of the Ethernet statistics can be remotely monitored using [SNMP](./docs/diagnostics-monitoring-and-troubleshooting/snmp.md) and MIKROTIK-MIB.
+The `/interface/ethernet/print stats` command shows a wide range of Ethernet statistics. The list of statistics differs between devices because of different Ethernet drivers. Most of the Ethernet statistics can be remotely monitored using [SNMP](./docs/diagnostics-monitoring-and-troubleshooting/snmp.md) and MIKROTIK-MIB.
 
-| Property | Description |
-| :-- | :-- |
-| **driver-rx-byte** (*integer*) | Total count of received bytes on device CPU |
-| **driver-rx-packet** (*integer*) | Total count of received packets on device CPU |
-| **driver-tx-byte** (*integer*) | Total count of transmitted bytes by device CPU |
-| **driver-tx-packet** (*integer*) | Total count of transmitted packets by device CPU |
-| **fc-fec-block-corrected** (*integer*) | Total count of FC-FEC corrected blocks. Applies only when fec74 mode is used. |
-| **fc-fec-block-uncorrected** (*integer*) | Total count of FC-FEC uncorrected blocks. Applies only when fec74 mode is used. |
-| **fc-fec-rx-block** (*integer*) | Total count of FC-FEC received blocks. Applies only when fec74 mode is used. |
-| **rs-fec-corrected** (*integer*) | Total count of RS-FEC corrected codewords. Applies only when fec91 mode is used. |
-| **rs-fec-symbol-error** (*integer*) | Total count of RS-FEC symbol errors. Applies only when fec91 mode is used. |
-| **rs-fec-uncorrected** (*integer*) | Total count of RS-FEC uncorrected codewords. Applies only when fec91 mode is used. |
-| **rx-64** (*integer*) | Total count of received 64 byte frames |
-| **rx-65-127** (*integer*) | Total count of received 65 to 127 byte frames |
-| **rx-128-255** (*integer*) | Total count of received 128 to 255 byte frames |
-| **rx-256-511** (*integer*) | Total count of received 256 to 511 byte frames |
-| **rx-512-1023** (*integer*) | Total count of received 512 to 1023 byte frames |
-| **rx-1024-1518** (*integer*) | Total count of received 1024 to 1518 byte frames |
-| **rx-1519-max** (*integer*) | Total count of received frames larger than 1519 bytes |
-| **rx-align-error** (*integer*) | Total count of received align error events - packets where bits are not aligned along octet boundaries |
-| **rx-broadcast** (*integer*) | Total count of received broadcast frames |
-| **rx-bytes** (*integer*) | Total count of received bytes |
-| **rx-carrier-error** (*integer*) | Total count of received frames with carrier sense error |
-| **rx-code-error** (*integer*) | Total count of received frames with code error |
-| **rx-control** (*integer*) | Total count of received control or pause frames |
-| **rx-error-events** (*integer*) | Total count of received frames with the active error event |
-| **rx-fcs-error** (*integer*) | Total count of received frames with incorrect checksum |
-| **rx-fragment** (*integer*) | Total count of received fragmented frames (not related to IP fragmentation) |
-| **rx-ip-header-checksum-error** (*integer*) | Total count of received frames with IP header checksum error |
-| **rx-jabber** (*integer*) | Total count of received jabbed packets - a packet that is transmitted longer than the maximum packet length |
-| **rx-length-error** (*integer*) | Total count of received frames with frame length error |
-| **rx-multicast** (*integer*) | Total count of received multicast frames |
-| **rx-overflow** (*integer*) | Total count of received overflowed frames that can be caused when device resources are insufficient to receive a certain frame |
-| **rx-pause** (*integer*) | Total count of received pause frames |
-| **rx-runt** (*integer*) | Total count of received frames shorter than the minimum 64 bytes, usually caused by collisions |
-| **rx-tcp-checksum-error** (*integer*) | Total count of received frames with TCP header checksum error |
-| **rx-too-long** (*integer*) | Total count of received frames that were larger than the maximum supported frame size by the network device, see the max-l2mtu property |
-| **rx-too-short** (*integer*) | Total count of received frames shorter than the minimum 64 bytes |
-| **rx-udp-checksum-error** (*integer*) | Total count of received frames with UDP header checksum error |
-| **rx-unicast** (*integer*) | Total count of received unicast frames |
-| **rx-unknown-op** (*integer*) | Total count of received frames with unknown Ethernet protocol |
-| **tx-64** (*integer*) | Total count of transmitted 64 byte frames |
-| **tx-65-127** (*integer*) | Total count of transmitted 65 to 127 byte frames |
-| **tx-128-255** (*integer*) | Total count of transmitted 128 to 255 byte frames |
-| **tx-256-511** (*integer*) | Total count of transmitted 256 to 511 byte frames |
-| **tx-512-1023** (*integer*) | Total count of transmitted 512 to 1023 byte frames |
-| **tx-1024-1518** (*integer*) | Total count of transmitted 1024 to 1518 byte frames |
-| **tx-1519-max** (*integer*) | Total count of transmitted frames larger than 1519 bytes |
-| **tx-align-error** (*integer*) | Total count of transmitted align error events - packets where bits are not aligned along octet boundaries |
-| **tx-broadcast** (*integer*) | Total count of transmitted broadcast frames |
-| **tx-bytes** (*integer*) | Total count of transmitted bytes |
-| **tx-collision** (*integer*) | Total count of transmitted frames that made collisions |
-| **tx-control** (*integer*) | Total count of transmitted control or pause frames |
-| **tx-deferred** (*integer*) | Total count of transmitted frames that were delayed on their first transmit attempt due to already busy medium |
-| **tx-drop** (*integer*) | Total count of transmitted frames that were dropped due to the already full output queue |
-| **tx-excessive-collision** (*integer*) | Total count of transmitted frames that already made multiple collisions and never got successfully transmitted |
-| **tx-excessive-deferred** (*integer*) | Total count of transmitted frames that were deferred for an excessive period of time due to an already busy medium |
-| **tx-fcs-error** (*integer*) | Total count of transmitted frames with incorrect checksum |
-| **tx-fragment** (*integer*) | Total count of transmitted fragmented frames (not related to IP fragmentation) |
-| **tx-carrier-sense-error** (*integer*) | Total count of transmitted frames with carrier sense error |
-| **tx-late-collision** (*integer*) | Total count of transmitted frames that made a collision after being already halfway transmitted |
-| **tx-multicast** (*integer*) | Total count of transmitted multicast frames |
-| **tx-multiple-collision** (*integer*) | Total count of transmitted frames that made more than one collision and were subsequently transmitted successfully |
-| **tx-overflow** (*integer*) | Total count of transmitted overflowed frames |
-| **tx-pause** (*integer*) | Total count of transmitted pause frames |
-| **tx-all-queue-drop-byte** (*integer*) | Total count of transmitted bytes dropped by all output queues |
-| **tx-all-queue-drop-packet** (*integer*) | Total count of transmitted packets dropped by all output queues |
-| **tx-queueX-byte** (*integer*) | Total count of transmitted bytes on a certain queue, the **X** should be replaced with a queue number |
-| **tx-queueX-packet** (*integer*) | Total count of transmitted frames on a certain queue, the **X** should be replaced with a queue number |
-| **tx-runt** (*integer*) | Total count of transmitted frames shorter than the minimum 64 bytes, usually caused by collisions |
-| **tx-too-short** (*integer*) | Total count of transmitted frames shorter than the minimum 64 bytes |
-| **tx-rx-64** (*integer*) | Total count of transmitted and received 64 byte frames |
-| **tx-rx-64-127** (*integer*) | Total count of transmitted and received 64 to 127 byte frames |
-| **tx-rx-128-255** (*integer*) | Total count of transmitted and received 128 to 255 byte frames |
-| **tx-rx-256-511** (*integer*) | Total count of transmitted and received 256 to 511 byte frames |
-| **tx-rx-512-1023** (*integer*) | Total count of transmitted and received 512 to 1023 byte frames |
-| **tx-rx-1024-max** (*integer*) | Total count of transmitted and received frames larger than 1024 bytes |
-| **tx-single-collision** (*integer*) | Total count of transmitted frames that made only a single collision and were subsequently transmitted successfully |
-| **tx-too-long** (*integer*) | Total count of transmitted packets that were larger than the maximum packet size |
-| **tx-underrun** (*integer*) | Total count of underrun frames which can be caused when device resources are insufficient to transmit a certain frame |
-| **tx-unicast** (*integer*) | Total count of transmitted unicast frames |
+The counters are described in the read-only arguments of the [`/interface/ethernet` CLI reference](./docs/cli-reference/interface/ethernet/).
 
 For example, the output of Ethernet stats on the hAP ac2 device:
 
@@ -551,3 +423,5 @@ For example, the output of Ethernet stats on the hAP ac2 device:
                tx-deferred:                0      0              0             0      0
          tx-late-collision:                0      0              0             0      0
 ```
+
+For all parameters, see the [`/interface/ethernet` CLI reference](./docs/cli-reference/interface/ethernet/).

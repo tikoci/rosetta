@@ -80,6 +80,8 @@ waits 10 seconds for the server's answer:
     start-time=03:00:00 on-event=auto-upgrade
 ```
 
+The scheduler does not work when the [device mode](./docs/system-information-and-utilities/device-mode/) is `home`, which is the factory setting of home routers.
+
 The script installs whatever the channel offers. With the `long-term` channel on a router that
 runs a newer stable release, it installs the older long-term release.
 

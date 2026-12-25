@@ -18,7 +18,7 @@ Datapath profiles: where the traffic of a Wi-Fi interface goes (bridge, VLAN, in
 <ArgTableRow arg="bridge" typ="iface_enum { none }" unset="1">Bridge to add the interface to, as a bridge port. With `traffic-processing=on-cap`, the bridge of the CAP; with traffic processing on CAPsMAN, the bridge of CAPsMAN.</ArgTableRow>
 <ArgTableRow arg="bridge-cost" typ="num" unset="1">Bridge port cost of the interface. Default: 10.</ArgTableRow>
 <ArgTableRow arg="bridge-horizon" typ="num" unset="1">Bridge horizon of the interface. Default: none.</ArgTableRow>
-<ArgTableRow arg="openflow-switch" typ="enum" unset="1" syscap="openflow"></ArgTableRow>
+<ArgTableRow arg="openflow-switch" typ="enum" unset="1" syscap="openflow">OpenFlow switch to add the interface to as a port.</ArgTableRow>
 <ArgTableRow arg="client-isolation" typ="bool" unset="1">Whether clients of this interface are isolated from each other. Access list rules can override it for single clients. Default: no.</ArgTableRow>
 <ArgTableRow arg="traffic-processing" typ="enum (on-cap | on-capsman | on-capsman-secure)" unset="1">
 Where the traffic of a CAP interface is processed.

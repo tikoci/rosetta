@@ -6,6 +6,8 @@
 
 SOCKS is a proxy protocol for TCP connections. A SOCKS-aware application connects to the proxy, names the destination it wants, and the proxy opens the connection and relays the data. Because the proxy makes the connection, applications that can reach the proxy can use destinations that firewall rules would otherwise block, and you control in one place which clients and destinations are allowed. SOCKS works with any TCP-based protocol, for example HTTP, FTP or SSH.
 
+The SOCKS server is not available when the [device mode](./docs/system-information-and-utilities/device-mode/) is `home` or `basic`.
+
 RouterOS includes a SOCKS server (in `/ip/socks`, this page) and the [Socksify](./docs/network-management/socks/socksify/) service for the opposite direction: forwarding traffic chosen by firewall rules through an upstream SOCKS server.
 
 <DocCardList />

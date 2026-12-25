@@ -1,0 +1,219 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/routeros-licensing/><span>RouterOS Licensing</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>x86 Licensing</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">x86 Licensing</h1></header>
+<p>An x86 system (a PC-based installation) needs a license key. Each installation has a unique identifier,
+the <strong>Software ID</strong>, and a license key is made for one Software ID.</p>
+<p>The license key is a block of characters. Copy it from your MikroTik account or from the email you
+received after the purchase, and paste it into the router: directly into the terminal, or with
+<strong>Paste Key</strong> in the WinBox License menu. The router needs a reboot for the license to take effect.</p>
+<p>The x86 Software ID is bound to the MBR of the storage device (for example, NAND, SSD, HDD or NVMe).
+Before you buy a license, check that the Software ID stays the same after a reboot.</p>
+<div class="theme-admonition theme-admonition-danger admonition_xJq3 alert alert--danger"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 12 16"><path fill-rule=evenodd d="M5.05.31c.81 2.17.41 3.38-.52 4.31C3.55 5.67 1.98 6.45.9 7.98c-1.45 2.05-1.7 6.53 3.53 7.7-2.2-1.16-2.67-4.52-.3-6.61-.61 2.03.53 3.33 1.94 2.86 1.39-.47 2.3.53 2.27 1.67-.02.78-.31 1.44-1.13 1.81 3.42-.59 4.78-3.42 4.78-5.56 0-2.84-2.53-3.22-1.25-5.61-1.52.13-2.03 1.13-1.89 2.75.09 1.08-1.02 1.8-1.86 1.33-.67-.41-.66-1.19-.06-1.78C8.18 5.31 8.68 2.45 5.05.32L5.03.3l.02.01z"/></svg></span>danger</div><div class=admonitionContent_BuS1><p>The Software ID can change if the storage or the configuration is unstable, for example when:<ul>
+<li class="">the storage device (SSD, HDD, NVMe) is defective or failing.</li>
+<li class="">a RAID configuration is set up incorrectly or is not persistent.</li>
+<li class="">different storage controllers or adapters are used between boots.</li>
+</ul></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=system-requirements>System requirements<a href=#system-requirements class=hash-link aria-label="Direct link to System requirements" title="Direct link to System requirements" translate=no>​</a></h2>
+<ul>
+<li class=""><strong>CPU:</strong> x86-64 architecture (64-bit).</li>
+<li class=""><strong>RAM:</strong> 512 MB or more.</li>
+<li class=""><strong>Disk:</strong> 128 MB or more.</li>
+<li class="">Maximum RAM and disk space are limited by the Linux kernel (5.6.3) and depend on the hardware.</li>
+</ul>
+<p>The minimum RAM depends on the number of interfaces and CPUs. This formula gives an approximate
+value:</p>
+<p><code>RAM = 512 + [ 8 × (CPU_COUNT) × (INTERFACE_COUNT - 1) ]</code></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=routeros-license-key-levels>RouterOS License Key Levels<a href=#routeros-license-key-levels class=hash-link aria-label="Direct link to RouterOS License Key Levels" title="Direct link to RouterOS License Key Levels" translate=no>​</a></h2>
+<p>The <a class="" href=/docs/cli-reference/system/license/><code>/system/license</code></a> menu shows the Software ID and the
+license level number (<code>nlevel</code>), as on MikroTik hardware; see
+<a class="" href=/docs/getting-started/routeros-licensing/#check-the-license-of-a-router>Check the license of a router</a>. The same information is in the
+License menu of <a class="" href=/docs/management-tools/winbox/>WinBox</a> and
+<a class="" href=/docs/management-tools/webfig/>WebFig</a>.</p>
+<p>After installation, RouterOS on x86 runs in <strong>trial mode</strong> without limitations. Within 24 hours,
+register for a <strong>level 1 (free demo)</strong> license, or buy a level 4, 5 or 6 license and apply the key.
+In trial mode, <code>expires-in</code> shows the time left:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">[admin@MikroTik] > /system/license/print</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">  software-id: TRPC-YYR2</span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain">   expires-in: 23h48m24s</span><br/></div></code></pre></div></div>
+<p>The license levels differ in these limits:</p>
+<div class=wideTableInline><div class=wideTableToolbar><button aria-label="Open table full width">Open table full width</button></div><table><thead><tr><th style=text-align:left><strong>Level Number</strong><th style=text-align:left><strong>0 (Trial Mode)</strong><th style=text-align:left><strong>1 (Free Demo)</strong><th style=text-align:left><strong>4 (WISP)</strong><th style=text-align:left><strong>5 (WISP)</strong><th style=text-align:left><strong>6 (Controller)</strong><tbody><tr><td style=text-align:left><strong>Price</strong><td style=text-align:left><a href=https://www.mikrotik.com/download.html>no key</a><td style=text-align:left><a href=https://mikrotik.com/client/ target=_blank rel="noopener noreferrer" class="">Free (Registration Required)</a><td style=text-align:left>$45<td style=text-align:left>$95<td style=text-align:left>$250<tr><td style=text-align:left><strong>Wireless4 AP mode (PtMP)</strong><td style=text-align:left>24h trial<td style=text-align:left>-<td style=text-align:left>yes<td style=text-align:left>yes<td style=text-align:left>yes<tr><td style=text-align:left><strong>Wireless6 AP mode</strong><td style=text-align:left>-<td style=text-align:left>-<td style=text-align:left>yes<td style=text-align:left>yes<td style=text-align:left>yes<tr><td style=text-align:left><strong>PPPoE tunnels</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>200<td style=text-align:left>500<td style=text-align:left>unlimited<tr><td style=text-align:left><strong>PPTP tunnels</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>200<td style=text-align:left>500<td style=text-align:left>unlimited<tr><td style=text-align:left><strong>L2TP tunnels</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>200<td style=text-align:left>500<td style=text-align:left>unlimited<tr><td style=text-align:left><strong>OVPN tunnels</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>200<td style=text-align:left>unlimited<td style=text-align:left>unlimited<tr><td style=text-align:left><strong>HotSpot active users</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>200<td style=text-align:left>500<td style=text-align:left>unlimited<tr><td style=text-align:left><strong>User Manager active sessions</strong><td style=text-align:left>24h trial<td style=text-align:left>1<td style=text-align:left>20<td style=text-align:left>50<td style=text-align:left>unlimited</table></div>
+<p>A feature that the table does not list is not restricted by the license.</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>warning</div><div class=admonitionContent_BuS1><p>The demo license (level 1) limits the router to a single interface. This applies to several interface
+types (for example veth, VLAN and VXLAN), not only to those in the table.</div></div>
+<p>Level 2 was a transitional license from the legacy (pre-2.8) license format. These licenses are no
+longer available. Existing Level 2 licenses keep working, but an upgrade needs a new license. Level 3
+licenses are for wireless station (client or CPE) use only and are not sold for x86 PCs.</p>
+<p>All licenses:</p>
+<ul>
+<li class="">Never expire: a running, licensed router can be used without time limit.</li>
+<li class="">Support an unlimited number of interfaces, except the demo license (level 1).</li>
+<li class="">Are valid for one installation each.</li>
+<li class="">Include unlimited software upgrades. Exception: the demo license (level 1) does not allow RouterOS
+version upgrades.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=buy-a-license-key>Buy a license key<a href=#buy-a-license-key class=hash-link aria-label="Direct link to Buy a license key" title="Direct link to Buy a license key" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Go to <a href=https://mikrotik.com target=_blank rel="noopener noreferrer" class="">mikrotik.com</a> and log in to your account.</p>
+</li>
+<li class="">
+<p>Open the <strong>Purchase a RouterOS License Key</strong> section.</p>
+</li>
+<li class="">
+<p>Select the license key level.</p>
+</li>
+<li class="">
+<p>Set the key type to <strong>License key</strong>.</p>
+</li>
+<li class="">
+<p>In the License Key Information field, paste the Software ID of your system.</p>
+</li>
+<li class="">
+<p>Select any optional key features you need.</p>
+</li>
+<li class="">
+<p>Select <strong>Place key in the cart</strong>.</p>
+</li>
+<li class="">
+<p>Select <strong>Proceed to checkout</strong>.</p>
+<p><img decoding=async loading=lazy alt="Purchase a RouterOS License Key form" src=/assets/images/purchase-prepaid-01-638d9b3c9d6588b66bd778d27863f934.png width=924 height=863 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Review the order and pay by credit card or PayPal.</p>
+<p><img decoding=async loading=lazy alt="Order review and payment" src=/assets/images/purchase-prepaid_02-ae9b33ac39baad14412c30ca0fcf09c7.png width=895 height=610 class=img_ev3q /></p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=convert-a-prepaid-key-to-a-license-key>Convert a prepaid key to a license key<a href=#convert-a-prepaid-key-to-a-license-key class=hash-link aria-label="Direct link to Convert a prepaid key to a license key" title="Direct link to Convert a prepaid key to a license key" translate=no>​</a></h2>
+<p>A prepaid key is a license bought in advance, without assigning it to a device. It can upgrade a CHR
+instance, or be converted into a license key for the Software ID of an x86 system or a RouterBOARD
+device.</p>
+<ol>
+<li class="">
+<p>Log in to your <a href=https://mikrotik.com target=_blank rel="noopener noreferrer" class="">mikrotik.com</a> account. Buy a RouterOS prepaid key if you do
+not have one.</p>
+</li>
+<li class="">
+<p>Open the <strong>Make a key from prepaid key</strong> section.</p>
+</li>
+<li class="">
+<p>Select the prepaid key and enter the <strong>Software ID</strong> of the x86 system you want to license, or of
+the router whose license level you want to upgrade.</p>
+<p><img decoding=async loading=lazy alt="Make a key from prepaid key form" src=/assets/images/convert-prepaid_01-914f489ba485ea90e9b8975869be3637.png width=1180 height=589 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Select <strong>Generate</strong>. The confirmation "Successfully converted prepaid key to a new license!" is
+shown.</p>
+<p><img decoding=async loading=lazy alt="Confirmation of the converted prepaid key" src=/assets/images/convert-prepaid_02-e3ed4e8913cbc199fae917e431604338.png width=934 height=358 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Copy the generated license key and paste it into the x86 system.</p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=replacement-key>Replacement key<a href=#replacement-key class=hash-link aria-label="Direct link to Replacement key" title="Direct link to Replacement key" translate=no>​</a></h2>
+<p>A replacement key is a license key that MikroTik support issues when the storage device of an x86
+system has failed, or when an x86 installation has lost its license. It costs $10, and only one
+replacement key can be issued per original key. If a second replacement is needed, buy a new key.</p>
+<p>Before issuing a replacement key, MikroTik support can ask for proof that the original drive has
+failed. In some cases, this includes sending the failed drive to MikroTik.</p>
+<p>To request a replacement key:</p>
+<ol>
+<li class="">
+<p>Log in to your account on <a href=https://mikrotik.com target=_blank rel="noopener noreferrer" class="">mikrotik.com</a>, and send a request through the
+<a href=https://help.mikrotik.com/servicedesk/servicedesk/ target=_blank rel="noopener noreferrer" class="">Support Contact Form</a> or by email to
+<a href=mailto:support@mikrotik.com target=_blank rel="noopener noreferrer" class="">support@mikrotik.com</a>. Include:</p>
+<ul>
+<li class="">a clear explanation of why a replacement key is needed.</li>
+<li class="">the old Software ID and the account it was registered under.</li>
+</ul>
+</li>
+<li class="">
+<p>When MikroTik support confirms that the replacement key is in your account, log in and open the
+<strong>Make a key from replacement key</strong> section.</p>
+<p><img decoding=async loading=lazy alt="Make a key from replacement key section" src="data:image/png;base64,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" width=212 height=132 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>Select the license level for the replacement.</p>
+</li>
+<li class="">
+<p>Enter the <strong>new Software ID</strong> of the target system.</p>
+</li>
+<li class="">
+<p>Select <strong>Add license replacement to cart</strong>, then check out and pay.</p>
+<p><img decoding=async loading=lazy alt="Replacement key form with the license level and the new Software ID" src=/assets/images/Replacement_license_2-97ccfb1232a2dbc72502b40b398b7b76.png width=800 height=480 class=img_ev3q /></p>
+</li>
+<li class="">
+<p>The new license key is sent to the email address of your account. It is also in the
+<strong>Search and view all keys</strong> section, in the folder <strong>Purchased YYYY</strong> (YYYY is the current year).</p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=get-and-manage-licenses>Get and manage licenses<a href=#get-and-manage-licenses class=hash-link aria-label="Direct link to Get and manage licenses" title="Direct link to Get and manage licenses" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=where-can-i-buy-a-routeros-license-key>Where can I buy a RouterOS license key?<a href=#where-can-i-buy-a-routeros-license-key class=hash-link aria-label="Direct link to Where can I buy a RouterOS license key?" title="Direct link to Where can I buy a RouterOS license key?" translate=no>​</a></h3>
+<p>To buy a license for an <strong>x86 PC installation</strong>, register an
+<a href=https://www.mikrotik.com/client target=_blank rel="noopener noreferrer" class="">account on the MikroTik website</a> and use the
+<strong>Purchase a RouterOS license key</strong> option in the account portal (see "Buy a license key").</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=can-i-upgrade-the-x86-license-level>Can I upgrade the x86 license level?<a href=#can-i-upgrade-the-x86-license-level class=hash-link aria-label="Direct link to Can I upgrade the x86 license level?" title="Direct link to Can I upgrade the x86 license level?" translate=no>​</a></h3>
+<p>To upgrade the license level of an x86 system, buy a license key of the new level at full price.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=i-bought-my-key-from-another-vendor>I bought my key from another vendor<a href=#i-bought-my-key-from-another-vendor class=hash-link aria-label="Direct link to I bought my key from another vendor" title="Direct link to I bought my key from another vendor" translate=no>​</a></h3>
+<p>Licenses bought through a third-party vendor or reseller are not in your
+<a href=https://mikrotik.com target=_blank rel="noopener noreferrer" class="">mikrotik.com</a> account: your account holds only licenses bought from MikroTik
+directly. Contact the vendor for support; vendors support the licenses they sell.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=can-i-move-a-license-to-another-account>Can I move a license to another account?<a href=#can-i-move-a-license-to-another-account class=hash-link aria-label="Direct link to Can I move a license to another account?" title="Direct link to Can I move a license to another account?" translate=no>​</a></h3>
+<p>An applied x86 license key is tied to your MikroTik account and cannot be moved to another account.
+Only unused prepaid keys can be transferred between accounts; prepaid keys received from a training
+cannot. To transfer a bought prepaid key, open <strong>Transfer prepaid keys</strong> in the <strong>ROUTEROS KEYS</strong>
+section of your MikroTik account.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=my-system-has-lost-its-license>My system has lost its license<a href=#my-system-has-lost-its-license class=hash-link aria-label="Direct link to My system has lost its license" title="Direct link to My system has lost its license" translate=no>​</a></h3>
+<p>Upgrade the router to the latest available RouterOS version and use the <strong>Request license key</strong>
+option in your <a href=https://mikrotik.com target=_blank rel="noopener noreferrer" class="">mikrotik.com</a> account. The request needs the Software ID from
+the <a class="" href=/docs/cli-reference/system/license/><code>/system/license</code></a> menu. Apply the license key you
+receive. If the request feature does not work, contact
+<a href=mailto:support@mikrotik.com target=_blank rel="noopener noreferrer" class="">support@mikrotik.com</a>.</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>warning</div><div class=admonitionContent_BuS1><p>If the license was lost because of repairs that a distributor did not do under warranty, you have to
+buy a new RouterOS license at full price.</div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=what-if-i-entered-the-wrong-software-id-when-buying-a-key>What if I entered the wrong Software ID when buying a key?<a href=#what-if-i-entered-the-wrong-software-id-when-buying-a-key class=hash-link aria-label="Direct link to What if I entered the wrong Software ID when buying a key?" title="Direct link to What if I entered the wrong Software ID when buying a key?" translate=no>​</a></h3>
+<p>If a license key was made for a wrong Software ID (for example, a typo such as <code>1</code> instead of <code>I</code>),
+you can correct up to one or two characters of the Software ID on the key yourself:</p>
+<ol>
+<li class="">Log in to your <a href=https://mikrotik.com target=_blank rel="noopener noreferrer" class="">mikrotik.com</a> account.</li>
+<li class="">Open <strong>Search and view all keys</strong>.</li>
+<li class="">Open the folder of the purchase year, <strong>Purchased YYYY</strong>.</li>
+<li class="">Select the key and select <strong>Edit</strong>.</li>
+<li class="">Select <strong>Fix Software ID</strong>.</li>
+<li class="">Correct the characters in the Software ID field and save.</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=use-the-license>Use the license<a href=#use-the-license class=hash-link aria-label="Direct link to Use the license" title="Direct link to Use the license" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=can-i-format-or-re-flash-the-drive>Can I format or re-flash the drive?<a href=#can-i-format-or-re-flash-the-drive class=hash-link aria-label="Direct link to Can I format or re-flash the drive?" title="Direct link to Can I format or re-flash the drive?" translate=no>​</a></h3>
+<p>Formatting or re-imaging the storage device with non-MikroTik tools (such as <code>dd</code> or <code>fdisk</code>) destroys
+the license. Contact MikroTik support before you try this: it is not recommended, and replacement
+license requests can be denied.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=how-many-computers-can-i-use-the-license-on>How many computers can I use the license on?<a href=#how-many-computers-can-i-use-the-license-on class=hash-link aria-label="Direct link to How many computers can I use the license on?" title="Direct link to How many computers can I use the license on?" translate=no>​</a></h3>
+<p>A RouterOS license can be used on one system only.</p>
+<p>On x86, the license is tied to the <strong>Software ID</strong>, which is bound to the MBR of the storage device.
+You can move the same storage device to another computer and keep the license, but the license cannot
+be moved to a different storage device. Formatting or overwriting the storage device erases the
+license permanently, and a new one is needed.</p>
+<div class="theme-admonition theme-admonition-danger admonition_xJq3 alert alert--danger"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 12 16"><path fill-rule=evenodd d="M5.05.31c.81 2.17.41 3.38-.52 4.31C3.55 5.67 1.98 6.45.9 7.98c-1.45 2.05-1.7 6.53 3.53 7.7-2.2-1.16-2.67-4.52-.3-6.61-.61 2.03.53 3.33 1.94 2.86 1.39-.47 2.3.53 2.27 1.67-.02.78-.31 1.44-1.13 1.81 3.42-.59 4.78-3.42 4.78-5.56 0-2.84-2.53-3.22-1.25-5.61-1.52.13-2.03 1.13-1.89 2.75.09 1.08-1.02 1.8-1.86 1.33-.67-.41-.66-1.19-.06-1.78C8.18 5.31 8.68 2.45 5.05.32L5.03.3l.02.01z"/></svg></span>danger</div><div class=admonitionContent_BuS1><p>Moving or modifying the storage can change the Software ID and lose the license: for example, a
+different storage controller or adapter, or changed BIOS/UEFI settings. Make such changes carefully.</div></div>
+<p>Before and after any hardware change, create and save a <a class="" href=/docs/getting-started/supout-rif/><code>supout.rif</code></a> file. If the
+Software ID changes, give these files to MikroTik support for review. If the Software ID has changed,
+you can request a replacement key.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=can-i-use-the-storage-device-for-something-else-for-a-while>Can I use the storage device for something else for a while?<a href=#can-i-use-the-storage-device-for-something-else-for-a-while class=hash-link aria-label="Direct link to Can I use the storage device for something else for a while?" title="Direct link to Can I use the storage device for something else for a while?" translate=no>​</a></h3>
+<p>No.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=can-i-move-the-license-to-another-storage-device>Can I move the license to another storage device?<a href=#can-i-move-the-license-to-another-storage-device class=hash-link aria-label="Direct link to Can I move the license to another storage device?" title="Direct link to Can I move the license to another storage device?" translate=no>​</a></h3>
+<p>If the current storage device (for example, SSD, HDD or NVMe) is damaged or cannot be used, request a
+replacement key ($10) for the new device.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=do-i-have-to-type-the-whole-key-into-the-router>Do I have to type the whole key into the router?<a href=#do-i-have-to-type-the-whole-key-into-the-router class=hash-link aria-label="Direct link to Do I have to type the whole key into the router?" title="Direct link to Do I have to type the whole key into the router?" translate=no>​</a></h3>
+<p>No. Copy the key, paste it with <strong>Paste Key</strong> in the License menu, and confirm the reboot.</p>
+<p><img decoding=async loading=lazy alt="Paste Key in the WinBox License window" src=/assets/images/manual_x86_key_01-8e59fe13ba960808acaaaf17b4009db9.png width=1052 height=594 class=img_ev3q /></p>
+<p>You can also paste the key directly into the CLI and press <strong>Y</strong> to reboot.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=can-i-install-another-os-on-the-drive-and-reinstall-routeros-later>Can I install another OS on the drive and reinstall RouterOS later?<a href=#can-i-install-another-os-on-the-drive-and-reinstall-routeros-later class=hash-link aria-label="Direct link to Can I install another OS on the drive and reinstall RouterOS later?" title="Direct link to Can I install another OS on the drive and reinstall RouterOS later?" translate=no>​</a></h3>
+<p>No. Formatting, partitioning utilities and any other tools that modify the MBR remove the license,
+and a new one is needed. This is not free (see "Replacement key").</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=i-lost-my-routerboard-can-i-transfer-its-license-to-another-system>I lost my RouterBOARD. Can I transfer its license to another system?<a href=#i-lost-my-routerboard-can-i-transfer-its-license-to-another-system class=hash-link aria-label="Direct link to I lost my RouterBOARD. Can I transfer its license to another system?" title="Direct link to I lost my RouterBOARD. Can I transfer its license to another system?" translate=no>​</a></h3>
+<p>No. A MikroTik hardware license is embedded in the device and cannot be transferred to another system
+under any circumstances. This also applies to license upgrades applied to the router.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=i-do-not-use-the-software-can-you-terminate-my-license>I do not use the software. Can you terminate my license?<a href=#i-do-not-use-the-software-can-you-terminate-my-license class=hash-link aria-label="Direct link to I do not use the software. Can you terminate my license?" title="Direct link to I do not use the software. Can you terminate my license?" translate=no>​</a></h3>
+<p>Licenses are stand-alone keys, and MikroTik has no remote control over your devices. MikroTik cannot
+check whether a license is in use, and so cannot terminate an issued license.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=can-i-upgrade-or-transfer-an-x86-license-to-a-chr-license>Can I upgrade or transfer an x86 license to a CHR license?<a href=#can-i-upgrade-or-transfer-an-x86-license-to-a-chr-license class=hash-link aria-label="Direct link to Can I upgrade or transfer an x86 license to a CHR license?" title="Direct link to Can I upgrade or transfer an x86 license to a CHR license?" translate=no>​</a></h3>
+<p>No. An x86 or RouterBOARD license cannot be upgraded or transferred to a CHR license, or the other way
+round. CHR needs its own license; see <a class="" href=/docs/getting-started/routeros-licensing/chr/chr-licensing/>CHR licensing</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=x86-installation>x86 installation<a href=#x86-installation class=hash-link aria-label="Direct link to x86 installation" title="Direct link to x86 installation" translate=no>​</a></h2>
+<p>The <a class="" href=/docs/getting-started/installation-and-upgrade/install/x86-installation/>x86 installation guide</a> covers
+installation from a USB drive or with Netinstall.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/licensing/>licensing</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/software-id/>software-id</a></ul></div></div></footer></article>

@@ -10,6 +10,8 @@ Each router on the RoMON network has a RoMON ID, either selected automatically f
 
 The RoMON protocol does not encrypt messages. Encryption comes from the application running on top of it, for example SSH or a secure WinBox connection.
 
+RoMON is not available when the [device mode](./docs/system-information-and-utilities/device-mode/) is `home`.
+
 :::info
 RoMON packets can be forwarded through network switches or bridges, unless there are specific restrictions on multicast traffic. When using a MikroTik bridge with hardware offloading, these packets are treated like regular multicast packets and are flooded across the network.
 

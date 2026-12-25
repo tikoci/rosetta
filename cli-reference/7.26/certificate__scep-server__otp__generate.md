@@ -1,11 +1,13 @@
 # generate
 
-> RouterOS command reference for /certificate/scep-server/otp/generate.
+> Generates a one-time password for a SCEP client.
 
 -----------
 
 ## certificate/scep-server/otp/generate 
 **Type:** Command
+
+Generates a one-time password for a SCEP client.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="minutes-valid" typ="num">Time in minutes the password is valid.</ArgTableRow>

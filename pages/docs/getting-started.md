@@ -17,6 +17,7 @@ These pages bring a new router into service and keep the base system maintained.
 | Find out how RouterOS is licensed on MikroTik hardware, CHR and x86 | [RouterOS Licensing](./docs/getting-started/routeros-licensing/) | `/system/license` |
 | Check which features each architecture supports | [Software Specifications](./docs/getting-started/software-specifications/) | |
 | Upgrade a router from RouterOS v6 to v7 | [Upgrading to v7](./docs/getting-started/upgrading-to-v7/) | `/system/package/update` |
+| Find out why the internet is slow or down | [Internet is slow or down](./docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down/) | `/ping`, `/tool/torch` |
 | Create a diagnostic file for MikroTik support | [Supout.rif](./docs/getting-started/supout-rif/) | `/system/sup-output` |
 
 <DocCardList />

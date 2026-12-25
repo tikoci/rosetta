@@ -1,0 +1,91 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/><span>Routing and Networking Protocols</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/unicast/><span>Unicast</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/user-guides/routing-and-networking-protocols/unicast/ospf/><span>OSPF</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Routing Table Calculation</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Routing Table Calculation</h1></header>
+<p>The link-state database describes the routers and links that interconnect them and are appropriate for forwarding. It also contains the cost (metric) of each link. This metric is used to calculate the shortest path to the destination network.</p>
+<p>Each router can advertise a different cost for its own link direction. This creates asymmetric links where packets to the destination travel over one path, but the response travels a different path. Asymmetric paths complicate troubleshooting.
+Change the cost value in the <a class="" href=/docs/cli-reference/routing/ospf/interface-template/><code>/routing/ospf/interface-template</code></a> menu, or create a static OSPF interface in the <a class="" href=/docs/cli-reference/routing/ospf/interface/><code>/routing/ospf/interface</code></a> menu. For example, to match an ether2 interface and set a cost of 100:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/routing/ospf/interface-template</span><span class="token plain"></span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"></span><span class="token keyword" style="color:hsl(301, 63%, 40%)">add</span><span class="token plain"> </span><span class="token property" style="color:hsl(5, 74%, 59%)">interfaces</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">ether2 </span><span class="token property" style="color:hsl(5, 74%, 59%)">cost</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token number" style="color:hsl(35, 99%, 36%)">100</span><span class="token plain"> </span><span class="token property" style="color:hsl(5, 74%, 59%)">area</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">backbone_v2</span><br/></div></code></pre></div></div>
+<p>RouterOS gives every interface a cost of 1, regardless of its speed. The cost of an interface on Cisco routers is inversely proportional to the bandwidth of that interface: a higher bandwidth means a lower cost. To get similar costs on RouterOS, set the cost of each interface with the formula <code>Cost = 100000000/bw_in_bps</code>. With this reference of 100 Mbit/s, every link of 100 Mbit/s or faster gets cost 1. For faster networks, use a larger reference, for example <code>Cost = 10000000000/bw_in_bps</code> (10 Gbit/s), which gives cost 10 to a 1 Gbit/s link.</p>
+<p>An OSPF router uses Dijkstra's Shortest Path First (SPF) algorithm to calculate the shortest path. The algorithm places the router at the root of a tree and calculates the shortest path to each destination based on the cumulative cost required to reach the destination. Each router calculates its own tree even though all routers use the same link-state database.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=spt-calculation>SPT calculation<a href=#spt-calculation class=hash-link aria-label="Direct link to SPT calculation" title="Direct link to SPT calculation" translate=no>​</a></h2>
+<p>Assume the following network. The network consists of 4 routers. OSPF costs for outgoing interfaces are shown near the line representing the link. To build the shortest-path tree for router R1, make R1 the root and calculate the smallest cost for each destination.</p>
+<pre class=mermaid-plain>
+graph LR
+
+    R1[R1]
+    R2[R2]
+    R3[R3]
+    R4[R4]
+    N1[192.168.1.0]:::N1
+    N2[172.16.1.0]:::N2
+    N3[192.168.2.0]:::N3
+
+    %% Connections within 192.168.1.0
+    R1 -- "cost:10" --> N1
+    N1 --- R2
+    N1 --- R3
+
+    R2 -- "cost:10" --> N2
+    R4 -- "cost:4" --> N2
+
+    R3 -- "cost:6" --> N3
+    N3 --> R4
+
+%% Style the network node
+    classDef N1,N2,N3 stroke:#4682b4,stroke-width:3px,rx:50%,ry:30%</pre>
+<p>Multiple shortest paths have been found to the 172.16.1.0 network. This allows load balancing of the traffic to the destination. Such routes are known as <a class="" href=/docs/user-guides/routing-and-networking-protocols/routing-decision/#multipath-ecmp-routes>equal-cost multipath (ECMP)</a>. After the shortest-path tree is built, the router builds the routing table accordingly. Networks are reached according to the cost calculated in the tree.</p>
+<pre class=mermaid-plain>
+graph 
+
+    R1[R1]
+    R2[R2]
+    R3[R3]
+    R4[R4]
+    N1[192.168.1.0]:::N1
+    N2[172.16.1.0]:::N2
+    N3[192.168.2.0]:::N3
+
+    %% Connections within 192.168.1.0
+    R1 -- "cost:10" --> N1
+    R1 -- "cost:10" --> R3
+    R1 -- "cost:10" --> R2
+
+    R2 -- "cost:10" --> N2
+    R4 -- "cost:4" --> N2
+
+    R3 -- "cost:6" --> N3
+    R3 -- "cost:6" --> R4
+
+    R1 -- "Total cost:16" --> N3
+    R1 --> R2
+    R2 -- "Total cost:20" --> N2
+
+    R1 --> R4
+    R4 -- "Total cost:20" --> N2
+
+%% Style all dotted lines red (including the new one)
+    linkStyle 7,8,9,10,11 stroke:#ff0000,stroke-width:2px,stroke-dasharray:5,5,color:#ff0000
+
+%% Style the network node
+    classDef N1,N2,N3 stroke:#4682b4,stroke-width:3px,rx:50%,ry:30%</pre>
+<p>The routing table calculation looks simple; however, when some of the OSPF extensions are used or OSPF areas are calculated, the routing calculation gets more complicated.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=forwarding-address>Forwarding address<a href=#forwarding-address class=hash-link aria-label="Direct link to Forwarding address" title="Direct link to Forwarding address" translate=no>​</a></h2>
+<p>An OSPF router can set the <strong>forwarding-address</strong> to something other than itself, indicating an alternate next-hop is possible. In most cases, the forwarding address is set to <strong>0.0.0.0</strong>, which suggests the route is reachable only by using the advertising router.</p>
+<p>The forwarding address is set in the LSA if the following conditions are met:</p>
+<ul>
+<li class="">OSPF must be enabled on the next-hop interface.</li>
+<li class="">The next-hop address falls into the network provided by OSPF networks.</li>
+</ul>
+<p>A router receiving such an LSA can use a forwarding address if OSPF is able to resolve the forwarding address.</p>
+<p>Consider the following example setup:
+<img decoding=async loading=lazy alt="R1 and R2 on the 10.1.101.0/24 segment with the LAN router at .1, R3 behind them in OSPF. Traffic from R2 to 192.168.0.0/24 goes through R1" src=/assets/images/forwarding-traffic_light-d5a7a66f5fe789a934a25667c02f40aa.jpg#gh-light-mode-only width=950 height=495 class=img_ev3q />
+<img decoding=async loading=lazy alt="R1 and R2 on the 10.1.101.0/24 segment with the LAN router at .1, R3 behind them in OSPF. Traffic from R2 to 192.168.0.0/24 goes through R1" src=/assets/images/forwarding-traffic_dark-1cdbf8a1fc485f78ef68dd645eceec3e.png#gh-dark-mode-only width=950 height=495 class=img_ev3q /></p>
+<p>Router <strong>R1</strong> has a static route to the external network <em>192.168.0.0/24</em>. OSPF is running between R1, R2, and R3, and the static route is distributed across the OSPF network.</p>
+<p>The problem in such a setup is obvious. R2 cannot reach the external network directly. Traffic to the LAN network from <strong>R2</strong> will be forwarded over router <strong>R1</strong>, but the network diagram shows <strong>R2</strong> can directly reach the router connected to the LAN network.</p>
+<p>Knowing the forwarding address conditions, you can make router <strong>R1</strong> set the forwarding address. Add the 10.1.101.0/24 network to the OSPF networks in router <strong>R1</strong>'s configuration:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/routing/ospf/interface-template</span><span class="token plain"></span><br/></div><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token plain"></span><span class="token keyword" style="color:hsl(301, 63%, 40%)">add</span><span class="token plain"> </span><span class="token property" style="color:hsl(5, 74%, 59%)">area</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token plain">backbone_v2 </span><span class="token property" style="color:hsl(5, 74%, 59%)">networks</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token ip-address">10.1.101.0/24</span><br/></div></code></pre></div></div>
+<p>R1 then advertises the external route with <code>forwarding-address=10.1.101.1</code> instead of <code>0.0.0.0</code>. Check
+the LSA on any OSPF router:</p>
+<div class="language-ros codeBlockContainer_Ckt0 theme-code-block" style="--prism-background-color:hsl(230, 1%, 98%);--prism-color:hsl(230, 8%, 24%)"><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-ros codeBlock_bY9V thin-scrollbar" style="background-color:hsl(230, 1%, 98%);color:hsl(230, 8%, 24%)"><code class=codeBlockLines_e6Vv><div class=token-line style="color:hsl(230, 8%, 24%)"><span class="token command builtin" style="color:hsl(119, 34%, 47%)">/routing/ospf/lsa/print</span><span class="token plain"> where </span><span class="token property" style="color:hsl(5, 74%, 59%)">type</span><span class="token operator" style="color:hsl(221, 87%, 60%)">=</span><span class="token string" style="color:hsl(119, 34%, 47%)">"external"</span><br/></div></code></pre></div></div>
+<p>Routers attached to 10.1.101.0/24, such as R2, then send traffic for 192.168.0.0/24 directly to
+10.1.101.1 instead of through R1. The route on R2 shows <code>10.1.101.1</code> as its gateway. If the gateway of the static route is in a network that OSPF does
+not run on, the forwarding address stays <code>0.0.0.0</code>.</p>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 12 16"><path fill-rule=evenodd d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"/></svg></span>tip</div><div class=admonitionContent_BuS1><p>OSPF adjacency between routers in the 10.1.101.0/24 network is not required.</div></div></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/routing/>routing</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/ospf/>ospf</a></ul></div></div></footer></article>

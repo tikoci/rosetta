@@ -8,10 +8,10 @@
 
 RouterOS detects the storage drives connected to the router (USB, SATA, NVMe and microSD drives) and mounts them automatically at boot or when they are plugged in. You can use as many drives as the router supports, for example for the User Manager database, the web proxy cache, container storage or log files.
 
-This page covers the drives themselves: how they are detected, formatted and managed. Network storage protocols (iSCSI, NFS, SMB, NVMe over TCP), RAID and the advanced file systems are part of the [Storage](./docs/storage/) package and are covered in the [Storage](./docs/storage/) section.
+This page covers the drives themselves: how they are detected, formatted and managed. Network storage protocols (iSCSI, NFS, NVMe over TCP), RAID and the advanced file systems are part of the [Storage](./docs/storage/) package and are covered in the [Storage](./docs/storage/) section. [SMB](./docs/storage/smb/) is part of the base system.
 
 :::info
-The **Storage package** adds disk monitoring, RAID, rsync, iSCSI, NVMe over TCP, NFS, an SMB client and the Btrfs and XFS file systems. See the [Storage](./docs/storage/) section for details.
+The **Storage package** adds disk monitoring, RAID, rsync, iSCSI, NVMe over TCP, NFS and the Btrfs and XFS file systems. See the [Storage](./docs/storage/) section for details.
 :::
 
 :::danger

@@ -1,0 +1,196 @@
+<article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/docs/getting-started/><span>Getting Started</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>Software Specifications</span></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 7.26</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1 data-pagefind-filter="title">Software Specifications</h1></header>
+<!-- -->
+<p>This page lists what RouterOS supports: the hardware it runs on, how to install and configure it, and
+its main features by area. Some features depend on the CPU architecture of the router or need an
+extra package; see <a class="" href=/docs/getting-started/software-specifications/feature-support-based-on-architecture/>Feature support based on architecture</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=hardware-support>Hardware Support<a href=#hardware-support class=hash-link aria-label="Direct link to Hardware Support" title="Direct link to Hardware Support" translate=no>​</a></h2>
+<p><strong>MikroTik devices:</strong> RouterOS runs on the MikroTik hardware it comes preinstalled on. Even older,
+discontinued MikroTik devices can run the latest RouterOS, but performance can vary. There are a few
+exceptions for the oldest product lines: RouterOS has no packages for the MIPS-LE (<code>mipsle</code>)
+architecture, such as the RB100 series and some RB700 series devices; check the architecture of the
+device in question. There is no set limit on software compatibility or upgrades: devices that have
+not been manufactured for 20 years can still receive software updates, as long as they have enough
+RAM and are not based on a MIPS-LE CPU.</p>
+<p><strong>Third-party devices:</strong> RouterOS can also run on third-party devices that meet these requirements:</p>
+<ul>
+<li class="">x86 or Ampere-powered ARM CPU.</li>
+<li class="">At least 64 MB of RAM.</li>
+<li class="">IDE, SATA, USB or flash storage with at least 64 MB of space.</li>
+<li class="">Network cards supported by the Linux kernel.</li>
+</ul>
+<p>For the requirements of an x86 installation, see <a class="" href=/docs/getting-started/routeros-licensing/x86/>x86 licensing</a>.</p>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>info</div><div class=admonitionContent_BuS1><p>NVMe storage is supported only on the CHR, x86, TILE and MMIPS architectures. Check the brochure or
+block diagram of each product for details.</div></div>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class=admonitionHeading_Gvgb><span class=admonitionIcon_Rf37><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>info</div><div class=admonitionContent_BuS1><p>RouterOS 7 with the default configuration needs at least 32 MB of RAM. For more advanced
+configurations, at least 64 MB is recommended.</div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=installation>Installation<a href=#installation class=hash-link aria-label="Direct link to Installation" title="Direct link to Installation" translate=no>​</a></h2>
+<ul>
+<li class=""><a class="" href=/docs/getting-started/installation-and-upgrade/netinstall/>Netinstall</a>: full network-based installation from a PXE-
+or EtherBoot-enabled network card.</li>
+<li class=""><a class="" href=/docs/getting-started/installation-and-upgrade/install/chr-installation/>CHR</a>: RouterOS for virtual machines and cloud
+instances.</li>
+<li class=""><a class="" href=/docs/getting-started/installation-and-upgrade/install/x86-installation/>x86 installation</a>: installation from an
+image written to a CD or USB drive.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=configuration>Configuration<a href=#configuration class=hash-link aria-label="Direct link to Configuration" title="Direct link to Configuration" translate=no>​</a></h2>
+<ul>
+<li class="">MAC-based access for the initial configuration.</li>
+<li class=""><a class="" href=/docs/management-tools/winbox/>WinBox</a>: GUI configuration tool for Windows, macOS and Linux.</li>
+<li class=""><a class="" href=/docs/management-tools/webfig/>WebFig</a>: web-based configuration interface.</li>
+<li class=""><a class="" href=/docs/management-tools/mikrotik-mobile-app/>MikroTik mobile app</a>: configuration tool for Android
+and iOS.</li>
+<li class="">Command-line interface with integrated scripting, available through a local terminal, the serial
+console, Telnet and SSH.</li>
+<li class="">API: build your own configuration and monitoring applications.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=backuprestore>Backup/Restore<a href=#backuprestore class=hash-link aria-label="Direct link to Backup/Restore" title="Direct link to Backup/Restore" translate=no>​</a></h2>
+<ul>
+<li class="">Binary configuration <a class="" href=/docs/getting-started/configuration-management/backup/>backup</a>: save and load.</li>
+<li class=""><a class="" href=/docs/getting-started/configuration-management/#export-the-configuration>Configuration export and import</a> in
+human-readable text format.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=firewall>Firewall<a href=#firewall class=hash-link aria-label="Direct link to Firewall" title="Direct link to Firewall" translate=no>​</a></h2>
+<ul>
+<li class="">Stateful filtering.</li>
+<li class="">Source and destination NAT.</li>
+<li class="">NAT helpers (FTP, TFTP, IRC, H.323, SIP, PPTP, RTSP).</li>
+<li class="">Internal connection, routing and packet marks.</li>
+<li class="">Filtering by IP address and address range, port and port range, IP protocol, DSCP and many more.</li>
+<li class="">Address lists.</li>
+<li class="">Custom Layer7 matcher.</li>
+<li class="">IPv6 support.</li>
+<li class="">PCC (per connection classifier), used in load balancing configurations.</li>
+<li class="">RAW filtering to bypass connection tracking.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=routing>Routing<a href=#routing class=hash-link aria-label="Direct link to Routing" title="Direct link to Routing" translate=no>​</a></h2>
+<ul>
+<li class="">Static routing.</li>
+<li class="">Virtual Routing and Forwarding (VRF).</li>
+<li class="">Policy-based routing.</li>
+<li class="">Interface routing.</li>
+<li class="">ECMP routing.</li>
+<li class="">IPv4 dynamic routing protocols: RIP, OSPFv2, BGP-4, IS-IS.</li>
+<li class="">IPv6 dynamic routing protocols: RIPng, OSPFv3, BGP.</li>
+<li class="">Bidirectional Forwarding Detection (BFD).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=mpls>MPLS<a href=#mpls class=hash-link aria-label="Direct link to MPLS" title="Direct link to MPLS" translate=no>​</a></h2>
+<ul>
+<li class="">Static label bindings for IPv4.</li>
+<li class="">Label Distribution Protocol (LDP) for IPv4.</li>
+<li class="">RSVP Traffic Engineering tunnels.</li>
+<li class="">VPLS with MP-BGP based autodiscovery and signaling.</li>
+<li class="">MP-BGP based MPLS IP VPN.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=vpn>VPN<a href=#vpn class=hash-link aria-label="Direct link to VPN" title="Direct link to VPN" translate=no>​</a></h2>
+<ul>
+<li class=""><a class="" href=/docs/virtual-private-networks/ipsec/>IPsec</a>: tunnel and transport mode, certificate or PSK, AH and
+ESP security protocols.</li>
+<li class="">IKEv2 support.</li>
+<li class="">AES-NI hardware acceleration for IPsec.</li>
+<li class="">Point-to-point tunnels: <a class="" href=/docs/virtual-private-networks/openvpn/>OpenVPN</a>,
+<a class="" href=/docs/virtual-private-networks/pptp/>PPTP</a>, <a class="" href=/docs/virtual-private-networks/pppoe/>PPPoE</a>,
+<a class="" href=/docs/virtual-private-networks/l2tp/>L2TP</a>, <a class="" href=/docs/virtual-private-networks/sstp/>SSTP</a>.</li>
+<li class="">Advanced PPP features (MLPPP, BCP). BCP is supported on SSTP, PPP, PPTP, L2TP and PPPoE.</li>
+<li class="">Simple tunnels (<a class="" href=/docs/virtual-private-networks/ipip/>IPIP</a>,
+<a class="" href=/docs/virtual-private-networks/eoip/>EoIP</a>) with IPv4 and IPv6 support.</li>
+<li class=""><a class="" href=/docs/virtual-private-networks/6to4/>6to4</a> tunnels (IPv6 over an IPv4 network).</li>
+<li class="">VLAN: IEEE 802.1Q virtual LAN and Q-in-Q support.</li>
+<li class="">MPLS-based VPNs.</li>
+<li class=""><a class="" href=/docs/virtual-private-networks/wireguard/>WireGuard</a>.</li>
+<li class=""><a class="" href=/docs/virtual-private-networks/zerotier/>ZeroTier</a> (ARM and ARM64 devices).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=wireless>Wireless<a href=#wireless class=hash-link aria-label="Direct link to Wireless" title="Direct link to Wireless" translate=no>​</a></h2>
+<p>The supported Wi-Fi standards and drivers depend on the device; see <a class="" href=/docs/wireless/>Wireless</a>.</p>
+<ul>
+<li class="">IEEE 802.11a/b/g wireless client and access point.</li>
+<li class="">IEEE 802.11n support.</li>
+<li class="">IEEE 802.11ac, 802.11ax and 802.11be devices with the WiFi driver packages.</li>
+<li class="">Nstreme and Nstreme2 proprietary protocols.</li>
+<li class="">NV2 protocol.</li>
+<li class="">Wireless Distribution System (WDS).</li>
+<li class="">Virtual AP.</li>
+<li class="">WEP, WPA, WPA2 and WPA3.</li>
+<li class="">Access control list.</li>
+<li class="">Wireless client roaming.</li>
+<li class="">WMM.</li>
+<li class="">HWMP+ wireless mesh protocol.</li>
+<li class="">MME wireless routing protocol.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=dhcp>DHCP<a href=#dhcp class=hash-link aria-label="Direct link to DHCP" title="Direct link to DHCP" translate=no>​</a></h2>
+<ul>
+<li class="">DHCP server per interface.</li>
+<li class="">DHCP client and relay.</li>
+<li class="">Static and dynamic DHCP leases.</li>
+<li class="">RADIUS support.</li>
+<li class="">Custom DHCP options.</li>
+<li class="">DHCPv6 Prefix Delegation (DHCPv6-PD).</li>
+<li class="">DHCPv6 client.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=hotspot>Hotspot<a href=#hotspot class=hash-link aria-label="Direct link to Hotspot" title="Direct link to Hotspot" translate=no>​</a></h2>
+<ul>
+<li class="">Plug-and-play access to the network.</li>
+<li class="">Authentication of local network clients.</li>
+<li class="">User accounting.</li>
+<li class="">RADIUS support for authentication and accounting.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=qos>QoS<a href=#qos class=hash-link aria-label="Direct link to QoS" title="Direct link to QoS" translate=no>​</a></h2>
+<ul>
+<li class="">Hierarchical Token Bucket (HTB) QoS system with CIR, MIR, burst and priority support.</li>
+<li class="">Simple queues for basic QoS.</li>
+<li class="">Dynamic client rate equalization (PCQ).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=proxy>Proxy<a href=#proxy class=hash-link aria-label="Direct link to Proxy" title="Direct link to Proxy" translate=no>​</a></h2>
+<ul>
+<li class="">HTTP caching proxy server.</li>
+<li class="">Transparent HTTP proxy.</li>
+<li class="">SOCKS protocol support.</li>
+<li class="">DNS static entries.</li>
+<li class="">Caching on a separate drive.</li>
+<li class="">Parent proxy support.</li>
+<li class="">Access control list.</li>
+<li class="">Caching list.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=tools>Tools<a href=#tools class=hash-link aria-label="Direct link to Tools" title="Direct link to Tools" translate=no>​</a></h2>
+<ul>
+<li class="">Ping, traceroute.</li>
+<li class="">Bandwidth test, ping flood.</li>
+<li class="">Packet sniffer, torch.</li>
+<li class="">Telnet, SSH.</li>
+<li class="">E-mail and SMS sending tools.</li>
+<li class="">Automated script execution tools.</li>
+<li class="">CALEA (extra package).</li>
+<li class="">File fetch tool.</li>
+<li class="">Advanced traffic generator.</li>
+<li class="">Wake on LAN (WoL) sending.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=other-features>Other features<a href=#other-features class=hash-link aria-label="Direct link to Other features" title="Direct link to Other features" translate=no>​</a></h2>
+<ul>
+<li class="">SMB file sharing.</li>
+<li class="">OpenFlow support (extra package).</li>
+<li class="">Bridging: spanning tree protocols (STP, RSTP), bridge firewall and MAC NAT.</li>
+<li class="">Dynamic DNS update tool.</li>
+<li class="">NTP client and server, and synchronization with GPS.</li>
+<li class="">VRRP v2 and v3 support.</li>
+<li class="">SNMP.</li>
+<li class="">M3P: MikroTik Packet Packer Protocol for wireless links and Ethernet.</li>
+<li class="">Neighbor discovery with MNDP (MikroTik Neighbor Discovery Protocol), CDP (Cisco Discovery Protocol)
+and LLDP.</li>
+<li class="">RADIUS authentication and accounting.</li>
+<li class="">TFTP server.</li>
+<li class="">Asynchronous serial PPP dial-in and dial-out, dial on demand.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=kernel-version>Kernel version<a href=#kernel-version class=hash-link aria-label="Direct link to Kernel version" title="Direct link to Kernel version" translate=no>​</a></h2>
+<p>RouterOS v7 uses Linux kernel 5.6.3.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=supported-encryptions>Supported Encryptions<a href=#supported-encryptions class=hash-link aria-label="Direct link to Supported Encryptions" title="Direct link to Supported Encryptions" translate=no>​</a></h2>
+<p>RouterOS 7 is used for the management of network (telecommunication) devices.</p>
+<ul>
+<li class="">RouterOS 7 includes encryption features (components) for the security of data passed through
+telecommunication channels and device control channels.</li>
+<li class="">All encryption features (components) are an integral part of RouterOS 7 and cannot be changed by the
+end user.</li>
+<li class="">RouterOS 7 is intended for installation by end users without significant support from the vendor.</li>
+<li class="">RouterOS 7 uses the following security protocols:</li>
+</ul>
+<table><thead><tr><th style=text-align:left>Supported security protocol<th style=text-align:left>Encryption algorithm<th style=text-align:left>Maximum key length<tbody><tr><td style=text-align:left>IPsec<td style=text-align:left>DES<td style=text-align:left>56 bit<tr><td style=text-align:left><td style=text-align:left>3DES<td style=text-align:left>168 bit<tr><td style=text-align:left><td style=text-align:left>AES (CBC, CTR, GCM)<td style=text-align:left>128, 192, 256 bit<tr><td style=text-align:left><td style=text-align:left>ChaCha20-Poly1305<td style=text-align:left>256 bit<tr><td style=text-align:left><td style=text-align:left>Blowfish<td style=text-align:left>448 bit<tr><td style=text-align:left><td style=text-align:left>Twofish<td style=text-align:left>256 bit<tr><td style=text-align:left><td style=text-align:left>Camellia<td style=text-align:left>128, 192, 256 bit<tr><td style=text-align:left>PPTP (with MPPE)<td style=text-align:left>RC4<td style=text-align:left>128 bit<tr><td style=text-align:left>L2TP (with MPPE)<td style=text-align:left>RC4<td style=text-align:left>128 bit<tr><td style=text-align:left>SNMP<td style=text-align:left>DES<td style=text-align:left>56 bit<tr><td style=text-align:left><td style=text-align:left>AES<td style=text-align:left>128, 256 bit<tr><td style=text-align:left>SSH<td style=text-align:left>3DES<td style=text-align:left>168 bit<tr><td style=text-align:left><td style=text-align:left>AES (CBC, CTR, GCM)<td style=text-align:left>128, 192, 256 bit<tr><td style=text-align:left>SSTP<td style=text-align:left>AES<td style=text-align:left>256 bit<tr><td style=text-align:left>OpenVPN<td style=text-align:left>Blowfish<td style=text-align:left>128 bit<tr><td style=text-align:left><td style=text-align:left>AES (CBC, GCM)<td style=text-align:left>128, 192, 256 bit<tr><td style=text-align:left>Used in WinBox connection (nameless)<td style=text-align:left>AES<td style=text-align:left>128 bit<tr><td style=text-align:left>WEP<td style=text-align:left>RC4<td style=text-align:left>104 bit<tr><td style=text-align:left>WPA-TKIP<td style=text-align:left>RC4<td style=text-align:left>128 bit<tr><td style=text-align:left>WPA2-TKIP<td style=text-align:left>RC4<td style=text-align:left>128 bit<tr><td style=text-align:left>WPA-AES<td style=text-align:left>AES<td style=text-align:left>128 bit<tr><td style=text-align:left>WPA2-AES<td style=text-align:left>AES<td style=text-align:left>128, 256 bit<tr><td style=text-align:left>WPA3<td style=text-align:left>AES<td style=text-align:left>128, 256 bit<tr><td style=text-align:left>HTTPS<td style=text-align:left>NULL, RC4, DES, DES40, 3DES, AES<td style=text-align:left>128, 192, 256 bit</table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=related-topics>Related topics<a href=#related-topics class=hash-link aria-label="Direct link to Related topics" title="Direct link to Related topics" translate=no>​</a></h2>
+<section class=row><article class="docCardListItem_W1sv col col--6"><a class="card padding--lg theme-doc-card-container cardContainer_KhuF" href=/docs/getting-started/software-specifications/feature-support-based-on-architecture/><h2 class="theme-doc-card-heading cardTitle_mcqP" title="Feature support based on architecture"><span class="theme-doc-card-icon cardTitleIcon_GcdP">📄️</span><span class="text--truncate theme-doc-card-title cardTitleText_nuEl">Feature support based on architecture</span></h2><p class="text--truncate theme-doc-card-description cardDescription_L2fP" title="Which RouterOS features are not supported, or supported only, on each CPU architecture (ARM, ARM64, MIPSBE, MMIPS, SMIPS, TILE, PPC, x86 and CHR), how to find the architecture of a router, and where to read about hardware-dependent features.">Which RouterOS features are not supported, or supported only, on each CPU architecture (ARM, ARM64, MIPSBE, MMIPS, SMIPS, TILE, PPC, x86 and CHR), how to find the architecture of a router, and where to read about hardware-dependent features.</p></a></article></section></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class=col><b>Tags:</b><ul class="tags_jXut padding--none margin-left--sm"><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/firewall/>firewall</a><li class=tag_QGVx><a rel=tag class="tag_zVej tagRegular_sFm0" href=/docs/tags/vpn/>vpn</a></ul></div></div></footer></article>

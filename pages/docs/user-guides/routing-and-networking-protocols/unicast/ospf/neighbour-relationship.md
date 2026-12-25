@@ -96,8 +96,8 @@ flowchart LR
 | **Options** | OSPF options for neighbor information. |
 | **Router priority** | An 8-bit value used to aid in the election of the DR and BDR (not set in point-to-point links). |
 | **Router dead interval** | The time interval before the neighbor is considered down (by default, four times the Hello interval). |
-| **DR** | The router ID of the current DR. |
-| **BDR** | The router ID of the current BDR. |
+| **DR** | The current DR: its interface address in OSPFv2, its router ID in OSPFv3. |
+| **BDR** | The current BDR: its interface address in OSPFv2, its router ID in OSPFv3. |
 | **Neighbor router IDs** | A list of router IDs for all the originating router's neighbors. |
 
 On each type of network segment, the Hello protocol works a little differently. On point-to-point segments, only one neighbor is possible and no additional actions are required. However, if more than one neighbor can be on the segment, additional actions are taken to make OSPF more efficient.

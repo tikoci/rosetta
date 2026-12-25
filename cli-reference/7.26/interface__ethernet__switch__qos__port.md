@@ -14,17 +14,33 @@ By default, all ports are untrusted and receive the default QoS profile (Best-Ef
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
-<ArgTableRow arg="R" typ="running"></ArgTableRow>
+<ArgTableRow arg="R" typ="running">The interface is running.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="profile" typ="enum" syscap="crs_prestera">QoS profile to assign to ingress packets by default.</ArgTableRow>
-<ArgTableRow arg="map" typ="enum" syscap="crs_prestera">QoS Packet-to-Profile mapping.</ArgTableRow>
-<ArgTableRow arg="trust-l2" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">Trust Layer 2 header (PCP) for QoS mapping.</ArgTableRow>
-<ArgTableRow arg="trust-l3" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">Trust Layer 3 header (DSCP) for QoS mapping.</ArgTableRow>
+<ArgTableRow arg="profile" typ="enum" syscap="crs_prestera">QoS profile to assign to ingress packets by default. On an untrusted port (`trust-l2=ignore`, `trust-l3=ignore`), it applies to all ingress packets. On a trusted port, it applies only to the packets that the trusted header does not cover (non-IP packets with `trust-l3`, untagged packets with `trust-l2`); a failed map lookup uses the `default` profile. See the trust tables on the [QoS page](./docs/bridging-and-switching/quality-of-service.md#port-profile-and-map-relation). Default: `default`.</ArgTableRow>
+<ArgTableRow arg="map" typ="enum" syscap="crs_prestera">QoS packet-to-profile mapping table for trusted packets. On 98DX3236 switch chips, which support only the built-in map, a user-defined map stays inactive (`I` flag). Default: `default`.</ArgTableRow>
+<ArgTableRow arg="trust-l2" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">
+Whether the port trusts the Layer 2 header (VLAN PCP) of ingress packets for the QoS profile lookup in [map/vlan](./docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md). The DSCP lookup of `trust-l3` has precedence for IP packets. See the trust tables on the [QoS page](./docs/bridging-and-switching/quality-of-service.md#port-profile-and-map-relation).
+
+- `ignore` (default) - Do not use the PCP field.
+- `trust` - Look up the profile by the PCP of VLAN-tagged packets; forwarded packets get the PCP of the selected profile.
+- `keep` - Look up the profile by the PCP, and keep the original PCP when the packet is VLAN-tagged on both ingress and egress.
+
+The CPU port (`switch1-cpu`) uses `keep`.
+</ArgTableRow>
+<ArgTableRow arg="trust-l3" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">
+Whether the port trusts the Layer 3 header (IP DSCP) of ingress packets for the QoS profile lookup in [map/ip](./docs/cli-reference/interface/ethernet/switch/qos/map/ip.md). The DSCP lookup has precedence over the PCP lookup. See the trust tables on the [QoS page](./docs/bridging-and-switching/quality-of-service.md#port-profile-and-map-relation).
+
+- `ignore` (default) - Do not use the DSCP field.
+- `trust` - Look up the profile by the DSCP of IP packets; when no profile matches, use the `default` profile. Forwarded packets get the DSCP of the selected profile.
+- `keep` - Look up the profile by the DSCP, and keep the original DSCP in forwarded packets.
+
+The CPU port (`switch1-cpu`) uses `keep`.
+</ArgTableRow>
 <ArgTableRow arg="cut-through" typ="enum (auto | tagged-only | all | disabled) { auto:0, tagged-only:1, all:2, disabled:3 }" syscap="switch-marvell">Cut-through forwarding mode for packets received on this port</ArgTableRow>
-<ArgTableRow arg="tx-manager" typ="enum" syscap="crs_prestera">QoS Tx Manager for egress traffic on this port.</ArgTableRow>
-<ArgTableRow arg="pfc" typ="enum" syscap="!prestera-ac3">Priority Flow Control profile for ingress traffic on this port.</ArgTableRow>
+<ArgTableRow arg="tx-manager" typ="enum" syscap="crs_prestera">QoS Tx Manager for egress traffic on this port. The built-in `offline` Tx Manager reserves the minimum queue buffers, which frees buffers for the other ports; use it only for ports that stay disconnected, and not on the CPU port. Default: `default`.</ArgTableRow>
+<ArgTableRow arg="pfc" typ="enum" syscap="!prestera-ac3">Priority Flow Control profile for ingress traffic on this port. A port assigned a PFC profile (except the builtin `disabled` profile) uses PFC instead of IEEE 802.3x flow control, see [PFC](./docs/bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc).</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue0" typ="num" syscap="switch-rate">Egress rate limit for queue 0. PFC receive also uses the rate to calculate the pause time. For a PFC-enabled traffic class without a set rate, the switch uses the link speed.</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue1" typ="num" syscap="switch-rate">Egress rate limit for queue 1. PFC receive also uses the rate to calculate the pause time. For a PFC-enabled traffic class without a set rate, the switch uses the link speed.</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue2" typ="num" syscap="switch-rate">Egress rate limit for queue 2. PFC receive also uses the rate to calculate the pause time. For a PFC-enabled traffic class without a set rate, the switch uses the link speed.</ArgTableRow>

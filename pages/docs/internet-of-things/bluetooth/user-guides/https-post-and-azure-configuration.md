@@ -98,7 +98,7 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :local freeMemory [/system resource get free-memory]
 :local usedMemory ([/system resource get total-memory] - $freeMemory)
 :local rosVersion [/system package get value-name=version \
-    [/system package find where name ~ "^routeros"]]
+    [/system package find where name ~ "^routeros"]]
 :local model [/system routerboard get value-name=model]
 :local serialNumber [/system routerboard get value-name=serial-number]
 ## Health is a bit iffy since '/system health' does not have 'find' in ROS6
@@ -106,25 +106,25 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :local supplyVoltage 0
 :local boardTemp 0
 :foreach entry in=$health do={
-    :if ($entry->"name" = "voltage") do={:set $supplyVoltage ($entry->"value")}
-    :if ($entry->"name" = "board-temperature1") do={:set $boardTemp ($entry->"value")}
+    :if ($entry->"name" = "voltage") do={:set $supplyVoltage ($entry->"value")}
+    :if ($entry->"name" = "board-temperature1") do={:set $boardTemp ($entry->"value")}
 }
 
 ################################## Bluetooth ##################################
 :put ("[*] Gathering Bluetooth info...")
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # First time this script has been run since booting, need to initialize
+    # persistent variables
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local btProcessingStart [/system clock get time]
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex and \
-        data ~ $advertisingDataRegex and \
-        rssi > $rssiThreshold
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex and \
+        data ~ $advertisingDataRegex and \
+        rssi > $rssiThreshold
 ]
 :local advJson ""
 :local advCount 0
@@ -132,73 +132,73 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :local lastAdvTimestamp 0
 ## Remove semicolons from MAC/Bluetooth addresses
 :local minimizeMac do={
-    :local minimized
-    :local lastIdx ([:len $address] - 1)
-    :for idx from=0 to=$lastIdx step=1 do={
-        :local char [:pick $address $idx]
-        :if ($char != ":") do={
-            :set $minimized "$minimized$char"
-        }
-    }
-    :return $minimized
+    :local minimized
+    :local lastIdx ([:len $address] - 1)
+    :for idx from=0 to=$lastIdx step=1 do={
+        :local char [:pick $address $idx]
+        :if ($char != ":") do={
+            :set $minimized "$minimized$char"
+        }
+    }
+    :return $minimized
 }
 
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local ts ($adv->"epoch")
-    :local rssi ($adv->"rssi")
-    :local ad ($adv->"data")
-    :local obj "\
-        {\
-            \"id\":\"$[$minimizeMac address=$address]\",\
-            \"ts\":$ts,\
-            \"rssi\":$rssi,\
-            \"ed\":{\
-                \"ad\":\"$ad\"\
-            }\
-        }"
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $ts
-    # Ensure that the last object is not terminated by a comma
-    :set $advJson "$advJson$advSeparator$obj"
-    :if ($advSeparator = "") do={
-        :set $advSeparator ","
-    }
+    :local address ($adv->"address")
+    :local ts ($adv->"epoch")
+    :local rssi ($adv->"rssi")
+    :local ad ($adv->"data")
+    :local obj "\
+        {\
+            \"id\":\"$[$minimizeMac address=$address]\",\
+            \"ts\":$ts,\
+            \"rssi\":$rssi,\
+            \"ed\":{\
+                \"ad\":\"$ad\"\
+            }\
+        }"
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $ts
+    # Ensure that the last object is not terminated by a comma
+    :set $advJson "$advJson$advSeparator$obj"
+    :if ($advSeparator = "") do={
+        :set $advSeparator ","
+    }
 }
 
 :if ($advCount > 0) do={
 
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 
 }
 
 :put ("[*] Found $advCount new advertisements \
-    (processing time: $[([/system clock get time] - $btProcessingStart)])")
+    (processing time: $[([/system clock get time] - $btProcessingStart)])")
 
 #################################### message #####################################
 :local message \
-    "{\
-        \"t\":0,\
-        \"v\":1,\
-        \"OldestAdvertisementTimestamp\":$btOldestAdvertisementTimestamp,\
-        \"locs\":[{\
-            \"id\":\"$[$minimizeMac address=$ifaceMac]\",\
-            \"tags\":[$advJson],\
-            \"ed\":{\
-                \"model\":\"$model\",\
-                \"sn\":\"$serialNumber\",\
-                \"ros\":\"$rosVersion\",\
-                \"cpu\":$cpuLoad,\
-                \"umem\":$usedMemory,\
-                \"fmem\":$freeMemory,\
-                \"psu\":$supplyVoltage,\
-                \"temp\":$boardTemp\
-            }\
-        }]\
-    }"
+    "{\
+        \"t\":0,\
+        \"v\":1,\
+        \"OldestAdvertisementTimestamp\":$btOldestAdvertisementTimestamp,\
+        \"locs\":[{\
+            \"id\":\"$[$minimizeMac address=$ifaceMac]\",\
+            \"tags\":[$advJson],\
+            \"ed\":{\
+                \"model\":\"$model\",\
+                \"sn\":\"$serialNumber\",\
+                \"ros\":\"$rosVersion\",\
+                \"cpu\":$cpuLoad,\
+                \"umem\":$usedMemory,\
+                \"fmem\":$freeMemory,\
+                \"psu\":$supplyVoltage,\
+                \"temp\":$boardTemp\
+            }\
+        }]\
+    }"
 :log info "$message";
 :put ("[*] Total message size: $[:len $message] bytes")
-/tool fetch http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
+/tool fetch check-certificate=yes http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
 
 :put ("[*] Done")
 ```
@@ -206,7 +206,7 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 1 script line should be taken into account:
 
 ```ros
-/tool fetch http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
+/tool fetch check-certificate=yes http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
 ```
 
 Change the `{sas_token}` in the HTTP header to the token that was generated in the SAS Token section.

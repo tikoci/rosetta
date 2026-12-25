@@ -47,7 +47,7 @@ Default: accept.
  }">Set of interfaces defined in interface list. Works the same as `in-interface`.</ArgTableRow>
 <ArgTableRow arg="out-interface-list" typ="super { !
 , interface-list: enum
- }">Set of interfaces defined in [interface list](./docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md). Works the same as `out-interface`.</ArgTableRow>
+ }">Set of interfaces defined in [interface list](./docs/cli-reference/interface/list.md). Works the same as `out-interface`.</ArgTableRow>
 <ArgTableRow arg="in-bridge-list" typ="super { !
 , interface-list: enum
  }">Set of bridge interfaces defined in interface list. Works the same as `in-bridge`.</ArgTableRow>

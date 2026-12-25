@@ -33,7 +33,7 @@ Port role assigned by the (R/M)STP algorithm.
 
 In RouterOS the field displays RSTP role names such as `alternate-port` and `backup-port` also when `protocol-mode` is set to `stp`. STP treats all blocked ports alike, so this does not affect operation.
 
-See [STP and RSTP](./docs/bridging-and-switching/user-guides/spanning-tree-protocol/#stp-and-rstp) for more details.
+See [STP and RSTP](./docs/bridging-and-switching/user-guides/spanning-tree-protocol.md#stp-and-rstp) for more details.
 </ArgTableRow>
 <ArgTableRow arg="edge-port" typ="bool">Whether the port is currently an edge port.</ArgTableRow>
 <ArgTableRow arg="edge-port-discovery" typ="bool">Whether the port is set to detect automatically that it is an edge port.</ArgTableRow>
