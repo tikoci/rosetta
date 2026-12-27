@@ -316,6 +316,29 @@ bun run src/capture-manual.ts --out=../manual-raw   # about 4 minutes, 4,000 req
 
 `--out` must be a clean checkout of the `manual-raw` branch, not a detached older commit. One failed page fails the whole run and nothing is written or committed. If the push fails, the run keeps the capture as an artifact. If writing itself is interrupted, `git restore . && git clean -fd` in that checkout brings back the last capture. The capture never parses a page, so a day when MikroTik's format or its own page lists would stop an extractor is still saved, with a warning when the lists disagree. A listed version, or a listed page that documents no CLI path, is left out with a warning if it returns 404 both during the run and at the end of it. The tip matches what the site served that day: pages and versions MikroTik removed are only in the branch's history.
 
+### Comparing extractors
+
+`src/compare-extraction.ts` runs the two manual extractors on saved captures and compares the results value by value: page and section text, anchors, tables, properties, callouts, and every CLI Reference entry, field, flag, type and description. Row counts alone would miss a parser that blanked one menu's descriptions.
+
+| Command | Held still | A difference is | Runs in |
+| --- | --- | --- | --- |
+| `make compare-extraction` | the capture; old code is the last release's | ours, and fails unless recorded | `test.yml` on every PR, `release.yml` |
+| `make compare-manual` | the code; the inputs are the last two captures | MikroTik's, and is only reported | `manual-capture.yml` after each new capture |
+
+Both read what they need from git (fetching it if this clone lacks it) and take a few seconds. `make compare-manual` compares the captures your clone has, so run `git fetch origin manual-raw` first. For other captures: `bun run src/compare-extraction.ts manual --from=<commit> --to=<commit>`.
+
+`fixtures/extraction-baseline.json` names the release and the capture. If a difference is intended, record it in the same PR:
+
+```sh
+bun run src/compare-extraction.ts code --accept="what changed and why (#NNN)"
+```
+
+The record holds a hash of the exact set of differences, so it can't cover a new one, and a record that no longer applies also fails. To test an extractor against markup MikroTik introduced after the pinned capture, move `capture` to a newer `manual-raw` commit and rerun.
+
+**After each stable release**, set `release` to its tag, `capture` to the `manual-raw` tip and `accepted` to `[]`. The Release workflow refuses to run against an older baseline.
+
+In the daily report, removed pages or versions, lost property rows and blanked descriptions also go to a tracking issue, "MikroTik moved or removed manual content". Everything else stays in the run's summary.
+
 ### Refreshing the product matrix
 
 The five entry points that read the matrix (extract-devices, extract-hardware-catalog, build-device-map, assess-hardware, assess-www) all read `MATRIX_CSV_RELATIVE_PATH` in `src/paths.ts`. Committing a new `matrix/YYYY-MM-DD/` directory without bumping it changes nothing.
@@ -378,7 +401,8 @@ CI no longer bumps `package.json` or promotes `CHANGELOG.md` for you, on **any**
 1. Edit `package.json`'s `version` by hand to the version you intend to publish (see "npm channel" below for the prerelease vs. latest shape).
 2. For a **latest** (bare-version) release, promote `## [Unreleased]` in `CHANGELOG.md` to `## [<version>] — <date>` by hand, and start a fresh `## [Unreleased]` skeleton above it. The release workflow's "Verify CHANGELOG promotion for latest-channel release" step hard-fails if a matching `## [<version>]` heading isn't already there — this is the backstop for a forgotten promotion.
 3. **Update the reference-style link definitions at the bottom of `CHANGELOG.md`** — add `[<version>]: <repo>/compare/v<previous>...v<version>` and update `[Unreleased]` to compare from `compare/v<version>...HEAD`. The version headings are reference links, so a heading promoted without its definition renders as literal `[0.11.0]` brackets and `[Unreleased]` keeps comparing from the *previous* release. **Nothing catches this**: the CHANGELOG gate only greps for the heading, and markdownlint's MD051 validates heading anchors, not undefined reference links — it was missed during the 0.11.0 promotion and caught only in PR review.
-4. Commit both files, merge to `main`, then dispatch `Release`.
+4. Check that `fixtures/extraction-baseline.json` names the last stable release (see "Comparing extractors"). The Release workflow fails early if it doesn't.
+5. Commit these files, merge to `main`, then dispatch `Release`.
 
 The existing "already published" npm preflight (`npm view <pkg>@<version>`) remains the backstop against re-dispatching an already-shipped version — loud failure, not silent, same as before.
 

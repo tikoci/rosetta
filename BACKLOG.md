@@ -30,6 +30,7 @@ Drop one-line thoughts here. Promote later — to an issue if it gains shape, to
 - `routeros_explain_command` leftovers after #277, all from leaving inputs with a recognized verb alone: an unrecognized verb with no `key=value` argument is still skipped or folded when a later command has a known verb (`/ip/address/ad 192.0.2.1/24; print`), and an unknown menu before a known verb (`/ip/addresses/print`) gets no `unknown-command` warning. Separately, `makeDbVerbResolver` misses root commands such as `/resolve` because their `commands.parent_path` is NULL; explain works around it, the `routeros_search` classifier doesn't.
 
 - Video quality signals: transcript-source classification and whether `view_count`/`upload_date` should affect ranking (closed #21 as not planned, 2026-12-01). Reopen if a retrieval or eval result shows they would change answers.
+- `make db-doctor` reports `INTERNAL_INCONSISTENT` for a release DB that the current code converted from schema v12 to v13 in place: `PRAGMA user_version` moves, `db_meta.schema_version` stays 12. The data is fine, and `make db-sync` can't help until a v13 release exists. Decide whether the conversion should record itself in `db_meta` or the doctor should accept a converted DB.
 - Manual doc-changes watcher: Docusaurus extraction has landed, so the old prerequisite is satisfied. Decide whether RSS-driven refresh adds value before scheduling it; reverify the feed before implementation.
 
 ## Triggers

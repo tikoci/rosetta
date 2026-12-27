@@ -4,6 +4,7 @@ VERSION    ?=
 .PHONY: extract extract-full extract-legacy-confluence extract-html extract-properties extract-commands \
         extract-docusaurus extract-docusaurus-from-cache extract-docusaurus-check-counts \
         extract-cliref extract-cliref-from-cache link-cliref \
+        compare-extraction compare-manual \
         link-cliref-baseline link-cliref-check cliref-db-check \
         extract-schema extract-all-versions extract-devices extract-test-results extract-changelogs \
         extract-changelogs-extended \
@@ -141,6 +142,7 @@ verify:
 	@echo "✓ Typecheck passed"
 	@$(MAKE) --no-print-directory lint
 	@echo "✓ Lint passed"
+	@$(MAKE) --no-print-directory compare-extraction
 	@$(MAKE) --no-print-directory test
 	@echo "✓ Tests passed"
 	bun test src/mcp-contract.test.ts
@@ -196,6 +198,15 @@ extract-cliref:
 # Re-extract from manual/cli-reference/ (the last complete live run) — no network.
 extract-cliref-from-cache:
 	bun run src/extract-cliref.ts --from-cache --check-counts
+
+# The last release's extractors and this checkout's on one saved capture: any difference is
+# ours (#283). CI runs this on every PR. Record an intended one with `--accept="why (#NNN)"`.
+compare-extraction:
+	bun run src/compare-extraction.ts code
+
+# This checkout's extractors on the last two manual-raw captures: any difference is MikroTik's.
+compare-manual:
+	bun run src/compare-extraction.ts manual
 
 # Resolve cliref entries to schema_nodes (exact/alias/manual-only). MUST run after
 # both extract-cliref AND schema_nodes population (extract-all-versions/extract-schema);

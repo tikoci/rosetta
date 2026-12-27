@@ -341,6 +341,20 @@ jobs:
           path: coverage/lcov.info
           retention-days: 30
 
+      # test.yml runs the same comparison on every PR. Here it must also be against the last
+      # stable release: an older baseline would let differences recorded for that release through.
+      - name: Extraction matches the last release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          THIS="${INPUT_VERSION:-$(node -p "require('./package.json').version")}"
+          export THIS="v${THIS#v}"
+          LAST=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 20 \
+            --json tagName,publishedAt --jq 'map(select(.tagName != env.THIS)) | sort_by(.publishedAt) | last | .tagName')
+          bun run src/compare-extraction.ts code --require-release="$LAST"
+
       - name: Resolve release version
         id: release_version
         env:
