@@ -16,7 +16,7 @@
  * Usage:
  *   bun run src/compare-extraction.ts code                       # gate, as CI runs it
  *   bun run src/compare-extraction.ts code --accept="why (#NNN)" # record today's differences
- *   bun run src/compare-extraction.ts code --require-release=v0.12.2  # also check the baseline
+ *   bun run src/compare-extraction.ts code --require-release=v0.12.2  # the baseline must be this (or one of a,b)
  *   bun run src/compare-extraction.ts manual                     # last two captures
  *   bun run src/compare-extraction.ts manual --from=X --to=Y     # git ref or directory
  *       [--report=FILE.md] [--issue=FILE.md]   # FILE for --issue is written only when needed
@@ -504,10 +504,10 @@ function printGroup(g: Group): void {
 function compareCode(tmp: string, opt: (name: string) => string | undefined): number {
   const baseline = JSON.parse(readFileSync(BASELINE_FILE, "utf-8")) as Baseline;
   const required = opt("require-release");
-  if (required !== undefined && required !== baseline.release) {
+  if (required !== undefined && !required.split(",").includes(baseline.release)) {
     console.error(
-      `::error::fixtures/extraction-baseline.json compares against ${baseline.release}, but the last stable release is ${required}. ` +
-        'Set "release" to it, "capture" to the manual-raw tip and "accepted" to [], then rerun (MANUAL.md, "Comparing extractors").',
+      `::error::fixtures/extraction-baseline.json compares against ${baseline.release}, but this release needs ${required.replaceAll(",", " or ")}. ` +
+        'Set "release" to the last stable release, "capture" to the manual-raw tip and "accepted" to [], then rerun (MANUAL.md, "Comparing extractors").',
     );
     return 1;
   }

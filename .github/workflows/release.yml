@@ -343,6 +343,8 @@ jobs:
 
       # test.yml runs the same comparison on every PR. Here it must also be against the last
       # stable release: an older baseline would let differences recorded for that release through.
+      # A republished stable version already has a tag, so its baseline is either that version or
+      # the stable release before it, depending on whether the baseline has been moved since.
       - name: Extraction matches the last release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -351,9 +353,11 @@ jobs:
           set -euo pipefail
           THIS="${INPUT_VERSION:-$(node -p "require('./package.json').version")}"
           export THIS="v${THIS#v}"
-          LAST=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 20 \
-            --json tagName,publishedAt --jq 'map(select(.tagName != env.THIS)) | sort_by(.publishedAt) | last | .tagName')
-          bun run src/compare-extraction.ts code --require-release="$LAST"
+          # shellcheck disable=SC2016 # $i is jq's
+          ALLOWED=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 100 \
+            --json tagName,publishedAt --jq 'sort_by(.publishedAt) | map(.tagName) | index(env.THIS) as $i
+              | if $i == null then .[-1:] else .[([$i - 1, 0] | max):$i + 1] end | join(",")')
+          bun run src/compare-extraction.ts code --require-release="$ALLOWED"
 
       - name: Resolve release version
         id: release_version
