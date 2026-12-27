@@ -4,7 +4,7 @@ topic: Restructure rosetta around MikroTik's CLI Reference — datasets first, a
 status: resolved
 related_tasks: ["#269", "#271", "#257", "#173", "#104", "#230", "#250", "#219", "#220", "#221", "#223", "#224", "#279", "#283", "tikoci/restraml#132"]
 created: 2026-12-23
-last_revisited: 2026-12-25
+last_revisited: 2026-12-27
 ---
 
 # Question
@@ -251,8 +251,9 @@ The saved pages are on the `manual-raw` branch, both `.md` and HTML (#283).
 | Did an answer get worse? | Golden queries judged one by one, not only on average. Include known moved fields, flags and older-version answers. The expected answer can be a page **or** a menu | Block |
 | Did a consumer lose data? | A floor in the consumer's own build. For restraml: described arguments over a fixed list of eligible ones, and `externalDocs` coverage (tikoci/restraml#132) | Block there |
 
-Until the comparison runs, the current floors stay and are lowered by hand when a live page confirms a move,
-as in #281.
+Rows two and three run in CI since 2026-12-27 (`src/compare-extraction.ts`, #283). The current floors stay for
+now, lowered by hand when a live page confirms a move, as in #281. Whether they can become report-only is a
+separate decision, once the comparisons have been through a release.
 
 Then the question underneath all of this: **does rosetta beat the manual site for a current model?**
 `bench-routeros-tools` last ran in June, before most of the migration. Rerun it with three arms on the same

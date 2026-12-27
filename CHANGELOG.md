@@ -25,6 +25,7 @@ uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - **Raw copies of MikroTik's manual on the `manual-raw` branch.** A daily job saves every `/docs` page (Markdown and rendered HTML) and every CLI Reference tree, and commits when something changed. The history starts on 2026-12-20. Both extractors read a capture with `--from-cache --cache-dir`.
+- **CI tells an extraction bug from MikroTik's own edits.** Every PR and release runs the last release's manual extractors and the current ones on one saved capture and fails on any difference in value that `fixtures/extraction-baseline.json` doesn't record with a reason. After each new capture, a daily job runs one extractor on the old and new copies, reports what MikroTik changed, and opens an issue when content was removed or a description was blanked (#283).
 
 ### Changed
 

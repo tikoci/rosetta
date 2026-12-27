@@ -419,6 +419,7 @@ seg
 segs
 sel
 sgr
+shellcheck
 shm
 skipme
 sku

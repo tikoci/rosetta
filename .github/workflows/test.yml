@@ -34,6 +34,11 @@ jobs:
       - name: Type check
         run: bun run typecheck
 
+      # The last release's extractors and this branch's, on one saved copy of the manual:
+      # any difference is ours, and must be recorded to pass (#283). No live site involved.
+      - name: Extraction matches the last release
+        run: bun run src/compare-extraction.ts code
+
       # Fetch the latest published DB into runner temp so the dedicated stdio
       # integration test can exercise the same artifact users get from
       # `bunx @tikoci/rosetta` without leaving ros-help.db in the repo root,

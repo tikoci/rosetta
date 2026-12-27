@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write # push to manual-raw
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,6 +50,7 @@ jobs:
         run: bun run src/capture-manual.ts --out=manual-raw
 
       - name: Commit if anything changed
+        id: commit
         working-directory: manual-raw
         run: |
           git add -A
@@ -61,6 +64,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Capture $(date -u +%F)" -m "$(git diff --cached --stat | tail -1)"
           git push origin HEAD:manual-raw
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           { echo '```text'; git show --stat=120,90,200 --format=%s HEAD; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       # The next run may find these pages already changed.
@@ -70,3 +74,70 @@ jobs:
         with:
           name: manual-capture
           path: manual-raw
+
+  # This checkout's extractors on the previous capture and the new one: any difference is
+  # MikroTik's. A failure here means an extractor can no longer read the manual.
+  compare:
+    needs: capture
+    if: needs.capture.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write # the tracking issue below
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: manual-raw
+          path: manual-raw
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: latest
+
+      - run: bun install
+
+      - name: Report what MikroTik changed
+        run: |
+          git -C manual-raw worktree add --detach "$RUNNER_TEMP/previous" HEAD~1
+          bun run src/compare-extraction.ts manual --from="$RUNNER_TEMP/previous" --to=manual-raw \
+            --report="$RUNNER_TEMP/report.md" --issue="$RUNNER_TEMP/issue.md"
+          { echo "### What MikroTik changed"; echo; cat "$RUNNER_TEMP/report.md"; } >> "$GITHUB_STEP_SUMMARY"
+
+      # Only for losses: a removed page or version, manual property rows gone, a blanked
+      # description. New and reworded text stays in the job summary.
+      - name: Open or update the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ ! -s "$RUNNER_TEMP/issue.md" ]; then
+            echo "Nothing was lost in this capture."
+            exit 0
+          fi
+          title="MikroTik moved or removed manual content"
+          existing=$(gh issue list --state open --limit 200 --json number,title \
+            --jq "[.[] | select(.title == \"$title\") | .number] | first // empty")
+          {
+            echo "Between the last two captures of the manual ([full report]($RUN_URL)):"
+            echo
+            head -n 100 "$RUNNER_TEMP/issue.md"
+            [ "$(wc -l < "$RUNNER_TEMP/issue.md")" -le 100 ] || echo "- … the rest is in the report"
+          } > "$RUNNER_TEMP/body.md"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/body.md"
+          else
+            {
+              echo
+              echo "The same extractor read both captures, so these are MikroTik's edits, not an extraction bug (#283). For each one, check that the content is still reachable, usually in the CLI Reference, and lower a \`qa.yml\` floor only for a confirmed move. Later captures add a comment here while this issue is open. Close it when everything listed is handled."
+            } >> "$RUNNER_TEMP/body.md"
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
