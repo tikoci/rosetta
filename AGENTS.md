@@ -142,8 +142,8 @@ Where rosetta differs, House exceptions says how; adopt the rest as the work tou
   and stay. CHANGELOG keeps its Keep-a-Changelog headings and `[Unreleased]` block.
 - **`.github/instructions/`** (`tikoci-house`): the existing files stay and retire gradually; no
   new ones.
-- **Copilot review** (`tikoci-pr-flow`): besides CodeRabbit (once, on ready), Copilot reviews
-  PRs, and `copilot-gate.yml` fails while Copilot is still a pending reviewer. Agents never
+- **Copilot review** (`tikoci-pr-flow`): besides CodeRabbit (once, on ready), Copilot may
+  also review a PR, but it isn't used on every one and nothing waits for it. Agents never
   request a re-review from either bot.
 - **Code and CI gaps**, tracked in #265, adopted as work touches them:
   - `tikoci-home`: data under `~/.rosetta/`, not `TIKOCI_HOME`.
