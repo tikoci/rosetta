@@ -8,10 +8,10 @@ This is the rationale doc. For the runnable step-by-step procedure (list unresol
 threads, resolve them, re-check after a push), use the `pr-review-gate` skill
 (`.agents/skills/pr-review-gate/SKILL.md`) instead of re-deriving the `gh` commands here.
 
-When a rosetta PR is marked **Ready for Review**, **two** bots review it:
-`copilot-pull-request-reviewer` and `coderabbitai`. CodeRabbit skips drafts and PRs labeled
-`skip-review` (docs, nits, version bumps; set it before ready); Copilot can
-also review a draft, so a draft may already carry Copilot threads. They surface
+Two bots can review a rosetta PR. `coderabbitai` reviews once it is marked **Ready for
+Review**; it skips drafts and PRs labeled `skip-review` (docs, nits, version bumps; set it
+before ready). `copilot-pull-request-reviewer` isn't used on every PR, and nothing waits for
+it; it can also review a draft, so a draft may already carry Copilot threads. They surface
 their findings through *different* GitHub mechanisms, so an agent that checks only
 one signal will mis-read the state of the PR.
 
@@ -19,7 +19,7 @@ one signal will mis-read the state of the PR.
   its review run finishes** — green means "CodeRabbit is done looking," **not** "your
   findings are addressed." Do not read a green CodeRabbit check as permission to merge.
   It re-reviews on demand via an `@coderabbitai review` PR comment: the maintainer's call, never an agent's.
-- **Copilot is a requested reviewer.** Its review lands as state **`COMMENTED`**, never
+- **Copilot, when used, is a requested reviewer.** Its review lands as state **`COMMENTED`**, never
   `CHANGES_REQUESTED`. So `gh pr view N --json reviewDecision` will **not** show it as
   blocking or pending the way a human "changes requested" review would — the findings
   are real but invisible to a decision-status check.
@@ -78,8 +78,7 @@ a one-shot you do once and forget. Two behaviors trip agents up:
   house PR flow (<https://tikoci.dev/house/skills/tikoci-pr-flow/SKILL.md>); an agent never
   comments `@coderabbitai review` or re-requests Copilot. If new threads do appear (the
   maintainer asked for a re-review), reply-then-resolve them too. The conversation gate is
-  clear when the unresolved list is empty and `copilot-gate.yml` is green (it fails while
-  Copilot is still a pending reviewer).
+  clear when the unresolved list is empty.
 
 Reply to a bot thread with the fixing commit SHA before resolving it — it leaves an audit
 trail of *why* it was closed, and mirrors the flow used across recent rosetta PRs.
