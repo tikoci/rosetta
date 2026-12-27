@@ -540,6 +540,7 @@ sqlite3 ros-help.db "SELECT title, url FROM pages_fts WHERE pages_fts MATCH 'DHC
 | `schema_nodes` | ~40K | Rich command-tree nodes from `deep-inspect.json` — arch tags, parsed descriptions, completion metadata |
 | `cliref_trees` | ~3 | One row per CLI Reference tree MikroTik serves (`7.24`, `7.25`, default), with its `llms.txt`, landing page, `retained` and `cli_compare_mismatches` |
 | `cliref_pages` / `cliref_entries` / `cliref_fields` / `cliref_flags` | ~3K / ~3K / ~33K / ~3K | CLI Reference pages (byte-exact source), their menus and commands, arguments, and print flags, per tree |
+| `cliref_fts` | ~1.1K | Search index: one document per menu or command of the default tree (path, description, field names, field and flag text) |
 | `cliref_standard` | ~160 | The landing page's argument types, standard list entry properties, print modifiers and address flags |
 | `cliref_entry_schema_links` / `cliref_field_inspect_links` (view) | ~2.9K / derived | Entry → inspect node resolution (stored), field → inspect args (computed) |
 | `schema_node_presence` | active heads only | Junction table: which `schema_nodes` exist in active channel-head versions; pruned during release builds |
@@ -827,6 +828,10 @@ cliref_flags (
     source_line INTEGER NOT NULL,
     UNIQUE(entry_id, source_order)
 )
+
+-- One search document per entry of the default tree; rowid = cliref_entries.id. No triggers:
+-- rebuildClirefSearch() (db.ts) refills it after every extract-cliref run
+cliref_fts (path, description, field_names, field_text)  -- FTS5, porter unicode61
 
 -- Stored entry -> inspect node resolution (link-cliref.ts); at most one link
 -- per entry, ambiguous aliases stay unlinked (manual-only)

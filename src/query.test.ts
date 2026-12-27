@@ -15,7 +15,7 @@ process.env.DB_PATH = ":memory:";
 
 // Dynamic imports so the env-var assignment above is visible to db.ts
 const { replaceVersionPaths } = await import("./command-versions.ts");
-const { db, initDb, getDbStats, getCommandVersionRange, checkSchemaVersion, SCHEMA_VERSION, DB_PATH } = await import("./db.ts");
+const { db, initDb, rebuildClirefSearch, getDbStats, getCommandVersionRange, checkSchemaVersion, SCHEMA_VERSION, DB_PATH } = await import("./db.ts");
 
 // Hard guard: if some other test file imported db.ts before us with a real
 // path, the singleton will be pointing at the project's ros-help.db and the
@@ -56,6 +56,7 @@ const {
   listGlossary,
   KNOWN_TOPICS,
   searchAll,
+  searchCliReference,
   explainCommand,
   EXCERPT_MARK_START,
   EXCERPT_MARK_END,
@@ -3479,6 +3480,121 @@ describe("listGlossary", () => {
 
   test("returns empty for non-existent category", () => {
     expect(listGlossary("nonexistent")).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// CLI Reference search (#271)
+// ---------------------------------------------------------------------------
+
+describe("searchAll cli_reference", () => {
+  const ID = 27100;
+  type Field = [name: string, description: string, kind?: "Read-only Argument"];
+  const menus: Array<{ path: string; type?: string; version?: string; description?: string; fields?: Field[]; flags?: Array<[string, string]> }> = [
+    {
+      path: "orbit",
+      description: "The [Orbit](./docs/vpn/elsewhere.md) overlay joins\nremote sites.",
+      fields: [["moons", "List of moons the instance is connected to.", "Read-only Argument"], ["port", "UDP port. See [ports](/docs/ports)."], ["description-of-orbit", ""]],
+      flags: [["quarantined", "The controller refused it."]],
+    },
+    { path: "orbit/renew", type: "Command", description: "Renew the orbit moons." },
+    { path: "dude/ros/orbit", fields: [["moons", "List of moons the instance is connected to."]] },
+    { path: "orbit", type: "Command", description: "Same path as the menu." },
+    { path: "orbit/legacy", version: "9.1", description: "Only the older tree has gyroscopes." },
+  ];
+
+  beforeAll(() => {
+    db.run(`INSERT INTO cliref_trees (manual_version, base_url, is_default, fetched_at, retained, llms_txt, llms_sha256, landing_markdown, landing_sha256)
+      VALUES ('9.2', 'https://example.invalid/', 1, 'x', 0, '', '', '', ''), ('9.1', 'https://example.invalid/9.1/', 0, 'x', 0, '', '', '', '')`);
+    for (const [i, m] of menus.entries()) {
+      const id = ID + i;
+      const version = m.version ?? "9.2";
+      db.run(
+        `INSERT INTO cliref_pages (id,manual_version,slug,url,toc_name,toc_group,source_title,source_markdown,source_sha256,source_order)
+         VALUES (?,?,?,?,'','','','','',?)`,
+        [id, version, `${m.path}-${i}`, `https://example.invalid/${version}/${i}`, i],
+      );
+      db.run(
+        `INSERT INTO cliref_entries (id,page_id,source_heading,source_path,source_type,heading_level,description_markdown,source_order,source_line,source_end_line)
+         VALUES (?,?,'',?,?,1,?,0,1,1)`,
+        [id, id, m.path, m.type ?? "Directory", m.description ?? ""],
+      );
+      for (const [n, [name, description, kind]] of (m.fields ?? []).entries()) {
+        db.run(
+          `INSERT INTO cliref_fields (entry_id,field_kind,name,raw_type,mandatory,unsettable,description_markdown,source_order,source_line)
+           VALUES (?,?,?,'num',0,0,?,?,1)`,
+          [id, kind ?? "Argument", name, description, n],
+        );
+      }
+      for (const [n, [name, description]] of (m.flags ?? []).entries()) {
+        db.run("INSERT INTO cliref_flags (entry_id,flag,name,description_markdown,source_order,source_line) VALUES (?,'Q',?,?,?,1)", [id, name, description, n]);
+      }
+    }
+    rebuildClirefSearch();
+  });
+
+  afterAll(() => {
+    const ids = `BETWEEN ${ID} AND ${ID + 99}`;
+    db.run(`DELETE FROM cliref_flags WHERE entry_id ${ids}`);
+    db.run(`DELETE FROM cliref_fields WHERE entry_id ${ids}`);
+    db.run(`DELETE FROM cliref_entries WHERE id ${ids}`);
+    db.run(`DELETE FROM cliref_pages WHERE id ${ids}`);
+    db.run("DELETE FROM cliref_trees WHERE manual_version IN ('9.1', '9.2')");
+    rebuildClirefSearch();
+  });
+
+  const paths = (query: string) => searchAll(query).cli_reference.map((m) => m.path);
+
+  test("finds a menu by a field no manual page mentions, and shows that field", () => {
+    const res = searchAll("orbit moons");
+    // The menu leads its own command and The Dude's copy; the command sharing its path adds no second result.
+    expect(res.cli_reference.map((m) => m.path)).toEqual(["/orbit", "/orbit/renew", "/dude/ros/orbit"]);
+    expect(res.cli_reference[0]).toEqual({
+      path: "/orbit",
+      type: "Directory",
+      url: "https://example.invalid/9.2/0",
+      manual_version: "9.2",
+      description: "The Orbit overlay joins remote sites.",
+      matched_fields: [{ name: "moons", read_only: true, type: "num", description: "List of moons the instance is connected to." }],
+    });
+    expect(res.next_steps).toContain('routeros_lookup_property name="moons" command_path="/orbit" — full description of moons in /orbit');
+    expect(res.note ?? "").not.toContain("Nothing matched");
+  });
+
+  test("words can be spread over the path, the description, fields and flags", () => {
+    expect(paths("overlay udp quarantined")[0]).toBe("/orbit");
+  });
+
+  test("link targets are not searchable text", () => {
+    expect(paths("elsewhere")).toEqual([]);
+  });
+
+  test("a path in the question leads whatever its rank", () => {
+    expect(paths("/orbit/renew").slice(0, 2)).toEqual(["/orbit/renew", "/orbit"]);
+    expect(paths("/orbit renew")[0]).toBe("/orbit/renew");
+    expect(paths("/orbit")[0]).toBe("/orbit");
+  });
+
+  test("without a match on every word, two shared words are enough and one is not", () => {
+    expect(paths("orbit moons unmatched")[0]).toBe("/orbit");
+    expect(paths("moons unmatched words")).toEqual([]);
+  });
+
+  test("a device question gets no loose matches, and version words match no menu", () => {
+    expect(searchCliReference("orbit moons unmatched", 3, { device: "hAP" })).toEqual([]);
+    expect(searchCliReference("what changed in 9.2", 3, { version: "9.2" })).toEqual([]);
+    expect(searchCliReference("orbit changes in 9.2", 3, { version: "9.2" })[0]?.path).toBe("/orbit");
+  });
+
+  test("only the default tree is searched", () => {
+    expect(paths("gyroscopes")).toEqual([]);
+  });
+
+  test("initDb() fills an index that is missing its documents", () => {
+    db.run("DELETE FROM cliref_fts");
+    expect(paths("orbit moons")).toEqual([]);
+    initDb();
+    expect(paths("orbit moons")[0]).toBe("/orbit");
   });
 });
 

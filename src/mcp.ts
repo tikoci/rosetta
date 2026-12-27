@@ -729,6 +729,9 @@ Response shape:
 - classified: { version, topics, command_path, command_path_confidence, device, property } — what the
   classifier detected from your input; command_path_confidence is high/medium/low
 - pages: top FTS matches (title, path, URL, excerpt, best_section)
+- cli_reference: CLI Reference menus and commands that match (path, URL, description,
+  matched_fields), for the RouterOS version in manual_version. Most property descriptions
+  live here, not on pages. For one field: routeros_lookup_property with its name and path
 - related: callouts, properties, changelogs, videos, commands, devices, skills,
   glossary — empty sections are omitted. Cap scales with \`limit\`: small limit
   (default 8) keeps related tight (~3 callouts, ~2 videos); larger limit widens
@@ -765,7 +768,7 @@ Tips:
         .max(50)
         .optional()
         .default(8)
-        .describe("Max page results (default 8). Related-section caps scale with this — set higher (e.g. 20) to pull more callouts/videos/properties in a single call."),
+        .describe("Max page results (default 8). cli_reference and related-section caps scale with this — set higher (e.g. 20) to pull more callouts/videos/properties in a single call."),
     },
   },
   async ({ query, limit }) => {

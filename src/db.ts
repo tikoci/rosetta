@@ -569,6 +569,7 @@ export function initDb() {
       !(clirefTreeCols.some((c) => c.name === "landing_markdown") && clirefTreeCols.some((c) => c.name === "cli_compare_mismatches")))
   ) {
     db.run("DROP VIEW IF EXISTS cliref_field_inspect_links;");
+    db.run("DROP TABLE IF EXISTS cliref_fts;");
     db.run("DROP TABLE IF EXISTS cliref_entry_schema_links;");
     db.run("DROP TABLE IF EXISTS cliref_flags;");
     db.run("DROP TABLE IF EXISTS cliref_fields;");
@@ -677,6 +678,17 @@ export function initDb() {
     UNIQUE (entry_id, source_order)
   );`);
   db.run(`CREATE INDEX IF NOT EXISTS idx_cliref_flags_entry ON cliref_flags(entry_id, flag);`);
+
+  // One search document per menu or command of the default tree (#271); rowid = cliref_entries.id.
+  // A menu's fields and flags are rows of their own, and a query's words are usually spread over
+  // several of them, so the text is gathered here. No trigger can do that row by row:
+  // rebuildClirefSearch() fills the table in one go.
+  db.run(`CREATE VIRTUAL TABLE IF NOT EXISTS cliref_fts USING fts5(
+    path, description, field_names, field_text,
+    tokenize='porter unicode61'
+  );`);
+  const has = (table: string) => db.prepare(`SELECT 1 FROM ${table} LIMIT 1`).get() != null;
+  if (has("cliref_entries") && !has("cliref_fts")) rebuildClirefSearch();
 
   // STORED: carries the non-derivable exact/alias resolution. entry_id as PRIMARY KEY
   // enforces the ≤1-inspect-link-per-entry invariant. Ambiguous aliases stay unlinked.
@@ -1103,6 +1115,40 @@ export function initDb() {
   // version check in mcp.ts. To open a DB read-only without touching user_version, call
   // `db.run("PRAGMA foreign_keys=ON;")` directly and skip initDb().
   db.run(`PRAGMA user_version = ${SCHEMA_VERSION};`);
+}
+
+/** CLI Reference Markdown as plain words: a link keeps its text and loses its target. */
+export function clirefPlainText(markdown: string): string {
+  return markdown
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Refill `cliref_fts` from the default tree. Every write to the `cliref_*` tables has to end with this. */
+export function rebuildClirefSearch(): void {
+  db.transaction(() => {
+    db.run("DELETE FROM cliref_fts;");
+    const entries = db
+      .prepare(
+        `SELECT e.id, e.source_path, e.description_markdown,
+                (SELECT group_concat(f.name, ' ') FROM cliref_fields f WHERE f.entry_id = e.id) AS field_names,
+                (SELECT group_concat(x.text, char(10)) FROM (
+                   SELECT f.description_markdown AS text FROM cliref_fields f WHERE f.entry_id = e.id
+                   UNION ALL
+                   SELECT fl.name || ' ' || fl.description_markdown FROM cliref_flags fl WHERE fl.entry_id = e.id
+                 ) x) AS field_text
+         FROM cliref_entries e
+         JOIN cliref_pages cp ON cp.id = e.page_id
+         JOIN cliref_trees t ON t.manual_version = cp.manual_version AND t.is_default = 1
+         ORDER BY e.id`,
+      )
+      .all() as Array<{ id: number; source_path: string; description_markdown: string; field_names: string | null; field_text: string | null }>;
+    const insert = db.prepare("INSERT INTO cliref_fts(rowid, path, description, field_names, field_text) VALUES (?, ?, ?, ?, ?)");
+    for (const e of entries) {
+      insert.run(e.id, `/${e.source_path}`, clirefPlainText(e.description_markdown), e.field_names ?? "", clirefPlainText(e.field_text ?? ""));
+    }
+  })();
 }
 
 /**

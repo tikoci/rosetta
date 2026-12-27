@@ -249,6 +249,7 @@ describe.skipIf(!dbIsReal)(`Response-shape invariants${dbIsReal ? "" : ` [skippe
       expect(result).toHaveProperty("related");
       expect(result).toHaveProperty("next_steps");
       expect(result).toHaveProperty("total_pages");
+      expect(Array.isArray(result.cli_reference)).toBe(true);
 
       // Classifier output is DB-independent (pure regex) — assert exact subset
       for (const [k, v] of Object.entries(classifier_expected)) {

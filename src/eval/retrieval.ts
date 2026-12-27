@@ -37,6 +37,7 @@ type Shape =
   | "topic-multi"
   | "ambiguous"
   // Direct-surface shapes (surface ≠ "search"); bucketed into surface_matrix, not per_shape.
+  | "menu"
   | "property"
   | "changelog"
   | "video";
@@ -59,8 +60,11 @@ type MatchMode = "any" | "all";
  * three dispatch to the dedicated MCP tools (`routeros_lookup_property`,
  * `routeros_search_changelogs`, video search) and feed a separate, informational
  * `surface_matrix` — a starting coverage board for surfaces the golden set never touched,
- * kept OUT of the search aggregates so those stay sensitive (issue #53). */
-type Surface = "search" | "property" | "changelog" | "video";
+ * kept OUT of the search aggregates so those stay sensitive (issue #53).
+ *
+ * `menu` is searchAll()'s `cli_reference` list (#271). It has its own row in the matrix, so easy menu
+ * hits can't hide a page regression, and unlike the others a menu that stops being found fails the run. */
+type Surface = "search" | "menu" | "property" | "changelog" | "video";
 
 type GoldenQuery = {
   id: string;
@@ -77,6 +81,8 @@ type GoldenQuery = {
   expected_classified?: ExpectedClassified;
   expected_topics_any?: string[];
   expected_related?: string[];
+  /** surface: "menu" — one of these CLI Reference paths must be in `cli_reference` at the default limit. */
+  expected_menus?: string[];
   /** surface: "property" — assert lookupProperty(name, path?) resolves. When `path` is given,
    * a high-confidence (path→page-linked) row is required, so a broken Docusaurus path→page
    * link or a dropped property fails loudly. Optional `page` pins the resolving page's
@@ -168,7 +174,7 @@ function loadGoldenSet(): GoldenSet {
 }
 
 function directSurfaceFromShape(shape: Shape): Surface | null {
-  if (shape === "property" || shape === "changelog" || shape === "video") return shape;
+  if (shape === "menu" || shape === "property" || shape === "changelog" || shape === "video") return shape;
   return null;
 }
 
@@ -336,7 +342,14 @@ function evalSurfaceQuery(q: GoldenQuery, commandsCount: number, k = 5): QueryRe
     return { ...base, surface_hit: false, recall_at_5: 0, recall_at_3: 0, reciprocal_rank: 0, notes };
   };
 
-  if (surface === "property") {
+  if (surface === "menu") {
+    const want = q.expected_menus ?? [];
+    if (want.length === 0) return misconfigured("surface=menu but no expected_menus");
+    const got = searchAll(q.query).cli_reference.map((m) => m.path);
+    const rank = got.findIndex((path) => want.includes(path)) + 1;
+    if (rank === 0) notes.push(`menu "${q.query}": got ${got.join(", ") || "nothing"}; want ${want.join(" or ")}`);
+    return { ...base, surface_hit: rank > 0, recall_at_5: rank > 0 ? 1 : 0, recall_at_3: rank > 0 ? 1 : 0, reciprocal_rank: rank > 0 ? 1 / rank : 0, notes };
+  } else if (surface === "property") {
     const ep = q.expected_property;
     if (!ep) return misconfigured("surface=property but no expected_property");
     const rows = lookupProperty(ep.name, ep.path);
@@ -536,7 +549,7 @@ function printReport(report: Report, thresholds: Thresholds, baseline: Report | 
 
   const surfaces = Object.entries(report.surface_matrix);
   if (surfaces.length > 0) {
-    console.log("\n  Direct-surface matrix (informational — not part of the search gate):");
+    console.log("\n  Direct-surface matrix (not part of the search gate; only a lost menu fails):");
     for (const [surface, b] of surfaces) {
       const prev = baseline?.surface_matrix?.[surface];
       let delta = "";
@@ -603,6 +616,14 @@ function checkRegression(curr: Report, base: Report, tolerance = 0.02): string[]
   return fails;
 }
 
+/** Menu queries that found their menu in the baseline and don't now (#271). These fail the run. */
+export function lostMenus(curr: Pick<Report, "results">, base: Pick<Report, "results">): string[] {
+  const found = new Set(base.results.filter((r) => r.surface === "menu" && r.surface_hit).map((r) => r.id));
+  return curr.results
+    .filter((r) => r.surface === "menu" && !r.skipped && !r.surface_hit && found.has(r.id))
+    .map((r) => `${r.id} "${r.query}" no longer finds its CLI Reference menu`);
+}
+
 /**
  * Per-query "was passing, now failing" detection for the direct surfaces. Small-N robust
  * (a single flip in a 3-query surface is 33pp — a pp-based gate would be brittle), so this
@@ -615,7 +636,7 @@ function checkRegression(curr: Report, base: Report, tolerance = 0.02): string[]
 function checkSurfaceRegression(curr: Report, base: Report): string[] {
   const wasHit = new Map<string, boolean>();
   for (const r of base.results) {
-    if (r.surface && r.surface !== "search") wasHit.set(r.id, r.surface_hit === true);
+    if (r.surface && r.surface !== "search" && r.surface !== "menu") wasHit.set(r.id, r.surface_hit === true);
   }
   const warns: string[] = [];
   for (const r of curr.results) {
@@ -698,7 +719,7 @@ if (import.meta.main) {
   // coverage silently.
   const fixtureFails = checkFixtureMisconfiguration(report);
   const thresholdFails = filter ? [] : checkThresholds(report.metrics, set._thresholds);
-  const regressionFails = baseline && !filter ? checkRegression(report, baseline) : [];
+  const regressionFails = baseline && !filter ? [...checkRegression(report, baseline), ...lostMenus(report, baseline)] : [];
 
   if (fixtureFails.length > 0 || thresholdFails.length > 0 || regressionFails.length > 0) {
     console.log("\n  ❌ FAIL");

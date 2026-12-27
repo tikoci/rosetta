@@ -8,7 +8,7 @@
 import { type CanonicalCommand, canonicalize } from "./canonicalize.ts";
 import { makeDbVerbResolver } from "./canonicalize-resolver.ts";
 import { classifyQuery, type QueryClassification } from "./classify.ts";
-import { db, getCommandVersionArches, getCommandVersionRange } from "./db.ts";
+import { clirefPlainText, db, getCommandVersionArches, getCommandVersionRange } from "./db.ts";
 import {
   gradeRows,
   type PropertyLookupConfidence,
@@ -245,6 +245,118 @@ export function searchPages(question: string, limit = DEFAULT_LIMIT): SearchResp
   return { query: question, ftsQuery, fallbackMode, results, total: results.length, ...(note ? { note } : {}) };
 }
 
+// ── CLI Reference search (#271) ──
+
+export type CliRefSearchResult = {
+  /** Menu or command, e.g. `/ip/dns`. */
+  path: string;
+  type: "Directory" | "Settings Directory" | "Command";
+  /** MikroTik's page for it. It is not a manual page: routeros_get_page can't open it. */
+  url: string;
+  /** RouterOS version of the CLI Reference this text comes from: the manual site's default. */
+  manual_version: string;
+  description: string;
+  /** Fields that match words of the query the path doesn't already contain, best first. */
+  matched_fields: Array<{ name: string; read_only: boolean; type: string | null; description: string }>;
+};
+
+type CliRefEntryRow = { id: number; path: string; type: CliRefSearchResult["type"]; url: string; manual_version: string; description: string };
+
+const CLIREF_ENTRY_SELECT = `SELECT e.id, '/' || e.source_path AS path, e.source_type AS type, cp.url, cp.manual_version,
+          e.description_markdown AS description
+   FROM cliref_entries e JOIN cliref_pages cp ON cp.id = e.page_id`;
+const CLIREF_TEXT_MAX = 240;
+const CLIREF_FIELDS_MAX = 3;
+
+function clip(text: string, max: number): string {
+  return text.length > max ? `${text.slice(0, max).trimEnd()}...` : text;
+}
+
+function runClirefFtsQuery(ftsQuery: string, limit: number): CliRefEntryRow[] {
+  if (!ftsQuery) return [];
+  try {
+    return db
+      .prepare(
+        `${CLIREF_ENTRY_SELECT} JOIN cliref_fts fts ON fts.rowid = e.id
+         WHERE cliref_fts MATCH ?
+         -- bm25() is negative, best lowest, so a factor under 1 moves a row down. A short command page
+         -- ("renew") would otherwise beat its menu, and /dude/ros/* repeats other menus' fields.
+         ORDER BY bm25(cliref_fts, 5.0, 2.0, 2.0, 1.0)
+                  * (CASE WHEN e.source_type = 'Command' THEN 0.6 ELSE 1.0 END)
+                  * (CASE WHEN e.source_path LIKE 'dude/%' THEN 0.5 ELSE 1.0 END), e.id
+         LIMIT ?`,
+      )
+      .all(ftsQuery, limit) as CliRefEntryRow[];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Menus and commands of the default CLI Reference tree. A path the classifier found leads whatever its
+ * rank. The rest match every word of the question or, if nothing does, any two of them: one shared word
+ * is not enough to call a menu related. A question about a device gets no such second try.
+ */
+export function searchCliReference(
+  question: string,
+  limit = BASE_RELATED_CAP,
+  classified: Partial<Pick<QueryClassification, "command_path" | "version" | "device">> = {},
+): CliRefSearchResult[] {
+  // "what changed in 7.22": the version and the changelog words describe no menu.
+  const { version, device, command_path: exactPath } = classified;
+  const terms = version
+    ? extractTerms(question.replaceAll(version, " ")).filter((t) => !CHANGELOG_GENERIC_TERMS.has(t))
+    : extractTerms(question);
+  // A page can hold a menu and its commands, and a menu can share its path with a command: one result per path.
+  const byPath = new Map<string, CliRefEntryRow>();
+  const add = (rows: CliRefEntryRow[]): void => {
+    for (const row of rows) if (!byPath.has(row.path)) byPath.set(row.path, row);
+  };
+  if (exactPath) {
+    const named = db.prepare(`${CLIREF_ENTRY_SELECT} JOIN cliref_trees t ON t.manual_version = cp.manual_version AND t.is_default = 1
+      WHERE e.source_path = ? ORDER BY e.id`);
+    // The classifier reports `/certificate/sign` as `/certificate`; the CLI Reference has a page for the command.
+    const below = question.toLowerCase().split(/[\s/]+/).filter((word) => /^[\w-]+$/.test(word));
+    for (const path of [...below.map((word) => `${exactPath}/${word}`), exactPath]) add(named.all(path.replace(/^\/+/, "")) as CliRefEntryRow[]);
+  }
+  add(runClirefFtsQuery(buildFtsQuery(terms, "AND"), limit * 2));
+  if (byPath.size === 0 && terms.length > 2 && !device) {
+    const pairs = terms.flatMap((a, i) => terms.slice(i + 1).map((b) => `("${a}" AND "${b}")`));
+    add(runClirefFtsQuery(pairs.join(" OR "), limit * 2));
+  }
+  return [...byPath.values()].slice(0, limit).map(({ id, ...row }) => ({
+    ...row,
+    description: clip(clirefPlainText(row.description), CLIREF_TEXT_MAX),
+    matched_fields: matchedClirefFields(id, row.path, terms),
+  }));
+}
+
+function matchedClirefFields(entryId: number, path: string, terms: string[]): CliRefSearchResult["matched_fields"] {
+  const pathWords = new Set(path.toLowerCase().split(/[/-]/));
+  const wanted = terms.filter((term) => !pathWords.has(term));
+  if (wanted.length === 0) return [];
+  // From the start of a word, so "ip" doesn't match "script". Terms are only word characters and hyphens.
+  const starts = wanted.map((term) => new RegExp(`\\b${term}`));
+  const fields = db
+    .prepare(
+      `SELECT name, field_kind = 'Read-only Argument' AS read_only, raw_type AS type, description_markdown AS description
+       FROM cliref_fields WHERE entry_id = ? ORDER BY source_order`,
+    )
+    .all(entryId) as Array<{ name: string; read_only: number; type: string; description: string }>;
+  return fields
+    .map((f) => {
+      const description = clirefPlainText(f.description);
+      const name = f.name.toLowerCase();
+      const text = description.toLowerCase();
+      const score = wanted.reduce((n, t, i) => n + (name === t ? 4 : starts[i].test(name) ? 2 : starts[i].test(text) ? 1 : 0), 0);
+      return { score, field: { name: f.name, read_only: f.read_only === 1, type: clip(clirefPlainText(f.type), 120) || null, description: clip(description, CLIREF_TEXT_MAX) } };
+    })
+    .filter((f) => f.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, CLIREF_FIELDS_MAX)
+    .map((f) => f.field);
+}
+
 // ───────────────────────────────────────────────────────────────────────────
 // searchAll — unified entry point for MCP `routeros_search` and TUI `s`.
 // Runs the classifier first, then the main pages FTS, then classifier-informed
@@ -325,6 +437,8 @@ export type SearchAllResponse = {
   pages: SearchResult[];
   total_pages: number;
   fallback_mode: "or" | null;
+  /** CLI Reference menus and commands, ranked apart from `pages`. */
+  cli_reference: CliRefSearchResult[];
   related: SearchAllRelated;
   next_steps: string[];
   note?: string;
@@ -347,6 +461,7 @@ export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllRespon
   const classified = classifyQuery(query, { isVerb: getVerbResolver() });
   const pagesResp = searchPages(query, limit);
   const { cap: RELATED_CAP, videoCap: RELATED_VIDEO_CAP } = relatedCaps(limit);
+  const cli_reference = searchCliReference(query, RELATED_CAP, classified);
 
   const related: SearchAllRelated = {};
 
@@ -516,9 +631,9 @@ export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllRespon
     }
   }
 
-  const next_steps = buildNextSteps(classified, pagesResp.results, related);
+  const next_steps = buildNextSteps(classified, pagesResp.results, cli_reference, related);
 
-  const note = buildSearchAllNote(classified, pagesResp, related);
+  const note = buildSearchAllNote(classified, pagesResp, cli_reference, related);
 
   return {
     query,
@@ -526,6 +641,7 @@ export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllRespon
     pages: pagesResp.results,
     total_pages: pagesResp.total,
     fallback_mode: pagesResp.fallbackMode,
+    cli_reference,
     related,
     next_steps,
     ...(note ? { note } : {}),
@@ -535,6 +651,7 @@ export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllRespon
 function buildNextSteps(
   classified: QueryClassification,
   pages: SearchResult[],
+  cliReference: CliRefSearchResult[],
   related: SearchAllRelated,
 ): string[] {
   const steps: string[] = [];
@@ -562,8 +679,14 @@ function buildNextSteps(
     steps.push(`routeros_search_changelogs version="${classified.version}" — version-specific changes`);
   }
 
+  const menu = cliReference[0];
+  const field = menu?.matched_fields[0];
+  if (field) {
+    steps.push(`routeros_lookup_property name="${field.name}" command_path="${menu.path}" — full description of ${field.name} in ${menu.path}`);
+  }
+
   // Zero-result fallback — steer the agent toward alternate tools.
-  if (pages.length === 0 && Object.keys(related).length === 0) {
+  if (pages.length === 0 && cliReference.length === 0 && Object.keys(related).length === 0) {
     steps.push(`routeros_search_changelogs query="${classified.input}" — check if the term appears in changelog history`);
     if (!classified.device && /[A-Z]{2,}\d/.test(classified.input)) {
       steps.push(`routeros_device_lookup query="${classified.input}" — could be a device model`);
@@ -582,6 +705,7 @@ function buildNextSteps(
 function buildSearchAllNote(
   classified: QueryClassification,
   pagesResp: SearchResponse,
+  cliReference: CliRefSearchResult[],
   related: SearchAllRelated,
 ): string | undefined {
   const notes: string[] = [];
@@ -589,7 +713,7 @@ function buildSearchAllNote(
   if (pagesResp.fallbackMode === "or") {
     notes.push("Broadened page matches with OR fallback.");
   }
-  if (pagesResp.results.length === 0 && Object.keys(related).length === 0) {
+  if (pagesResp.results.length === 0 && cliReference.length === 0 && Object.keys(related).length === 0) {
     const hints: string[] = [];
     if (classified.device) hints.push(`device "${classified.device}"`);
     if (classified.version) hints.push(`version ${classified.version}`);

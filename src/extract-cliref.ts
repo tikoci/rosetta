@@ -44,7 +44,7 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { pruneCache } from "./cache-prune.ts";
-import { db, getDbMeta, initDb, setDbMeta } from "./db.ts";
+import { db, getDbMeta, initDb, rebuildClirefSearch, setDbMeta } from "./db.ts";
 import { parseTsv } from "./export.ts";
 import { CLIREF_MANUAL_VERSION_KEY, DOCS_MANUAL_VERSION_KEY, manualVersionMismatch, parseManualVersion } from "./manual-version.ts";
 import { parseSitemapLocs } from "./rosetta-id.ts";
@@ -1365,6 +1365,7 @@ async function main(): Promise<void> {
   db.run("DELETE FROM cliref_standard;");
   db.run("DELETE FROM cliref_trees;");
   store(results, mismatches);
+  rebuildClirefSearch();
   setDbMeta(CLIREF_MANUAL_VERSION_KEY, defaultTree.label);
   console.log(`Stored ${results.length} tree(s) into ${process.env.DB_PATH ?? "ros-help.db"}`);
 

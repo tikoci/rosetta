@@ -466,6 +466,17 @@ function renderSearchResults(resp: SearchAllResponse): string {
     out.push("");
   }
 
+  if (resp.cli_reference.length > 0) {
+    out.push(`  ${bold("CLI Reference")} ${dim(`(RouterOS ${resp.cli_reference[0].manual_version})`)}`);
+    for (const m of resp.cli_reference) {
+      out.push(`       ${link(m.url, cyan(m.path))}  ${dim(truncate(m.description, Math.max(20, w - m.path.length - 12)))}`);
+      for (const f of m.matched_fields) {
+        out.push(`         ${green(f.name)}  ${dim(truncate(f.description || f.type || "", Math.max(20, w - f.name.length - 14)))}`);
+      }
+    }
+    out.push("");
+  }
+
   // Related block — compact summary of side-query hits
   const related = renderRelated(resp.related, w);
   if (related.length > 0) {
