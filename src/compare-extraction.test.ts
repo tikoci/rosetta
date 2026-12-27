@@ -1,6 +1,9 @@
 import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
-import { accept, type Baseline, DATASETS, diffSnapshots, groupHash, judge, manualReport, snapshot } from "./compare-extraction.ts";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { accept, type Baseline, commitOf, DATASETS, diffSnapshots, groupHash, judge, manualReport, rowLabel, snapshot } from "./compare-extraction.ts";
 
 /** Just the tables and columns DATASETS reads, minus whatever a test drops. */
 function fixtureDb(edit: (db: Database) => void = () => {}): Database {
@@ -62,7 +65,7 @@ describe("comparing two extractions by value", () => {
         dataset: "cliref_fields",
         change: "changed",
         column: "description",
-        items: [{ key: "7.26 · ip/dns · ip/dns · Argument · servers", old: "DNS servers.", new: "" }],
+        items: [{ id: '["7.26","ip/dns","ip/dns","Argument","servers",1]', old: "DNS servers.", new: "" }],
       },
     ]);
   });
@@ -77,7 +80,20 @@ describe("comparing two extractions by value", () => {
     // A renamed anchor is a different section and a different property key.
     expect(ids).toEqual(["sections removed ", "sections added ", "tables changed section", "tables changed cells", "properties removed ", "properties added "]);
     const typeOnly = diffSnapshots(base, snap((db) => db.run("UPDATE properties SET type = 'number' WHERE id = 2")));
-    expect(typeOnly.flatMap((g) => g.items.map((i) => i.key))).toEqual(["docs/gps · properties · port #2"]);
+    expect(typeOnly.flatMap((g) => g.items.map((i) => rowLabel(i.id)))).toEqual(["docs/gps · properties · port #2"]);
+  });
+
+  test("a field really named like a numbered repeat stays its own row", () => {
+    const fields = (third: string) => snap((db) => {
+      db.run("DELETE FROM cliref_fields");
+      for (const [i, name, text] of [[0, "port", "a"], [1, "port", "b"], [2, "port #2", third]] as const) {
+        db.run("INSERT INTO cliref_fields VALUES (1, 'Argument', ?, 'num', 0, 0, NULL, ?, ?, ?)", [name, text, i, i]);
+      }
+    });
+    expect(fields("c").get("cliref_fields")?.rows.size).toBe(3);
+    expect(diffSnapshots(fields("c"), fields("")).flatMap((g) => g.items)).toEqual([
+      { id: '["7.26","ip/dns","ip/dns","Argument","port #2",1]', old: "c", new: "" },
+    ]);
   });
 
   test("a table or column missing from the new side is a difference; one only the new side has is not", () => {
@@ -109,6 +125,30 @@ describe("recorded differences", () => {
     expect(judge(other, accepted)).toEqual({ unrecorded: other, stale: accepted });
     // The difference went away.
     expect(judge([], accepted)).toEqual({ unrecorded: [], stale: accepted });
+  });
+
+  test("a recorded removal covers only the values that were lost then", () => {
+    const drop = (db: Database) => {
+      db.run("DROP TABLE cliref_trees");
+      db.run("ALTER TABLE cliref_fields DROP COLUMN raw_type");
+    };
+    const lost = diffSnapshots(base, snap(drop));
+    const accepted = accept(lost, [], "dropped (#1)");
+    expect(accepted.map((a) => [a.dataset, a.change, a.count])).toEqual([["cliref_trees", "dataset removed", 1], ["cliref_fields", "column removed", 2]]);
+    expect(judge(lost, accepted)).toEqual({ unrecorded: [], stale: [] });
+
+    // Another capture: as many rows, other values.
+    const edit = (db: Database) => {
+      db.run("UPDATE cliref_trees SET base_url = 'other'");
+      db.run("UPDATE cliref_fields SET raw_type = 'other' WHERE name = 'servers'");
+    };
+    const other = diffSnapshots(snap(edit), snap((db) => { edit(db); drop(db); }));
+    expect(judge(other, accepted)).toEqual({ unrecorded: other, stale: accepted });
+  });
+
+  test("a dataset that was empty still counts as removed", () => {
+    const removed = diffSnapshots(base, snap((db) => db.run("DROP TABLE cliref_flags")));
+    expect(removed).toEqual([{ dataset: "cliref_flags", change: "dataset removed", items: [] }]);
   });
 
   test("recording again keeps the reason of an unchanged difference", () => {
@@ -148,4 +188,52 @@ describe("the report on MikroTik's changes", () => {
     const gained = manualReport(base, snap((db) => db.run("UPDATE cliref_fields SET description_markdown = 'x'")), "old", "new");
     expect(gained.attention).toEqual([]);
   });
+
+  test("shows the described share of a manual version that was added or removed", () => {
+    const next = snap((db) => {
+      db.run("UPDATE cliref_trees SET manual_version = '7.27'");
+      db.run("UPDATE cliref_pages SET manual_version = '7.27'");
+    });
+    const r = manualReport(base, next, "old", "new");
+    expect(r.markdown).toContain("| 7.26 | `/ip` | 1/2 (50.0%) | none |\n| 7.27 | `/ip` | none | 1/2 (50.0%) |");
+  });
+});
+
+describe("finding a capture", () => {
+  const git = (cwd: string, ...args: string[]): string => {
+    const p = Bun.spawnSync(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", ...args], {
+      cwd,
+      env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null" }, // no signing or hooks from the developer's own config
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    if (p.exitCode !== 0) throw new Error(p.stderr.toString());
+    return p.stdout.toString().trim();
+  };
+
+  test("fetches the parent a shallow clone lacks, and reads origin's branch rather than a stale local one", () => {
+    const tmp = mkdtempSync(join(tmpdir(), "rosetta-commit-of-"));
+    try {
+      const [origin, shallow, stale] = ["origin", "shallow", "stale"].map((d) => join(tmp, d));
+      const capture = (n: number): string => {
+        git(origin, "commit", "--quiet", "--allow-empty", "-m", `capture ${n}`);
+        return git(origin, "rev-parse", "HEAD");
+      };
+      git(tmp, "init", "--quiet", "--initial-branch=manual-raw", origin);
+      const first = capture(1);
+      const second = capture(2);
+      git(tmp, "clone", "--quiet", "--depth=1", `file://${origin}`, shallow);
+      git(tmp, "clone", "--quiet", `file://${origin}`, stale);
+      expect(commitOf("origin/manual-raw~1", shallow)).toBe(first);
+      expect(commitOf("origin/manual-raw", shallow)).toBe(second);
+
+      const third = capture(3);
+      git(stale, "fetch", "--quiet", "origin", "manual-raw");
+      expect(commitOf("manual-raw", stale)).toBe(second);
+      expect(commitOf("origin/manual-raw", stale)).toBe(third);
+      expect(commitOf("origin/manual-raw~1", stale)).toBe(second);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  }, 30_000);
 });

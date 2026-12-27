@@ -325,7 +325,7 @@ bun run src/capture-manual.ts --out=../manual-raw   # about 4 minutes, 4,000 req
 | `make compare-extraction` | the capture; old code is the last release's | ours, and fails unless recorded | `test.yml` on every PR, `release.yml` |
 | `make compare-manual` | the code; the inputs are the last two captures | MikroTik's, and is only reported | `manual-capture.yml` after each new capture |
 
-Both read what they need from git (fetching it if this clone lacks it) and take a few seconds. `make compare-manual` compares the captures your clone has, so run `git fetch origin manual-raw` first. For other captures: `bun run src/compare-extraction.ts manual --from=<commit> --to=<commit>`.
+Both read what they need from git (fetching it if this clone lacks it) and take a few seconds. `make compare-manual` compares the last two captures on `origin/manual-raw`, so run `git fetch origin manual-raw` first; a local `manual-raw` branch or worktree isn't used. For other captures: `bun run src/compare-extraction.ts manual --from=<commit> --to=<commit>`.
 
 `fixtures/extraction-baseline.json` names the release and the capture. If a difference is intended, record it in the same PR:
 

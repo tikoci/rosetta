@@ -176,9 +176,20 @@ type Value = string | number | null;
 type Row = Record<string, Value>;
 export interface DatasetSnapshot {
   columns: string[];
+  /** By rowId(). */
   rows: Map<string, Row>;
 }
 export type Snapshot = Map<string, DatasetSnapshot>;
+
+/** Names a row: its key values, then which repeat of them it is, as JSON so that no two rows can share one. */
+const rowId = (key: Value[], repeat: number): string => JSON.stringify([...key, repeat]);
+const keyOf = (id: string): Value[] => (JSON.parse(id) as Value[]).slice(0, -1);
+
+/** A rowId() for people to read. */
+export function rowLabel(id: string): string {
+  const repeat = (JSON.parse(id) as Value[]).at(-1) as number;
+  return keyOf(id).map((v) => v ?? "-").join(" · ") + (repeat === 1 ? "" : ` #${repeat}`);
+}
 
 /**
  * Read every dataset from an extracted DB. The two DBs can have different schemas, so a table
@@ -206,10 +217,11 @@ export function snapshot(db: Database, datasets: Dataset[] = DATASETS): Snapshot
     const rows = new Map<string, Row>();
     const seen = new Map<string, number>();
     for (const r of db.query(`SELECT ${select.join(", ")} FROM ${d.from} ORDER BY ${d.order}`).all() as Row[]) {
-      const base = keys.map((c) => r[`k_${c}`] ?? "-").join(" · ");
-      const n = (seen.get(base) ?? 0) + 1;
-      seen.set(base, n);
-      rows.set(n === 1 ? base : `${base} #${n}`, Object.fromEntries(columns.map((c) => [c, r[`v_${c}`]])));
+      const key = keys.map((c) => r[`k_${c}`]);
+      const first = rowId(key, 1);
+      const n = (seen.get(first) ?? 0) + 1;
+      seen.set(first, n);
+      rows.set(rowId(key, n), Object.fromEntries(columns.map((c) => [c, r[`v_${c}`]])));
     }
     out.set(d.name, { columns, rows });
   }
@@ -223,35 +235,33 @@ export interface Group {
   change: "added" | "removed" | "changed" | "column removed" | "dataset removed";
   /** Only for "changed" and "column removed". */
   column?: string;
-  items: Array<{ key: string; old: Value; new: Value }>;
+  /** One per row; `id` is its rowId(). Empty if a removed dataset had no rows. */
+  items: Array<{ id: string; old: Value; new: Value }>;
 }
 
 /** Group every difference by dataset, kind of change and column. Data only `after` has a column or dataset for isn't a difference. */
 export function diffSnapshots(before: Snapshot, after: Snapshot): Group[] {
   const groups = new Map<string, Group>();
-  const add = (dataset: string, change: Group["change"], column: string | undefined, key: string, old: Value, now: Value): void => {
-    const id = groupId({ dataset, change, column });
-    let g = groups.get(id);
-    if (g === undefined) {
-      g = { dataset, change, ...(column === undefined ? {} : { column }), items: [] };
-      groups.set(id, g);
-    }
-    g.items.push({ key, old, new: now });
-  };
+  const group = (dataset: string, change: Group["change"], column?: string): Group =>
+    getOr(groups, groupId({ dataset, change, column }), () => ({ dataset, change, ...(column === undefined ? {} : { column }), items: [] }));
   for (const [name, b] of before) {
     const a = after.get(name);
     if (a === undefined) {
-      add(name, "dataset removed", undefined, name, b.rows.size, null);
+      const lost = group(name, "dataset removed");
+      for (const [id, old] of b.rows) lost.items.push({ id, old: JSON.stringify(old), new: null });
       continue;
     }
-    for (const c of b.columns) if (!a.columns.includes(c)) add(name, "column removed", c, c, null, null);
-    const shared = b.columns.filter((c) => a.columns.includes(c));
-    for (const [key, old] of b.rows) {
-      const now = a.rows.get(key);
-      if (now === undefined) add(name, "removed", undefined, key, JSON.stringify(old), null);
-      else for (const c of shared) if (old[c] !== now[c]) add(name, "changed", c, key, old[c], now[c]);
+    for (const c of b.columns.filter((c) => !a.columns.includes(c))) {
+      const lost = group(name, "column removed", c);
+      for (const [id, old] of b.rows) lost.items.push({ id, old: old[c], new: null });
     }
-    for (const [key, now] of a.rows) if (!b.rows.has(key)) add(name, "added", undefined, key, null, JSON.stringify(now));
+    const shared = b.columns.filter((c) => a.columns.includes(c));
+    for (const [id, old] of b.rows) {
+      const now = a.rows.get(id);
+      if (now === undefined) group(name, "removed").items.push({ id, old: JSON.stringify(old), new: null });
+      else for (const c of shared) if (old[c] !== now[c]) group(name, "changed", c).items.push({ id, old: old[c], new: now[c] });
+    }
+    for (const [id, now] of a.rows) if (!b.rows.has(id)) group(name, "added").items.push({ id, old: null, new: JSON.stringify(now) });
   }
   return [...groups.values()];
 }
@@ -262,7 +272,7 @@ function groupId(g: { dataset: string; change: string; column?: string }): strin
 
 /** Identifies the exact set of differences, so a recorded one can't cover a new one. */
 export function groupHash(g: Group): string {
-  const lines = g.items.map((i) => JSON.stringify([i.key, i.old, i.new])).sort();
+  const lines = g.items.map((i) => JSON.stringify([i.id, i.old, i.new])).sort();
   return new Bun.CryptoHasher("sha256").update(lines.join("\n")).digest("hex");
 }
 
@@ -319,8 +329,8 @@ interface Share {
 /** Settable fields with a description, per manual version and top-level menu. */
 function describedShare(s: Snapshot): Map<string, Map<string, Share>> {
   const out = new Map<string, Map<string, Share>>();
-  for (const [key, row] of s.get("cliref_fields")?.rows ?? []) {
-    const [version, , entry, kind] = key.split(" · ");
+  for (const [id, row] of s.get("cliref_fields")?.rows ?? []) {
+    const [version, , entry, kind] = keyOf(id).map(String);
     if (kind !== "Argument") continue;
     const menu = `/${entry.replace(/^\//, "").split("/")[0]}`;
     const menus = getOr(out, version, () => new Map<string, Share>());
@@ -342,8 +352,8 @@ function getOr<K, V>(m: Map<K, V>, k: K, make: () => V): V {
 
 function propertiesPerPage(s: Snapshot): Map<string, number> {
   const out = new Map<string, number>();
-  for (const key of s.get("properties")?.rows.keys() ?? []) {
-    const page = key.split(" · ")[0];
+  for (const id of s.get("properties")?.rows.keys() ?? []) {
+    const page = String(keyOf(id)[0]);
     out.set(page, (out.get(page) ?? 0) + 1);
   }
   return out;
@@ -364,7 +374,7 @@ export function manualReport(before: Snapshot, after: Snapshot, from: string, to
   const attention: string[] = [];
   const lines = [`Extracted by the same code from ${from} and ${to}, so every difference is MikroTik's.`, ""];
   const groups = new Map(diffSnapshots(before, after).map((g) => [groupId(g), g]));
-  const keysOf = (dataset: string, change: string): string[] => groups.get(`${dataset} / ${change}`)?.items.map((i) => i.key) ?? [];
+  const rowsOf = (dataset: string, change: string): string[] => groups.get(`${dataset} / ${change}`)?.items.map((i) => rowLabel(i.id)) ?? [];
 
   lines.push("| Data | Before | After | Change |", "|---|---:|---:|---:|");
   for (const [name, b] of before) {
@@ -376,8 +386,8 @@ export function manualReport(before: Snapshot, after: Snapshot, from: string, to
     if (items.length > 0) lines.push("", `### ${title} (${items.length})`, "", ...items.map((i) => `- ${i}`));
   };
   for (const [dataset, what] of [["pages", "Manual page"], ["cliref_trees", "CLI Reference version"], ["cliref_pages", "CLI Reference page"]]) {
-    const removed = keysOf(dataset, "removed");
-    list(`${what}s added`, keysOf(dataset, "added").map(code));
+    const removed = rowsOf(dataset, "removed");
+    list(`${what}s added`, rowsOf(dataset, "added").map(code));
     list(`${what}s removed`, removed.map(code));
     attention.push(...removed.map((k) => `${what} removed: ${code(k)}`));
   }
@@ -397,12 +407,12 @@ export function manualReport(before: Snapshot, after: Snapshot, from: string, to
   const shareBefore = describedShare(before);
   const shareAfter = describedShare(after);
   const shareRows: string[] = [];
-  for (const [version, menus] of shareAfter) {
+  for (const version of new Set([...shareBefore.keys(), ...shareAfter.keys()])) {
     const old = shareBefore.get(version);
-    if (old === undefined) continue;
-    for (const menu of [...new Set([...old.keys(), ...menus.keys()])].sort()) {
-      const b = old.get(menu);
-      const a = menus.get(menu);
+    const now = shareAfter.get(version);
+    for (const menu of [...new Set([...(old?.keys() ?? []), ...(now?.keys() ?? [])])].sort()) {
+      const b = old?.get(menu);
+      const a = now?.get(menu);
       if (b?.described === a?.described && b?.total === a?.total) continue;
       shareRows.push(`| ${version} | ${code(menu)} | ${pct(b)} | ${pct(a)} |`);
     }
@@ -414,7 +424,7 @@ export function manualReport(before: Snapshot, after: Snapshot, from: string, to
 
   const blanked = (groups.get("cliref_fields / changed / description")?.items ?? [])
     .filter((i) => String(i.old ?? "").trim() !== "" && String(i.new ?? "").trim() === "")
-    .map((i) => code(i.key));
+    .map((i) => code(rowLabel(i.id)));
   list("CLI Reference fields that lost their description", blanked);
   attention.push(...blanked.map((k) => `CLI Reference field lost its description: ${k}`));
 
@@ -443,21 +453,19 @@ function run(cmd: string[], opts: { cwd?: string; env?: Record<string, string | 
 }
 
 /** Resolve `ref` to a commit, fetching it from origin when this clone doesn't have it (CI checkouts are shallow). */
-function commitOf(ref: string): string {
-  const local = (): string | null => {
-    for (const name of [ref, `origin/${ref}`]) {
-      const p = Bun.spawnSync(["git", "rev-parse", "--verify", "--quiet", `${name}^{commit}`], { cwd: ROOT, stdout: "pipe", stderr: "ignore" });
-      if (p.exitCode === 0) return p.stdout.toString().trim();
-    }
-    return null;
-  };
-  const found = local();
-  if (found !== null) return found;
+export function commitOf(ref: string, cwd = ROOT): string {
+  for (const name of [ref, `origin/${ref}`]) {
+    const p = Bun.spawnSync(["git", "rev-parse", "--verify", "--quiet", `${name}^{commit}`], { cwd, stdout: "pipe", stderr: "ignore" });
+    if (p.exitCode === 0) return p.stdout.toString().trim();
+  }
+  // origin knows "manual-raw", not "origin/manual-raw~1": fetch the name, then step back from it here.
+  const [, name, back] = ref.match(/^(?:origin\/)?(.+?)(?:~(\d*))?$/) ?? [];
+  const steps = back === undefined ? 0 : Number(back || 1);
   // --depth only where the clone is already shallow: it would truncate a full one.
-  const depth = run(["git", "rev-parse", "--is-shallow-repository"]) === "true" ? ["--depth=1"] : [];
-  const spec = /^v\d/.test(ref) ? `refs/tags/${ref}:refs/tags/${ref}` : ref;
-  run(["git", "fetch", "--quiet", "--no-tags", ...depth, "origin", spec]);
-  return local() ?? run(["git", "rev-parse", "FETCH_HEAD^{commit}"]);
+  const depth = run(["git", "rev-parse", "--is-shallow-repository"], { cwd }) === "true" ? [`--depth=${steps + 1}`] : [];
+  const spec = /^v\d/.test(name) ? `refs/tags/${name}:refs/tags/${name}` : name;
+  run(["git", "fetch", "--quiet", "--no-tags", ...depth, "origin", spec], { cwd });
+  return run(["git", "rev-parse", "--verify", `FETCH_HEAD~${steps}^{commit}`], { cwd });
 }
 
 function unpack(ref: string, paths: string[], dir: string): void {
@@ -495,8 +503,9 @@ const clip = (v: Value): string => {
 function printGroup(g: Group): void {
   console.error(`\n${groupId(g)}: ${g.items.length}`);
   for (const i of g.items.slice(0, SAMPLES)) {
-    console.error(`  ${i.key}`);
-    if (g.change === "changed") console.error(`    was ${clip(i.old)}\n    now ${clip(i.new)}`);
+    console.error(`  ${rowLabel(i.id)}`);
+    if (g.column !== undefined) console.error(`    was ${clip(i.old)}`);
+    if (g.change === "changed") console.error(`    now ${clip(i.new)}`);
   }
   if (g.items.length > SAMPLES) console.error(`  … and ${g.items.length - SAMPLES} more`);
 }
@@ -561,11 +570,13 @@ function compareManual(tmp: string, opt: (name: string) => string | undefined): 
       return { label: existsSync(join(dir, ".git")) ? label(dir, "HEAD") : ref, dir };
     }
     const dir = join(tmp, which);
-    unpack(ref, ["pages", "cli-reference"], dir);
-    return { label: label(ROOT, commitOf(ref)), dir };
+    const commit = commitOf(ref);
+    unpack(commit, ["pages", "cli-reference"], dir);
+    return { label: label(ROOT, commit), dir };
   };
-  const from = side("from", "manual-raw~1");
-  const to = side("to", "manual-raw");
+  // Not the local branch: `git fetch` doesn't move it.
+  const from = side("from", "origin/manual-raw~1");
+  const to = side("to", "origin/manual-raw");
   const report = manualReport(
     extract(ROOT, from.dir, join(tmp, "from.db")),
     extract(ROOT, to.dir, join(tmp, "to.db")),
