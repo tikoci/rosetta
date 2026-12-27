@@ -7,7 +7,7 @@
  * DB_PATH must be set BEFORE db.ts is first imported; dynamic imports
  * ensure this env-var assignment wins over Bun's static-import hoisting.
  */
-import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, spyOn, test } from "bun:test";
 import { writeCommandVersions } from "./extract-schema.ts";
 
 // Set BEFORE any import that transitively loads db.ts
@@ -3506,6 +3506,9 @@ describe("searchAll cli_reference", () => {
     // Ranks above /orbit/server for "lease time", but its field is not the answer.
     { path: "orbit/pool", description: "Lease time, lease time.", fields: [["store-leases-disk", "How often leases are written."]] },
     { path: "orbit/server", description: "Hands out addresses to the clients of a network.", fields: [["lease-time", "How long a client keeps its address."]] },
+    // "bridge" is only in the path and "vlan" only in a field; the other menu has both side by side.
+    { path: "probe/bridge", fields: [["vlan-tint", "Color per segment."]] },
+    { path: "probe/segment", description: "Bridge VLAN tint." },
     { path: "orbit/legacy", version: "9.1", description: "Only the older tree has gyroscopes." },
   ];
 
@@ -3571,6 +3574,10 @@ describe("searchAll cli_reference", () => {
     expect(paths("overlay udp quarantined")[0]).toBe("/orbit");
   });
 
+  test("words that page search wants close together rank first, but may be in different columns", () => {
+    expect(paths("bridge vlan tint")).toEqual(["/probe/segment", "/probe/bridge"]);
+  });
+
   test("link targets are not searchable text", () => {
     expect(paths("elsewhere")).toEqual([]);
   });
@@ -3598,6 +3605,34 @@ describe("searchAll cli_reference", () => {
     expect(searchCliReference("orbit moons changes in 9.2", 3, { version: "9.2" }).menus[0]?.path).toBe("/orbit");
   });
 
+  test("a device only its alias identifies gets no loose matches either", () => {
+    expect(searchAll("hapax3 orbit moons").classified.device).toBeUndefined();
+    expect(paths("hapax3 orbit moons")).toEqual([]);
+    expect(paths("unmatched orbit moons")[0]).toBe("/orbit");
+  });
+
+  test("a very long path costs a bounded number of lookups and still finds its menu", () => {
+    const long = `/orbit/port${"/x".repeat(5000)}`;
+    const prepare = db.prepare.bind(db);
+    let lookups = 0;
+    const spy = spyOn(db, "prepare").mockImplementation(((sql: string) => {
+      const stmt = prepare(sql);
+      const get = stmt.get.bind(stmt);
+      stmt.get = (...args: Parameters<typeof get>) => {
+        lookups++;
+        return get(...args);
+      };
+      return stmt;
+    }) as typeof db.prepare);
+    try {
+      expect(searchCliReference(long, 3, { command_path: long }).menus[0]?.path).toBe("/orbit/port");
+    } finally {
+      spy.mockRestore();
+    }
+    expect(lookups).toBeGreaterThan(0);
+    expect(lookups).toBeLessThan(20);
+  });
+
   test("a path with two entries shows the fields of both", () => {
     const [menu] = searchCliReference("/orbit/port set ingress-rate", 3, { command_path: "/orbit/port" }).menus;
     expect(menu.matched_fields.map((f) => f.name)).toEqual(["ingress-rate", "learn-limit"]);
@@ -3622,6 +3657,27 @@ describe("searchAll cli_reference", () => {
     expect(other.next_steps.join()).not.toContain("routeros_lookup_property");
     expect(other.note).toContain("cli_reference describes RouterOS 9.2; menus, fields and values can differ in 7.24.");
     expect(searchAll("orbit moons").note ?? "").not.toContain("cli_reference describes");
+  });
+
+  test("a patch label on the tree or in the question is not another version", () => {
+    const relabel = db.transaction((from: string, to: string) => {
+      db.run("PRAGMA defer_foreign_keys = ON");
+      db.run("UPDATE cliref_trees SET manual_version = ? WHERE manual_version = ?", [to, from]);
+      db.run("UPDATE cliref_pages SET manual_version = ? WHERE manual_version = ?", [to, from]);
+    });
+    relabel("9.2", "7.26.1");
+    try {
+      for (const asked of ["7.26.1", "7.26", "7.26.3"]) {
+        const same = searchAll(`orbit moons ${asked}`);
+        expect(same.classified.version).toBe(asked);
+        expect(same.cli_reference[0]?.manual_version).toBe("7.26.1");
+        expect(same.note ?? "").not.toContain("cli_reference describes");
+        expect(same.next_steps.join()).toContain('routeros_lookup_property name="moons"');
+      }
+      expect(searchAll("orbit moons 7.24").note).toContain("cli_reference describes RouterOS 7.26.1");
+    } finally {
+      relabel("7.26.1", "9.2");
+    }
   });
 
   test("only the default tree is searched", () => {

@@ -634,7 +634,7 @@ function checkRegression(curr: Report, base: Report, tolerance = 0.02): string[]
 
 /** Menu queries that found their menu in the baseline and don't now (#271). These fail the run. */
 export function lostMenus(curr: Pick<Report, "results">, base: Pick<Report, "results">): string[] {
-  const found = new Set(base.results.filter((r) => r.surface === "menu" && r.surface_hit).map((r) => r.id));
+  const found = new Set(base.results.filter((r) => r.surface === "menu" && r.surface_hit && !r.skipped).map((r) => r.id));
   return curr.results
     .filter((r) => r.surface === "menu" && !r.skipped && !r.surface_hit && found.has(r.id))
     .map((r) => `${r.id} "${r.query}" no longer finds its CLI Reference menu or field`);

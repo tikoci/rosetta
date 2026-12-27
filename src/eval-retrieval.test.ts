@@ -12,8 +12,8 @@ const result = (id: string, surface: Result["surface"], hit: boolean, skipped = 
 
 describe("golden eval: lost menus (#271)", () => {
   test("only a menu the baseline found and this run misses fails", () => {
-    const base = [result("found", "menu", true), result("lost", "menu", true), result("known-miss", "menu", false), result("skipped", "menu", true), result("video", "video", true)];
-    const now = [result("found", "menu", true), result("lost", "menu", false), result("known-miss", "menu", false), result("skipped", "menu", false, true), result("video", "video", false), result("new", "menu", false)];
+    const base = [result("found", "menu", true), result("lost", "menu", true), result("known-miss", "menu", false), result("skipped", "menu", true), result("skipped-before", "menu", true, true), result("video", "video", true)];
+    const now = [result("found", "menu", true), result("lost", "menu", false), result("known-miss", "menu", false), result("skipped", "menu", false, true), result("skipped-before", "menu", false), result("video", "video", false), result("new", "menu", false)];
     expect(lostMenus({ results: now }, { results: base })).toEqual(['lost "lost" no longer finds its CLI Reference menu or field']);
   });
 });

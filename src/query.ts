@@ -180,7 +180,11 @@ export function extractTerms(question: string): string[] {
   return applyContextualTermFilters(terms).slice(0, MAX_TERMS);
 }
 
-export function buildFtsQuery(terms: string[], mode: "AND" | "OR"): string {
+/**
+ * Compound terms ("bridge vlan") must be close together, which also means in one column.
+ * With `pairsMayBeApart` that only ranks a row higher: both words anywhere in it match too.
+ */
+export function buildFtsQuery(terms: string[], mode: "AND" | "OR", { pairsMayBeApart = false } = {}): string {
   if (terms.length === 0) return "";
 
   // Check for compound terms and convert to NEAR expressions
@@ -191,7 +195,8 @@ export function buildFtsQuery(terms: string[], mode: "AND" | "OR"): string {
     const idxA = terms.indexOf(a);
     const idxB = terms.indexOf(b);
     if (idxA >= 0 && idxB >= 0 && !used.has(idxA) && !used.has(idxB)) {
-      parts.push(`NEAR("${a}" "${b}", 5)`);
+      const near = `NEAR("${a}" "${b}", 5)`;
+      parts.push(pairsMayBeApart ? `(${near} OR ("${a}" AND "${b}"))` : near);
       used.add(idxA);
       used.add(idxB);
     }
@@ -267,6 +272,8 @@ const CLIREF_ENTRY_SELECT = `SELECT e.id, '/' || e.source_path AS path, e.source
    FROM cliref_entries e JOIN cliref_pages cp ON cp.id = e.page_id`;
 const CLIREF_TEXT_MAX = 240;
 const CLIREF_FIELDS_MAX = 3;
+/** Words of a named path that are looked up, one query each. The deepest documented path has 6. */
+const CLIREF_PATH_WORDS_MAX = 12;
 
 function clip(text: string, max: number): string {
   return text.length > max ? `${text.slice(0, max).trimEnd()}...` : text;
@@ -303,7 +310,7 @@ function namedClirefPaths(question: string, classifiedPath: string): string[] {
   const words = (s: string): string[] => s.toLowerCase().split(/[\s/]+/).filter(Boolean).map((w) => w.replace(/[^\w-]+$/, ""));
   const find = db.prepare(`SELECT 1 FROM cliref_entries e JOIN cliref_pages cp ON cp.id = e.page_id ${IN_DEFAULT_TREE} WHERE e.source_path = ? LIMIT 1`);
   const documented = (path: string[]): boolean => find.get(path.join("/")) != null;
-  const menu = words(classifiedPath);
+  const menu = words(classifiedPath).slice(0, CLIREF_PATH_WORDS_MAX);
   while (menu.length > 0 && !documented(menu)) menu.pop();
   if (menu.length === 0) return [];
   const asked = words(question);
@@ -326,12 +333,16 @@ export type CliRefSearch = {
  * Menus and commands of the default CLI Reference tree. A path the question names leads whatever its
  * rank. The rest match every word of the question or, if nothing does, any two of them: one shared word
  * is not enough to call a menu related. A question about a device gets no such second try.
+ *
+ * It reads in one transaction, so a refresh of the CLI Reference can't mix two versions in one answer.
  */
-export function searchCliReference(
-  question: string,
-  limit = BASE_RELATED_CAP,
-  classified: Partial<Pick<QueryClassification, "command_path" | "version" | "device">> = {},
-): CliRefSearch {
+export function searchCliReference(question: string, limit = BASE_RELATED_CAP, classified: ClirefSignals = {}): CliRefSearch {
+  return db.transaction(() => findClirefMenus(question, limit, classified))();
+}
+
+type ClirefSignals = Partial<Pick<QueryClassification, "command_path" | "version" | "device">>;
+
+function findClirefMenus(question: string, limit: number, classified: ClirefSignals): CliRefSearch {
   const { version, device, command_path } = classified;
   // "what changed in 7.22": the version and the changelog words describe no menu.
   const words = version
@@ -348,7 +359,8 @@ export function searchCliReference(
     const entries = db.prepare(`${CLIREF_ENTRY_SELECT} ${IN_DEFAULT_TREE} WHERE e.source_path = ? ORDER BY e.id`);
     for (const path of named) add(entries.all(path) as CliRefEntryRow[]);
   }
-  add(runClirefFtsQuery(buildFtsQuery(terms, "AND"), limit * 2));
+  // A menu's path often holds one word of a pair like "bridge vlan" and a field the other.
+  add(runClirefFtsQuery(buildFtsQuery(terms, "AND", { pairsMayBeApart: true }), limit * 2));
   if (byPath.size === 0 && terms.length > 2 && !device) {
     const pairs = terms.flatMap((a, i) => terms.slice(i + 1).map((b) => `("${a}" AND "${b}")`));
     add(runClirefFtsQuery(pairs.join(" OR "), limit * 2));
@@ -406,8 +418,10 @@ function matchedClirefFields(path: string, terms: string[]): ScoredClirefField[]
 /** The CLI Reference version answered from, when the question asks about another RouterOS version. */
 function otherClirefVersion(classified: QueryClassification, cliRef: CliRefSearch): string | undefined {
   const answered = cliRef.menus[0]?.manual_version;
-  const release = classified.version?.match(/^\d+\.\d+/)?.[0];
-  return answered !== undefined && release !== undefined && release !== answered ? answered : undefined;
+  // Compared by release: a patch or beta label, on either side, is not another version of the manual.
+  const release = (version?: string): string | undefined => version?.match(/^\d+\.\d+/)?.[0];
+  const asked = release(classified.version);
+  return answered !== undefined && asked !== undefined && asked !== release(answered) ? answered : undefined;
 }
 
 // ───────────────────────────────────────────────────────────────────────────
@@ -510,11 +524,29 @@ function relatedCaps(limit: number): { cap: number; videoCap: number } {
   };
 }
 
+/** The device a question is about, as text searchDevices() can look up. */
+function resolveDeviceQuery(query: string, classified: QueryClassification): string | undefined {
+  // Regex classification (classified.device) handles named families; when it finds nothing
+  // and the whole input is a single token that matches an alias (a bare product code like
+  // "cap_ac" or a concatenation like "hapax3" the regexes miss), probe once and resolve it
+  // — no fuzz, indexed lookups only.
+  if (classified.device) return classified.device;
+  if (/^[\w.+-]{3,40}$/.test(query.trim()) && probeAlias(query)) return query.trim();
+  // Per-token probe: a device mentioned inside prose ("hapax3 wifi settings") that the styled
+  // regexes can't see (#67). Only tokens that look like model spellings — containing a digit
+  // or a code separator — are probed, so bare English words that double as product names
+  // (Audience, KNOT, Cube, DISC) stay regex-gated on their styled form. Leftmost hit wins.
+  const tokens = query.trim().split(/\s+/).map((t) => t.replace(/[.,;:!?]+$/, ""));
+  const eligible = tokens.filter((t) => /^[\w.+-]{3,40}$/.test(t) && /[\d_+-]/.test(t)).slice(0, 8);
+  return eligible.find((t) => probeAlias(t));
+}
+
 export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllResponse {
   const classified = classifyQuery(query, { isVerb: getVerbResolver() });
   const pagesResp = searchPages(query, limit);
   const { cap: RELATED_CAP, videoCap: RELATED_VIDEO_CAP } = relatedCaps(limit);
-  const cliRef = searchCliReference(query, RELATED_CAP, classified);
+  const deviceQuery = resolveDeviceQuery(query, classified);
+  const cliRef = searchCliReference(query, RELATED_CAP, { ...classified, device: deviceQuery });
 
   const related: SearchAllRelated = {};
 
@@ -579,23 +611,6 @@ export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllRespon
   }
 
   // ── Device side query ───────────────────────────────────────────────────
-  // Regex classification (classified.device) handles named families; when it finds nothing
-  // and the whole input is a single token that matches an alias (a bare product code like
-  // "cap_ac" or a concatenation like "hapax3" the regexes miss), probe once and resolve it
-  // — no fuzz, indexed lookups only.
-  let deviceQuery = classified.device;
-  if (!deviceQuery && /^[\w.+-]{3,40}$/.test(query.trim()) && probeAlias(query)) {
-    deviceQuery = query.trim();
-  }
-  // Per-token probe: a device mentioned inside prose ("hapax3 wifi settings") that the styled
-  // regexes can't see (#67). Only tokens that look like model spellings — containing a digit
-  // or a code separator — are probed, so bare English words that double as product names
-  // (Audience, KNOT, Cube, DISC) stay regex-gated on their styled form. Leftmost hit wins.
-  if (!deviceQuery) {
-    const tokens = query.trim().split(/\s+/).map((t) => t.replace(/[.,;:!?]+$/, ""));
-    const eligible = tokens.filter((t) => /^[\w.+-]{3,40}$/.test(t) && /[\d_+-]/.test(t)).slice(0, 8);
-    deviceQuery = eligible.find((t) => probeAlias(t));
-  }
   if (deviceQuery) {
     const devResp = searchDevices(deviceQuery, {}, RELATED_CAP);
     if (devResp.results.length > 0) {
