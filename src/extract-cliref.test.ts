@@ -23,7 +23,9 @@ const {
   reconcileTrailingDirs,
   reconcileTsv,
   treeMismatchCounts,
+  replaceOverlay,
 } = await import("./extract-cliref.ts");
+const { db, getDbMeta, initDb } = await import("./db.ts");
 
 const FIXTURE = readFileSync(join(import.meta.dirname, "..", "fixtures", "cli-reference", "sample.md"), "utf8");
 const page = parsePage("sample", FIXTURE, "Sample");
@@ -799,6 +801,35 @@ globalThis.fetch = async (input) => {
       expect(extractExpecting(1, dir, "gate.db")).toContain("Discovery shape drift");
     } finally {
       rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("replaceOverlay (#271)", () => {
+  const tree = (word: string, slugs: string[]) => ({
+    tree: { label: "9.3", docsPrefix: "/docs/", isDefault: true, retained: false, fetchedAt: "now", llmsTxt: "" },
+    pages: slugs.map((slug) => parsePage(slug, `## ${slug}\n\n**Type:** Directory\n\n${word}\n`, slug, `https://example.invalid/${word}/${slug}`)),
+    landingMarkdown: "", landingRows: [], keep: [],
+  }) as unknown as Parameters<typeof replaceOverlay>[0][number];
+  const found = (word: string): number => (db.query("SELECT COUNT(*) AS n FROM cliref_fts WHERE cliref_fts MATCH ?").get(word) as { n: number }).n;
+
+  test("a refresh that fails part-way leaves the previous overlay, search index and version", () => {
+    initDb();
+    try {
+      replaceOverlay([tree("before", ["tool"])], new Map());
+      expect([found("before"), getDbMeta("cliref_manual_version")]).toEqual([1, "9.3"]);
+      db.run("CREATE TRIGGER fail_index BEFORE INSERT ON db_meta BEGIN SELECT RAISE(ABORT, 'stopped after the index'); END");
+      expect(() => replaceOverlay([tree("after", ["tool", "system"])], new Map())).toThrow("stopped after the index");
+      db.run("DROP TRIGGER fail_index");
+      expect([found("before"), found("after")]).toEqual([1, 0]);
+      expect(db.query("SELECT slug FROM cliref_pages").all()).toEqual([{ slug: "tool" }]);
+
+      replaceOverlay([tree("after", ["tool", "system"])], new Map());
+      expect([found("before"), found("after")]).toEqual([0, 2]);
+    } finally {
+      db.run("DROP TRIGGER IF EXISTS fail_index");
+      replaceOverlay([], new Map());
+      db.run("DELETE FROM db_meta WHERE key = 'cliref_manual_version'");
     }
   });
 });

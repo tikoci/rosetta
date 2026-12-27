@@ -14,6 +14,6 @@ describe("golden eval: lost menus (#271)", () => {
   test("only a menu the baseline found and this run misses fails", () => {
     const base = [result("found", "menu", true), result("lost", "menu", true), result("known-miss", "menu", false), result("skipped", "menu", true), result("video", "video", true)];
     const now = [result("found", "menu", true), result("lost", "menu", false), result("known-miss", "menu", false), result("skipped", "menu", false, true), result("video", "video", false), result("new", "menu", false)];
-    expect(lostMenus({ results: now }, { results: base })).toEqual(['lost "lost" no longer finds its CLI Reference menu']);
+    expect(lostMenus({ results: now }, { results: base })).toEqual(['lost "lost" no longer finds its CLI Reference menu or field']);
   });
 });

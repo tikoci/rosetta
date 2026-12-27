@@ -3500,6 +3500,12 @@ describe("searchAll cli_reference", () => {
     { path: "orbit/renew", type: "Command", description: "Renew the orbit moons." },
     { path: "dude/ros/orbit", fields: [["moons", "List of moons the instance is connected to."]] },
     { path: "orbit", type: "Command", description: "Same path as the menu." },
+    // One path, two entries: only the second has the field people ask for.
+    { path: "orbit/port", description: "First entry.", fields: [["learn-limit", "Set a limit."]] },
+    { path: "orbit/port", fields: [["ingress-rate", "Rate limit."]] },
+    // Ranks above /orbit/server for "lease time", but its field is not the answer.
+    { path: "orbit/pool", description: "Lease time, lease time.", fields: [["store-leases-disk", "How often leases are written."]] },
+    { path: "orbit/server", description: "Hands out addresses to the clients of a network.", fields: [["lease-time", "How long a client keeps its address."]] },
     { path: "orbit/legacy", version: "9.1", description: "Only the older tree has gyroscopes." },
   ];
 
@@ -3572,18 +3578,50 @@ describe("searchAll cli_reference", () => {
   test("a path in the question leads whatever its rank", () => {
     expect(paths("/orbit/renew").slice(0, 2)).toEqual(["/orbit/renew", "/orbit"]);
     expect(paths("/orbit renew")[0]).toBe("/orbit/renew");
+    expect(paths("/orbit renew?")[0]).toBe("/orbit/renew");
     expect(paths("/orbit")[0]).toBe("/orbit");
+    // The path ends where the documented menus do; the rest names a field.
+    const { menus: found, best_field } = searchCliReference("/orbit port ingress-rate", 3, { command_path: "/orbit/port/ingress-rate" });
+    expect(found[0]?.path).toBe("/orbit/port");
+    expect(best_field).toEqual({ path: "/orbit/port", name: "ingress-rate" });
   });
 
   test("without a match on every word, two shared words are enough and one is not", () => {
     expect(paths("orbit moons unmatched")[0]).toBe("/orbit");
     expect(paths("moons unmatched words")).toEqual([]);
+    expect(paths("moons moons unmatched")).toEqual([]);
   });
 
   test("a device question gets no loose matches, and version words match no menu", () => {
-    expect(searchCliReference("orbit moons unmatched", 3, { device: "hAP" })).toEqual([]);
-    expect(searchCliReference("what changed in 9.2", 3, { version: "9.2" })).toEqual([]);
-    expect(searchCliReference("orbit changes in 9.2", 3, { version: "9.2" })[0]?.path).toBe("/orbit");
+    expect(searchCliReference("orbit moons unmatched", 3, { device: "hAP" }).menus).toEqual([]);
+    expect(searchCliReference("what changed in 9.2", 3, { version: "9.2" }).menus).toEqual([]);
+    expect(searchCliReference("orbit moons changes in 9.2", 3, { version: "9.2" }).menus[0]?.path).toBe("/orbit");
+  });
+
+  test("a path with two entries shows the fields of both", () => {
+    const [menu] = searchCliReference("/orbit/port set ingress-rate", 3, { command_path: "/orbit/port" }).menus;
+    expect(menu.matched_fields.map((f) => f.name)).toEqual(["ingress-rate", "learn-limit"]);
+  });
+
+  test("next_steps looks up the best field of all menus found, not the first menu's", () => {
+    const { menus: found, best_field } = searchCliReference("orbit lease time");
+    expect(found.map((m) => m.path)).toEqual(["/orbit/pool", "/orbit/server"]);
+    expect(found[0]?.matched_fields[0]?.name).toBe("store-leases-disk");
+    expect(best_field).toEqual({ path: "/orbit/server", name: "lease-time" });
+  });
+
+  test("a named path is the only one next_steps looks a field up in", () => {
+    const { menus: found, best_field } = searchCliReference("orbit moons", 3, { command_path: "/orbit/renew" });
+    expect(found.map((m) => m.path)).toContain("/orbit");
+    expect(best_field).toBeUndefined();
+  });
+
+  test("a question about another RouterOS version gets a warning, not a lookup that ignores the version", () => {
+    const other = searchAll("orbit moons 7.24");
+    expect(other.cli_reference[0]?.path).toBe("/orbit");
+    expect(other.next_steps.join()).not.toContain("routeros_lookup_property");
+    expect(other.note).toContain("cli_reference describes RouterOS 9.2; menus, fields and values can differ in 7.24.");
+    expect(searchAll("orbit moons").note ?? "").not.toContain("cli_reference describes");
   });
 
   test("only the default tree is searched", () => {

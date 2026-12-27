@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:56:01.157Z",
+  "generated_at": "2026-12-27T23:11:47.657Z",
   "total_queries": 50,
   "metrics": {
     "recall_at_5": 0.8928571428571429,
@@ -1774,7 +1774,7 @@
       "top_pages": [],
       "classified_actual": {},
       "notes": [
-        "menu \"add an ip address to an interface\": got /interface/w60g/station, /ip/dhcp-relay, /ip/dhcp-client; want /ip/address"
+        "got /interface/w60g/station (remote-address, mac-address, arp), /ip/dhcp-relay (local-address, local-address-as-src-ip, add-relay-info), /ip/dhcp-client (interface, address, dhcp-options); want /ip/address"
       ]
     }
   ]
