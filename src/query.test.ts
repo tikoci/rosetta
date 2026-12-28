@@ -3507,8 +3507,8 @@ describe("searchAll cli_reference", () => {
     { path: "orbit/pool", description: "Lease time, lease time.", fields: [["store-leases-disk", "How often leases are written."]] },
     { path: "orbit/server", description: "Hands out addresses to the clients of a network.", fields: [["lease-time", "How long a client keeps its address."]] },
     // "bridge" is only in the path and "vlan" only in a field; the other menu has both side by side.
-    { path: "probe/bridge", fields: [["vlan-tint", "Color per segment."]] },
-    { path: "probe/segment", description: "Bridge VLAN tint." },
+    { path: "tint/bridge", fields: [["vlan-tint", ""], ["tint-vlan", ""], ["tint", ""], ["vlan", ""]] },
+    { path: "probe/segment", fields: [["mark", "What this menu does with the frames of a network segment when a bridge VLAN gives them a tint, and what it does with all others."]] },
     { path: "orbit/legacy", version: "9.1", description: "Only the older tree has gyroscopes." },
   ];
 
@@ -3574,8 +3574,9 @@ describe("searchAll cli_reference", () => {
     expect(paths("overlay udp quarantined")[0]).toBe("/orbit");
   });
 
-  test("words that page search wants close together rank first, but may be in different columns", () => {
-    expect(paths("bridge vlan tint")).toEqual(["/probe/segment", "/probe/bridge"]);
+  test("words that page search wants close together lead; menus with them in different columns fill the rest", () => {
+    expect(paths("bridge vlan tint")).toEqual(["/probe/segment", "/tint/bridge"]);
+    expect(searchCliReference("bridge vlan tint", 1).menus.map((m) => m.path)).toEqual(["/probe/segment"]);
   });
 
   test("link targets are not searchable text", () => {
@@ -3608,7 +3609,18 @@ describe("searchAll cli_reference", () => {
   test("a device only its alias identifies gets no loose matches either", () => {
     expect(searchAll("hapax3 orbit moons").classified.device).toBeUndefined();
     expect(paths("hapax3 orbit moons")).toEqual([]);
-    expect(paths("unmatched orbit moons")[0]).toBe("/orbit");
+    // A hyphen at the end of a word doesn't make it a model name.
+    expect(searchAll("gper- unmatched orbit moons").related.devices).toBeUndefined();
+    expect(paths("gper- unmatched orbit moons")[0]).toBe("/orbit");
+  });
+
+  test("paths named anywhere in a question lead, and next_steps stays on them", () => {
+    for (const q of ["What does ingress-rate do in /orbit/port?", "what does ingress-rate do in /orbit port", "ingress-rate (`/orbit/port`)", "10.0.0.0/24 and/or ingress-rate in /orbit/port"]) {
+      const { menus: found, best_field } = searchCliReference(q);
+      expect(found[0]?.path).toBe("/orbit/port");
+      expect(best_field).toEqual({ path: "/orbit/port", name: "ingress-rate" });
+    }
+    expect(paths("difference between /orbit/server and /orbit/pool").slice(0, 2)).toEqual(["/orbit/server", "/orbit/pool"]);
   });
 
   test("a very long path costs a bounded number of lookups and still finds its menu", () => {
@@ -3646,7 +3658,7 @@ describe("searchAll cli_reference", () => {
   });
 
   test("a named path is the only one next_steps looks a field up in", () => {
-    const { menus: found, best_field } = searchCliReference("orbit moons", 3, { command_path: "/orbit/renew" });
+    const { menus: found, best_field } = searchCliReference("/orbit/renew moons", 3);
     expect(found.map((m) => m.path)).toContain("/orbit");
     expect(best_field).toBeUndefined();
   });

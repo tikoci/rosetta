@@ -180,11 +180,7 @@ export function extractTerms(question: string): string[] {
   return applyContextualTermFilters(terms).slice(0, MAX_TERMS);
 }
 
-/**
- * Compound terms ("bridge vlan") must be close together, which also means in one column.
- * With `pairsMayBeApart` that only ranks a row higher: both words anywhere in it match too.
- */
-export function buildFtsQuery(terms: string[], mode: "AND" | "OR", { pairsMayBeApart = false } = {}): string {
+export function buildFtsQuery(terms: string[], mode: "AND" | "OR"): string {
   if (terms.length === 0) return "";
 
   // Check for compound terms and convert to NEAR expressions
@@ -195,8 +191,7 @@ export function buildFtsQuery(terms: string[], mode: "AND" | "OR", { pairsMayBeA
     const idxA = terms.indexOf(a);
     const idxB = terms.indexOf(b);
     if (idxA >= 0 && idxB >= 0 && !used.has(idxA) && !used.has(idxB)) {
-      const near = `NEAR("${a}" "${b}", 5)`;
-      parts.push(pairsMayBeApart ? `(${near} OR ("${a}" AND "${b}"))` : near);
+      parts.push(`NEAR("${a}" "${b}", 5)`);
       used.add(idxA);
       used.add(idxB);
     }
@@ -274,6 +269,8 @@ const CLIREF_TEXT_MAX = 240;
 const CLIREF_FIELDS_MAX = 3;
 /** Words of a named path that are looked up, one query each. The deepest documented path has 6. */
 const CLIREF_PATH_WORDS_MAX = 12;
+/** Words with a slash that are tried as the start of a path. */
+const CLIREF_NAMED_PATHS_MAX = 8;
 
 function clip(text: string, max: number): string {
   return text.length > max ? `${text.slice(0, max).trimEnd()}...` : text;
@@ -302,30 +299,31 @@ function runClirefFtsQuery(ftsQuery: string, limit: number): CliRefEntryRow[] {
 const IN_DEFAULT_TREE = "JOIN cliref_trees t ON t.manual_version = cp.manual_version AND t.is_default = 1";
 
 /**
- * The CLI Reference paths a question names, longest first. The classifier's path can run on into a field
- * (`/interface/bridge port pvid`) or stop short of a command (`/certificate/sign`), so it is cut back to
- * a documented path, then extended with the words that follow it in the question.
+ * The CLI Reference paths a question names, in its order: `/ip/dns`, `/ip dns`, or bare `ip dns` at its
+ * start when the classifier calls it a path. A path can run on into a field (`/interface/bridge/port
+ * pvid`) or into prose, so each is the longest documented path its words begin with.
  */
-function namedClirefPaths(question: string, classifiedPath: string): string[] {
-  const words = (s: string): string[] => s.toLowerCase().split(/[\s/]+/).filter(Boolean).map((w) => w.replace(/[^\w-]+$/, ""));
+function namedClirefPaths(question: string, startsWithPath: boolean): string[] {
   const find = db.prepare(`SELECT 1 FROM cliref_entries e JOIN cliref_pages cp ON cp.id = e.page_id ${IN_DEFAULT_TREE} WHERE e.source_path = ? LIMIT 1`);
-  const documented = (path: string[]): boolean => find.get(path.join("/")) != null;
-  const menu = words(classifiedPath).slice(0, CLIREF_PATH_WORDS_MAX);
-  while (menu.length > 0 && !documented(menu)) menu.pop();
-  if (menu.length === 0) return [];
-  const asked = words(question);
-  const at = asked.findIndex((_, i) => menu.every((w, n) => asked[i + n] === w));
-  const full = [...menu];
-  for (const w of at < 0 ? [] : asked.slice(at + menu.length)) {
-    if (!documented([...full, w])) break;
-    full.push(w);
-  }
-  return [...new Set([full.join("/"), menu.join("/")])];
+  const tokens = question.toLowerCase().split(/\s+/).filter(Boolean);
+  const pathAt = (start: number): string | undefined => {
+    const words = tokens
+      .slice(start, start + CLIREF_PATH_WORDS_MAX)
+      .flatMap((t) => t.split("/").map((w) => w.replace(/^\W+|[^\w-]+$/g, "")).filter(Boolean))
+      .slice(0, CLIREF_PATH_WORDS_MAX);
+    for (; words.length > 0; words.pop()) if (find.get(words.join("/")) != null) return words.join("/");
+    return undefined;
+  };
+  const named = tokens
+    .flatMap((t, i) => (t.includes("/") ? [i] : []))
+    .slice(0, CLIREF_NAMED_PATHS_MAX)
+    .flatMap((i) => pathAt(i) ?? []);
+  return [...new Set(named.length > 0 || !startsWithPath ? named : [pathAt(0) ?? []].flat())];
 }
 
 export type CliRefSearch = {
   menus: CliRefSearchResult[];
-  /** The field that fits the question best: on the path it names or, if it names none, on any of `menus`. */
+  /** The field that fits the question best: on a path it names or, if it names none, on any of `menus`. */
   best_field?: { path: string; name: string };
 };
 
@@ -354,13 +352,17 @@ function findClirefMenus(question: string, limit: number, classified: ClirefSign
   const add = (rows: CliRefEntryRow[]): void => {
     for (const row of rows) if (!byPath.has(row.path)) byPath.set(row.path, row);
   };
-  const named = command_path ? namedClirefPaths(question, command_path) : [];
+  const named = namedClirefPaths(question, command_path !== undefined);
   if (named.length > 0) {
     const entries = db.prepare(`${CLIREF_ENTRY_SELECT} ${IN_DEFAULT_TREE} WHERE e.source_path = ? ORDER BY e.id`);
     for (const path of named) add(entries.all(path) as CliRefEntryRow[]);
+    // A named command is followed by its menu.
+    for (const row of [...byPath.values()].filter((r) => r.type === "Command")) add(entries.all(row.path.slice(1, row.path.lastIndexOf("/"))) as CliRefEntryRow[]);
   }
-  // A menu's path often holds one word of a pair like "bridge vlan" and a field the other.
-  add(runClirefFtsQuery(buildFtsQuery(terms, "AND", { pairsMayBeApart: true }), limit * 2));
+  add(runClirefFtsQuery(buildFtsQuery(terms, "AND"), limit * 2));
+  // buildFtsQuery() wants a pair like "bridge vlan" close together in one column, but a menu's path often
+  // holds one word and a field the other. Those menus fill the slots that are left.
+  if (byPath.size < limit) add(runClirefFtsQuery(terms.map((t) => `"${t}"`).join(" AND "), limit * 2));
   if (byPath.size === 0 && terms.length > 2 && !device) {
     const pairs = terms.flatMap((a, i) => terms.slice(i + 1).map((b) => `("${a}" AND "${b}")`));
     add(runClirefFtsQuery(pairs.join(" OR "), limit * 2));
@@ -372,7 +374,7 @@ function findClirefMenus(question: string, limit: number, classified: ClirefSign
     // Words a menu's path covers aren't in its field scores, so they count here: otherwise another menu's
     // field wins by repeating them.
     const pathHits = terms.filter((t) => pathWords(row.path).has(t)).length;
-    if (matched.length > 0 && (named.length === 0 || row.path === `/${named[0]}`)) {
+    if (matched.length > 0 && (named.length === 0 || named.includes(row.path.slice(1)))) {
       const score = matched[0].score + 2 * pathHits;
       if (score > (best?.score ?? 0)) best = { score, path: row.path, name: matched[0].field.name };
     }
@@ -535,8 +537,9 @@ function resolveDeviceQuery(query: string, classified: QueryClassification): str
   // Per-token probe: a device mentioned inside prose ("hapax3 wifi settings") that the styled
   // regexes can't see (#67). Only tokens that look like model spellings — containing a digit
   // or a code separator — are probed, so bare English words that double as product names
-  // (Audience, KNOT, Cube, DISC) stay regex-gated on their styled form. Leftmost hit wins.
-  const tokens = query.trim().split(/\s+/).map((t) => t.replace(/[.,;:!?]+$/, ""));
+  // (Audience, KNOT, Cube, DISC) stay regex-gated on their styled form. A hyphen
+  // at either end of a word ("hex- or string-encoded") is punctuation, not a separator. Leftmost hit wins.
+  const tokens = query.trim().split(/\s+/).map((t) => t.replace(/^-+|[.,;:!?-]+$/g, ""));
   const eligible = tokens.filter((t) => /^[\w.+-]{3,40}$/.test(t) && /[\d_+-]/.test(t)).slice(0, 8);
   return eligible.find((t) => probeAlias(t));
 }
