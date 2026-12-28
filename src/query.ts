@@ -269,6 +269,7 @@ const CLIREF_TEXT_MAX = 240;
 const CLIREF_FIELDS_MAX = 3;
 /** Words of a named path that are looked up, one query each. The deepest documented path has 6. */
 const CLIREF_PATH_WORDS_MAX = 12;
+const CLIREF_TERM_MAX = 80;
 /** Places in a question that are tried as the start of a path. */
 const CLIREF_NAMED_PATHS_MAX = 8;
 
@@ -303,8 +304,9 @@ const IN_DEFAULT_TREE = "JOIN cliref_trees t ON t.manual_version = cp.manual_ver
  * they can belong to one path: a space, `/` or ` / ` can (`/ip dns`, `ip / dns`); other punctuation, or
  * the `/` of a new path, ends it (`/interface/bridge, /port`). A path can run on into a field
  * (`/interface/bridge/port pvid`) or into prose, so each is the longest documented path from where it starts.
+ * `rest` is the question without those paths.
  */
-function namedClirefPaths(question: string, startsWithPath: boolean): string[] {
+function namedClirefPaths(question: string, startsWithPath: boolean): { paths: string[]; rest: string } {
   const find = db.prepare(`SELECT 1 FROM cliref_entries e JOIN cliref_pages cp ON cp.id = e.page_id ${IN_DEFAULT_TREE} WHERE e.source_path = ? LIMIT 1`);
   const text = question.toLowerCase();
   let last = 0;
@@ -314,12 +316,21 @@ function namedClirefPaths(question: string, startsWithPath: boolean): string[] {
     return { word: m[0], before };
   });
   const joins = (i: number): boolean => i < words.length && /^(\s+|\/\s*|\s+\/\s+)$/.test(words[i].before);
+  // In "/ip/dhcp-server lease time" the last word is no menu: it begins the name of a field of `menu`.
+  const startsField = (menu: string[], i: number): boolean => {
+    if (!/^\s+$/.test(words[i].before)) return false;
+    const word = `${spacedWords(words[i].word)} `;
+    const following = `${spacedWords(words.slice(i).map((w) => w.before + w.word).join(""))} `;
+    const fields = clirefFields(menu.join("/")).map((f) => `${spacedWords(f.name)} `);
+    return fields.some((name) => name.length > word.length && name.startsWith(word) && following.trimStart().startsWith(name));
+  };
   const pathAt = (start: number, minWords: number): string[] | undefined => {
     let end = start + 1;
     while (end - start < CLIREF_PATH_WORDS_MAX && joins(end)) end++;
     for (; end - start >= minWords; end--) {
       const path = words.slice(start, end).map((w) => w.word);
-      if (find.get(path.join("/")) != null) return path;
+      if (find.get(path.join("/")) == null) continue;
+      return end - start > minWords && startsField(path.slice(0, -1), end - 1) ? path.slice(0, -1) : path;
     }
     return undefined;
   };
@@ -332,18 +343,39 @@ function namedClirefPaths(question: string, startsWithPath: boolean): string[] {
     return (i === 0 && startsWithPath) || /\s\/\s+$/.test(before) || (slashFollows && before !== "/") ? 2 : undefined;
   };
   const named = new Set<string>();
+  const used = new Set<number>();
+  const use = (start: number, path: string[]): void => {
+    named.add(path.join("/"));
+    for (let i = 0; i < path.length; i++) used.add(start + i);
+  };
   for (let i = 0, tried = 0; i < words.length && tried < CLIREF_NAMED_PATHS_MAX; i++) {
     const minWords = minWordsAt(i);
     if (minWords === undefined) continue;
     tried++;
     const path = pathAt(i, minWords);
     if (!path) continue;
-    named.add(path.join("/"));
+    use(i, path);
     i += path.length - 1;
   }
   // A classified path of one word, such as "certificate import", if nothing better is named.
-  if (named.size === 0 && startsWithPath && words.length > 0) return [pathAt(0, 1)?.join("/") ?? []].flat();
-  return [...named];
+  if (named.size === 0 && startsWithPath && words.length > 0) use(0, pathAt(0, 1) ?? []);
+  return { paths: [...named], rest: words.map((w, i) => (used.has(i) ? " | " : w.before + w.word)).join("") + text.slice(last) };
+}
+
+/** "lease-time", "lease time" and "channel.width" as words with one space between them. Other punctuation stays apart. */
+const spacedWords = (text: string): string => text.toLowerCase().replace(/[^\w\s./-]+/g, " | ").replace(/[-.\s]+/g, " ").trim();
+
+type ClirefFieldRow = { name: string; read_only: number; type: string; description: string };
+
+/** Fields of every default-tree entry that has this path, given without its leading slash. */
+function clirefFields(path: string): ClirefFieldRow[] {
+  return db
+    .prepare(
+      `SELECT f.name, f.field_kind = 'Read-only Argument' AS read_only, f.raw_type AS type, f.description_markdown AS description
+       FROM cliref_fields f JOIN cliref_entries e ON e.id = f.entry_id JOIN cliref_pages cp ON cp.id = e.page_id ${IN_DEFAULT_TREE}
+       WHERE e.source_path = ? ORDER BY e.id, f.source_order`,
+    )
+    .all(path) as ClirefFieldRow[];
 }
 
 export type CliRefSearch = {
@@ -371,13 +403,14 @@ function findClirefMenus(question: string, limit: number, classified: ClirefSign
   const words = version
     ? extractTerms(question.replaceAll(version, " ")).filter((t) => !CHANGELOG_GENERIC_TERMS.has(t))
     : extractTerms(question);
-  const terms = [...new Set(words)];
+  // A "word" of thousands of characters names nothing here and takes seconds to match.
+  const terms = [...new Set(words)].filter((t) => t.length <= CLIREF_TERM_MAX);
   // A few paths have two entries, such as a menu and a command: one result per path.
   const byPath = new Map<string, CliRefEntryRow>();
   const add = (rows: CliRefEntryRow[]): void => {
     for (const row of rows) if (!byPath.has(row.path)) byPath.set(row.path, row);
   };
-  const named = namedClirefPaths(question, command_path !== undefined);
+  const { paths: named, rest } = namedClirefPaths(question, command_path !== undefined);
   if (named.length > 0) {
     const entries = db.prepare(`${CLIREF_ENTRY_SELECT} ${IN_DEFAULT_TREE} WHERE e.source_path = ? ORDER BY e.id`);
     for (const path of named) add(entries.all(path) as CliRefEntryRow[]);
@@ -395,11 +428,12 @@ function findClirefMenus(question: string, limit: number, classified: ClirefSign
 
   let best: { score: number; path: string; name: string } | undefined;
   const menus = [...byPath.values()].slice(0, limit).map((row) => {
-    const matched = matchedClirefFields(row.path, terms);
+    const isNamed = named.includes(row.path.slice(1));
+    const matched = matchedClirefFields(row.path, terms, rest, isNamed);
     // Words a menu's path covers aren't in its field scores, so they count here: otherwise another menu's
     // field wins by repeating them.
     const pathHits = terms.filter((t) => pathWords(row.path).has(t)).length;
-    if (matched.length > 0 && (named.length === 0 || named.includes(row.path.slice(1)))) {
+    if (matched.length > 0 && (named.length === 0 || isNamed)) {
       const score = matched[0].score + 2 * pathHits;
       if (score > (best?.score ?? 0)) best = { score, path: row.path, name: matched[0].field.name };
     }
@@ -414,27 +448,36 @@ type ScoredClirefField = { score: number; field: CliRefSearchResult["matched_fie
 /** "dhcp", "server" and "dhcp-server" for `/ip/dhcp-server`. */
 const pathWords = (path: string): Set<string> => new Set([path.toLowerCase().split("/"), path.toLowerCase().split(/[/-]/)].flat());
 
-/** Best fields for `terms` over every entry that has this path. */
-function matchedClirefFields(path: string, terms: string[]): ScoredClirefField[] {
+/**
+ * Best fields of a menu. Single words count little, and not at all if the menu's path has them. A field
+ * counts most when the question can only mean a field by its name: `interface=ether2`, `channel.width`.
+ * `rest` is the question without the paths it names. On such a path, words left in `rest` weren't meant as
+ * the path, so there a field's whole name counts too. Elsewhere it would let one menu beat a better one.
+ */
+function matchedClirefFields(path: string, terms: string[], rest: string, isNamed: boolean): ScoredClirefField[] {
   const inPath = pathWords(path);
   const wanted = terms.filter((term) => !inPath.has(term));
-  if (wanted.length === 0) return [];
   // From the start of a word, so "ip" doesn't match "script". Terms are only word characters and hyphens.
   const starts = wanted.map((term) => new RegExp(`\\b${term}`));
-  const fields = db
-    .prepare(
-      `SELECT f.name, f.field_kind = 'Read-only Argument' AS read_only, f.raw_type AS type, f.description_markdown AS description
-       FROM cliref_fields f JOIN cliref_entries e ON e.id = f.entry_id JOIN cliref_pages cp ON cp.id = e.page_id ${IN_DEFAULT_TREE}
-       WHERE e.source_path = ? ORDER BY e.id, f.source_order`,
-    )
-    .all(path.slice(1)) as Array<{ name: string; read_only: number; type: string; description: string }>;
+  const said = ` ${spacedWords(rest)} `;
+  const called = new Set<string>();
+  // Takes each word whole, with or without a cue after it, so that a very long word isn't tried from every letter.
+  for (const [, word, cue] of rest.matchAll(/([\w.-]+)(\s*=|\s+(?:setting|property|parameter|option|argument|field)\b)?/g)) {
+    if (word.includes(".") || cue?.endsWith("=") || (cue && isNamed)) called.add(word);
+  }
+  const wholeName = (name: string): number => {
+    const words = spacedWords(name).split(" ").length;
+    const spelledOut = isNamed && said.includes(` ${spacedWords(name)} `) && (words > 1 || (!wanted.includes(name) && !STOP_WORDS.has(name)));
+    return (called.has(name) ? 8 : 0) + (!spelledOut ? 0 : words > 1 ? 4 + 2 * words : 3);
+  };
+  const fields = clirefFields(path.slice(1));
   const seen = new Set<string>();
   return fields
     .map((f) => {
       const description = clirefPlainText(f.description);
       const name = f.name.toLowerCase();
       const text = description.toLowerCase();
-      const score = wanted.reduce((n, t, i) => n + (name === t ? 4 : starts[i].test(name) ? 2 : starts[i].test(text) ? 1 : 0), 0);
+      const score = wanted.reduce((n, t, i) => n + (name === t ? 4 : starts[i].test(name) ? 2 : starts[i].test(text) ? 1 : 0), wholeName(name));
       return { score, field: { name: f.name, read_only: f.read_only === 1, type: clip(clirefPlainText(f.type), 120) || null, description: clip(description, CLIREF_TEXT_MAX) } };
     })
     .filter((f) => f.score > 0)

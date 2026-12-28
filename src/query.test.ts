@@ -3509,6 +3509,11 @@ describe("searchAll cli_reference", () => {
     // "bridge" is only in the path and "vlan" only in a field; the other menu has both side by side.
     { path: "tint/bridge", fields: [["vlan-tint", ""], ["tint-vlan", ""], ["tint", ""], ["vlan", ""]] },
     { path: "probe/segment", fields: [["mark", "What this menu does with the frames of a network segment when a bridge VLAN gives them a tint, and what it does with all others."]] },
+    { path: "probe/server", fields: [["lease-time", "How long all clients keep an address."]] },
+    { path: "probe/server/lease", description: "One client.", fields: [["lease-time", "Overrides the lease time of the server for this client."]] },
+    { path: "probe/dock", fields: [["relay", "Relay profile."], ["relay.lease-mode", "Mode."], ["dock", "Where."], ["dock-changes", "How often the setting changed.", "Read-only Argument"]] },
+    // Has every word of "ingress-rate in / orbit / port", so only reading the path leads to /orbit/port.
+    { path: "tint/rate", fields: [["ingress-rate-orbit-port", "Ingress-rate, orbit, port. Ingress-rate, orbit, port."]] },
     { path: "orbit/dhcp-relay", fields: [["dhcp-relay-options", "Options."]] },
     { path: "orbit/legacy", version: "9.1", description: "Only the older tree has gyroscopes." },
   ];
@@ -3634,10 +3639,33 @@ describe("searchAll cli_reference", () => {
     for (const q of ["Compare /orbit, /orbit/pool", "/orbit; /orbit/pool print", "/orbit /orbit/pool", "/orbit,/orbit/pool", "/orbit, port and /orbit/pool"]) {
       expect(paths(q).slice(0, 2)).toEqual(["/orbit", "/orbit/pool"]);
     }
-    expect(paths("compare tint / orbit")).toEqual([]);
+    expect(paths("unmatched / orbit")).toEqual([]);
     expect(start("orbit moons in /orbit/pool").menus[0]?.path).toBe("/orbit/pool");
     expect(start("orbit moons").menus[0]?.path).toBe("/orbit");
     expect(paths("difference between /orbit/server and /orbit/pool").slice(0, 2)).toEqual(["/orbit/server", "/orbit/pool"]);
+  });
+
+  test("the field a question names wins over one that shares its words", () => {
+    const best = (q: string) => searchCliReference(q, 3, { command_path: "/probe" }).best_field;
+    // A dotted name, not the plain field it starts with.
+    expect(best("What does relay.lease-mode do in /probe/dock?")).toEqual({ path: "/probe/dock", name: "relay.lease-mode" });
+    expect(best("relay lease mode in /probe/dock")).toEqual({ path: "/probe/dock", name: "relay.lease-mode" });
+    expect(best("What does relay do in /probe/dock?")).toEqual({ path: "/probe/dock", name: "relay" });
+    // A field named like its menu.
+    expect(best("How can I change the dock setting in /probe/dock?")).toEqual({ path: "/probe/dock", name: "dock" });
+    expect(best("What does dock=moon2 do in /probe/dock?")).toEqual({ path: "/probe/dock", name: "dock" });
+    // "lease time" is a field of the server, "lease print" a menu below it.
+    expect(best("How do I set the default /probe/server lease time to 1h?")).toEqual({ path: "/probe/server", name: "lease-time" });
+    expect(paths("/probe/server lease print")[0]).toBe("/probe/server/lease");
+    expect(best("/probe/server/lease lease-time")).toEqual({ path: "/probe/server/lease", name: "lease-time" });
+  });
+
+  test("part of an IP address is not a RouterOS version", () => {
+    const res = searchAll("orbit moons for 192.168.7.24/32");
+    expect(res.classified.version).toBeUndefined();
+    expect(res.note ?? "").not.toContain("cli_reference describes");
+    expect(res.next_steps.join()).toContain('routeros_lookup_property name="moons"');
+    expect(searchAll("orbit moons for 192.168.7.24/32 on RouterOS 7.24").note).toContain("can differ in 7.24.");
   });
 
   test("a menu's own name suggests no field to look up", () => {

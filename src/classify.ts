@@ -91,7 +91,7 @@ export type QueryClassification = {
 };
 
 /** Version pattern: `7.22`, `7.22.1`, `7.23beta2`, `7.22rc1`. No leading \b so `v7.22` still matches. */
-const VERSION_RE = /7\.\d+(?:\.\d+)?(?:beta\d+|rc\d+)?/;
+const VERSION_RE = /(?<![\d.])7\.\d+(?:\.\d+)?(?:beta\d+|rc\d+)?(?!\.?\d)/;
 
 /** key=value pattern — captures `chain=forward`, `action=accept`, `ssid="My Net"` (unquoted only here). */
 const FRAGMENT_RE = /([a-z][a-z0-9-]{0,30})=([^\s]+)/gi;
