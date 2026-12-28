@@ -1,5 +1,5 @@
 {
-  "_doc": "Curated golden-query set for the rosetta retrieval surfaces. See src/eval/retrieval.ts for the runner. Each entry asserts what an agent SHOULD see when it asks this question. `expected_rosetta_ids` lists page rosetta-ids (see src/rosetta-id.ts) that are acceptable as a 'correct' top-N hit (any match counts) — NOT the numeric `pages.id`, which is a fresh rowid re-minted on every extract-docusaurus.ts run and is not a stable identity. `expected_classified` asserts the regex classifier's detection. SURFACES (`surface` field, default 'search'): 'search' exercises routeros_search/searchAll — the entry point most exposed to the Confluence→Docusaurus corpus swap — and carries the durable recall/MRR/classifier GATE (V-retrieval-floor). 'property'/'changelog'/'video' dispatch to the dedicated tools (lookupProperty/searchChangelogs/searchVideos) and feed a SEPARATE informational `surface_matrix` (per-surface hit@5) kept out of the search aggregates so those stay sensitive; surface regressions warn (per-query 'was passing, now misses') and are triaged into the Bug Ledger, not auto-gated — this is a starting coverage board to grow over time (issue #53). Keep this set small and high-signal. Add entries when you fix (or want to pin) a real behavior, not speculatively. Queries that legitimately fail today (e.g. #26 ranking regressions, or the firewall-filter property-link gap BL-1) stay pointed at the CORRECT answer and fail loudly — never loosen a fixture to make the board green.",
+  "_doc": "Curated golden-query set for the rosetta retrieval surfaces. See src/eval/retrieval.ts for the runner. Each entry asserts what an agent SHOULD see when it asks this question. `expected_rosetta_ids` lists page rosetta-ids (see src/rosetta-id.ts) that are acceptable as a 'correct' top-N hit (any match counts) — NOT the numeric `pages.id`, which is a fresh rowid re-minted on every extract-docusaurus.ts run and is not a stable identity. `expected_classified` asserts the regex classifier's detection. SURFACES (`surface` field, default 'search'): 'search' exercises routeros_search/searchAll — the entry point most exposed to the Confluence→Docusaurus corpus swap — and carries the durable recall/MRR/classifier GATE (V-retrieval-floor). 'menu' (#271) checks the CLI Reference list in the same searchAll() answer against `expected_menus`; a menu the baseline found and the run doesn't fails it. 'property'/'changelog'/'video' dispatch to the dedicated tools (lookupProperty/searchChangelogs/searchVideos) and feed a SEPARATE informational `surface_matrix` (per-surface hit@5) kept out of the search aggregates so those stay sensitive; surface regressions warn (per-query 'was passing, now misses') and are triaged into the Bug Ledger, not auto-gated — this is a starting coverage board to grow over time (issue #53). Keep this set small and high-signal. Add entries when you fix (or want to pin) a real behavior, not speculatively. Queries that legitimately fail today (e.g. #26 ranking regressions, or the firewall-filter property-link gap BL-1) stay pointed at the CORRECT answer and fail loudly — never loosen a fixture to make the board green.",
   "_thresholds": {
     "_doc": "Absolute floors on the SEARCH-surface aggregate only (27 search queries as of #53; property/changelog/video are tracked in surface_matrix, not here). Floors are set with ~1-query headroom above observed current-corpus metrics (recall@5 92.6%, recall@3 92.6%, mrr 88.3%, classifier 100%) so they tolerate the 2 known-failing #26 ranking queries plus a little noise, and catch a systemic collapse. The TIGHT forward guard is the 2pp per-metric regression check in retrieval.ts vs baseline.json — that is what catches any single new miss (a 3rd search failure drops recall@5 ~3.7pp and trips it). Over 24 queries a '2-failure tolerance' meant recall@5≈0.92; recomputed for 27 search queries these floors keep that same 2-to-3-failure spirit rather than the pre-#53 0.85/0.70/0.65, which had drifted loose (would have tolerated 4 failures).",
     "recall_at_5": 0.88,
@@ -311,6 +311,156 @@
       "surface": "video",
       "expected_video_contains": "wireguard",
       "notes": "#53: +video. The WireGuard setup video transcript must surface."
+    },
+    {
+      "id": "menu-zerotier-moons",
+      "query": "zerotier moons",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/zerotier"
+      ],
+      "expected_field": "moons",
+      "notes": "#271: `moons` is on no manual page any more, only in the CLI Reference."
+    },
+    {
+      "id": "menu-wireguard-psk",
+      "query": "configure wireguard peer with preshared key",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/interface/wireguard/peers"
+      ],
+      "expected_field": "preshared-key",
+      "notes": "#271: same question as nl-wireguard, whose page lost its property table."
+    },
+    {
+      "id": "menu-scheduler",
+      "query": "run a script every hour",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/system/scheduler"
+      ],
+      "notes": "#271: same question as nl-scheduler, whose page lost its property table."
+    },
+    {
+      "id": "menu-wifi-capsman",
+      "query": "centrally manage wifi access points",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/interface/wifi/capsman"
+      ],
+      "notes": "#271: same question as nl-capsman, which no manual page answers since MikroTik rewrote them."
+    },
+    {
+      "id": "menu-dhcp-lease-time",
+      "query": "dhcp server lease time",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/ip/dhcp-server"
+      ],
+      "expected_field": "lease-time",
+      "notes": "#271: migrated table. Sub-menus such as /ip/dhcp-server/lease compete."
+    },
+    {
+      "id": "menu-dns-doh",
+      "query": "dns over https server",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/ip/dns"
+      ],
+      "expected_field": "use-doh-server",
+      "notes": "#271: migrated table; the field is named use-doh-server."
+    },
+    {
+      "id": "menu-modbus-port",
+      "query": "modbus tcp port",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/iot/modbus"
+      ],
+      "expected_field": "tcp-port",
+      "notes": "#271: moved 2026-12-23."
+    },
+    {
+      "id": "menu-gps-format",
+      "query": "gps coordinate format",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/system/gps"
+      ],
+      "expected_field": "coordinate-format",
+      "notes": "#271: moved 2026-12-23."
+    },
+    {
+      "id": "menu-w60g-ssid",
+      "query": "w60g ssid",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/interface/w60g"
+      ],
+      "expected_field": "ssid",
+      "notes": "#271: moved 2026-12-23."
+    },
+    {
+      "id": "menu-syslog",
+      "query": "log to remote syslog server",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/system/logging/action"
+      ],
+      "notes": "#271: the menu is two levels from the word people use."
+    },
+    {
+      "id": "menu-ipsec-dh-group",
+      "query": "ipsec dh group",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/ip/ipsec/profile"
+      ],
+      "expected_field": "dh-group",
+      "notes": "#271: several IPsec menus share these words."
+    },
+    {
+      "id": "menu-wifi-channel-width",
+      "query": "wifi channel width",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/interface/wifi/channel"
+      ],
+      "expected_field": "width",
+      "notes": "#271: migrated table."
+    },
+    {
+      "id": "menu-vrrp-preemption",
+      "query": "vrrp preemption",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/interface/vrrp"
+      ],
+      "expected_field": "preemption-mode",
+      "notes": "#271: field named preemption-mode."
+    },
+    {
+      "id": "menu-add-ip-address",
+      "query": "add an ip address to an interface",
+      "shape": "menu",
+      "surface": "menu",
+      "expected_menus": [
+        "/ip/address"
+      ],
+      "notes": "#271 KNOWN MISS: every word is common, so DHCP menus win. Left pointed at the right menu, not loosened."
     }
   ]
 }

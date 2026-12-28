@@ -8,7 +8,7 @@
 import { type CanonicalCommand, canonicalize } from "./canonicalize.ts";
 import { makeDbVerbResolver } from "./canonicalize-resolver.ts";
 import { classifyQuery, type QueryClassification } from "./classify.ts";
-import { db, getCommandVersionArches, getCommandVersionRange } from "./db.ts";
+import { clirefPlainText, db, getCommandVersionArches, getCommandVersionRange } from "./db.ts";
 import {
   gradeRows,
   type PropertyLookupConfidence,
@@ -245,6 +245,270 @@ export function searchPages(question: string, limit = DEFAULT_LIMIT): SearchResp
   return { query: question, ftsQuery, fallbackMode, results, total: results.length, ...(note ? { note } : {}) };
 }
 
+// ── CLI Reference search (#271) ──
+
+export type CliRefSearchResult = {
+  /** Menu or command, e.g. `/ip/dns`. */
+  path: string;
+  type: "Directory" | "Settings Directory" | "Command";
+  /** MikroTik's page for it. It is not a manual page: routeros_get_page can't open it. */
+  url: string;
+  /** RouterOS version of the CLI Reference this text comes from: the manual site's default. */
+  manual_version: string;
+  description: string;
+  /** Fields that match words of the query the path doesn't already contain, best first. */
+  matched_fields: Array<{ name: string; read_only: boolean; type: string | null; description: string }>;
+};
+
+type CliRefEntryRow = { id: number; path: string; type: CliRefSearchResult["type"]; url: string; manual_version: string; description: string };
+
+const CLIREF_ENTRY_SELECT = `SELECT e.id, '/' || e.source_path AS path, e.source_type AS type, cp.url, cp.manual_version,
+          e.description_markdown AS description
+   FROM cliref_entries e JOIN cliref_pages cp ON cp.id = e.page_id`;
+const CLIREF_TEXT_MAX = 240;
+const CLIREF_FIELDS_MAX = 3;
+/** Words of a named path that are looked up, one query each. The deepest documented path has 6. */
+const CLIREF_PATH_WORDS_MAX = 12;
+const CLIREF_TERM_MAX = 80;
+/** After a word, these say it is a field. Not "settings", which can be a menu's. */
+const FIELD_CUE = /^(?:setting|property|parameter|option|argument|field)$/;
+/** Places in a question that are tried as the start of a path. */
+const CLIREF_NAMED_PATHS_MAX = 8;
+
+function clip(text: string, max: number): string {
+  return text.length > max ? `${text.slice(0, max).trimEnd()}...` : text;
+}
+
+function runClirefFtsQuery(ftsQuery: string, limit: number): CliRefEntryRow[] {
+  if (!ftsQuery) return [];
+  try {
+    return db
+      .prepare(
+        `${CLIREF_ENTRY_SELECT} JOIN cliref_fts fts ON fts.rowid = e.id
+         WHERE cliref_fts MATCH ?
+         -- bm25() is negative, best lowest, so a factor under 1 moves a row down. A short command page
+         -- ("renew") would otherwise beat its menu, and /dude/ros/* repeats other menus' fields.
+         ORDER BY bm25(cliref_fts, 5.0, 2.0, 2.0, 1.0)
+                  * (CASE WHEN e.source_type = 'Command' THEN 0.6 ELSE 1.0 END)
+                  * (CASE WHEN e.source_path LIKE 'dude/%' THEN 0.5 ELSE 1.0 END), e.id
+         LIMIT ?`,
+      )
+      .all(ftsQuery, limit) as CliRefEntryRow[];
+  } catch {
+    return [];
+  }
+}
+
+const IN_DEFAULT_TREE = "JOIN cliref_trees t ON t.manual_version = cp.manual_version AND t.is_default = 1";
+
+/**
+ * The CLI Reference paths a question names, in its order. What stands between two words decides whether
+ * they can belong to one path: a space, `/` or ` / ` can (`/ip dns`, `ip / dns`); other punctuation, or
+ * the `/` of a new path, ends it (`/interface/bridge, /port`). A path can run on into a field
+ * (`/interface/bridge/port pvid`) or into prose, so each is the longest documented path from where it starts.
+ * `rest` is the question without those paths.
+ */
+function namedClirefPaths(question: string, startsWithPath: boolean): { paths: string[]; rest: string } {
+  const find = db.prepare(`SELECT 1 FROM cliref_entries e JOIN cliref_pages cp ON cp.id = e.page_id ${IN_DEFAULT_TREE} WHERE e.source_path = ? LIMIT 1`);
+  const text = question.toLowerCase();
+  let last = 0;
+  const words = [...text.matchAll(/[\w-]+/g)].map((m) => {
+    const before = text.slice(last, m.index);
+    last = m.index + m[0].length;
+    return { word: m[0], before };
+  });
+  // "action=" sets a field, also where a menu has that name: "/system/logging action=remote".
+  const isSet = (i: number): boolean => /^\s*=/.test(words[i + 1]?.before ?? text.slice(last));
+  const joins = (i: number): boolean => i < words.length && /^(\s+|\/\s*|\s+\/\s+)$/.test(words[i].before) && !isSet(i);
+  // The last word can be a field of `menu` instead of a menu below it: "/ip/dhcp-server lease time",
+  // "/system/logging action field".
+  const startsField = (menu: string[], i: number): boolean => {
+    if (!/^\s+$/.test(words[i].before)) return false;
+    const word = `${spacedWords(words[i].word)} `;
+    const following = `${spacedWords(words.slice(i).map((w) => w.before + w.word).join(""))} `;
+    const fields = clirefFields(menu.join("/")).map((f) => `${spacedWords(f.name)} `);
+    const calledField = FIELD_CUE.test(words[i + 1]?.word ?? "") && joins(i + 1);
+    return fields.some((name) => (name === word ? calledField : name.startsWith(word) && following.trimStart().startsWith(name)));
+  };
+  const pathAt = (start: number, minWords: number): string[] | undefined => {
+    let end = start + 1;
+    while (end - start < CLIREF_PATH_WORDS_MAX && joins(end)) end++;
+    for (; end - start >= minWords; end--) {
+      const path = words.slice(start, end).map((w) => w.word);
+      if (find.get(path.join("/")) == null) continue;
+      return end - start > minWords && startsField(path.slice(0, -1), end - 1) ? path.slice(0, -1) : path;
+    }
+    return undefined;
+  };
+  // Only a slash that opens a path is a sure sign of one. Elsewhere ("user/password", "bridge / port",
+  // "port forward") one matching word proves nothing, so it takes two.
+  const minWordsAt = (i: number): number | undefined => {
+    const { before } = words[i];
+    if (i === 0 ? before.includes("/") : /[^/]\/$/.test(before)) return 1;
+    const slashFollows = joins(i + 1) && words[i + 1].before.includes("/");
+    return (i === 0 && startsWithPath) || /\s\/\s+$/.test(before) || (slashFollows && before !== "/") ? 2 : undefined;
+  };
+  const named = new Set<string>();
+  const used = new Set<number>();
+  const use = (start: number, path: string[]): void => {
+    named.add(path.join("/"));
+    for (let i = 0; i < path.length; i++) used.add(start + i);
+  };
+  for (let i = 0, tried = 0; i < words.length && tried < CLIREF_NAMED_PATHS_MAX; i++) {
+    const minWords = minWordsAt(i);
+    if (minWords === undefined) continue;
+    tried++;
+    const path = pathAt(i, minWords);
+    if (!path) continue;
+    use(i, path);
+    i += path.length - 1;
+  }
+  // A classified path of one word, such as "certificate import", if nothing better is named.
+  const first = named.size === 0 && startsWithPath && words.length > 0 ? pathAt(0, 1) : undefined;
+  if (first) use(0, first);
+  return { paths: [...named], rest: words.map((w, i) => (used.has(i) ? " | " : w.before + w.word)).join("") + text.slice(last) };
+}
+
+/** "lease-time", "lease time" and "channel.width" as words with one space between them. Other punctuation stays apart. */
+const spacedWords = (text: string): string => text.toLowerCase().replace(/[^\w\s./-]+/g, " | ").replace(/[-.\s]+/g, " ").trim();
+
+type ClirefFieldRow = { name: string; read_only: number; type: string; description: string };
+
+/** Fields of every default-tree entry that has this path, given without its leading slash. */
+function clirefFields(path: string): ClirefFieldRow[] {
+  return db
+    .prepare(
+      `SELECT f.name, f.field_kind = 'Read-only Argument' AS read_only, f.raw_type AS type, f.description_markdown AS description
+       FROM cliref_fields f JOIN cliref_entries e ON e.id = f.entry_id JOIN cliref_pages cp ON cp.id = e.page_id ${IN_DEFAULT_TREE}
+       WHERE e.source_path = ? ORDER BY e.id, f.source_order`,
+    )
+    .all(path) as ClirefFieldRow[];
+}
+
+export type CliRefSearch = {
+  menus: CliRefSearchResult[];
+  /** The field that fits the question best: on a path it names or, if it names none, on any of `menus`. */
+  best_field?: { path: string; name: string };
+};
+
+/**
+ * Menus and commands of the default CLI Reference tree. A path the question names leads whatever its
+ * rank. The rest match every word of the question or, if nothing does, any two of them: one shared word
+ * is not enough to call a menu related. A question about a device gets no such second try.
+ *
+ * It reads in one transaction, so a refresh of the CLI Reference can't mix two versions in one answer.
+ */
+export function searchCliReference(question: string, limit = BASE_RELATED_CAP, classified: ClirefSignals = {}): CliRefSearch {
+  return db.transaction(() => findClirefMenus(question, limit, classified))();
+}
+
+type ClirefSignals = Partial<Pick<QueryClassification, "command_path" | "version" | "device">>;
+
+function findClirefMenus(question: string, limit: number, classified: ClirefSignals): CliRefSearch {
+  const { version, device, command_path } = classified;
+  // "what changed in 7.22": the version and the changelog words describe no menu.
+  const words = version
+    ? extractTerms(question.replaceAll(version, " ")).filter((t) => !CHANGELOG_GENERIC_TERMS.has(t))
+    : extractTerms(question);
+  // A "word" of thousands of characters names nothing here and takes seconds to match.
+  const terms = [...new Set(words)].filter((t) => t.length <= CLIREF_TERM_MAX);
+  // A few paths have two entries, such as a menu and a command: one result per path.
+  const byPath = new Map<string, CliRefEntryRow>();
+  const add = (rows: CliRefEntryRow[]): void => {
+    for (const row of rows) if (!byPath.has(row.path)) byPath.set(row.path, row);
+  };
+  const { paths: named, rest } = namedClirefPaths(question, command_path !== undefined);
+  if (named.length > 0) {
+    const entries = db.prepare(`${CLIREF_ENTRY_SELECT} ${IN_DEFAULT_TREE} WHERE e.source_path = ? ORDER BY e.id`);
+    for (const path of named) add(entries.all(path) as CliRefEntryRow[]);
+    // A named command is followed by its menu.
+    for (const row of [...byPath.values()].filter((r) => r.type === "Command")) add(entries.all(row.path.slice(1, row.path.lastIndexOf("/"))) as CliRefEntryRow[]);
+  }
+  add(runClirefFtsQuery(buildFtsQuery(terms, "AND"), limit * 2));
+  // buildFtsQuery() wants a pair like "bridge vlan" close together in one column, but a menu's path often
+  // holds one word and a field the other. Those menus fill the slots that are left.
+  if (byPath.size < limit) add(runClirefFtsQuery(terms.map((t) => `"${t}"`).join(" AND "), limit * 2));
+  if (byPath.size === 0 && terms.length > 2 && !device) {
+    const pairs = terms.flatMap((a, i) => terms.slice(i + 1).map((b) => `("${a}" AND "${b}")`));
+    add(runClirefFtsQuery(pairs.join(" OR "), limit * 2));
+  }
+
+  // "hEX" alone asks about the router, not about a field called `hex`.
+  const onlyDevice = device !== undefined && extractTerms(question.replace(device, " ")).length === 0;
+  let best: { score: number; path: string; name: string } | undefined;
+  const menus = [...byPath.values()].slice(0, limit).map((row) => {
+    const isNamed = named.includes(row.path.slice(1));
+    const matched = matchedClirefFields(row.path, terms, rest, isNamed);
+    // Words a menu's path covers aren't in its field scores, so they count here: otherwise another menu's
+    // field wins by repeating them.
+    const pathHits = terms.filter((t) => pathWords(row.path).has(t)).length;
+    if (matched.length > 0 && (named.length === 0 || isNamed) && !onlyDevice) {
+      const score = matched[0].score + 2 * pathHits;
+      if (score > (best?.score ?? 0)) best = { score, path: row.path, name: matched[0].field.name };
+    }
+    const { id: _id, ...menu } = row;
+    return { ...menu, description: clip(clirefPlainText(row.description), CLIREF_TEXT_MAX), matched_fields: matched.map((m) => m.field) };
+  });
+  return { menus, ...(best ? { best_field: { path: best.path, name: best.name } } : {}) };
+}
+
+type ScoredClirefField = { score: number; field: CliRefSearchResult["matched_fields"][number] };
+
+/** "dhcp", "server" and "dhcp-server" for `/ip/dhcp-server`. */
+const pathWords = (path: string): Set<string> => new Set([path.toLowerCase().split("/"), path.toLowerCase().split(/[/-]/)].flat());
+
+/**
+ * Best fields of a menu. Single words count little, and not at all if the menu's path has them. A field
+ * counts most when the question can only mean a field by its name: `interface=ether2`, `channel.width`.
+ * `rest` is the question without the paths it names. On such a path, words left in `rest` weren't meant as
+ * the path, so there a field's whole name counts too. Elsewhere it would let one menu beat a better one.
+ */
+function matchedClirefFields(path: string, terms: string[], rest: string, isNamed: boolean): ScoredClirefField[] {
+  const inPath = pathWords(path);
+  const wanted = terms.filter((term) => !inPath.has(term));
+  // From the start of a word, so "ip" doesn't match "script". Terms are only word characters and hyphens.
+  const starts = wanted.map((term) => new RegExp(`\\b${term}`));
+  const said = ` ${spacedWords(rest)} `;
+  const called = new Set<string>();
+  // Takes each word whole, with or without a cue after it, so that a very long word isn't tried from every letter.
+  // A dot counts inside a name, not at the end of a sentence.
+  let previous = { word: "", end: 0 };
+  for (const m of rest.matchAll(/([\w-]+(?:\.[\w-]+)*)(\s*=)?/g)) {
+    const [all, word, equals] = m;
+    if (word.includes(".") || equals) called.add(word);
+    if (isNamed && FIELD_CUE.test(word) && rest.slice(previous.end, m.index).trim() === "") called.add(previous.word);
+    previous = { word, end: m.index + all.length };
+  }
+  const wholeName = (name: string): number => {
+    const words = spacedWords(name).split(" ").length;
+    const spelledOut = isNamed && said.includes(` ${spacedWords(name)} `) && (words > 1 || (!wanted.includes(name) && !STOP_WORDS.has(name)));
+    return (called.has(name) ? 8 : 0) + (!spelledOut ? 0 : words > 1 ? 4 + 2 * words : 3);
+  };
+  const fields = clirefFields(path.slice(1));
+  const seen = new Set<string>();
+  return fields
+    .map((f) => {
+      const description = clirefPlainText(f.description);
+      const name = f.name.toLowerCase();
+      const text = description.toLowerCase();
+      const score = wanted.reduce((n, t, i) => n + (name === t ? 4 : starts[i].test(name) ? 2 : starts[i].test(text) ? 1 : 0), wholeName(name));
+      return { score, field: { name: f.name, read_only: f.read_only === 1, type: clip(clirefPlainText(f.type), 120) || null, description: clip(description, CLIREF_TEXT_MAX) } };
+    })
+    .filter((f) => f.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .filter((f) => !seen.has(f.field.name) && seen.add(f.field.name))
+    .slice(0, CLIREF_FIELDS_MAX);
+}
+
+/** The CLI Reference version answered from, when the question asks about another RouterOS version. */
+function otherClirefVersion(classified: QueryClassification, cliRef: CliRefSearch): string | undefined {
+  const answered = cliRef.menus[0]?.manual_version;
+  // Compared by release: a patch or beta label, on either side, is not another version of the manual.
+  const release = (version?: string): string | undefined => version?.match(/^\d+\.\d+/)?.[0];
+  const asked = release(classified.version);
+  return answered !== undefined && asked !== undefined && asked !== release(answered) ? answered : undefined;
+}
+
 // ───────────────────────────────────────────────────────────────────────────
 // searchAll — unified entry point for MCP `routeros_search` and TUI `s`.
 // Runs the classifier first, then the main pages FTS, then classifier-informed
@@ -325,6 +589,8 @@ export type SearchAllResponse = {
   pages: SearchResult[];
   total_pages: number;
   fallback_mode: "or" | null;
+  /** CLI Reference menus and commands, ranked apart from `pages`. */
+  cli_reference: CliRefSearchResult[];
   related: SearchAllRelated;
   next_steps: string[];
   note?: string;
@@ -343,10 +609,31 @@ function relatedCaps(limit: number): { cap: number; videoCap: number } {
   };
 }
 
+/** The device a question is about, as text searchDevices() can look up. */
+function resolveDeviceQuery(query: string, classified: QueryClassification): string | undefined {
+  // Regex classification (classified.device) handles named families; when it finds nothing
+  // and the whole input is a single token that matches an alias (a bare product code like
+  // "cap_ac" or a concatenation like "hapax3" the regexes miss), probe once and resolve it
+  // — no fuzz, indexed lookups only.
+  if (classified.device) return classified.device;
+  if (/^[\w.+-]{3,40}$/.test(query.trim()) && probeAlias(query)) return query.trim();
+  // Per-token probe: a device mentioned inside prose ("hapax3 wifi settings") that the styled
+  // regexes can't see (#67). Only tokens that look like model spellings — containing a digit
+  // or a code separator — are probed, so bare English words that double as product names
+  // (Audience, KNOT, Cube, DISC) stay regex-gated on their styled form. So do
+  // the ones that turn up as half a word, as in "hex- or string-encoded". Leftmost hit wins.
+  const tokens = query.trim().split(/\s+/).map((t) => t.replace(/[.,;:!?]+$/, ""));
+  const halfWord = (i: number): boolean => /^(hex|map|cap)-$/i.test(tokens[i]) && /^(or|and|to)$|-$/i.test(tokens[i + 1] ?? "");
+  const eligible = tokens.filter((t, i) => /^[\w.+-]{3,40}$/.test(t) && /[\d_+-]/.test(t) && !halfWord(i)).slice(0, 8);
+  return eligible.find((t) => probeAlias(t));
+}
+
 export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllResponse {
   const classified = classifyQuery(query, { isVerb: getVerbResolver() });
   const pagesResp = searchPages(query, limit);
   const { cap: RELATED_CAP, videoCap: RELATED_VIDEO_CAP } = relatedCaps(limit);
+  const deviceQuery = resolveDeviceQuery(query, classified);
+  const cliRef = searchCliReference(query, RELATED_CAP, { ...classified, device: deviceQuery });
 
   const related: SearchAllRelated = {};
 
@@ -411,23 +698,6 @@ export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllRespon
   }
 
   // ── Device side query ───────────────────────────────────────────────────
-  // Regex classification (classified.device) handles named families; when it finds nothing
-  // and the whole input is a single token that matches an alias (a bare product code like
-  // "cap_ac" or a concatenation like "hapax3" the regexes miss), probe once and resolve it
-  // — no fuzz, indexed lookups only.
-  let deviceQuery = classified.device;
-  if (!deviceQuery && /^[\w.+-]{3,40}$/.test(query.trim()) && probeAlias(query)) {
-    deviceQuery = query.trim();
-  }
-  // Per-token probe: a device mentioned inside prose ("hapax3 wifi settings") that the styled
-  // regexes can't see (#67). Only tokens that look like model spellings — containing a digit
-  // or a code separator — are probed, so bare English words that double as product names
-  // (Audience, KNOT, Cube, DISC) stay regex-gated on their styled form. Leftmost hit wins.
-  if (!deviceQuery) {
-    const tokens = query.trim().split(/\s+/).map((t) => t.replace(/[.,;:!?]+$/, ""));
-    const eligible = tokens.filter((t) => /^[\w.+-]{3,40}$/.test(t) && /[\d_+-]/.test(t)).slice(0, 8);
-    deviceQuery = eligible.find((t) => probeAlias(t));
-  }
   if (deviceQuery) {
     const devResp = searchDevices(deviceQuery, {}, RELATED_CAP);
     if (devResp.results.length > 0) {
@@ -516,9 +786,9 @@ export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllRespon
     }
   }
 
-  const next_steps = buildNextSteps(classified, pagesResp.results, related);
+  const next_steps = buildNextSteps(classified, pagesResp.results, cliRef, related);
 
-  const note = buildSearchAllNote(classified, pagesResp, related);
+  const note = buildSearchAllNote(classified, pagesResp, cliRef, related);
 
   return {
     query,
@@ -526,6 +796,7 @@ export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllRespon
     pages: pagesResp.results,
     total_pages: pagesResp.total,
     fallback_mode: pagesResp.fallbackMode,
+    cli_reference: cliRef.menus,
     related,
     next_steps,
     ...(note ? { note } : {}),
@@ -535,6 +806,7 @@ export function searchAll(query: string, limit = DEFAULT_LIMIT): SearchAllRespon
 function buildNextSteps(
   classified: QueryClassification,
   pages: SearchResult[],
+  cliRef: CliRefSearch,
   related: SearchAllRelated,
 ): string[] {
   const steps: string[] = [];
@@ -562,8 +834,14 @@ function buildNextSteps(
     steps.push(`routeros_search_changelogs version="${classified.version}" — version-specific changes`);
   }
 
+  // routeros_lookup_property answers from the default tree only, so it is no answer about another version.
+  const field = cliRef.best_field;
+  if (field && !otherClirefVersion(classified, cliRef)) {
+    steps.push(`routeros_lookup_property name="${field.name}" command_path="${field.path}" — full description of ${field.name} in ${field.path}`);
+  }
+
   // Zero-result fallback — steer the agent toward alternate tools.
-  if (pages.length === 0 && Object.keys(related).length === 0) {
+  if (pages.length === 0 && cliRef.menus.length === 0 && Object.keys(related).length === 0) {
     steps.push(`routeros_search_changelogs query="${classified.input}" — check if the term appears in changelog history`);
     if (!classified.device && /[A-Z]{2,}\d/.test(classified.input)) {
       steps.push(`routeros_device_lookup query="${classified.input}" — could be a device model`);
@@ -582,6 +860,7 @@ function buildNextSteps(
 function buildSearchAllNote(
   classified: QueryClassification,
   pagesResp: SearchResponse,
+  cliRef: CliRefSearch,
   related: SearchAllRelated,
 ): string | undefined {
   const notes: string[] = [];
@@ -589,7 +868,11 @@ function buildSearchAllNote(
   if (pagesResp.fallbackMode === "or") {
     notes.push("Broadened page matches with OR fallback.");
   }
-  if (pagesResp.results.length === 0 && Object.keys(related).length === 0) {
+  const otherVersion = otherClirefVersion(classified, cliRef);
+  if (otherVersion) {
+    notes.push(`cli_reference describes RouterOS ${otherVersion}; menus, fields and values can differ in ${classified.version}.`);
+  }
+  if (pagesResp.results.length === 0 && cliRef.menus.length === 0 && Object.keys(related).length === 0) {
     const hints: string[] = [];
     if (classified.device) hints.push(`device "${classified.device}"`);
     if (classified.version) hints.push(`version ${classified.version}`);

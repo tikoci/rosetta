@@ -70,6 +70,13 @@ expectZero("orphan cliref_entries.page_id", "SELECT COUNT(*) AS n FROM cliref_en
 expectZero("orphan cliref_entries.source_parent_id", "SELECT COUNT(*) AS n FROM cliref_entries e WHERE e.source_parent_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cliref_entries p WHERE p.id = e.source_parent_id)");
 expectZero("orphan cliref_fields.entry_id", "SELECT COUNT(*) AS n FROM cliref_fields f WHERE NOT EXISTS (SELECT 1 FROM cliref_entries e WHERE e.id = f.entry_id)");
 expectZero("orphan cliref_flags.entry_id", "SELECT COUNT(*) AS n FROM cliref_flags f WHERE NOT EXISTS (SELECT 1 FROM cliref_entries e WHERE e.id = f.entry_id)");
+// Search returns nothing, without an error, for a menu that has no document (#271).
+expectZero(
+  "default-tree entry without a cliref_fts document, or the reverse",
+  `SELECT COUNT(*) AS n FROM (SELECT e.id FROM cliref_entries e JOIN cliref_pages p ON p.id = e.page_id
+     JOIN cliref_trees t ON t.manual_version = p.manual_version AND t.is_default = 1) want
+   FULL JOIN cliref_fts got ON got.rowid = want.id WHERE want.id IS NULL OR got.rowid IS NULL`,
+);
 expectZero("orphan cliref_entry_schema_links.entry_id", "SELECT COUNT(*) AS n FROM cliref_entry_schema_links l WHERE NOT EXISTS (SELECT 1 FROM cliref_entries e WHERE e.id = l.entry_id)");
 expectZero("orphan cliref_entry_schema_links.schema_node_id", "SELECT COUNT(*) AS n FROM cliref_entry_schema_links l WHERE NOT EXISTS (SELECT 1 FROM schema_nodes sn WHERE sn.id = l.schema_node_id)");
 

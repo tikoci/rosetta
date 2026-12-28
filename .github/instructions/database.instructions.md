@@ -35,7 +35,7 @@ applyTo: "src/db.ts"
 For current corpus counts, use the `routeros_stats` MCP tool or see the snapshot in `DESIGN.md § Corpus Snapshot`.
 
 ## FTS5 Triggers
-Content-sync triggers on content tables (`pages`, `callouts`, `properties`, `devices`, `changelogs`, `videos`, `video_segments`, `dude_pages`, `skills`) handle INSERT/UPDATE/DELETE automatically. Do not manually insert into `*_fts` tables.
+Content-sync triggers on content tables (`pages`, `callouts`, `properties`, `devices`, `changelogs`, `videos`, `video_segments`, `dude_pages`, `skills`) handle INSERT/UPDATE/DELETE automatically. Do not manually insert into `*_fts` tables. The exception is `cliref_fts`: each document gathers a CLI Reference menu with its fields and flags, so call `rebuildClirefSearch()` after writing any `cliref_*` table.
 
 ## Schema Changes
 If modifying tables, update both:

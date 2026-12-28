@@ -7,7 +7,7 @@
  * DB_PATH must be set BEFORE db.ts is first imported; dynamic imports
  * ensure this env-var assignment wins over Bun's static-import hoisting.
  */
-import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, spyOn, test } from "bun:test";
 import { writeCommandVersions } from "./extract-schema.ts";
 
 // Set BEFORE any import that transitively loads db.ts
@@ -15,7 +15,7 @@ process.env.DB_PATH = ":memory:";
 
 // Dynamic imports so the env-var assignment above is visible to db.ts
 const { replaceVersionPaths } = await import("./command-versions.ts");
-const { db, initDb, getDbStats, getCommandVersionRange, checkSchemaVersion, SCHEMA_VERSION, DB_PATH } = await import("./db.ts");
+const { db, initDb, rebuildClirefSearch, getDbStats, getCommandVersionRange, checkSchemaVersion, SCHEMA_VERSION, DB_PATH } = await import("./db.ts");
 
 // Hard guard: if some other test file imported db.ts before us with a real
 // path, the singleton will be pointing at the project's ros-help.db and the
@@ -56,6 +56,7 @@ const {
   listGlossary,
   KNOWN_TOPICS,
   searchAll,
+  searchCliReference,
   explainCommand,
   EXCERPT_MARK_START,
   EXCERPT_MARK_END,
@@ -3479,6 +3480,304 @@ describe("listGlossary", () => {
 
   test("returns empty for non-existent category", () => {
     expect(listGlossary("nonexistent")).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// CLI Reference search (#271)
+// ---------------------------------------------------------------------------
+
+describe("searchAll cli_reference", () => {
+  const ID = 27100;
+  type Field = [name: string, description: string, kind?: "Read-only Argument"];
+  const menus: Array<{ path: string; type?: string; version?: string; description?: string; fields?: Field[]; flags?: Array<[string, string]> }> = [
+    {
+      path: "orbit",
+      description: "The [Orbit](./docs/vpn/elsewhere.md) overlay joins\nremote sites.",
+      fields: [["moons", "List of moons the instance is connected to.", "Read-only Argument"], ["port", "UDP port. See [ports](/docs/ports)."], ["description-of-orbit", ""]],
+      flags: [["quarantined", "The controller refused it."]],
+    },
+    { path: "orbit/renew", type: "Command", description: "Renew the orbit moons." },
+    { path: "dude/ros/orbit", fields: [["moons", "List of moons the instance is connected to."]] },
+    { path: "orbit", type: "Command", description: "Same path as the menu." },
+    // One path, two entries: only the second has the field people ask for.
+    { path: "orbit/port", description: "First entry.", fields: [["learn-limit", "Set a limit."]] },
+    { path: "orbit/port", fields: [["ingress-rate", "Rate limit."]] },
+    // Ranks above /orbit/server for "lease time", but its field is not the answer.
+    { path: "orbit/pool", description: "Lease time, lease time.", fields: [["store-leases-disk", "How often leases are written."]] },
+    { path: "orbit/server", description: "Hands out addresses to the clients of a network.", fields: [["lease-time", "How long a client keeps its address."]] },
+    // "bridge" is only in the path and "vlan" only in a field; the other menu has both side by side.
+    { path: "tint/bridge", fields: [["vlan-tint", ""], ["tint-vlan", ""], ["tint", ""], ["vlan", ""]] },
+    { path: "probe/segment", fields: [["mark", "What this menu does with the frames of a network segment when a bridge VLAN gives them a tint, and what it does with all others."]] },
+    { path: "probe/server", fields: [["lease-time", "How long all clients keep an address."], ["lease", "Kind of lease."]] },
+    { path: "probe/server/lease", description: "One client.", fields: [["lease-time", "Overrides the lease time of the server for this client."]] },
+    { path: "probe/dock", fields: [["relay", "Relay profile."], ["relay.lease-mode", "Mode."], ["dock", "Where."], ["dock-changes", "How often the setting changed.", "Read-only Argument"]] },
+    // Has every word of "ingress-rate in / orbit / port", so only reading the path leads to /orbit/port.
+    { path: "tint/orbit/port", description: "Ingress-rate of the orbit port. Ingress-rate, orbit, port.", fields: [["ingress-rate", "Ingress-rate, orbit, port."]] },
+    { path: "orbit/dhcp-relay", fields: [["dhcp-relay-options", "Options."]] },
+    { path: "orbit/legacy", version: "9.1", description: "Only the older tree has gyroscopes." },
+  ];
+
+  beforeAll(() => {
+    db.run(`INSERT INTO cliref_trees (manual_version, base_url, is_default, fetched_at, retained, llms_txt, llms_sha256, landing_markdown, landing_sha256)
+      VALUES ('9.2', 'https://example.invalid/', 1, 'x', 0, '', '', '', ''), ('9.1', 'https://example.invalid/9.1/', 0, 'x', 0, '', '', '', '')`);
+    for (const [i, m] of menus.entries()) {
+      const id = ID + i;
+      const version = m.version ?? "9.2";
+      db.run(
+        `INSERT INTO cliref_pages (id,manual_version,slug,url,toc_name,toc_group,source_title,source_markdown,source_sha256,source_order)
+         VALUES (?,?,?,?,'','','','','',?)`,
+        [id, version, `${m.path}-${i}`, `https://example.invalid/${version}/${i}`, i],
+      );
+      db.run(
+        `INSERT INTO cliref_entries (id,page_id,source_heading,source_path,source_type,heading_level,description_markdown,source_order,source_line,source_end_line)
+         VALUES (?,?,'',?,?,1,?,0,1,1)`,
+        [id, id, m.path, m.type ?? "Directory", m.description ?? ""],
+      );
+      for (const [n, [name, description, kind]] of (m.fields ?? []).entries()) {
+        db.run(
+          `INSERT INTO cliref_fields (entry_id,field_kind,name,raw_type,mandatory,unsettable,description_markdown,source_order,source_line)
+           VALUES (?,?,?,'num',0,0,?,?,1)`,
+          [id, kind ?? "Argument", name, description, n],
+        );
+      }
+      for (const [n, [name, description]] of (m.flags ?? []).entries()) {
+        db.run("INSERT INTO cliref_flags (entry_id,flag,name,description_markdown,source_order,source_line) VALUES (?,'Q',?,?,?,1)", [id, name, description, n]);
+      }
+    }
+    rebuildClirefSearch();
+  });
+
+  afterAll(() => {
+    const ids = `BETWEEN ${ID} AND ${ID + 99}`;
+    db.run(`DELETE FROM cliref_flags WHERE entry_id ${ids}`);
+    db.run(`DELETE FROM cliref_fields WHERE entry_id ${ids}`);
+    db.run(`DELETE FROM cliref_entries WHERE id ${ids}`);
+    db.run(`DELETE FROM cliref_pages WHERE id ${ids}`);
+    db.run("DELETE FROM cliref_trees WHERE manual_version IN ('9.1', '9.2')");
+    rebuildClirefSearch();
+  });
+
+  const paths = (query: string) => searchAll(query).cli_reference.map((m) => m.path);
+
+  test("finds a menu by a field no manual page mentions, and shows that field", () => {
+    const res = searchAll("orbit moons");
+    // The menu leads its own command and The Dude's copy; the command sharing its path adds no second result.
+    expect(res.cli_reference.map((m) => m.path)).toEqual(["/orbit", "/orbit/renew", "/dude/ros/orbit"]);
+    expect(res.cli_reference[0]).toEqual({
+      path: "/orbit",
+      type: "Directory",
+      url: "https://example.invalid/9.2/0",
+      manual_version: "9.2",
+      description: "The Orbit overlay joins remote sites.",
+      matched_fields: [{ name: "moons", read_only: true, type: "num", description: "List of moons the instance is connected to." }],
+    });
+    expect(res.next_steps).toContain('routeros_lookup_property name="moons" command_path="/orbit" — full description of moons in /orbit');
+    expect(res.note ?? "").not.toContain("Nothing matched");
+  });
+
+  test("words can be spread over the path, the description, fields and flags", () => {
+    expect(paths("overlay udp quarantined")[0]).toBe("/orbit");
+  });
+
+  test("words that page search wants close together lead; menus with them in different columns fill the rest", () => {
+    expect(paths("bridge vlan tint")).toEqual(["/probe/segment", "/tint/bridge"]);
+    expect(searchCliReference("bridge vlan tint", 1).menus.map((m) => m.path)).toEqual(["/probe/segment"]);
+  });
+
+  test("link targets are not searchable text", () => {
+    expect(paths("elsewhere")).toEqual([]);
+  });
+
+  test("a path in the question leads whatever its rank", () => {
+    expect(paths("/orbit/renew").slice(0, 2)).toEqual(["/orbit/renew", "/orbit"]);
+    expect(paths("/orbit renew")[0]).toBe("/orbit/renew");
+    expect(paths("/orbit renew?")[0]).toBe("/orbit/renew");
+    expect(paths("/orbit")[0]).toBe("/orbit");
+    // The path ends where the documented menus do; the rest names a field.
+    const { menus: found, best_field } = searchCliReference("/orbit port ingress-rate", 3, { command_path: "/orbit/port/ingress-rate" });
+    expect(found[0]?.path).toBe("/orbit/port");
+    expect(best_field).toEqual({ path: "/orbit/port", name: "ingress-rate" });
+  });
+
+  test("without a match on every word, two shared words are enough and one is not", () => {
+    expect(paths("orbit moons unmatched")[0]).toBe("/orbit");
+    expect(paths("moons unmatched words")).toEqual([]);
+    expect(paths("moons moons unmatched")).toEqual([]);
+  });
+
+  test("a device question gets no loose matches, and version words match no menu", () => {
+    expect(searchCliReference("orbit moons unmatched", 3, { device: "hAP" }).menus).toEqual([]);
+    expect(searchCliReference("what changed in 9.2", 3, { version: "9.2" }).menus).toEqual([]);
+    expect(searchCliReference("orbit moons changes in 9.2", 3, { version: "9.2" }).menus[0]?.path).toBe("/orbit");
+  });
+
+  test("a device only its alias identifies gets no loose matches either", () => {
+    expect(searchAll("hapax3 orbit moons").classified.device).toBeUndefined();
+    expect(paths("hapax3 orbit moons")).toEqual([]);
+    // "hex- or string-encoded" is about no hEX, but a stray hyphen doesn't hide a model.
+    db.run("INSERT INTO device_aliases (alias, rosetta_device_id, source) VALUES ('hex', 'hap-ax3', 'collapsed')");
+    try {
+      expect(searchAll("hex- or unmatched orbit moons").related.devices).toBeUndefined();
+      expect(paths("hex- or unmatched orbit moons")[0]).toBe("/orbit");
+      expect(paths("hex- unmatched orbit moons")).toEqual([]);
+    } finally {
+      db.run("DELETE FROM device_aliases WHERE alias = 'hex'");
+    }
+    expect(paths("gper- or unmatched orbit moons")).toEqual([]);
+    expect(searchAll("hapax3- or unmatched orbit moons").related.devices?.[0]?.product_name).toBe("hAP ax3");
+  });
+
+  test("paths named anywhere in a question lead, and next_steps stays on them", () => {
+    for (const q of ["What does ingress-rate do in /orbit/port?", "what does ingress-rate do in /orbit port", "ingress-rate (`/orbit/port`)", "10.0.0.0/24 and/or ingress-rate in /orbit/port"]) {
+      const { menus: found, best_field } = searchCliReference(q);
+      expect(found[0]?.path).toBe("/orbit/port");
+      expect(best_field).toEqual({ path: "/orbit/port", name: "ingress-rate" });
+    }
+    // A path at the start stays first, whatever slashes follow; a slash on its own starts no path.
+    const start = (q: string) => searchCliReference(q, 3, { command_path: "/orbit" });
+    expect(start("orbit port set ingress-rate=1; /orbit/pool print").menus.map((m) => m.path).slice(0, 2)).toEqual(["/orbit/port", "/orbit/pool"]);
+    expect(start("orbit / port / pool ingress-rate")).toMatchObject({ menus: [{ path: "/orbit/port" }], best_field: { path: "/orbit/port", name: "ingress-rate" } });
+    // Spaces around the slashes, inside prose too; but punctuation or a new "/" ends a path.
+    for (const q of ["ingress-rate in / orbit / port", "ingress-rate in orbit / port", "ingress-rate in orbit/port"]) {
+      expect(searchCliReference(q).best_field).toEqual({ path: "/orbit/port", name: "ingress-rate" });
+    }
+    for (const q of ["Compare /orbit, /orbit/pool", "/orbit; /orbit/pool print", "/orbit /orbit/pool", "/orbit,/orbit/pool", "/orbit, port and /orbit/pool"]) {
+      expect(paths(q).slice(0, 2)).toEqual(["/orbit", "/orbit/pool"]);
+    }
+    expect(paths("unmatched / orbit")).toEqual([]);
+    expect(start("orbit moons in /orbit/pool").menus[0]?.path).toBe("/orbit/pool");
+    expect(start("orbit moons").menus[0]?.path).toBe("/orbit");
+    expect(paths("difference between /orbit/server and /orbit/pool").slice(0, 2)).toEqual(["/orbit/server", "/orbit/pool"]);
+  });
+
+  test("the field a question names wins over one that shares its words", () => {
+    const best = (q: string) => searchCliReference(q, 3, { command_path: "/probe" }).best_field;
+    // A dotted name, not the plain field it starts with.
+    expect(best("What does relay.lease-mode do in /probe/dock?")).toEqual({ path: "/probe/dock", name: "relay.lease-mode" });
+    expect(best("relay lease mode in /probe/dock")).toEqual({ path: "/probe/dock", name: "relay.lease-mode" });
+    expect(best("What does relay do in /probe/dock?")).toEqual({ path: "/probe/dock", name: "relay" });
+    // A field named like its menu.
+    expect(best("How can I change the dock setting in /probe/dock?")).toEqual({ path: "/probe/dock", name: "dock" });
+    for (const end of [".", "...", "!", ",", ":", ")"]) {
+      expect(best(`The relay is up. In /probe/dock, explain the dock setting${end}`)).toEqual({ path: "/probe/dock", name: "dock" });
+      expect(best(`The dock is up. In /probe/dock, explain relay.lease-mode${end}`)).toEqual({ path: "/probe/dock", name: "relay.lease-mode" });
+    }
+    expect(best("What does dock=moon2 do in /probe/dock?")).toEqual({ path: "/probe/dock", name: "dock" });
+    // A field set in the question, not the menu of that name.
+    expect(best("What does /probe/server lease=static mean?")).toEqual({ path: "/probe/server", name: "lease" });
+    expect(best("What does the /probe/server lease field do?")).toEqual({ path: "/probe/server", name: "lease" });
+    expect(best("/probe/server lease property")).toEqual({ path: "/probe/server", name: "lease" });
+    // "lease time" is a field of the server, "lease print" a menu below it.
+    expect(best("How do I set the default /probe/server lease time to 1h?")).toEqual({ path: "/probe/server", name: "lease-time" });
+    expect(paths("/probe/server lease print")[0]).toBe("/probe/server/lease");
+    expect(best("/probe/server/lease lease-time")).toEqual({ path: "/probe/server/lease", name: "lease-time" });
+  });
+
+  test("part of an IP address is not a RouterOS version", () => {
+    const res = searchAll("orbit moons for 192.168.7.24/32");
+    expect(res.classified.version).toBeUndefined();
+    expect(res.note ?? "").not.toContain("cli_reference describes");
+    expect(res.next_steps.join()).toContain('routeros_lookup_property name="moons"');
+    expect(searchAll("orbit moons for 192.168.7.24/32 on RouterOS 7.24").note).toContain("can differ in 7.24.");
+  });
+
+  test("a slash that names no menu doesn't cost the suggested field", () => {
+    // The classifier calls anything with a slash a path.
+    expect(searchCliReference("orbit moons in KB/MB", 3, { command_path: "/orbit" }).best_field).toEqual({ path: "/orbit", name: "moons" });
+    expect(searchCliReference("moons orbit KB/MB unmatched", 3, { command_path: "/moons" }).best_field).toEqual({ path: "/orbit", name: "moons" });
+  });
+
+  test("a menu's own name suggests no field to look up", () => {
+    expect(searchCliReference("/orbit/dhcp-relay")).toMatchObject({ menus: [{ path: "/orbit/dhcp-relay", matched_fields: [] }] });
+  });
+
+  test("a very long path costs a bounded number of lookups and still finds its menu", () => {
+    const long = `/orbit/port${"/x".repeat(5000)}`;
+    const prepare = db.prepare.bind(db);
+    let lookups = 0;
+    const spy = spyOn(db, "prepare").mockImplementation(((sql: string) => {
+      const stmt = prepare(sql);
+      const get = stmt.get.bind(stmt);
+      stmt.get = (...args: Parameters<typeof get>) => {
+        lookups++;
+        return get(...args);
+      };
+      return stmt;
+    }) as typeof db.prepare);
+    try {
+      expect(searchCliReference(long, 3, { command_path: long }).menus[0]?.path).toBe("/orbit/port");
+    } finally {
+      spy.mockRestore();
+    }
+    expect(lookups).toBeGreaterThan(0);
+    expect(lookups).toBeLessThan(20);
+  });
+
+  test("a model name on its own suggests no field to look up", () => {
+    // `moons` stands in for "hex", which is both a model and a field.
+    expect(searchCliReference("moons", 3, { device: "moons" })).toMatchObject({ menus: [{ path: "/orbit" }, {}, {}] });
+    expect(searchCliReference("moons", 3, { device: "moons" }).best_field).toBeUndefined();
+    expect(searchCliReference("moons").best_field?.name).toBe("moons");
+    expect(searchCliReference("orbit moons", 3, { device: "moons" }).best_field?.name).toBe("moons");
+  });
+
+  test("a path with two entries shows the fields of both", () => {
+    const [menu] = searchCliReference("/orbit/port set ingress-rate", 3, { command_path: "/orbit/port" }).menus;
+    expect(menu.matched_fields.map((f) => f.name)).toEqual(["ingress-rate", "learn-limit"]);
+  });
+
+  test("next_steps looks up the best field of all menus found, not the first menu's", () => {
+    const { menus: found, best_field } = searchCliReference("orbit lease time");
+    expect(found.map((m) => m.path)).toEqual(["/orbit/pool", "/orbit/server"]);
+    expect(found[0]?.matched_fields[0]?.name).toBe("store-leases-disk");
+    expect(best_field).toEqual({ path: "/orbit/server", name: "lease-time" });
+  });
+
+  test("a named path is the only one next_steps looks a field up in", () => {
+    const { menus: found, best_field } = searchCliReference("/orbit/renew moons", 3);
+    expect(found.map((m) => m.path)).toContain("/orbit");
+    expect(best_field).toBeUndefined();
+  });
+
+  test("a question about another RouterOS version gets a warning, not a lookup that ignores the version", () => {
+    const other = searchAll("orbit moons 7.24");
+    expect(other.cli_reference[0]?.path).toBe("/orbit");
+    expect(other.next_steps.join()).not.toContain("routeros_lookup_property");
+    expect(other.note).toContain("cli_reference describes RouterOS 9.2; menus, fields and values can differ in 7.24.");
+    expect(searchAll("orbit moons").note ?? "").not.toContain("cli_reference describes");
+  });
+
+  test("a patch label on the tree or in the question is not another version", () => {
+    const relabel = db.transaction((from: string, to: string) => {
+      db.run("PRAGMA defer_foreign_keys = ON");
+      db.run("UPDATE cliref_trees SET manual_version = ? WHERE manual_version = ?", [to, from]);
+      db.run("UPDATE cliref_pages SET manual_version = ? WHERE manual_version = ?", [to, from]);
+    });
+    relabel("9.2", "7.26.1");
+    try {
+      for (const asked of ["7.26.1", "7.26", "7.26.3"]) {
+        const same = searchAll(`orbit moons ${asked}`);
+        expect(same.classified.version).toBe(asked);
+        expect(same.cli_reference[0]?.manual_version).toBe("7.26.1");
+        expect(same.note ?? "").not.toContain("cli_reference describes");
+        expect(same.next_steps.join()).toContain('routeros_lookup_property name="moons"');
+      }
+      expect(searchAll("orbit moons 7.24").note).toContain("cli_reference describes RouterOS 7.26.1");
+    } finally {
+      relabel("7.26.1", "9.2");
+    }
+  });
+
+  test("only the default tree is searched", () => {
+    expect(paths("gyroscopes")).toEqual([]);
+  });
+
+  test("initDb() fills an index that is missing its documents", () => {
+    db.run("DELETE FROM cliref_fts");
+    expect(paths("orbit moons")).toEqual([]);
+    initDb();
+    expect(paths("orbit moons")[0]).toBe("/orbit");
   });
 });
 

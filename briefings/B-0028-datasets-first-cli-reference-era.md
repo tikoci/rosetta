@@ -266,7 +266,8 @@ and total context. The result decides how small the tool surface gets, so it com
 1. **Compress version history** (#279), and **fix restraml's descriptions** (tikoci/restraml#132).
 2. **Save raw copies of the manual**, `.md` and HTML, and build the two comparisons above on them. This comes
    early because a page MikroTik has changed can't be fetched again.
-3. **Put the CLI Reference in search** (#271), as entries in their own right.
+3. **Put the CLI Reference in search** (#271), as entries in their own right. Menus are a list of their own in
+   search answers, `cli_reference`, until `routeros_get` can open them.
 4. **Extract MikroTik's links** from the HTML, use them to expand search results, and measure what the
    inferred join still adds.
 5. **Prove the dataset contract** with one consumer on the existing CLI Reference asset.

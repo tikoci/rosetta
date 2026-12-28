@@ -44,7 +44,7 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { pruneCache } from "./cache-prune.ts";
-import { db, getDbMeta, initDb, setDbMeta } from "./db.ts";
+import { db, getDbMeta, initDb, rebuildClirefSearch, setDbMeta } from "./db.ts";
 import { parseTsv } from "./export.ts";
 import { CLIREF_MANUAL_VERSION_KEY, DOCS_MANUAL_VERSION_KEY, manualVersionMismatch, parseManualVersion } from "./manual-version.ts";
 import { parseSitemapLocs } from "./rosetta-id.ts";
@@ -1135,6 +1135,18 @@ interface TreeResult {
   keep: string[];
 }
 
+/** Replace the overlay, its search index and its version stamp as one step: a failed run leaves the previous ones. */
+export function replaceOverlay(results: TreeResult[], mismatches: ReadonlyMap<string, number | null>): void {
+  db.transaction(() => {
+    for (const table of ["cliref_entry_schema_links", "cliref_flags", "cliref_fields", "cliref_entries", "cliref_pages", "cliref_standard", "cliref_trees"]) {
+      db.run(`DELETE FROM ${table};`);
+    }
+    store(results, mismatches);
+    rebuildClirefSearch();
+    for (const { tree } of results) if (tree.isDefault) setDbMeta(CLIREF_MANUAL_VERSION_KEY, tree.label);
+  })();
+}
+
 function store(results: TreeResult[], mismatches: ReadonlyMap<string, number | null>): void {
   const insTree = db.prepare(
     `INSERT INTO cliref_trees (manual_version, base_url, is_default, fetched_at, retained, llms_txt, llms_sha256, landing_markdown, landing_sha256, cli_compare_mismatches)
@@ -1357,15 +1369,7 @@ async function main(): Promise<void> {
     { key: DOCS_MANUAL_VERSION_KEY, version: getDbMeta(DOCS_MANUAL_VERSION_KEY) },
   );
   if (mismatch !== null) throw new Error(mismatch);
-  db.run("DELETE FROM cliref_entry_schema_links;");
-  db.run("DELETE FROM cliref_flags;");
-  db.run("DELETE FROM cliref_fields;");
-  db.run("DELETE FROM cliref_entries;");
-  db.run("DELETE FROM cliref_pages;");
-  db.run("DELETE FROM cliref_standard;");
-  db.run("DELETE FROM cliref_trees;");
-  store(results, mismatches);
-  setDbMeta(CLIREF_MANUAL_VERSION_KEY, defaultTree.label);
+  replaceOverlay(results, mismatches);
   console.log(`Stored ${results.length} tree(s) into ${process.env.DB_PATH ?? "ros-help.db"}`);
 
   // The cache is a record of the last complete live run, so --from-cache reproduces it.

@@ -24,6 +24,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { SCHEMA_VERSION } from "../paths.ts";
 import { lookupProperty, searchAll, searchChangelogs, searchVideos } from "../query.ts";
 import { deriveRosettaId } from "../rosetta-id.ts";
 
@@ -37,6 +38,7 @@ type Shape =
   | "topic-multi"
   | "ambiguous"
   // Direct-surface shapes (surface ≠ "search"); bucketed into surface_matrix, not per_shape.
+  | "menu"
   | "property"
   | "changelog"
   | "video";
@@ -59,10 +61,13 @@ type MatchMode = "any" | "all";
  * three dispatch to the dedicated MCP tools (`routeros_lookup_property`,
  * `routeros_search_changelogs`, video search) and feed a separate, informational
  * `surface_matrix` — a starting coverage board for surfaces the golden set never touched,
- * kept OUT of the search aggregates so those stay sensitive (issue #53). */
-type Surface = "search" | "property" | "changelog" | "video";
+ * kept OUT of the search aggregates so those stay sensitive (issue #53).
+ *
+ * `menu` is searchAll()'s `cli_reference` list (#271). It has its own row in the matrix, so easy menu
+ * hits can't hide a page regression, and unlike the others a menu query that stops passing fails the run. */
+type Surface = "search" | "menu" | "property" | "changelog" | "video";
 
-type GoldenQuery = {
+export type GoldenQuery = {
   id: string;
   query: string;
   shape: Shape;
@@ -77,6 +82,11 @@ type GoldenQuery = {
   expected_classified?: ExpectedClassified;
   expected_topics_any?: string[];
   expected_related?: string[];
+  /** surface: "menu" — one of these CLI Reference paths must be in `cli_reference` at the default limit. */
+  expected_menus?: string[];
+  /** surface: "menu" — for a question about one field: it must be among that menu's `matched_fields`, and
+   * `next_steps` must look it up there. Finding the menu alone doesn't answer the question. */
+  expected_field?: string;
   /** surface: "property" — assert lookupProperty(name, path?) resolves. When `path` is given,
    * a high-confidence (path→page-linked) row is required, so a broken Docusaurus path→page
    * link or a dropped property fails loudly. Optional `page` pins the resolving page's
@@ -168,7 +178,7 @@ function loadGoldenSet(): GoldenSet {
 }
 
 function directSurfaceFromShape(shape: Shape): Surface | null {
-  if (shape === "property" || shape === "changelog" || shape === "video") return shape;
+  if (shape === "menu" || shape === "property" || shape === "changelog" || shape === "video") return shape;
   return null;
 }
 
@@ -301,7 +311,7 @@ function evalQuery(q: GoldenQuery, commandsCount: number, k = 5): QueryResult {
 // pass; the aggregate lives in surface_matrix, never mixed into the search recall metrics.
 // recall_at_5 mirrors the hit (1/0) only so shared per-query printing/failure-detection works.
 
-function evalSurfaceQuery(q: GoldenQuery, commandsCount: number, k = 5): QueryResult {
+export function evalSurfaceQuery(q: GoldenQuery, commandsCount: number, schemaVersion: number, k = 5): QueryResult {
   const surface = effectiveSurface(q);
   const base: QueryResult = {
     id: q.id,
@@ -336,7 +346,26 @@ function evalSurfaceQuery(q: GoldenQuery, commandsCount: number, k = 5): QueryRe
     return { ...base, surface_hit: false, recall_at_5: 0, recall_at_3: 0, reciprocal_rank: 0, notes };
   };
 
-  if (surface === "property") {
+  if (surface === "menu") {
+    const want = q.expected_menus ?? [];
+    if (want.length === 0) return misconfigured("surface=menu but no expected_menus");
+    // Only an older release's DB may lack the index (qa.yml db_source=published). A current one without it fails below.
+    if (schemaVersion < SCHEMA_VERSION) {
+      return { ...base, skipped: true, skip_reason: `DB schema v${schemaVersion} is older than this code's v${SCHEMA_VERSION}, so it has no current CLI Reference index` };
+    }
+    const { cli_reference, next_steps } = searchAll(q.query);
+    const answers = (m: (typeof cli_reference)[number]): boolean =>
+      want.includes(m.path) &&
+      (q.expected_field === undefined ||
+        (m.matched_fields.some((f) => f.name === q.expected_field) &&
+          next_steps.some((s) => s.startsWith(`routeros_lookup_property name="${q.expected_field}" command_path="${m.path}"`))));
+    const rank = cli_reference.findIndex(answers) + 1;
+    if (rank === 0) {
+      const got = cli_reference.map((m) => `${m.path} (${m.matched_fields.map((f) => f.name).join(", ")})`).join(", ") || "nothing";
+      notes.push(`got ${got}; want ${want.join(" or ")}${q.expected_field ? ` with ${q.expected_field}, and next_steps leading there` : ""}`);
+    }
+    return { ...base, surface_hit: rank > 0, recall_at_5: rank > 0 ? 1 : 0, recall_at_3: rank > 0 ? 1 : 0, reciprocal_rank: rank > 0 ? 1 / rank : 0, notes };
+  } else if (surface === "property") {
     const ep = q.expected_property;
     if (!ep) return misconfigured("surface=property but no expected_property");
     const rows = lookupProperty(ep.name, ep.path);
@@ -536,7 +565,7 @@ function printReport(report: Report, thresholds: Thresholds, baseline: Report | 
 
   const surfaces = Object.entries(report.surface_matrix);
   if (surfaces.length > 0) {
-    console.log("\n  Direct-surface matrix (informational — not part of the search gate):");
+    console.log("\n  Direct-surface matrix (not part of the search gate; only a lost menu or field fails):");
     for (const [surface, b] of surfaces) {
       const prev = baseline?.surface_matrix?.[surface];
       let delta = "";
@@ -603,6 +632,14 @@ function checkRegression(curr: Report, base: Report, tolerance = 0.02): string[]
   return fails;
 }
 
+/** Menu queries that found their menu in the baseline and don't now (#271). These fail the run. */
+export function lostMenus(curr: Pick<Report, "results">, base: Pick<Report, "results">): string[] {
+  const found = new Set(base.results.filter((r) => r.surface === "menu" && r.surface_hit && !r.skipped).map((r) => r.id));
+  return curr.results
+    .filter((r) => r.surface === "menu" && !r.skipped && !r.surface_hit && found.has(r.id))
+    .map((r) => `${r.id} "${r.query}" no longer finds its CLI Reference menu or field`);
+}
+
 /**
  * Per-query "was passing, now failing" detection for the direct surfaces. Small-N robust
  * (a single flip in a 3-query surface is 33pp — a pp-based gate would be brittle), so this
@@ -615,7 +652,7 @@ function checkRegression(curr: Report, base: Report, tolerance = 0.02): string[]
 function checkSurfaceRegression(curr: Report, base: Report): string[] {
   const wasHit = new Map<string, boolean>();
   for (const r of base.results) {
-    if (r.surface && r.surface !== "search") wasHit.set(r.id, r.surface_hit === true);
+    if (r.surface && r.surface !== "search" && r.surface !== "menu") wasHit.set(r.id, r.surface_hit === true);
   }
   const warns: string[] = [];
   for (const r of curr.results) {
@@ -640,6 +677,7 @@ export function runEval(filterPrefix?: string): Report {
   // around DB_PATH still work — see extraction.instructions.md).
   const { db } = require("../db.ts") as typeof import("../db.ts");
   const commandsCount = (db.prepare("SELECT COUNT(*) as c FROM commands").get() as { c: number }).c;
+  const schemaVersion = (db.prepare("PRAGMA user_version").get() as { user_version: number }).user_version;
 
   const set = loadGoldenSet();
   const queries = filterPrefix
@@ -647,7 +685,7 @@ export function runEval(filterPrefix?: string): Report {
     : set.queries;
 
   const results = queries.map((q) =>
-    effectiveSurface(q) === "search" ? evalQuery(q, commandsCount) : evalSurfaceQuery(q, commandsCount),
+    effectiveSurface(q) === "search" ? evalQuery(q, commandsCount) : evalSurfaceQuery(q, commandsCount, schemaVersion),
   );
   return {
     generated_at: new Date().toISOString(),
@@ -698,7 +736,7 @@ if (import.meta.main) {
   // coverage silently.
   const fixtureFails = checkFixtureMisconfiguration(report);
   const thresholdFails = filter ? [] : checkThresholds(report.metrics, set._thresholds);
-  const regressionFails = baseline && !filter ? checkRegression(report, baseline) : [];
+  const regressionFails = baseline && !filter ? [...checkRegression(report, baseline), ...lostMenus(report, baseline)] : [];
 
   if (fixtureFails.length > 0 || thresholdFails.length > 0 || regressionFails.length > 0) {
     console.log("\n  ❌ FAIL");

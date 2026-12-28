@@ -561,6 +561,7 @@ Detectors are non-exclusive. `bgp 7.22 route reflection` fires **topic**, **vers
 {
   query, classified: { version, topics, command_path, device, property },
   pages: [ ... ],
+  cli_reference: [ ... ],   // CLI Reference menus and commands, each with its matched fields
   related: {
     command_node,    // single object (the matched command-tree node), not an array
     callouts, properties, changelogs, videos, skills, commands, devices, glossary
@@ -570,6 +571,8 @@ Detectors are non-exclusive. `bgp 7.22 route reflection` fires **topic**, **vers
 ```
 
 All array `related` sections cap at 2–3 entries and scale with `limit` (the `relatedCaps(limit)` "hunger knob"). `command_node` is a single object when the classifier identified a command path. Empty sections are omitted.
+
+`cli_reference` is ranked apart from `pages` and caps like `related`, but is always present (#271). MikroTik keeps moving property descriptions off the pages into the CLI Reference, so a menu is often the answer, not background to one. The two lists aren't merged into one ranking: BM25 scores from two indexes can't be compared, and `routeros_get_page` can't open a menu yet (B-0028 → "MCP tools"). A menu's fields are indexed as one document with it, because the words of a question are usually spread over the menu's path and several fields. Only the default tree is indexed.
 
 ### Zero-result handling
 

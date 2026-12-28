@@ -24,6 +24,7 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **`routeros_search` finds CLI Reference menus.** Answers have a new `cli_reference` list next to `pages`: matching menus and commands with their URL, description and the fields that matched. Most property descriptions now live there, not on manual pages, so `zerotier moons` or "centrally manage wifi access points" used to miss the menu that answers them. `next_steps` suggests the matching `routeros_lookup_property` call. The list always describes the manual's default RouterOS version. When the question names another major.minor release and the list isn't empty, a note says so and that lookup isn't suggested. `pages` is unchanged. The TUI shows the same list. (#271)
 - **Raw copies of MikroTik's manual on the `manual-raw` branch.** A daily job saves every `/docs` page (Markdown and rendered HTML) and every CLI Reference tree, and commits when something changed. The history starts on 2026-12-20. Both extractors read a capture with `--from-cache --cache-dir`.
 - **CI tells an extraction bug from MikroTik's own edits.** Every PR and release runs the last release's manual extractors and the current ones on one saved capture and fails on any difference in value that `fixtures/extraction-baseline.json` doesn't record with a reason. After each new capture, a daily job runs one extractor on the old and new copies, reports what MikroTik changed, and opens an issue when content was removed or a description was blanked (#283).
 
@@ -34,6 +35,7 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **`routeros_search` no longer takes part of an IP address for a RouterOS version.** `192.168.7.24` used to count as version 7.24, which brought in that version's changelogs. (#271)
 - **`routeros_explain_command` names a verb it doesn't recognize instead of folding it into the menu path.** `/ip/address/ad 192.0.2.1/24 interface=ether1` now reports the menu as `/ip/address`, keeps `192.0.2.1/24` as an argument, and raises a new `unknown-command` warning with `command: "ad"`. Argument lookup, `version_check` and the suggested `routeros_command_tree` path all use the known menu. Before, they used `/ip/address/ad/192.0.2.1/24`, which never existed, and `/interface/ethernet/monit ether1 once` returned no command at all. A real command the parser missed, such as `/ping 192.0.2.1 count=3`, is now read as the verb too (#277).
 - **`routeros_command_version_check` keeps the x86-only caveat for a path no tracked version has.** `/zerotier/orbit-moon` now says that its nearest known path, `/zerotier`, is arm64-only, lists the 38 x86-only versions in `absent_in_single_arch_versions`, and names the 40 versions that really cover it, from 7.20.8. Where that path is on every arch, or there is none, the note still names the x86-only versions. `routeros_explain_command` carries the same note in `version_check` and in its `command-not-in-version` warning (#278).
 

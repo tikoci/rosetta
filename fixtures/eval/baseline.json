@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T23:37:16.522Z",
-  "total_queries": 36,
+  "generated_at": "2026-12-27T23:11:47.657Z",
+  "total_queries": 50,
   "metrics": {
     "recall_at_5": 0.8928571428571429,
     "recall_at_3": 0.8928571428571429,
@@ -53,6 +53,10 @@
     "video": {
       "count": 2,
       "hit_at_5": 1
+    },
+    "menu": {
+      "count": 14,
+      "hit_at_5": 0.9285714285714286
     }
   },
   "results": [
@@ -70,27 +74,27 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 251,
+          "id": 252,
           "title": "DHCP Server",
           "rosetta_id": "docs/network-management/dhcp/server"
         },
         {
-          "id": 250,
+          "id": 251,
           "title": "DHCP Relay",
           "rosetta_id": "docs/network-management/dhcp/relay"
         },
         {
-          "id": 145,
+          "id": 146,
           "title": "Manual Network Setup (No Default Configuration)",
           "rosetta_id": "docs/getting-started/manual-network-setup"
         },
         {
-          "id": 246,
+          "id": 247,
           "title": "DHCP",
           "rosetta_id": "docs/network-management/dhcp"
         },
         {
-          "id": 249,
+          "id": 250,
           "title": "DHCPv6 Server",
           "rosetta_id": "docs/network-management/dhcp/dhcpv6-server"
         }
@@ -123,7 +127,7 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 200,
+          "id": 201,
           "title": "General Properties",
           "rosetta_id": "docs/internet-of-things/lora/general-properties"
         },
@@ -133,7 +137,7 @@
           "rosetta_id": "docs/bridging-and-switching/swos/crs3"
         },
         {
-          "id": 155,
+          "id": 156,
           "title": "Software Specifications",
           "rosetta_id": "docs/getting-started/software-specifications"
         },
@@ -143,9 +147,9 @@
           "rosetta_id": "docs/developer-guides/scripting"
         },
         {
-          "id": 34,
-          "title": "Wireless VLAN Trunk",
-          "rosetta_id": "docs/bridging-and-switching/user-guides/wireless-vlan-trunk"
+          "id": 227,
+          "title": "WebFig",
+          "rosetta_id": "docs/management-tools/webfig"
         }
       ],
       "classified_actual": {
@@ -155,7 +159,7 @@
         ]
       },
       "notes": [
-        "top-5 pages: docs/internet-of-things/lora/general-properties, docs/bridging-and-switching/swos/crs3, docs/getting-started/software-specifications, docs/developer-guides/scripting, docs/bridging-and-switching/user-guides/wireless-vlan-trunk (none of expected docs/firewall-and-quality-of-service/firewall/filter, docs/firewall-and-quality-of-service/firewall/address-lists, docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions, docs/firewall-and-quality-of-service/firewall/nat, docs/firewall-and-quality-of-service/firewall/mangle)"
+        "top-5 pages: docs/internet-of-things/lora/general-properties, docs/bridging-and-switching/swos/crs3, docs/getting-started/software-specifications, docs/developer-guides/scripting, docs/management-tools/webfig (none of expected docs/firewall-and-quality-of-service/firewall/filter, docs/firewall-and-quality-of-service/firewall/address-lists, docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions, docs/firewall-and-quality-of-service/firewall/nat, docs/firewall-and-quality-of-service/firewall/mangle)"
       ]
     },
     {
@@ -177,11 +181,6 @@
           "rosetta_id": "docs/bridging-and-switching/user-guides/bridge-vlan-table"
         },
         {
-          "id": 34,
-          "title": "Wireless VLAN Trunk",
-          "rosetta_id": "docs/bridging-and-switching/user-guides/wireless-vlan-trunk"
-        },
-        {
           "id": 10,
           "title": "Bridging and Switching",
           "rosetta_id": "docs/bridging-and-switching"
@@ -192,9 +191,14 @@
           "rosetta_id": "docs/bridging-and-switching/user-guides/basic-vlan-switching"
         },
         {
-          "id": 371,
-          "title": "VLANs on wireless",
-          "rosetta_id": "docs/wireless/abgn/vlans-on-wireless"
+          "id": 34,
+          "title": "Wireless VLAN Trunk",
+          "rosetta_id": "docs/bridging-and-switching/user-guides/wireless-vlan-trunk"
+        },
+        {
+          "id": 23,
+          "title": "Bridging and Switching Case Studies",
+          "rosetta_id": "docs/bridging-and-switching/user-guides"
         }
       ],
       "classified_actual": {
@@ -221,29 +225,29 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 124,
+          "id": 125,
           "title": "List of menus with sensitive parameters",
           "rosetta_id": "docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters"
         },
         {
-          "id": 355,
+          "id": 357,
           "title": "WireGuard",
           "rosetta_id": "docs/virtual-private-networks/wireguard"
         },
         {
-          "id": 242,
+          "id": 243,
           "title": "Back To Home",
           "rosetta_id": "docs/network-management/cloud/back-to-home"
         },
         {
-          "id": 369,
+          "id": 371,
           "title": "Nv2",
           "rosetta_id": "docs/wireless/abgn/nv2"
         },
         {
-          "id": 341,
-          "title": "QKD Integration in RouterOS IPsec (PPK)",
-          "rosetta_id": "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk"
+          "id": 155,
+          "title": "Securing your router",
+          "rosetta_id": "docs/getting-started/securing-your-router"
         }
       ],
       "classified_actual": {
@@ -321,27 +325,27 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 320,
+          "id": 321,
           "title": "Route leak prevention",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention"
         },
         {
-          "id": 321,
+          "id": 323,
           "title": "Understanding BGP",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp"
         },
         {
-          "id": 331,
+          "id": 333,
           "title": "RPKI",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/rpki"
         },
         {
-          "id": 297,
+          "id": 298,
           "title": "Routing and Networking Protocols",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols"
         },
         {
-          "id": 319,
+          "id": 320,
           "title": "Peering sessions",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions"
         }
@@ -368,27 +372,27 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 325,
+          "id": 327,
           "title": "Areas and Virtual Links",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links"
         },
         {
-          "id": 326,
+          "id": 328,
           "title": "Troubleshooting",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq"
         },
         {
-          "id": 324,
+          "id": 326,
           "title": "OSPF",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/ospf"
         },
         {
-          "id": 329,
+          "id": 331,
           "title": "Understanding OSPF",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf"
         },
         {
-          "id": 344,
+          "id": 346,
           "title": "Route-based IPsec with XFRM",
           "rosetta_id": "docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm"
         }
@@ -420,22 +424,22 @@
           "rosetta_id": "docs/diagnostics-monitoring-and-troubleshooting/detect-internet"
         },
         {
-          "id": 291,
+          "id": 292,
           "title": "Scheduler",
           "rosetta_id": "docs/system-information-and-utilities/scheduler"
         },
         {
-          "id": 281,
+          "id": 282,
           "title": "Email",
           "rosetta_id": "docs/system-information-and-utilities/e-mail"
         },
         {
-          "id": 192,
+          "id": 193,
           "title": "HTTPS post and Azure configuration",
           "rosetta_id": "docs/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration"
         },
         {
-          "id": 120,
+          "id": 121,
           "title": "Configuration Management",
           "rosetta_id": "docs/getting-started/configuration-management"
         }
@@ -466,27 +470,27 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 125,
+          "id": 126,
           "title": "RouterOS configuration reset",
           "rosetta_id": "docs/getting-started/configuration-management/routeros-configuration-reset"
         },
         {
-          "id": 218,
+          "id": 219,
           "title": "FlashFig",
           "rosetta_id": "docs/management-tools/flashfig"
         },
         {
-          "id": 280,
+          "id": 281,
           "title": "Device mode",
           "rosetta_id": "docs/system-information-and-utilities/device-mode"
         },
         {
-          "id": 141,
+          "id": 142,
           "title": "Netinstall for Windows",
           "rosetta_id": "docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows"
         },
         {
-          "id": 139,
+          "id": 140,
           "title": "Netinstall for Linux",
           "rosetta_id": "docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux"
         }
@@ -519,7 +523,7 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 363,
+          "id": 365,
           "title": "802.11 a/b/g/n",
           "rosetta_id": "docs/wireless/abgn"
         },
@@ -529,12 +533,12 @@
           "rosetta_id": "docs/wireless/wifi/configuring-easymesh"
         },
         {
-          "id": 221,
+          "id": 222,
           "title": "Quick Set",
           "rosetta_id": "docs/management-tools/quick-set"
         },
         {
-          "id": 214,
+          "id": 215,
           "title": "CMR",
           "rosetta_id": "docs/management-tools/cmr"
         },
@@ -568,29 +572,29 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 346,
+          "id": 348,
           "title": "Troubleshooting",
           "rosetta_id": "docs/virtual-private-networks/ipsec/troubleshooting"
         },
         {
-          "id": 345,
+          "id": 347,
           "title": "Site-to-site tunnel",
           "rosetta_id": "docs/virtual-private-networks/ipsec/site-to-site"
         },
         {
-          "id": 338,
+          "id": 340,
           "title": "IPsec",
           "rosetta_id": "docs/virtual-private-networks/ipsec"
         },
         {
-          "id": 339,
-          "title": "Firewall and routing for IPsec",
-          "rosetta_id": "docs/virtual-private-networks/ipsec/firewall-and-routing"
+          "id": 343,
+          "title": "QKD Integration in RouterOS IPsec (PPK)",
+          "rosetta_id": "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk"
         },
         {
-          "id": 337,
-          "title": "IPIP",
-          "rosetta_id": "docs/virtual-private-networks/ipip"
+          "id": 341,
+          "title": "Firewall and routing for IPsec",
+          "rosetta_id": "docs/virtual-private-networks/ipsec/firewall-and-routing"
         }
       ],
       "classified_actual": {
@@ -625,6 +629,11 @@
           "rosetta_id": "docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples"
         },
         {
+          "id": 36,
+          "title": "VLAN",
+          "rosetta_id": "docs/bridging-and-switching/vlan"
+        },
+        {
           "id": 16,
           "title": "Switch Chip Features",
           "rosetta_id": "docs/bridging-and-switching/switch-chip-features"
@@ -633,11 +642,6 @@
           "id": 14,
           "title": "Marvell Prestera switch chip features",
           "rosetta_id": "docs/bridging-and-switching/marvell-prestera-switch-chip-features"
-        },
-        {
-          "id": 28,
-          "title": "Layer2 misconfiguration",
-          "rosetta_id": "docs/bridging-and-switching/user-guides/layer2-misconfiguration"
         }
       ],
       "classified_actual": {
@@ -664,27 +668,27 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 89,
+          "id": 90,
           "title": "Common Firewall Matchers and Actions",
           "rosetta_id": "docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions"
         },
         {
-          "id": 90,
+          "id": 91,
           "title": "Filter",
           "rosetta_id": "docs/firewall-and-quality-of-service/firewall/filter"
         },
         {
-          "id": 87,
+          "id": 88,
           "title": "Firewall",
           "rosetta_id": "docs/firewall-and-quality-of-service/firewall"
         },
         {
-          "id": 117,
+          "id": 118,
           "title": "DDoS protection",
           "rosetta_id": "docs/firewall-and-quality-of-service/user-guides/ddos-protection"
         },
         {
-          "id": 118,
+          "id": 119,
           "title": "Port knocking",
           "rosetta_id": "docs/firewall-and-quality-of-service/user-guides/port-knocking"
         }
@@ -715,29 +719,29 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 319,
+          "id": 320,
           "title": "Peering sessions",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions"
         },
         {
-          "id": 320,
+          "id": 321,
           "title": "Route leak prevention",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention"
         },
         {
-          "id": 321,
+          "id": 323,
           "title": "Understanding BGP",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp"
         },
         {
-          "id": 317,
+          "id": 318,
           "title": "FAQ",
           "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/bgp/faq"
         },
         {
-          "id": 314,
-          "title": "Unicast routing protocols",
-          "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast"
+          "id": 317,
+          "title": "BGP",
+          "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/bgp"
         }
       ],
       "classified_actual": {
@@ -829,14 +833,14 @@
           "rosetta_id": "docs/bridging-and-switching/swos/crs3"
         },
         {
-          "id": 10,
-          "title": "Bridging and Switching",
-          "rosetta_id": "docs/bridging-and-switching"
+          "id": 156,
+          "title": "Software Specifications",
+          "rosetta_id": "docs/getting-started/software-specifications"
         },
         {
-          "id": 356,
-          "title": "ZeroTier",
-          "rosetta_id": "docs/virtual-private-networks/zerotier"
+          "id": 323,
+          "title": "Understanding BGP",
+          "rosetta_id": "docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp"
         }
       ],
       "classified_actual": {
@@ -859,7 +863,7 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 339,
+          "id": 341,
           "title": "Firewall and routing for IPsec",
           "rosetta_id": "docs/virtual-private-networks/ipsec/firewall-and-routing"
         },
@@ -869,19 +873,19 @@
           "rosetta_id": "docs/containers/user-guides/container-thingsboard-mqtt-http-server"
         },
         {
-          "id": 114,
+          "id": 115,
           "title": "SSH brute-force protection",
           "rosetta_id": "docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention"
         },
         {
-          "id": 184,
-          "title": "Bluetooth",
-          "rosetta_id": "docs/internet-of-things/bluetooth"
+          "id": 281,
+          "title": "Device mode",
+          "rosetta_id": "docs/system-information-and-utilities/device-mode"
         },
         {
-          "id": 36,
-          "title": "VLAN",
-          "rosetta_id": "docs/bridging-and-switching/vlan"
+          "id": 191,
+          "title": "Bluetooth tag-tracking using MQTT and ThingsBoard",
+          "rosetta_id": "docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard"
         }
       ],
       "classified_actual": {
@@ -905,7 +909,7 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 339,
+          "id": 341,
           "title": "Firewall and routing for IPsec",
           "rosetta_id": "docs/virtual-private-networks/ipsec/firewall-and-routing"
         },
@@ -915,19 +919,19 @@
           "rosetta_id": "docs/containers/user-guides/container-thingsboard-mqtt-http-server"
         },
         {
-          "id": 114,
+          "id": 115,
           "title": "SSH brute-force protection",
           "rosetta_id": "docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention"
         },
         {
-          "id": 184,
-          "title": "Bluetooth",
-          "rosetta_id": "docs/internet-of-things/bluetooth"
+          "id": 281,
+          "title": "Device mode",
+          "rosetta_id": "docs/system-information-and-utilities/device-mode"
         },
         {
-          "id": 36,
-          "title": "VLAN",
-          "rosetta_id": "docs/bridging-and-switching/vlan"
+          "id": 191,
+          "title": "Bluetooth tag-tracking using MQTT and ThingsBoard",
+          "rosetta_id": "docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard"
         }
       ],
       "classified_actual": {
@@ -956,12 +960,12 @@
           "rosetta_id": "docs/containers/user-guides/container-rke2-kubernetes"
         },
         {
-          "id": 253,
+          "id": 254,
           "title": "OpenFlow",
           "rosetta_id": "docs/network-management/openflow"
         },
         {
-          "id": 360,
+          "id": 362,
           "title": "MikroTik wired interface compatibility",
           "rosetta_id": "docs/wired-connections/mikrotik-wired-interface-compatibility"
         },
@@ -971,7 +975,7 @@
           "rosetta_id": "docs/bridging-and-switching/l3-hardware-offloading"
         },
         {
-          "id": 165,
+          "id": 166,
           "title": "MTU in RouterOS",
           "rosetta_id": "docs/hardware/mtu-in-routeros"
         }
@@ -997,12 +1001,12 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 122,
+          "id": 123,
           "title": "Default configuration passwords",
           "rosetta_id": "docs/getting-started/configuration-management/default-configuration-passwords"
         },
         {
-          "id": 362,
+          "id": 364,
           "title": "Wireless",
           "rosetta_id": "docs/wireless"
         },
@@ -1012,12 +1016,12 @@
           "rosetta_id": "docs/wireless/wifi/configuring-easymesh"
         },
         {
-          "id": 170,
+          "id": 171,
           "title": "RouterBOARD",
           "rosetta_id": "docs/hardware/routerboard"
         },
         {
-          "id": 214,
+          "id": 215,
           "title": "CMR",
           "rosetta_id": "docs/management-tools/cmr"
         }
@@ -1045,12 +1049,12 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 170,
+          "id": 171,
           "title": "RouterBOARD",
           "rosetta_id": "docs/hardware/routerboard"
         },
         {
-          "id": 165,
+          "id": 166,
           "title": "MTU in RouterOS",
           "rosetta_id": "docs/hardware/mtu-in-routeros"
         },
@@ -1086,22 +1090,22 @@
           "rosetta_id": "docs/wireless/wifi-ac"
         },
         {
-          "id": 165,
+          "id": 166,
           "title": "MTU in RouterOS",
           "rosetta_id": "docs/hardware/mtu-in-routeros"
         },
         {
-          "id": 164,
+          "id": 165,
           "title": "LEDs",
           "rosetta_id": "docs/hardware/leds"
         },
         {
-          "id": 362,
+          "id": 364,
           "title": "Wireless",
           "rosetta_id": "docs/wireless"
         },
         {
-          "id": 214,
+          "id": 215,
           "title": "CMR",
           "rosetta_id": "docs/management-tools/cmr"
         }
@@ -1126,7 +1130,7 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 236,
+          "id": 237,
           "title": "LTE/5G",
           "rosetta_id": "docs/mobile-networking/lte-5g"
         },
@@ -1136,12 +1140,12 @@
           "rosetta_id": "docs/bridging-and-switching/switch-chip-features"
         },
         {
-          "id": 170,
+          "id": 171,
           "title": "RouterBOARD",
           "rosetta_id": "docs/hardware/routerboard"
         },
         {
-          "id": 164,
+          "id": 165,
           "title": "LEDs",
           "rosetta_id": "docs/hardware/leds"
         },
@@ -1172,27 +1176,27 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 92,
+          "id": 93,
           "title": "Mangle",
           "rosetta_id": "docs/firewall-and-quality-of-service/firewall/mangle"
         },
         {
-          "id": 178,
+          "id": 179,
           "title": "Per connection classifier",
           "rosetta_id": "docs/high-availability-solutions/load-balancing/per-connection-classifier"
         },
         {
-          "id": 103,
+          "id": 104,
           "title": "Queue tree",
           "rosetta_id": "docs/firewall-and-quality-of-service/queues/queue-tree"
         },
         {
-          "id": 116,
+          "id": 117,
           "title": "Connection rate",
           "rosetta_id": "docs/firewall-and-quality-of-service/user-guides/connection-rate"
         },
         {
-          "id": 340,
+          "id": 342,
           "title": "IKEv2 EAP between NordVPN and RouterOS",
           "rosetta_id": "docs/virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros"
         }
@@ -1220,11 +1224,6 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 168,
-          "title": "Ports",
-          "rosetta_id": "docs/hardware/ports"
-        },
-        {
           "id": 52,
           "title": "API",
           "rosetta_id": "docs/developer-guides/api"
@@ -1235,7 +1234,7 @@
           "rosetta_id": "docs/bridging-and-switching/swos/gpen21"
         },
         {
-          "id": 200,
+          "id": 201,
           "title": "General Properties",
           "rosetta_id": "docs/internet-of-things/lora/general-properties"
         },
@@ -1243,6 +1242,11 @@
           "id": 20,
           "title": "CSS610 series Manual",
           "rosetta_id": "docs/bridging-and-switching/swos/css610"
+        },
+        {
+          "id": 19,
+          "title": "CSS106 (RB260) series Manual",
+          "rosetta_id": "docs/bridging-and-switching/swos/css106"
         }
       ],
       "classified_actual": {
@@ -1265,29 +1269,29 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 350,
+          "id": 352,
           "title": "PPPoE",
           "rosetta_id": "docs/virtual-private-networks/pppoe"
         },
         {
-          "id": 352,
+          "id": 354,
           "title": "MLPPP over single and multiple links",
           "rosetta_id": "docs/virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links"
         },
         {
-          "id": 351,
+          "id": 353,
           "title": "IPv6 PD over PPP",
           "rosetta_id": "docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp"
         },
         {
-          "id": 333,
+          "id": 335,
           "title": "Virtual Private Networks",
           "rosetta_id": "docs/virtual-private-networks"
         },
         {
-          "id": 348,
-          "title": "LAC and LNS setup with Cisco as LAC",
-          "rosetta_id": "docs/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac"
+          "id": 178,
+          "title": "Failover (WAN Backup)",
+          "rosetta_id": "docs/high-availability-solutions/load-balancing/failover-wan-backup"
         }
       ],
       "classified_actual": {
@@ -1318,7 +1322,7 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 252,
+          "id": 253,
           "title": "DNS",
           "rosetta_id": "docs/network-management/dns"
         },
@@ -1328,17 +1332,17 @@
           "rosetta_id": "docs/diagnostics-monitoring-and-troubleshooting/dynamic-dns"
         },
         {
-          "id": 72,
+          "id": 73,
           "title": "Netwatch",
           "rosetta_id": "docs/diagnostics-monitoring-and-troubleshooting/netwatch"
         },
         {
-          "id": 148,
+          "id": 149,
           "title": "IPv6 Neighbor Discovery",
           "rosetta_id": "docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery"
         },
         {
-          "id": 88,
+          "id": 89,
           "title": "Address lists",
           "rosetta_id": "docs/firewall-and-quality-of-service/firewall/address-lists"
         }
@@ -1365,29 +1369,29 @@
       "skipped": false,
       "top_pages": [
         {
-          "id": 165,
+          "id": 166,
           "title": "MTU in RouterOS",
           "rosetta_id": "docs/hardware/mtu-in-routeros"
         },
         {
-          "id": 337,
+          "id": 339,
           "title": "IPIP",
           "rosetta_id": "docs/virtual-private-networks/ipip"
         },
         {
-          "id": 353,
+          "id": 355,
           "title": "PPTP",
           "rosetta_id": "docs/virtual-private-networks/pptp"
         },
         {
-          "id": 130,
+          "id": 131,
           "title": "CHR: VMware ESXi Installation",
           "rosetta_id": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi"
         },
         {
-          "id": 13,
-          "title": "MACVLAN",
-          "rosetta_id": "docs/bridging-and-switching/macvlan"
+          "id": 160,
+          "title": "Hardware",
+          "rosetta_id": "docs/hardware"
         }
       ],
       "classified_actual": {
@@ -1532,6 +1536,246 @@
       "top_pages": [],
       "classified_actual": {},
       "notes": []
+    },
+    {
+      "id": "menu-zerotier-moons",
+      "query": "zerotier moons",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-wireguard-psk",
+      "query": "configure wireguard peer with preshared key",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-scheduler",
+      "query": "run a script every hour",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-wifi-capsman",
+      "query": "centrally manage wifi access points",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-dhcp-lease-time",
+      "query": "dhcp server lease time",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 0.5,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-dns-doh",
+      "query": "dns over https server",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-modbus-port",
+      "query": "modbus tcp port",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-gps-format",
+      "query": "gps coordinate format",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-w60g-ssid",
+      "query": "w60g ssid",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-syslog",
+      "query": "log to remote syslog server",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-ipsec-dh-group",
+      "query": "ipsec dh group",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-wifi-channel-width",
+      "query": "wifi channel width",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-vrrp-preemption",
+      "query": "vrrp preemption",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 1,
+      "recall_at_3": 1,
+      "reciprocal_rank": 1,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": true,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": []
+    },
+    {
+      "id": "menu-add-ip-address",
+      "query": "add an ip address to an interface",
+      "shape": "menu",
+      "surface": "menu",
+      "recall_at_5": 0,
+      "recall_at_3": 0,
+      "reciprocal_rank": 0,
+      "classifier_ok": true,
+      "related_ok": true,
+      "topics_ok": true,
+      "surface_hit": false,
+      "skipped": false,
+      "top_pages": [],
+      "classified_actual": {},
+      "notes": [
+        "got /interface/w60g/station (remote-address, mac-address, arp), /ip/dhcp-relay (local-address, local-address-as-src-ip, add-relay-info), /ip/dhcp-client (interface, address, dhcp-options); want /ip/address"
+      ]
     }
   ]
 }
