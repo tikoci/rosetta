@@ -3509,11 +3509,11 @@ describe("searchAll cli_reference", () => {
     // "bridge" is only in the path and "vlan" only in a field; the other menu has both side by side.
     { path: "tint/bridge", fields: [["vlan-tint", ""], ["tint-vlan", ""], ["tint", ""], ["vlan", ""]] },
     { path: "probe/segment", fields: [["mark", "What this menu does with the frames of a network segment when a bridge VLAN gives them a tint, and what it does with all others."]] },
-    { path: "probe/server", fields: [["lease-time", "How long all clients keep an address."]] },
+    { path: "probe/server", fields: [["lease-time", "How long all clients keep an address."], ["lease", "Kind of lease."]] },
     { path: "probe/server/lease", description: "One client.", fields: [["lease-time", "Overrides the lease time of the server for this client."]] },
     { path: "probe/dock", fields: [["relay", "Relay profile."], ["relay.lease-mode", "Mode."], ["dock", "Where."], ["dock-changes", "How often the setting changed.", "Read-only Argument"]] },
     // Has every word of "ingress-rate in / orbit / port", so only reading the path leads to /orbit/port.
-    { path: "tint/rate", fields: [["ingress-rate-orbit-port", "Ingress-rate, orbit, port. Ingress-rate, orbit, port."]] },
+    { path: "tint/orbit/port", description: "Ingress-rate of the orbit port. Ingress-rate, orbit, port.", fields: [["ingress-rate", "Ingress-rate, orbit, port."]] },
     { path: "orbit/dhcp-relay", fields: [["dhcp-relay-options", "Options."]] },
     { path: "orbit/legacy", version: "9.1", description: "Only the older tree has gyroscopes." },
   ];
@@ -3616,10 +3616,16 @@ describe("searchAll cli_reference", () => {
     expect(searchAll("hapax3 orbit moons").classified.device).toBeUndefined();
     expect(paths("hapax3 orbit moons")).toEqual([]);
     // "hex- or string-encoded" is about no hEX, but a stray hyphen doesn't hide a model.
-    expect(searchAll("gper- or unmatched orbit moons").related.devices).toBeUndefined();
-    expect(paths("gper- or unmatched orbit moons")[0]).toBe("/orbit");
+    db.run("INSERT INTO device_aliases (alias, rosetta_device_id, source) VALUES ('hex', 'hap-ax3', 'collapsed')");
+    try {
+      expect(searchAll("hex- or unmatched orbit moons").related.devices).toBeUndefined();
+      expect(paths("hex- or unmatched orbit moons")[0]).toBe("/orbit");
+      expect(paths("hex- unmatched orbit moons")).toEqual([]);
+    } finally {
+      db.run("DELETE FROM device_aliases WHERE alias = 'hex'");
+    }
+    expect(paths("gper- or unmatched orbit moons")).toEqual([]);
     expect(searchAll("hapax3- or unmatched orbit moons").related.devices?.[0]?.product_name).toBe("hAP ax3");
-    expect(paths("gper- unmatched orbit moons")).toEqual([]);
   });
 
   test("paths named anywhere in a question lead, and next_steps stays on them", () => {
@@ -3654,6 +3660,8 @@ describe("searchAll cli_reference", () => {
     // A field named like its menu.
     expect(best("How can I change the dock setting in /probe/dock?")).toEqual({ path: "/probe/dock", name: "dock" });
     expect(best("What does dock=moon2 do in /probe/dock?")).toEqual({ path: "/probe/dock", name: "dock" });
+    // A field set in the question, not the menu of that name.
+    expect(best("What does /probe/server lease=static mean?")).toEqual({ path: "/probe/server", name: "lease" });
     // "lease time" is a field of the server, "lease print" a menu below it.
     expect(best("How do I set the default /probe/server lease time to 1h?")).toEqual({ path: "/probe/server", name: "lease-time" });
     expect(paths("/probe/server lease print")[0]).toBe("/probe/server/lease");
@@ -3666,6 +3674,12 @@ describe("searchAll cli_reference", () => {
     expect(res.note ?? "").not.toContain("cli_reference describes");
     expect(res.next_steps.join()).toContain('routeros_lookup_property name="moons"');
     expect(searchAll("orbit moons for 192.168.7.24/32 on RouterOS 7.24").note).toContain("can differ in 7.24.");
+  });
+
+  test("a slash that names no menu doesn't cost the suggested field", () => {
+    // The classifier calls anything with a slash a path.
+    expect(searchCliReference("orbit moons in KB/MB", 3, { command_path: "/orbit" }).best_field).toEqual({ path: "/orbit", name: "moons" });
+    expect(searchCliReference("moons orbit KB/MB unmatched", 3, { command_path: "/moons" }).best_field).toEqual({ path: "/orbit", name: "moons" });
   });
 
   test("a menu's own name suggests no field to look up", () => {

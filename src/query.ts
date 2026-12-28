@@ -315,7 +315,9 @@ function namedClirefPaths(question: string, startsWithPath: boolean): { paths: s
     last = m.index + m[0].length;
     return { word: m[0], before };
   });
-  const joins = (i: number): boolean => i < words.length && /^(\s+|\/\s*|\s+\/\s+)$/.test(words[i].before);
+  // "action=" sets a field, also where a menu has that name: "/system/logging action=remote".
+  const isSet = (i: number): boolean => /^\s*=/.test(words[i + 1]?.before ?? text.slice(last));
+  const joins = (i: number): boolean => i < words.length && /^(\s+|\/\s*|\s+\/\s+)$/.test(words[i].before) && !isSet(i);
   // In "/ip/dhcp-server lease time" the last word is no menu: it begins the name of a field of `menu`.
   const startsField = (menu: string[], i: number): boolean => {
     if (!/^\s+$/.test(words[i].before)) return false;
@@ -358,7 +360,8 @@ function namedClirefPaths(question: string, startsWithPath: boolean): { paths: s
     i += path.length - 1;
   }
   // A classified path of one word, such as "certificate import", if nothing better is named.
-  if (named.size === 0 && startsWithPath && words.length > 0) use(0, pathAt(0, 1) ?? []);
+  const first = named.size === 0 && startsWithPath && words.length > 0 ? pathAt(0, 1) : undefined;
+  if (first) use(0, first);
   return { paths: [...named], rest: words.map((w, i) => (used.has(i) ? " | " : w.before + w.word)).join("") + text.slice(last) };
 }
 
@@ -606,10 +609,10 @@ function resolveDeviceQuery(query: string, classified: QueryClassification): str
   // Per-token probe: a device mentioned inside prose ("hapax3 wifi settings") that the styled
   // regexes can't see (#67). Only tokens that look like model spellings — containing a digit
   // or a code separator — are probed, so bare English words that double as product names
-  // (Audience, KNOT, Cube, DISC) stay regex-gated on their styled form. So does
-  // the first half of "hex- or string-encoded". Leftmost hit wins.
+  // (Audience, KNOT, Cube, DISC) stay regex-gated on their styled form. So do
+  // the ones that turn up as half a word, as in "hex- or string-encoded". Leftmost hit wins.
   const tokens = query.trim().split(/\s+/).map((t) => t.replace(/[.,;:!?]+$/, ""));
-  const halfWord = (i: number): boolean => /^[a-z]+-$/i.test(tokens[i]) && /^(or|and|to)$|-$/i.test(tokens[i + 1] ?? "");
+  const halfWord = (i: number): boolean => /^(hex|map|cap)-$/i.test(tokens[i]) && /^(or|and|to)$|-$/i.test(tokens[i + 1] ?? "");
   const eligible = tokens.filter((t, i) => /^[\w.+-]{3,40}$/.test(t) && /[\d_+-]/.test(t) && !halfWord(i)).slice(0, 8);
   return eligible.find((t) => probeAlias(t));
 }
