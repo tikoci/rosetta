@@ -299,26 +299,40 @@ function runClirefFtsQuery(ftsQuery: string, limit: number): CliRefEntryRow[] {
 const IN_DEFAULT_TREE = "JOIN cliref_trees t ON t.manual_version = cp.manual_version AND t.is_default = 1";
 
 /**
- * The CLI Reference paths a question names, in its order: `/ip/dns`, `/ip dns`, or bare `ip dns` at its
- * start when the classifier calls it a path. A path can run on into a field (`/interface/bridge/port
- * pvid`) or into prose, so each is the longest documented path its words begin with.
+ * The CLI Reference paths a question names, in its order: `/ip/dns`, `/ip dns`, `ip / dns`, or bare
+ * `ip dns` at its start when the classifier calls it a path. A path can run on into a field
+ * (`/interface/bridge/port pvid`) or into prose, so each is the longest documented path its words begin with.
  */
 function namedClirefPaths(question: string, startsWithPath: boolean): string[] {
   const find = db.prepare(`SELECT 1 FROM cliref_entries e JOIN cliref_pages cp ON cp.id = e.page_id ${IN_DEFAULT_TREE} WHERE e.source_path = ? LIMIT 1`);
   const tokens = question.toLowerCase().split(/\s+/).filter(Boolean);
-  const pathAt = (start: number): string | undefined => {
+  const pathAt = (start: number): { path: string; words: number; end: number } | undefined => {
     const words = tokens
-      .slice(start, start + CLIREF_PATH_WORDS_MAX)
-      .flatMap((t) => t.split("/").map((w) => w.replace(/^\W+|[^\w-]+$/g, "")).filter(Boolean))
+      .slice(start, start + 2 * CLIREF_PATH_WORDS_MAX)
+      .flatMap((t, i) => t.split("/").map((w) => ({ word: w.replace(/^\W+|[^\w-]+$/g, ""), end: start + i + 1 })))
+      .filter((w) => w.word)
       .slice(0, CLIREF_PATH_WORDS_MAX);
-    for (; words.length > 0; words.pop()) if (find.get(words.join("/")) != null) return words.join("/");
+    for (; words.length > 0; words.pop()) {
+      const path = words.map((w) => w.word).join("/");
+      if (find.get(path) != null) return { path, words: words.length, end: words[words.length - 1].end };
+    }
     return undefined;
   };
-  const named = tokens
-    .flatMap((t, i) => (t.includes("/") ? [i] : []))
-    .slice(0, CLIREF_NAMED_PATHS_MAX)
-    .flatMap((i) => pathAt(i) ?? []);
-  return [...new Set(named.length > 0 || !startsWithPath ? named : [pathAt(0) ?? []].flat())];
+  const first = startsWithPath ? pathAt(0) : undefined;
+  const named = new Set<string>();
+  let tried = 0;
+  for (let i = 0; i < tokens.length && tried < CLIREF_NAMED_PATHS_MAX; i++) {
+    // One word without a slash is as likely prose: "port forward in /ip/firewall/nat".
+    const starts = i === 0 && first !== undefined && first.words > 1;
+    // A slash on its own separates the words of one path.
+    if (!starts && (!tokens[i].includes("/") || (tokens[i] === "/" && i > 0))) continue;
+    tried++;
+    const found = i === 0 && first ? first : pathAt(i);
+    if (!found) continue;
+    named.add(found.path);
+    i = found.end - 1;
+  }
+  return named.size > 0 || !first ? [...named] : [first.path];
 }
 
 export type CliRefSearch = {
@@ -537,10 +551,11 @@ function resolveDeviceQuery(query: string, classified: QueryClassification): str
   // Per-token probe: a device mentioned inside prose ("hapax3 wifi settings") that the styled
   // regexes can't see (#67). Only tokens that look like model spellings — containing a digit
   // or a code separator — are probed, so bare English words that double as product names
-  // (Audience, KNOT, Cube, DISC) stay regex-gated on their styled form. A hyphen
-  // at either end of a word ("hex- or string-encoded") is punctuation, not a separator. Leftmost hit wins.
-  const tokens = query.trim().split(/\s+/).map((t) => t.replace(/^-+|[.,;:!?-]+$/g, ""));
-  const eligible = tokens.filter((t) => /^[\w.+-]{3,40}$/.test(t) && /[\d_+-]/.test(t)).slice(0, 8);
+  // (Audience, KNOT, Cube, DISC) stay regex-gated on their styled form. So does
+  // the first half of "hex- or string-encoded". Leftmost hit wins.
+  const tokens = query.trim().split(/\s+/).map((t) => t.replace(/[.,;:!?]+$/, ""));
+  const halfWord = (i: number): boolean => /^[a-z]+-$/i.test(tokens[i]) && /^(or|and|to)$|-$/i.test(tokens[i + 1] ?? "");
+  const eligible = tokens.filter((t, i) => /^[\w.+-]{3,40}$/.test(t) && /[\d_+-]/.test(t) && !halfWord(i)).slice(0, 8);
   return eligible.find((t) => probeAlias(t));
 }
 

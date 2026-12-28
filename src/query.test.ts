@@ -3609,9 +3609,11 @@ describe("searchAll cli_reference", () => {
   test("a device only its alias identifies gets no loose matches either", () => {
     expect(searchAll("hapax3 orbit moons").classified.device).toBeUndefined();
     expect(paths("hapax3 orbit moons")).toEqual([]);
-    // A hyphen at the end of a word doesn't make it a model name.
-    expect(searchAll("gper- unmatched orbit moons").related.devices).toBeUndefined();
-    expect(paths("gper- unmatched orbit moons")[0]).toBe("/orbit");
+    // "hex- or string-encoded" is about no hEX, but a stray hyphen doesn't hide a model.
+    expect(searchAll("gper- or unmatched orbit moons").related.devices).toBeUndefined();
+    expect(paths("gper- or unmatched orbit moons")[0]).toBe("/orbit");
+    expect(searchAll("hapax3- or unmatched orbit moons").related.devices?.[0]?.product_name).toBe("hAP ax3");
+    expect(paths("gper- unmatched orbit moons")).toEqual([]);
   });
 
   test("paths named anywhere in a question lead, and next_steps stays on them", () => {
@@ -3620,6 +3622,12 @@ describe("searchAll cli_reference", () => {
       expect(found[0]?.path).toBe("/orbit/port");
       expect(best_field).toEqual({ path: "/orbit/port", name: "ingress-rate" });
     }
+    // A path at the start stays first, whatever slashes follow; a slash on its own starts no path.
+    const start = (q: string) => searchCliReference(q, 3, { command_path: "/orbit" });
+    expect(start("orbit port set ingress-rate=1; /orbit/pool print").menus.map((m) => m.path).slice(0, 2)).toEqual(["/orbit/port", "/orbit/pool"]);
+    expect(start("orbit / port / pool ingress-rate")).toMatchObject({ menus: [{ path: "/orbit/port" }], best_field: { path: "/orbit/port", name: "ingress-rate" } });
+    expect(start("orbit moons in /orbit/pool").menus[0]?.path).toBe("/orbit/pool");
+    expect(start("orbit moons").menus[0]?.path).toBe("/orbit");
     expect(paths("difference between /orbit/server and /orbit/pool").slice(0, 2)).toEqual(["/orbit/server", "/orbit/pool"]);
   });
 
