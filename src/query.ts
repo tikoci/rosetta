@@ -471,8 +471,9 @@ function matchedClirefFields(path: string, terms: string[], rest: string, isName
   const said = ` ${spacedWords(rest)} `;
   const called = new Set<string>();
   // Takes each word whole, with or without a cue after it, so that a very long word isn't tried from every letter.
+  // A dot counts inside a name, not at the end of a sentence.
   let previous = { word: "", end: 0 };
-  for (const m of rest.matchAll(/([\w.-]+)(\s*=)?/g)) {
+  for (const m of rest.matchAll(/([\w-]+(?:\.[\w-]+)*)(\s*=)?/g)) {
     const [all, word, equals] = m;
     if (word.includes(".") || equals) called.add(word);
     if (isNamed && FIELD_CUE.test(word) && rest.slice(previous.end, m.index).trim() === "") called.add(previous.word);

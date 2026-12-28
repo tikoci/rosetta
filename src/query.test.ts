@@ -3659,6 +3659,10 @@ describe("searchAll cli_reference", () => {
     expect(best("What does relay do in /probe/dock?")).toEqual({ path: "/probe/dock", name: "relay" });
     // A field named like its menu.
     expect(best("How can I change the dock setting in /probe/dock?")).toEqual({ path: "/probe/dock", name: "dock" });
+    for (const end of [".", "...", "!", ",", ":", ")"]) {
+      expect(best(`The relay is up. In /probe/dock, explain the dock setting${end}`)).toEqual({ path: "/probe/dock", name: "dock" });
+      expect(best(`The dock is up. In /probe/dock, explain relay.lease-mode${end}`)).toEqual({ path: "/probe/dock", name: "relay.lease-mode" });
+    }
     expect(best("What does dock=moon2 do in /probe/dock?")).toEqual({ path: "/probe/dock", name: "dock" });
     // A field set in the question, not the menu of that name.
     expect(best("What does /probe/server lease=static mean?")).toEqual({ path: "/probe/server", name: "lease" });
