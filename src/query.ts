@@ -269,7 +269,7 @@ const CLIREF_TEXT_MAX = 240;
 const CLIREF_FIELDS_MAX = 3;
 /** Words of a named path that are looked up, one query each. The deepest documented path has 6. */
 const CLIREF_PATH_WORDS_MAX = 12;
-/** Words with a slash that are tried as the start of a path. */
+/** Places in a question that are tried as the start of a path. */
 const CLIREF_NAMED_PATHS_MAX = 8;
 
 function clip(text: string, max: number): string {
@@ -299,40 +299,51 @@ function runClirefFtsQuery(ftsQuery: string, limit: number): CliRefEntryRow[] {
 const IN_DEFAULT_TREE = "JOIN cliref_trees t ON t.manual_version = cp.manual_version AND t.is_default = 1";
 
 /**
- * The CLI Reference paths a question names, in its order: `/ip/dns`, `/ip dns`, `ip / dns`, or bare
- * `ip dns` at its start when the classifier calls it a path. A path can run on into a field
- * (`/interface/bridge/port pvid`) or into prose, so each is the longest documented path its words begin with.
+ * The CLI Reference paths a question names, in its order. What stands between two words decides whether
+ * they can belong to one path: a space, `/` or ` / ` can (`/ip dns`, `ip / dns`); other punctuation, or
+ * the `/` of a new path, ends it (`/interface/bridge, /port`). A path can run on into a field
+ * (`/interface/bridge/port pvid`) or into prose, so each is the longest documented path from where it starts.
  */
 function namedClirefPaths(question: string, startsWithPath: boolean): string[] {
   const find = db.prepare(`SELECT 1 FROM cliref_entries e JOIN cliref_pages cp ON cp.id = e.page_id ${IN_DEFAULT_TREE} WHERE e.source_path = ? LIMIT 1`);
-  const tokens = question.toLowerCase().split(/\s+/).filter(Boolean);
-  const pathAt = (start: number): { path: string; words: number; end: number } | undefined => {
-    const words = tokens
-      .slice(start, start + 2 * CLIREF_PATH_WORDS_MAX)
-      .flatMap((t, i) => t.split("/").map((w) => ({ word: w.replace(/^\W+|[^\w-]+$/g, ""), end: start + i + 1 })))
-      .filter((w) => w.word)
-      .slice(0, CLIREF_PATH_WORDS_MAX);
-    for (; words.length > 0; words.pop()) {
-      const path = words.map((w) => w.word).join("/");
-      if (find.get(path) != null) return { path, words: words.length, end: words[words.length - 1].end };
+  const text = question.toLowerCase();
+  let last = 0;
+  const words = [...text.matchAll(/[\w-]+/g)].map((m) => {
+    const before = text.slice(last, m.index);
+    last = m.index + m[0].length;
+    return { word: m[0], before };
+  });
+  const joins = (i: number): boolean => i < words.length && /^(\s+|\/\s*|\s+\/\s+)$/.test(words[i].before);
+  const pathAt = (start: number, minWords: number): string[] | undefined => {
+    let end = start + 1;
+    while (end - start < CLIREF_PATH_WORDS_MAX && joins(end)) end++;
+    for (; end - start >= minWords; end--) {
+      const path = words.slice(start, end).map((w) => w.word);
+      if (find.get(path.join("/")) != null) return path;
     }
     return undefined;
   };
-  const first = startsWithPath ? pathAt(0) : undefined;
+  // Only a slash that opens a path is a sure sign of one. Elsewhere ("user/password", "bridge / port",
+  // "port forward") one matching word proves nothing, so it takes two.
+  const minWordsAt = (i: number): number | undefined => {
+    const { before } = words[i];
+    if (i === 0 ? before.includes("/") : /[^/]\/$/.test(before)) return 1;
+    const slashFollows = joins(i + 1) && words[i + 1].before.includes("/");
+    return (i === 0 && startsWithPath) || /\s\/\s+$/.test(before) || (slashFollows && before !== "/") ? 2 : undefined;
+  };
   const named = new Set<string>();
-  let tried = 0;
-  for (let i = 0; i < tokens.length && tried < CLIREF_NAMED_PATHS_MAX; i++) {
-    // One word without a slash is as likely prose: "port forward in /ip/firewall/nat".
-    const starts = i === 0 && first !== undefined && first.words > 1;
-    // A slash on its own separates the words of one path.
-    if (!starts && (!tokens[i].includes("/") || (tokens[i] === "/" && i > 0))) continue;
+  for (let i = 0, tried = 0; i < words.length && tried < CLIREF_NAMED_PATHS_MAX; i++) {
+    const minWords = minWordsAt(i);
+    if (minWords === undefined) continue;
     tried++;
-    const found = i === 0 && first ? first : pathAt(i);
-    if (!found) continue;
-    named.add(found.path);
-    i = found.end - 1;
+    const path = pathAt(i, minWords);
+    if (!path) continue;
+    named.add(path.join("/"));
+    i += path.length - 1;
   }
-  return named.size > 0 || !first ? [...named] : [first.path];
+  // A classified path of one word, such as "certificate import", if nothing better is named.
+  if (named.size === 0 && startsWithPath && words.length > 0) return [pathAt(0, 1)?.join("/") ?? []].flat();
+  return [...named];
 }
 
 export type CliRefSearch = {
@@ -400,7 +411,8 @@ function findClirefMenus(question: string, limit: number, classified: ClirefSign
 
 type ScoredClirefField = { score: number; field: CliRefSearchResult["matched_fields"][number] };
 
-const pathWords = (path: string): Set<string> => new Set(path.toLowerCase().split(/[/-]/));
+/** "dhcp", "server" and "dhcp-server" for `/ip/dhcp-server`. */
+const pathWords = (path: string): Set<string> => new Set([path.toLowerCase().split("/"), path.toLowerCase().split(/[/-]/)].flat());
 
 /** Best fields for `terms` over every entry that has this path. */
 function matchedClirefFields(path: string, terms: string[]): ScoredClirefField[] {

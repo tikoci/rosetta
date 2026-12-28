@@ -3509,6 +3509,7 @@ describe("searchAll cli_reference", () => {
     // "bridge" is only in the path and "vlan" only in a field; the other menu has both side by side.
     { path: "tint/bridge", fields: [["vlan-tint", ""], ["tint-vlan", ""], ["tint", ""], ["vlan", ""]] },
     { path: "probe/segment", fields: [["mark", "What this menu does with the frames of a network segment when a bridge VLAN gives them a tint, and what it does with all others."]] },
+    { path: "orbit/dhcp-relay", fields: [["dhcp-relay-options", "Options."]] },
     { path: "orbit/legacy", version: "9.1", description: "Only the older tree has gyroscopes." },
   ];
 
@@ -3626,9 +3627,21 @@ describe("searchAll cli_reference", () => {
     const start = (q: string) => searchCliReference(q, 3, { command_path: "/orbit" });
     expect(start("orbit port set ingress-rate=1; /orbit/pool print").menus.map((m) => m.path).slice(0, 2)).toEqual(["/orbit/port", "/orbit/pool"]);
     expect(start("orbit / port / pool ingress-rate")).toMatchObject({ menus: [{ path: "/orbit/port" }], best_field: { path: "/orbit/port", name: "ingress-rate" } });
+    // Spaces around the slashes, inside prose too; but punctuation or a new "/" ends a path.
+    for (const q of ["ingress-rate in / orbit / port", "ingress-rate in orbit / port", "ingress-rate in orbit/port"]) {
+      expect(searchCliReference(q).best_field).toEqual({ path: "/orbit/port", name: "ingress-rate" });
+    }
+    for (const q of ["Compare /orbit, /orbit/pool", "/orbit; /orbit/pool print", "/orbit /orbit/pool", "/orbit,/orbit/pool", "/orbit, port and /orbit/pool"]) {
+      expect(paths(q).slice(0, 2)).toEqual(["/orbit", "/orbit/pool"]);
+    }
+    expect(paths("compare tint / orbit")).toEqual([]);
     expect(start("orbit moons in /orbit/pool").menus[0]?.path).toBe("/orbit/pool");
     expect(start("orbit moons").menus[0]?.path).toBe("/orbit");
     expect(paths("difference between /orbit/server and /orbit/pool").slice(0, 2)).toEqual(["/orbit/server", "/orbit/pool"]);
+  });
+
+  test("a menu's own name suggests no field to look up", () => {
+    expect(searchCliReference("/orbit/dhcp-relay")).toMatchObject({ menus: [{ path: "/orbit/dhcp-relay", matched_fields: [] }] });
   });
 
   test("a very long path costs a bounded number of lookups and still finds its menu", () => {
