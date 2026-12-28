@@ -3662,6 +3662,8 @@ describe("searchAll cli_reference", () => {
     expect(best("What does dock=moon2 do in /probe/dock?")).toEqual({ path: "/probe/dock", name: "dock" });
     // A field set in the question, not the menu of that name.
     expect(best("What does /probe/server lease=static mean?")).toEqual({ path: "/probe/server", name: "lease" });
+    expect(best("What does the /probe/server lease field do?")).toEqual({ path: "/probe/server", name: "lease" });
+    expect(best("/probe/server lease property")).toEqual({ path: "/probe/server", name: "lease" });
     // "lease time" is a field of the server, "lease print" a menu below it.
     expect(best("How do I set the default /probe/server lease time to 1h?")).toEqual({ path: "/probe/server", name: "lease-time" });
     expect(paths("/probe/server lease print")[0]).toBe("/probe/server/lease");
@@ -3706,6 +3708,14 @@ describe("searchAll cli_reference", () => {
     }
     expect(lookups).toBeGreaterThan(0);
     expect(lookups).toBeLessThan(20);
+  });
+
+  test("a model name on its own suggests no field to look up", () => {
+    // `moons` stands in for "hex", which is both a model and a field.
+    expect(searchCliReference("moons", 3, { device: "moons" })).toMatchObject({ menus: [{ path: "/orbit" }, {}, {}] });
+    expect(searchCliReference("moons", 3, { device: "moons" }).best_field).toBeUndefined();
+    expect(searchCliReference("moons").best_field?.name).toBe("moons");
+    expect(searchCliReference("orbit moons", 3, { device: "moons" }).best_field?.name).toBe("moons");
   });
 
   test("a path with two entries shows the fields of both", () => {

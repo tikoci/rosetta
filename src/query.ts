@@ -270,6 +270,8 @@ const CLIREF_FIELDS_MAX = 3;
 /** Words of a named path that are looked up, one query each. The deepest documented path has 6. */
 const CLIREF_PATH_WORDS_MAX = 12;
 const CLIREF_TERM_MAX = 80;
+/** After a word, these say it is a field. Not "settings", which can be a menu's. */
+const FIELD_CUE = /^(?:setting|property|parameter|option|argument|field)$/;
 /** Places in a question that are tried as the start of a path. */
 const CLIREF_NAMED_PATHS_MAX = 8;
 
@@ -318,13 +320,15 @@ function namedClirefPaths(question: string, startsWithPath: boolean): { paths: s
   // "action=" sets a field, also where a menu has that name: "/system/logging action=remote".
   const isSet = (i: number): boolean => /^\s*=/.test(words[i + 1]?.before ?? text.slice(last));
   const joins = (i: number): boolean => i < words.length && /^(\s+|\/\s*|\s+\/\s+)$/.test(words[i].before) && !isSet(i);
-  // In "/ip/dhcp-server lease time" the last word is no menu: it begins the name of a field of `menu`.
+  // The last word can be a field of `menu` instead of a menu below it: "/ip/dhcp-server lease time",
+  // "/system/logging action field".
   const startsField = (menu: string[], i: number): boolean => {
     if (!/^\s+$/.test(words[i].before)) return false;
     const word = `${spacedWords(words[i].word)} `;
     const following = `${spacedWords(words.slice(i).map((w) => w.before + w.word).join(""))} `;
     const fields = clirefFields(menu.join("/")).map((f) => `${spacedWords(f.name)} `);
-    return fields.some((name) => name.length > word.length && name.startsWith(word) && following.trimStart().startsWith(name));
+    const calledField = FIELD_CUE.test(words[i + 1]?.word ?? "") && joins(i + 1);
+    return fields.some((name) => (name === word ? calledField : name.startsWith(word) && following.trimStart().startsWith(name)));
   };
   const pathAt = (start: number, minWords: number): string[] | undefined => {
     let end = start + 1;
@@ -429,6 +433,8 @@ function findClirefMenus(question: string, limit: number, classified: ClirefSign
     add(runClirefFtsQuery(pairs.join(" OR "), limit * 2));
   }
 
+  // "hEX" alone asks about the router, not about a field called `hex`.
+  const onlyDevice = device !== undefined && extractTerms(question.replace(device, " ")).length === 0;
   let best: { score: number; path: string; name: string } | undefined;
   const menus = [...byPath.values()].slice(0, limit).map((row) => {
     const isNamed = named.includes(row.path.slice(1));
@@ -436,7 +442,7 @@ function findClirefMenus(question: string, limit: number, classified: ClirefSign
     // Words a menu's path covers aren't in its field scores, so they count here: otherwise another menu's
     // field wins by repeating them.
     const pathHits = terms.filter((t) => pathWords(row.path).has(t)).length;
-    if (matched.length > 0 && (named.length === 0 || isNamed)) {
+    if (matched.length > 0 && (named.length === 0 || isNamed) && !onlyDevice) {
       const score = matched[0].score + 2 * pathHits;
       if (score > (best?.score ?? 0)) best = { score, path: row.path, name: matched[0].field.name };
     }
@@ -465,8 +471,12 @@ function matchedClirefFields(path: string, terms: string[], rest: string, isName
   const said = ` ${spacedWords(rest)} `;
   const called = new Set<string>();
   // Takes each word whole, with or without a cue after it, so that a very long word isn't tried from every letter.
-  for (const [, word, cue] of rest.matchAll(/([\w.-]+)(\s*=|\s+(?:setting|property|parameter|option|argument|field)\b)?/g)) {
-    if (word.includes(".") || cue?.endsWith("=") || (cue && isNamed)) called.add(word);
+  let previous = { word: "", end: 0 };
+  for (const m of rest.matchAll(/([\w.-]+)(\s*=)?/g)) {
+    const [all, word, equals] = m;
+    if (word.includes(".") || equals) called.add(word);
+    if (isNamed && FIELD_CUE.test(word) && rest.slice(previous.end, m.index).trim() === "") called.add(previous.word);
+    previous = { word, end: m.index + all.length };
   }
   const wholeName = (name: string): number => {
     const words = spacedWords(name).split(" ").length;
